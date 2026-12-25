@@ -308,13 +308,26 @@ function checkMock(mock: unknown): Checked<ChatRequest["mock"]> {
   const input = mock as Record<string, unknown> | null;
   const ids = input?.ids;
   const scores = input?.scores;
+  const minutes=input?.minutes, endsAt=input?.endsAt;
+  const timed=minutes!==undefined || endsAt!==undefined;
+  if(timed && (typeof minutes!=="number" || ![30,45,60,90].includes(minutes) ||
+     typeof endsAt!=="number" || !Number.isSafeInteger(endsAt) || endsAt<=0 || endsAt>Date.now()+minutes*60000+5000)) {
+    return invalid("Invalid interview duration or deadline.");
+  }
   const valid =
     typeof input?.topic === "string" && input.topic.length <= 60 &&
-    Array.isArray(ids) && ids.length > 0 && ids.length <= 10 && ids.every(id => typeof id === "string" && id.length <= 300) &&
+    Array.isArray(ids) && ids.length > 0 && ids.length <= 30 && ids.every(id => typeof id === "string" && id.length <= 300) &&
     Number.isInteger(input.index) && (input.index as number) >= 0 && (input.index as number) <= ids.length &&
-    Array.isArray(scores) && scores.length <= 10 && scores.every(score => score === null || (Number.isInteger(score) && score >= 1 && score <= 4));
-  if (!valid) return invalid("mock must have a topic, 1-10 question ids, an index and scores of 1-4 or null.");
-  return { ok: true, value: { topic: input!.topic as string, ids: ids as string[], index: input!.index as number, scores: scores as Array<number | null> } };
+    Array.isArray(scores) && scores.length <= ids.length && scores.every(score => score === null || (Number.isInteger(score) && score >= 1 && score <= 4));
+  if (!valid) return invalid("mock must have a topic, 1-30 question ids, an index and scores of 1-4 or null.");
+  const scenarioFrom = input!.scenarioFrom;
+  if (scenarioFrom !== undefined && (typeof scenarioFrom !== "number" || !Number.isInteger(scenarioFrom) ||
+    scenarioFrom < 0 || scenarioFrom > (input!.index as number))) return invalid("Invalid scenario position.");
+  return { ok: true, value: {
+    topic: input!.topic as string, ids: ids as string[], index: input!.index as number, scores: scores as Array<number | null>,
+    ...(scenarioFrom !== undefined ? {scenarioFrom} : {}),
+    ...(timed ? {minutes:minutes as number,endsAt:endsAt as number} : {})
+  } };
 }
 
 /** Validates a /chat body: the request, or why it is invalid. */
@@ -324,7 +337,8 @@ export function validateChatRequest(value: unknown): Checked<ChatRequest> {
   if (profile !== undefined && typeof profile !== "boolean") return invalid("profile must be true or false.");
   if (!optionalString(overview, 100)) return invalid("overview must be a topic id of 100 characters or fewer.");
   if (typeof message !== "string" || !message.trim()) return invalid("message is required.");
-  if (message.length > 2000) return invalid("message must be 2000 characters or fewer.");
+  const maxLength=mock ? 10000 : 2000;
+  if (message.length > maxLength) return invalid(`message must be ${maxLength} characters or fewer.`);
   if (!optionalString(topic, 100)) return invalid("topic must be a string of 100 characters or fewer.");
   const historyProblem = historyError(history);
   if (historyProblem) return invalid(historyProblem);

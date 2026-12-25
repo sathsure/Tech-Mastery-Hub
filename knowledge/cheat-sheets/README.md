@@ -16,7 +16,23 @@ Typing the command alone opens a topic list; adding a topic opens that page.
 
 - **File name = topic id** from `ai/runtime/src/topic-labels.ts` (`/` becomes `-`): `java.md`, `database-sql.md`.
 - A topic shows in a list as soon as its file exists. Logic lives in `ai/runtime/src/chat-revision.ts`.
-- These files are **not** part of the question index, so they don't change search results.
+- The cheat sheets also supply **Core concepts** in the topic guides. The tutor reads the same sections for topic menus and matching concept answers. The broader interview question index stays separate.
+
+## Editing a guide
+
+Use a level-two heading for each reusable concept. Follow it with a plain explanation, a short language-tagged code block where useful, and a concrete outcome in a final paragraph beginning with `> **Example**`. Keep one-off scenarios in the answer. Give each heading a distinct name that works in a collapsed accordion and in search.
+
+The runtime reads the sheets and the seven additional guides in `knowledge/guide-notes` at startup. Restart the tutor to pick up changes. Run `node scripts/guide-smoke.mjs` from the repository root with the compiled runtime, Chrome and `playwright-core` available. It checks every concept against the corresponding chat answer and browser accordion.
+
+## How topics were selected
+
+Favor concepts that recur across interview resources, explain an important dependency or help diagnose a real failure. Public collections provide an editorial cross-check. They do not measure global question frequency. Examples and interview coaching notes are written for this hub.
+
+- The Java and Spring guides draw on subjects covered by [Baeldung's Java question collection](https://www.baeldung.com/java-interview-questions), [Java collections questions](https://www.baeldung.com/java-collections-interview-questions) and [Spring interview topics](https://www.baeldung.com/spring-interview-questions). For behavior, check the Spring references on [bean scopes](https://docs.spring.io/spring-framework/reference/core/beans/factory-scopes.html) and [transactional proxies](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html).
+- The Angular guide uses [Built In's Angular interview topics](https://builtin.com/articles/angular-interview-questions) alongside Angular's [component lifecycle](https://angular.dev/guide/components/lifecycle) and [HTTP requests](https://angular.dev/guide/http/making-requests) guides.
+- The database and algorithm guides prioritize patterns represented in [SQL 50](https://leetcode.com/studyplan/top-sql-50/) and [Top Interview 150](https://leetcode.com/studyplan/top-interview-150/).
+- The security examples follow the [OWASP authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html), [REST security](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html) and [Spring CSRF](https://docs.spring.io/spring-security/reference/servlet/exploits/csrf.html) guidance.
+- For terminology in the India salary guide, see [Axis Bank's explanation of CTC and take-home pay](https://www.axis.bank.in/blogs/salary-account/what-is-ctc-in-salary).
 
 ## Formats (keep them — the code parses some of them)
 - **One-liners:** `1. **Question?** — one-sentence answer.` (`/revise` reads these lines.)

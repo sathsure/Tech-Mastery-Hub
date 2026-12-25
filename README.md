@@ -2,6 +2,12 @@
 
 > A centralized hub for developer learning, mastery, and interviews.
 
+**[Open the tech tutor](./ai/web/README.md)**. Ask a question, explore the topic catalog or select résumé skills for an interview with mock and candidate-reported questions.
+
+**Practice** · Choose **Topics → Practice exercises** in the hub to explore six scenarios, from order retries to debugging.
+
+**New here?** [Follow one order from browser to database](./roadmap/big-picture/checkout.md), [compare tools by job](./knowledge/comparisons/checkout-stack.md) and [try a checkout failure](./practice/scenarios/checkout.html).
+
 ## 🚀 What is Tech-Mastery-Hub?
 
 Tech-Mastery-Hub brings together technical roadmaps, concepts, masterclasses, visual notes, interview preparation, practice, projects, career data and AI-assisted learning in one place.
@@ -21,6 +27,8 @@ Structured learning paths that answer: *What should I learn?*
 - [Study path per topic](./roadmap/topics/) and [roadmap per job role](./roadmap/roles/)
 
 ## 🧠 Knowledge
+
+[Before and after in Java, Spring and Angular](knowledge/comparisons/before-after.md) covers migration examples, upgrade tools and checks for order 42.
 
 The central source of technical knowledge.
 
@@ -76,7 +84,9 @@ Try asking:
 > Prepare an interview question set to interview a Java developer with 10+ years
 > What is the difference between CTC and take-home salary?
 
-Candidates can take a **mock interview** ("Mock interview on Java" or `/quiz java`): 5 questions from the notes, each answer scored 1–4 against the model answer's key points, then a summary of what to review.
+Use **All topics** for a continuous guide to each subject. **How apps connect** traces one purchase through the frontend, backend and database. Use **Find in this guide** to locate a concept, or **Expand all** to read the whole page.
+
+Start a **mock interview** with a résumé, selected skills, a company or `/quiz java`. Choose 30, 45, 60 or 90 minutes in Interview prep and include coding if you want it. Answer by voice or text. After each score, open **View answer** for a worked explanation and feedback. See [interview setup and privacy](./ai/web/README.md#interview-prep).
 
 Interviewers get a setup checklist (experience, role, stack, duration, categories, difficulty, company, focus), then a timed question set with expected answers, follow-ups and a live 1–4 scoring sheet.
 

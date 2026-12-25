@@ -2,10 +2,11 @@
 
 > **In one line:** pick the right data structure and pattern, and you can solve most coding-round problems quickly.
 
-## Big O — how work grows with input size
+## Time and space complexity
+
 | Big O | Name | Example |
 |---|---|---|
-| O(1) | constant | dict lookup |
+| O(1) | constant | average dict lookup |
 | O(log n) | logarithmic | binary search |
 | O(n) | linear | one loop |
 | O(n log n) | — | sorting |
@@ -14,15 +15,21 @@
 - Ignore constants: O(2n) is O(n).
 - Count memory too (space complexity), including the recursion stack.
 
-## Python data structures
-- `list` — index O(1), append O(1), insert/remove at the front O(n).
+> **Example** A linear lookup may scan all 1,024 items. Binary search can narrow a sorted list of that size to one candidate in ten halvings.
+
+## Choosing a data structure
+
+- `list` — index O(1), append amortized O(1), insert/remove at the front O(n).
 - `dict` / `set` — add, look up, delete in O(1) on average.
 - `collections.deque` — fast add/remove at both ends (queues, BFS).
 - `heapq` — smallest item in O(1), push/pop in O(log n).
 - `collections.Counter` — count things. `defaultdict` — dict with default values.
 - `bisect` — binary search in a sorted list.
 
-## Patterns — spot the clue
+> **Example** Use a queue for pending support tickets, a stack for undo and a set to check whether a ticket has already been processed.
+
+## Two pointers, sliding windows and graph traversal
+
 - **Hash map** — "have I seen this?", counts, pairs → *Two Sum*.
 - **Two pointers** — sorted array, pairs, palindromes → *3Sum*.
 - **Sliding window** — longest/shortest *continuous* part → *Longest substring without repeats*.
@@ -38,7 +45,10 @@
 - **Dynamic programming** — "number of ways", min/max, reuse smaller answers → *Coin change*, *Climbing stairs*.
 - **Greedy** — the best local choice works → *Jump game*.
 
-## Templates
+> **Example** Track a running total for the last five minutes of requests. Add new requests and remove expired ones as the window moves.
+
+## Worked Python algorithms
+
 ```python
 # Sliding window: longest substring without repeating characters
 def longest_unique(s):
@@ -81,15 +91,20 @@ def coin_change(coins, amount):
     return -1 if dp[amount] == float('inf') else dp[amount]
 ```
 
-## Sorting
+> **Example** For `longest_unique("abba")` the result is 2. When the second b arrives, move the left edge past the first b.
+
+## Sorting and selection
+
 - **Merge sort** — O(n log n) always, stable, needs extra memory.
 - **Quick sort** — O(n log n) usually, O(n²) worst case, in place.
 - **Python `sorted()`** — Timsort, O(n log n), stable.
 
-## Trees
+> **Example** To show the ten largest orders in a long stream, keep a small heap of ten values instead of sorting every order.
+
+## Trees and traversal
+
 - Traversals: **inorder** (a BST comes out sorted), preorder, postorder, level order (BFS).
 - **BST** — left < node < right; search is O(log n) when balanced.
 - **Trie** — prefix tree for autocomplete.
 
-## How to answer in the interview
-1. Ask about input size and edge cases. 2. Say the brute force and its Big O. 3. Find the pattern and improve it. 4. Code while explaining. 5. Test with a small example. 6. State time and space.
+> **Example** Breadth-first traversal shows an organization one level at a time. Depth-first traversal can follow a reporting chain before returning to another branch.

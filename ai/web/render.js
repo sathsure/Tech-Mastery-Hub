@@ -164,7 +164,17 @@ function topicItems(card) {
   return `${label}${wrap(first)}${rest.length ? moreSection(`Show ${rest.length} more`, wrap(rest)) : ""}`;
 }
 
-function topicCardHtml(card) {
+function topicCardHtml(card, compact = false) {
+  if (compact) {
+    const title = escapeHtml(card.title);
+    const badge = card.badge ? `<small>${escapeHtml(card.badge)}</small>` : "";
+    return `<details class="outline topic-choice"><summary>${title}${badge}</summary>
+      <div class="topic-content">
+        ${card.description ? `<p>${escapeHtml(card.description)}</p>` : ""}
+        ${topicItems(card)}
+        ${cardActions(card.actions)}
+      </div></details>`;
+  }
   return `<article class="card topic-card">
     <header class="card-head"><h3>${escapeHtml(card.title)}</h3>${card.badge ? `<span class="badge">${escapeHtml(card.badge)}</span>` : ""}</header>
     ${card.description ? `<p class="card-summary">${escapeHtml(card.description)}</p>` : ""}
@@ -195,9 +205,14 @@ function cardsElement(text, final) {
     return grid;
   }
   const single = cards.length === 1 || cards[0]?.type === "role";
-  grid.className = `card-grid${single ? " single" : ""}`;
+  const compact = !single && cards.every(card => card.type === "topic");
+  grid.className = compact ? "topic-index" : `card-grid${single ? " single" : ""}`;
+  const items = cards.map(card => CARD_RENDERERS[card.type](card, compact));
+  const contents = compact && items.length > 6
+    ? items.slice(0, 6).join("") + moreSection(`Show ${items.length - 6} more sections`, items.slice(6).join(""))
+    : items.join("");
   // Built from escaped strings only; the result is sanitized again with the rest of the answer.
-  grid.innerHTML = DOMPurify.sanitize(cards.map(card => CARD_RENDERERS[card.type](card)).join(""), { ADD_ATTR: ["target"] });
+  grid.innerHTML = DOMPurify.sanitize(contents, { ADD_ATTR: ["target"] });
   return grid;
 }
 

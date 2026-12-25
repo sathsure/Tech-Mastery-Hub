@@ -219,7 +219,7 @@
   addEventListener("hashchange", () => window.atlasNav.follow(route));
 
   /* ---------- Overview ---------- */
-  $("#heroCounts").textContent = `${A.roles.length} roles · ${A.glossary.length} terms · ${A.stack.reduce((n, s) => n + s.items.length, 0)} technologies · salaries & visas — explained simply, with examples.`;
+  $("#heroCounts").textContent = `${A.roles.length} roles · ${A.glossary.length} terms · ${A.stack.reduce((n, s) => n + s.items.length, 0)} technologies`;
 
   const POPULAR = ["FDE", "RAG", "System Design", "Kubernetes", "SRE", "Spring Boot", "CTC", "Microservices"];
   document.querySelector("[data-quick-ai]").addEventListener("click", () => {

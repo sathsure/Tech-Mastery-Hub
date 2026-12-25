@@ -1,5 +1,7 @@
 ﻿# Project Suggestions
 
+[Build the checkout app](intermediate/checkout/README.md) with Angular, Spring Boot, an H2 database and a background receipt worker. Type `workshop` in the tutor to practice alongside it.
+
 ### Beginner Projects (Foundations)
 - Portfolio Website
 - Weather App (OpenWeather API)

@@ -1,0 +1,164 @@
+/* Worked examples live in the tutor message or the open guide accordion.
+   The available width depends on the sidebar as well as the device. */
+.lesson-visual,.lv-inline {
+  --lv-blue:#2469b6; --lv-violet:#6844c4; --lv-green:#00776a; --lv-gold:#a15c07;
+  --lv-edge:color-mix(in srgb, var(--accent) 19%, var(--border-muted));
+  container-type:inline-size; max-width:100%; margin:18px 0;
+  padding:17px 20px; color:var(--text); line-height:1.45;
+  background:linear-gradient(120deg,var(--bg-subtle),color-mix(in srgb,var(--bg) 94%,var(--accent)));
+  border:1px solid var(--lv-edge); border-radius:18px;
+  font-size:14px; overflow-wrap:anywhere;
+}
+[data-theme=dark] :is(.lesson-visual,.lv-inline) {
+  --lv-blue:#80bdff; --lv-violet:#b5a1ff; --lv-green:#60dac3; --lv-gold:#ffc173;
+}
+.lesson-visual figcaption {
+  display:flex; align-items:baseline; gap:10px; font-size:15px;
+  line-height:1.4; letter-spacing:-.016em; font-weight:750;
+}
+.lesson-visual figcaption > span {
+  font-size:12px; line-height:1.5; font-weight:750; color:var(--accent);
+  border-radius:7px; background:var(--accent-subtle); padding:3px 9px; letter-spacing:0;
+}
+.lv-stage { margin:19px 0 17px }
+.lesson-visual .lv-map-link { display:inline-block; margin-top:12px; font-size:14px; font-weight:700 }
+.lv-steps,.lv-deploy,.lv-join { display:flex; align-items:stretch; gap:10px }
+.lv-step {
+  flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; gap:9px;
+  text-align:center; justify-content:flex-start; padding-inline:5px;
+  --lv-fill:color-mix(in srgb,var(--hue) 15%,var(--bg));
+}
+.lv-color-0 { --hue:var(--lv-blue) }
+.lv-color-1 { --hue:var(--lv-violet) }
+.lv-color-2 { --hue:var(--lv-green) }
+.lv-color-3 { --hue:var(--lv-gold) }
+.lv-symbol {
+  background:var(--lv-fill); color:var(--hue); width:44px; height:44px; flex-shrink:0;
+  display:grid; place-items:center; border-radius:14px;
+}
+.lv-symbol .icon { width:24px; height:24px; stroke-width:1.7 }
+.lv-step b,.lv-step div > span { display:block }
+.lv-step b,.lv-platform b,.lv-table b { color:var(--text); font-weight:800; font-size:14px }
+.lv-step div > span,.lv-platform > div > span { color:var(--text-2); font-size:13px; margin-top:3px; text-wrap:balance }
+.lv-arrow { display:grid; place-items:center; align-self:start; height:44px; width:31px; color:var(--accent); flex-shrink:0 }
+.lv-arrow .icon { width:21px; height:21px }
+.lv-parts { gap:0 }
+.lv-parts .lv-step { padding-inline:15px }
+.lv-parts .lv-step + .lv-step { border-left:1px solid var(--lv-edge) }
+.lv-caption {
+  border-top:1px solid var(--lv-edge); padding-top:13px; display:flex; align-items:center;
+  color:var(--text-2); gap:16px; font-size:14px; line-height:1.55;
+}
+.lv-caption [role=status] { flex:1 }
+.lesson-visual .lv-demo {
+  display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;
+  border:1px solid var(--lv-edge); border-radius:10px; padding:9px 13px; gap:7px;
+  background:var(--bg); color:var(--accent); cursor:pointer; font:inherit; font-weight:750; font-size:13px;
+}
+.lv-demo .icon { width:15px; height:15px }
+.lv-demo:hover { background:var(--accent-subtle); border-color:var(--accent) }
+.lv-demo:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+.lv-inline { margin-top:12px; margin-bottom:10px }
+.md blockquote.lv-practical { margin-block:12px; color:var(--text); background:var(--accent-subtle); border-left:3px solid var(--accent); border-radius:3px 12px 12px 3px; padding:11px 16px }
+.md .lv-practical p { margin:0 }
+.md .lv-practical strong:first-child { color:var(--accent); display:block; font-size:13px; margin-bottom:3px }
+.md .lv-inline { border-bottom:none; border-radius:15px 15px 0 0; margin-bottom:0 }
+.md .lv-inline + .lv-practical { margin-top:0; border-radius:0 0 15px 15px }
+.md figcaption blockquote.lv-practical { margin:0; padding:0; background:transparent; border:0; font-size:14px; font-weight:500 }
+.lesson-visual figcaption > span { flex-shrink:0 }
+.lv-fan { display:grid; grid-template-columns:1fr 1.55fr; align-items:center; gap:58px }
+.lv-fan > div:last-child { display:grid; gap:18px; position:relative }
+.lv-fan > div:last-child .lv-step { flex-direction:row; text-align:left; padding:0 }
+.lv-fan > div:last-child::before,.lv-fan > div:last-child::after { content:""; position:absolute; right:calc(100% + 10px); width:30px; border:2px solid var(--lv-edge); border-right:0 }
+.lv-fan > div:last-child::before { top:24%; bottom:24%; border-radius:10px 0 0 10px }
+.lv-fan > div:last-child::after { top:50%; width:26px; right:calc(100% + 40px); border-bottom:none }
+
+/* OpenShift surrounds the scheduler and its pods. It isn't another release step. */
+.lv-deploy { align-items:center; gap:8px }
+.lv-deploy .lv-step { flex:1; padding:0 }
+.lv-deploy .lv-arrow { align-self:center }
+.lv-drawing { width:72px; height:60px; color:var(--hue) }
+.lv-platform {
+  flex:2.05; min-width:0; background:color-mix(in srgb,var(--lv-violet) 6%,var(--bg));
+  border:1.5px solid color-mix(in srgb,var(--lv-violet) 50%,var(--border)); border-radius:15px;
+  padding:10px 12px 12px;
+}
+.lv-platform > div:first-child,.lv-cluster > div:first-child {
+  display:flex; align-items:baseline; justify-content:space-between; gap:6px; flex-wrap:wrap;
+}
+.lv-platform > div:first-child { margin:0 4px 8px }
+.lv-platform > div:first-child b { color:var(--lv-violet) }
+.lv-platform > div:first-child span,.lv-total { font-size:12px; margin:0 }
+.lv-cluster { background:var(--bg); border:1px solid var(--lv-edge); border-radius:10px; padding:8px 12px }
+.lv-cluster b { font-size:13px }
+.lv-total { font-weight:700; color:var(--lv-green); font-variant-numeric:tabular-nums }
+.lesson-visual[data-frame="1"] .lv-total { color:var(--lv-gold) }
+.lv-pods { display:flex; align-items:center; margin-top:8px }
+.lv-pod { flex:1; display:grid; justify-items:center; gap:3px; font-size:12px; font-weight:700; color:var(--lv-green) }
+.lv-pod svg { width:33px; --lv-fill:color-mix(in srgb,currentColor 11%,transparent) }
+.lv-pod.lost { color:var(--lv-gold) }
+.lv-pod.new { color:var(--lv-blue) }
+.lv-join { align-items:flex-start; justify-content:center; gap:13px }
+.lv-table { flex:1; min-width:0; text-align:center }
+.lv-table:last-child b { color:var(--lv-green) }
+.lv-join > .icon,.lv-join > .lv-arrow { align-self:center; color:var(--accent); flex-shrink:0 }
+.md .lv-join table { display:table; width:100%; background:var(--bg); font-size:13px; border:1px solid var(--lv-edge); border-radius:9px; border-spacing:0; border-collapse:separate; overflow:hidden; margin:6px 0 0 }
+.md .lv-join :is(td,th) { padding:5px 7px; text-align:center; font-size:inherit }
+.lv-table:last-child tbody tr:first-child { color:var(--lv-green); font-weight:750 }
+.lv-table:last-child tbody tr:nth-child(2) { color:var(--lv-gold); font-weight:750 }
+@media(prefers-reduced-motion:no-preference) {
+  .lv-pod.new,.lv-pod.lost,.lv-steps .lv-symbol,.lv-table:last-child tbody tr:nth-child(2) {
+    animation:lv-in .28s var(--ease) both;
+  }
+  .lv-steps .lv-color-1 .lv-symbol { animation-delay:50ms }
+  .lv-steps .lv-color-2 .lv-symbol { animation-delay:100ms }
+  .lv-steps .lv-color-3 .lv-symbol { animation-delay:150ms }
+  @keyframes lv-in { from { opacity:0; transform:translateY(4px) scale(.92) } to { opacity:1; transform:none } }
+}
+@container(max-width:630px) {
+  .lv-caption { align-items:stretch; flex-direction:column; gap:10px }
+  .lesson-visual .lv-demo { min-height:42px }
+  .lv-join { display:grid; grid-template-columns:minmax(0,1fr) 17px minmax(0,1fr); gap:6px; justify-items:stretch }
+  .lv-join .lv-arrow { grid-column:1/-1; justify-self:center; transform:rotate(90deg); height:23px }
+  .lv-join .lv-table:last-child { grid-column:1/-1 }
+  .lv-join > .icon { width:17px }
+  .md .lv-join table { font-size:12px }
+  .md .lv-join :is(td,th) { padding:4px 3px }
+  .lv-count-4 { gap:1px }
+  .lv-steps .lv-arrow { width:20px }
+  .lv-deploy { display:grid; grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr); gap:5px }
+  .lv-deploy .lv-arrow:nth-child(4) { grid-column:1/-1; justify-self:center; transform:rotate(90deg); height:22px }
+  .lv-platform { grid-column:1/-1 }
+  .lv-drawing { width:56px; height:44px }
+}
+@container(max-width:490px) {
+  .lesson-visual figcaption { font-size:14px; gap:7px; align-items:center }
+  .lv-stage { margin-block:14px }
+  .lv-steps { flex-direction:column; gap:3px }
+  .lv-steps .lv-step { flex-direction:row; text-align:left; gap:12px; padding:0 }
+  .lv-steps .lv-step div > span { margin-top:1px; text-wrap:pretty }
+  .lv-symbol { width:38px; height:38px; border-radius:12px }
+  .lv-symbol .icon { width:21px; height:21px }
+  .lv-steps .lv-arrow { transform:rotate(90deg); width:38px; height:17px }
+  .lv-steps .lv-arrow .icon { width:16px; height:16px }
+  .lv-parts { gap:10px }
+  .lv-parts .lv-step + .lv-step { border-left:0; border-top:1px solid var(--lv-edge); padding-top:10px }
+  .lv-deploy .lv-step { gap:4px }
+  .lv-platform { padding:8px }
+  .lv-cluster { padding:7px 9px }
+  .lv-fan { grid-template-columns:1fr; gap:14px }
+  .lv-fan > div:last-child { padding-left:35px; gap:10px }
+  .lv-fan > div:last-child::after { display:none }
+  .lv-fan > div:last-child::before { left:16px; top:-14px; bottom:25%; width:13px; border-top:none; border-radius:0 0 0 10px }
+  .lv-fan > .lv-step { flex-direction:row; text-align:left; padding:0 }
+  .lv-fan > div:last-child .lv-step:first-child::before { content:""; width:14px; top:23%; left:16px; border-bottom:2px solid var(--lv-edge); position:absolute }
+}
+@container(max-width:335px) {
+  .lv-join { display:flex; flex-direction:column; align-items:stretch }
+  .lv-join > .icon,.lv-join .lv-arrow { align-self:center }
+  .lv-platform > div:first-child span { font-size:11px }
+  .lv-step b,.lv-table b { font-size:13px }
+}
+@media(max-width:690px) {
+  .lesson-visual,.lv-inline { padding:14px; border-radius:15px }
+}

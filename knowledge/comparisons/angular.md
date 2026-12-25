@@ -1,5 +1,7 @@
 # Angular — Comparisons
 
+[Before and after](before-after.md#angular-before-and-after) covers control flow, standalone components and signal inputs.
+
 > The classic "X vs Y" questions, side by side.
 
 ## Constructor vs `ngOnInit`

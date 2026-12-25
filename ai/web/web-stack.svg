@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 340" fill="none">
+  <title>One order travels from the shop page to a server and database</title>
+  <defs>
+    <linearGradient id="edge" x2=".7" y2=".8"><stop stop-color="#adbcff"/><stop offset=".53" stop-color="#7984ed"/><stop offset="1" stop-color="#424cc0"/></linearGradient>
+    <linearGradient id="glass" x2=".4" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#edf2ff"/></linearGradient>
+    <linearGradient id="blue" x2="1" y2=".7"><stop stop-color="#9f9bff"/><stop offset=".45" stop-color="#6863f6"/><stop offset="1" stop-color="#3936b9"/></linearGradient>
+    <linearGradient id="lilac" x2=".95" y2=".65"><stop stop-color="#e8ebff"/><stop offset=".5" stop-color="#d1daff"/><stop offset="1" stop-color="#a7b5ff"/></linearGradient>
+    <linearGradient id="mint"><stop stop-color="#25a5bf"/><stop offset=".22" stop-color="#60ece3"/><stop offset=".55" stop-color="#33d3cc"/><stop offset="1" stop-color="#218eae"/></linearGradient>
+    <linearGradient id="aqua" x2=".5" y2="1"><stop stop-color="#eefffc"/><stop offset=".8" stop-color="#86f6e8"/><stop offset="1" stop-color="#64dadb"/></linearGradient>
+    <filter id="soft" x="-50%" y="-70%" width="200%" height="250%"><feDropShadow dx="1" dy="15" stdDeviation="13" flood-color="#263799" flood-opacity=".22"/></filter>
+    <filter id="small" x="-60%" y="-60%" width="220%" height="240%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#202a88" flood-opacity=".3"/></filter>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.45" fill="#8697ef" opacity=".45"/></pattern>
+    <g id="layer">
+      <path d="M0 33h172v22q0 6-8 9L96 94q-10 5-20 0L8 64Q0 61 0 55Z" fill="url(#edge)"/>
+      <path d="m0 33 86 34v29l-10-2L8 64Q0 61 0 55Z" fill="url(#blue)"/>
+      <path d="M6 28 75 2Q85-2 96 2l70 26q13 5 0 11L96 69q-10 5-20 0L6 39q-12-5 0-11Z" fill="url(#glass)" stroke="white" stroke-width="1.8"/>
+      <path d="m15 52 31 13" stroke="#babaff" stroke-width="4" stroke-linecap="round"/>
+      <path d="m109 75 40-17" stroke="#939fff" stroke-width="3" stroke-linecap="round"/>
+      <g fill="#6dfff4"><circle cx="64" cy="72" r="3"/><circle cx="74" cy="76" r="3"/></g>
+    </g>
+    <g id="disc">
+      <path d="M0 23h115v29c0 14-26 24-57 24S0 66 0 52Z" fill="url(#mint)" stroke="#5edada"/>
+      <ellipse cx="57.5" cy="23" rx="57.5" ry="23" fill="url(#aqua)" stroke="#dcfffd" stroke-width="2"/>
+      <path d="M17 21C23 9 60 4 84 11" stroke="#fff" stroke-opacity=".72" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="91" cy="53" r="3" fill="#d5fffd"/>
+    </g>
+    <path id="star" d="M0-11Q1-1 10 0 1 1 0 11-1 1-10 0-1-1 0-11Z" fill="#8a89ee"/>
+  </defs>
+  <rect x="65" y="28" width="435" height="261" fill="url(#dots)"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M33 255 188 315 495 188 339 129 33 255Z" stroke="#aab3f9" stroke-width="1.6" stroke-dasharray="4 7"/>
+    <path d="M165 205 300 259q10 4 21 0l108-45M186 213l165-71" stroke="white" stroke-width="11"/>
+    <path d="M165 205 300 259q10 4 21 0l108-45M186 213l165-71" stroke="#8d93f7" stroke-width="3.5"/>
+    <g stroke="white" stroke-width="3" fill="#655beb"><circle cx="308" cy="261" r="6"/><circle cx="276" cy="174" r="6"/></g>
+  </g>
+  <!-- Three tiers of the server. -->
+  <g transform="translate(306 35)" filter="url(#soft)">
+    <use href="#layer" y="62"/><use href="#layer" y="31"/><use href="#layer"/>
+    <path d="m73 28-16 8 16 7m26-15 16 8-16 7m-10-19-8 24" stroke="#6862ea" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <!-- The store window, with two small notebooks. -->
+  <g transform="matrix(1 -.23 0 1 49 110)" filter="url(#soft)">
+    <rect x="-8" y="-6" width="223" height="173" rx="17" fill="url(#edge)"/>
+    <rect x="-7" y="-8" width="221" height="160" rx="15" fill="url(#lilac)"/>
+    <rect width="220" height="173" rx="16" fill="url(#glass)" stroke="white" stroke-width="2"/>
+    <path d="M0 32V16Q0 0 16 0h188q16 0 16 16v16Z" fill="url(#blue)"/>
+    <g fill="#fff"><circle cx="17" cy="16" r="4"/><circle cx="30" cy="16" r="4" opacity=".72"/><circle cx="43" cy="16" r="4" opacity=".55"/></g>
+    <rect x="67" y="10" width="134" height="12" rx="6" fill="#fff" opacity=".27"/>
+    <rect x="14" y="47" width="91" height="107" rx="9" fill="#e4e9ff"/>
+    <g transform="translate(39 63) rotate(11)" filter="url(#small)">
+      <rect width="52" height="72" rx="5" fill="url(#mint)"/>
+      <rect x="-4" y="7" width="51" height="67" rx="4" fill="#433ab2"/>
+      <rect x="-1" y="10" width="49" height="62" rx="4" fill="white"/>
+      <rect x="-5" y="6" width="52" height="63" rx="5" fill="url(#blue)"/>
+      <path d="M3 6v62" stroke="#4442b9" stroke-width="2"/>
+      <path d="M11 20h25m-25 6h16" stroke="#fcffff" stroke-width="3" stroke-linecap="round"/>
+      <path d="M35 6v15l3-3 3 3V6Z" fill="#ffc47d"/>
+    </g>
+    <g stroke-linecap="round">
+      <path d="M124 59h73" stroke="#444890" stroke-width="9"/>
+      <path d="M123 79h65m-65 13h44" stroke="#c5ceed" stroke-width="6"/>
+    </g>
+    <rect x="120" y="113" width="83" height="33" rx="8" fill="url(#blue)"/>
+    <path d="M151 122h4l3 11h12l3-8h-17" stroke="white" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="160" cy="137" r="1.7" fill="white"/><circle cx="169" cy="137" r="1.7" fill="white"/>
+  </g>
+  <g filter="url(#small)">
+    <path d="m230 201 10 48 11-13 14 18 10-8-14-17 17-5Z" fill="#2a2e68" stroke="white" stroke-width="3.5" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(380 177)" filter="url(#soft)"><use href="#disc" y="55"/><use href="#disc" y="27"/><use href="#disc"/></g>
+  <g transform="translate(31 63) rotate(-12)" filter="url(#small)">
+    <rect width="55" height="55" rx="15" fill="#ffad60"/><rect width="55" height="51" rx="14" fill="#ffc579"/>
+    <path d="m15 26 8 8 17-18" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <use href="#star" x="281" y="43"/><use href="#star" x="517" y="164"/><use href="#star" x="117" y="307"/>
+</svg>

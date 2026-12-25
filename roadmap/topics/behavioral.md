@@ -6,22 +6,13 @@
 - None. This is a starting point.
 - Overview: [Behavioral & HR concepts](../../knowledge/concepts/behavioral/README.md)
 
-## 1. Part 4 — Behavioral Patterns
-
-1. [What is the Strategy pattern?](../../interview/backend/java/10-Design-Patterns-SOLID.md)
-   - [Strategy vs Factory?](../../interview/backend/java/10-Design-Patterns-SOLID.md)
-2. [What is the Observer pattern?](../../interview/backend/java/10-Design-Patterns-SOLID.md)
-3. [What is the Template Method pattern?](../../interview/backend/java/10-Design-Patterns-SOLID.md)
-4. [What is the Chain of Responsibility pattern?](../../interview/backend/java/10-Design-Patterns-SOLID.md)
-5. [What is the Command pattern?](../../interview/backend/java/10-Design-Patterns-SOLID.md)
-
-## 2. How to Answer
+## 1. How to Answer
 
 1. [What is the STAR method?](../../interview/behavioral/01-Behavioral-HR.md)
    - [What if I don't have work experience?](../../interview/behavioral/01-Behavioral-HR.md)
 2. [Tell me about yourself.](../../interview/behavioral/01-Behavioral-HR.md)
 
-## 3. Common Behavioral Questions
+## 2. Common Behavioral Questions
 
 1. [Tell me about a conflict with a teammate.](../../interview/behavioral/01-Behavioral-HR.md)
 2. [Tell me about a time you failed or made a mistake.](../../interview/behavioral/01-Behavioral-HR.md)
@@ -31,7 +22,7 @@
 6. [How do you handle disagreement with your manager or a decision you don't like?](../../interview/behavioral/01-Behavioral-HR.md)
 7. [Describe a challenging bug you fixed.](../../interview/behavioral/01-Behavioral-HR.md)
 
-## 4. HR Questions
+## 3. HR Questions
 
 1. [Why do you want to leave your current job?](../../interview/behavioral/01-Behavioral-HR.md)
 2. [Why should we hire you? / Why this company?](../../interview/behavioral/01-Behavioral-HR.md)
@@ -40,7 +31,7 @@
 5. [How do you answer salary expectation questions?](../../interview/behavioral/01-Behavioral-HR.md)
 6. [Do you have any questions for us?](../../interview/behavioral/01-Behavioral-HR.md)
 
-## 5. Tricky Questions
+## 4. Tricky Questions
 
 1. [Tricky: "Tell me about a time you disagreed with a technical decision and were wrong."](../../interview/behavioral/01-Behavioral-HR.md)
 2. [Tricky: You have a gap in your CV. How do you explain it?](../../interview/behavioral/01-Behavioral-HR.md)

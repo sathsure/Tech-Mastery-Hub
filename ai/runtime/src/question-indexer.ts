@@ -278,7 +278,10 @@ function topicsFor(document: ContentIndexDocument | undefined, section: string[]
   if (document?.canonical_concept) topics.add(document.canonical_concept);
   for (const concept of document?.related_concepts ?? []) topics.add(concept);
   // Sections that name a concept (e.g. "## Angular" inside a mixed file) add that concept.
-  const heading = ` ${section.join(" ").toLowerCase().replace(/[^a-z0-9.]+/g, " ")} `;
+  // "Behavioral Patterns" is a software design category. Matching the first
+  // word alone here also sent Strategy, Observer, etc. to the HR study path.
+  const heading = ` ${section.join(" ").toLowerCase().replace(/[^a-z0-9.]+/g, " ")
+    .replace(/\bbehavioral (?:design )?patterns?\b/g, "design patterns")} `;
   for (const concept of lookups.concepts) {
     const name = posix.basename(concept).replace(/-/g, " ");
     if (heading.includes(` ${name} `)) topics.add(concept);

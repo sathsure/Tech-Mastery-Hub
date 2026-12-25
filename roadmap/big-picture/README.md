@@ -2,12 +2,14 @@
 
 One page that shows **how every technology connects** — from the user's browser to the database, the message broker, the build pipeline and the cloud. Use it to see where a tool fits before you study it.
 
+**Start small.** [Follow one order and try the lab](checkout.md) or [look up a tool by its job](../../knowledge/comparisons/checkout-stack.md).
+
 **How to read it**
 
-- Each numbered section is one **layer**. Read top to bottom: a request flows down, a response flows back up.
+- Follow the request down and the reply back up. Build tools run separately, and background work can finish after the reply.
 - `(…)` = what the thing is, in a few words.
 - `→` / `▼` = "talks to" or "runs on".
-- `OR` = interchangeable choices for the same job.
+- `OR` marks options for a similar job. Check their differences before switching.
 - **📚 Learn it here** under each section links to the notes in this repo.
 
 ---

@@ -1,0 +1,92 @@
+/* Personal skill indicators. Keep role and connection colors independent. */
+:where(.tech-brain,.catalog-grid,#topic-list) :is(button,.tb-node,h3):has(> .skill-dot) { position:relative }
+.skill-dot,.tb-skillbar i,.tb-skill-note i {
+  display:inline-block; background:var(--dot); width:10px; height:10px; border-radius:50%;
+  flex:none; box-shadow:0 0 0 1px var(--bg),0 0 0 2px var(--border)
+}
+.skill-dot { position:absolute; top:4px; right:4px }
+.tech-brain button:has(> .skill-dot),.tech-brain [data-topic-marker]:has(> .skill-dot) { padding-right:19px }
+.tech-brain .tb-node:has(> .skill-dot) { padding-right:18px }
+.tech-brain .tb-skillbar,.tb-skill-note { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; color:var(--text-2); font-size:13px }
+.tech-brain .tb-skillbar { margin:-5px 0 19px; gap:4px 7px }
+.tb-skillbar button { padding:7px 9px; border-radius:9px; font-size:13px }
+.tb-skillbar small { font-variant-numeric:tabular-nums; font-size:12px; color:var(--muted) }
+.tb-skillbar button:hover,.tb-skillbar [aria-pressed=true] { background:var(--bg-muted); color:var(--text) }
+.tb-skillbar .tb-edit { background:var(--accent-subtle); color:var(--accent) }
+.tb-skillbar button + .tb-edit { margin-left:auto }
+.tb-skillbar .icon { width:15px; height:15px }
+.tb-skill-note { margin:9px 0 4px; gap:5px 8px }
+.tb-directory section { margin-top:25px }
+.tb-directory section h3 { font-size:16px; letter-spacing:-.02em }
+.tb-directory .tb-catalog { grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr)) }
+.tb-directory .tb-chip small { line-height:1.5 }
+
+/* Cloud services and provider comparisons. */
+.tb-providers { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:9px; margin:19px 0 28px }
+.tb-providers button { flex-direction:column; align-items:start; border-radius:14px; padding:15px; gap:4px; font-size:15px; background:var(--bg-subtle); border:1px solid var(--border-muted) }
+.tb-providers button:hover,.tb-providers button[aria-pressed=true] { border-color:var(--accent); background:var(--accent-subtle); color:var(--accent) }
+.tb-providers small { color:var(--text-2); font-size:12px; font-weight:500 }
+.tb-cloud .tb-overline { flex-wrap:wrap }
+.tb-cloud .tb-catalog .tb-chip { min-height:72px; align-items:center }
+.tb-cloud .tb-directory .tb-catalog { grid-template-columns:repeat(auto-fill,minmax(min(100%,218px),1fr)) }
+.tb-sources-link { display:flex; gap:15px; flex-wrap:wrap; margin:17px 0 }
+.tb-cloud-matrix { margin:20px 0 12px; border:1px solid var(--border); border-radius:15px; overflow:hidden; font-size:14px }
+.tb-cloud-matrix > div { display:grid; grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,1.3fr)); align-items:center; gap:10px; padding:11px 16px }
+.tb-cloud-row { border-top:1px solid var(--border-muted) }
+.tb-cloud-row span { color:var(--text-2) }
+.tb-cloud-matrix button { color:var(--accent); min-height:32px; overflow-wrap:anywhere }
+.tb-cloud-matrix button:hover { text-decoration:underline }
+.tb-cloud-head { background:var(--bg-subtle) }
+.tb-cloud-head button { font-weight:800 }
+.tb-compare .tb-delivery { margin:22px 0; padding:20px; border-radius:16px; background:var(--bg-subtle) }
+.tb-delivery .tb-switch { max-width:340px }
+.tb-delivery code { overflow-wrap:anywhere }
+@container (min-width:760px) {
+  .tb-compare .tb-demo-steps { display:grid; grid-template-columns:1fr .65fr 1fr .65fr 1fr .65fr 1fr; gap:6px; align-items:center }
+  .tb-compare .tb-demo-steps > span { padding:4px; flex-direction:column-reverse; text-align:center }
+  .tb-compare .tb-demo-steps > span .icon { transform:none }
+}
+@container (max-width:690px) {
+  .tb-providers { grid-template-columns:repeat(auto-fit,minmax(122px,1fr)) }
+  .tb-providers button { padding:10px; font-size:14px }
+  .tb-cloud-matrix > div { grid-template-columns:repeat(2,minmax(0,1fr)); padding:10px 12px; gap:4px 8px }
+  .tb-cloud-row span { grid-column:1/-1; font-size:12px }
+  .tb-cloud-head strong { display:none }
+  .tb-skillbar button + .tb-edit { margin-left:0 }
+  .tech-brain .tb-skillbar { margin-top:0 }
+  .tb-skillbar button { font-size:12px; padding:7px 5px; gap:6px }
+}
+
+/* The map can remember more skills than a single practice interview. */
+.profile-editor { background:var(--bg-subtle); border:1px solid var(--border-muted); padding:14px 16px; border-radius:15px; margin:16px 0; container-type:inline-size }
+.profile-editor [hidden] { display:none!important }
+.profile-head,.profile-bottom,.profile-add,#profile-tags { display:flex; flex-wrap:wrap; align-items:center; gap:8px }
+.profile-head,.profile-bottom { justify-content:space-between }
+.profile-editor button { display:inline-flex; gap:6px; align-items:center; font-size:14px; font-weight:700; color:var(--text) }
+.profile-editor .icon { width:16px; height:16px }
+.profile-toggle .icon:first-child { color:var(--accent) }
+.profile-toggle[aria-expanded=true] .icon:last-child { transform:rotate(90deg) }
+#profile-count { font-size:12px; color:var(--accent); background:var(--accent-subtle); border-radius:7px; padding:3px 7px }
+#profile-tags { margin:11px 0; max-height:215px; overflow-y:auto; padding:3px }
+#profile-tags:empty { display:none }
+#profile-tags button { background:var(--bg); border:1px solid var(--border); font-size:13px; font-weight:600; border-radius:15px; padding:6px 10px }
+#profile-tags button:hover { border-color:var(--danger) }
+#profile-tags .icon { width:13px; height:13px }
+#profile-input { flex:1; min-width:0; border:1px solid var(--border); background:var(--bg); font:inherit; font-size:14px; color:var(--text); padding:9px 12px; border-radius:10px }
+.profile-add { margin:12px 0 }
+#profile-add,#save-profile { border-radius:10px; background:var(--accent-subtle); color:var(--accent); padding:9px 14px }
+#save-profile:not(:disabled) { background:var(--brand); color:white }
+.profile-bottom { font-size:13px; color:var(--text-2); margin-top:7px }
+#profile-link,#reset-profile { color:var(--accent); font-size:13px }
+#resume-panel :is(#profile-tags,#resume-tags) button:has(> .skill-dot) { position:relative; padding-right:19px }
+#resume-panel :is(#profile-tags,#resume-tags) .skill-dot { top:3px; right:4px; width:9px; height:9px }
+#profile-result { display:flex; flex-wrap:wrap; gap:6px 10px; border-top:1px solid var(--border); padding-top:10px; margin-top:10px }
+#profile-result a { display:inline-flex; align-items:center; gap:6px; padding:5px 2px; color:var(--text); text-decoration:none; font-size:13px; font-weight:650; border-radius:6px }
+#profile-result a:hover,#profile-result a:focus-visible { color:var(--accent); text-decoration:underline }
+#profile-result .skill-dot { position:static }
+#profile-result small { color:var(--text-2); font-size:12px; font-variant-numeric:tabular-nums }
+@container (max-width:366px) {
+  .profile-toggle { width:100%; justify-content:start; min-height:34px }
+  #save-profile { order:2; justify-content:center; width:100% }
+  #profile-input { font-size:16px }
+}

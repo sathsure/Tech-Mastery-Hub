@@ -1,0 +1,246 @@
+/* Illustrated examples. A tint follows a stage, independently of skill status. */
+.flow-card {
+  --edge:color-mix(in srgb,var(--accent) 17%,var(--border-muted));
+  --sheet:color-mix(in srgb,var(--bg) 58%,var(--bg-subtle));
+  --violet:#6651cc; --blue:#176bc0; --green:#007c71; --gold:#af5f08; --pink:#b63686;
+  margin-top:22px; border-radius:20px; overflow:clip; background:var(--sheet);
+  container-type:inline-size; border:1px solid var(--edge);
+}
+[data-theme=dark] .flow-card {
+  --violet:#b09aff; --blue:#70b9ff; --green:#51dbc5; --gold:#ffb858; --pink:#f598d6;
+}
+.flow-heading,.flow-heading strong,.flow-caption,.flow-controls,.flow-tip summary {
+  display:flex; align-items:center; gap:10px;
+}
+.flow-heading { justify-content:space-between; padding:15px 21px 12px }
+.flow-heading strong { font-size:16px; letter-spacing:-.02em; line-height:1.35; font-weight:780 }
+.flow-heading strong .icon,.flow-tip .icon { color:var(--accent); width:18px; height:18px; flex-shrink:0 }
+.flow-heading .flow-play,.md button.trace-replay {
+  white-space:nowrap; font-size:13px; font-weight:750; gap:7px; line-height:1.25;
+  border-radius:11px; color:var(--accent); padding:9px 13px; background:var(--accent-subtle);
+}
+.flow-play .icon,.trace-replay .icon { width:17px; height:17px }
+.flow-heading .flow-play:hover,.md button.trace-replay:hover { background:var(--accent); color:var(--bg) }
+.coach .request-flow {
+  display:grid; grid-template-columns:repeat(var(--stages), minmax(0,1fr)); list-style:none;
+  padding:18px 12px 17px; border-block:1px solid var(--border-muted);
+  background:radial-gradient(circle,var(--border-muted) 1px, transparent 1.35px) center / 16px 16px,
+    linear-gradient(110deg,var(--bg),color-mix(in srgb,var(--accent) 5%,var(--bg)));
+}
+.request-flow li { position:relative; min-width:0; --tint:var(--violet); --next:var(--blue) }
+.request-flow li:nth-child(2) { --tint:var(--blue); --next:var(--green) }
+.request-flow li:nth-child(3) { --tint:var(--green); --next:var(--gold) }
+.request-flow li:nth-child(4) { --tint:var(--gold); --next:var(--pink) }
+.request-flow li:nth-child(5) { --tint:var(--pink) }
+.request-flow .flow-point {
+  width:100%; flex-direction:column; justify-content:flex-start; border-radius:14px;
+  padding:4px 8px 7px; position:relative; gap:9px; line-height:1.4;
+}
+.flow-art { width:70px; height:60px; flex:none; color:var(--tint); overflow:visible; transition:transform .22s ease }
+.flow-art .ink { fill:color-mix(in srgb,currentColor 12%,var(--bg)) }
+.flow-art .side { fill:color-mix(in srgb,currentColor 28%,var(--bg)) }
+.flow-art .lid { fill:color-mix(in srgb,currentColor 43%,var(--bg)) }
+.flow-art :is(.signal,.solid) { fill:currentColor }
+.flow-art .cursor { fill:var(--bg); stroke:var(--text) }
+.flow-point[aria-pressed=true] .flow-art { filter:drop-shadow(0 3px 9px color-mix(in srgb,var(--tint) 29%,transparent)) }
+.flow-point strong,.flow-point small { display:block; overflow-wrap:anywhere }
+.flow-point strong { font-size:15px; font-weight:760; color:var(--text) }
+.flow-point small { font-size:13px; color:var(--text-2); margin-top:3px; line-height:1.45 }
+.flow-point[aria-pressed=true] strong,.flow-point:hover strong { color:var(--tint) }
+.flow-point[aria-pressed=true]::after {
+  content:""; position:absolute; width:28px; height:3px; border-radius:4px; bottom:-7px; background:var(--tint);
+}
+.flow-wire {
+  pointer-events:none; position:absolute; left:calc(50% + 43px); width:calc(100% - 86px); height:2px;
+  top:33px; z-index:1; background:linear-gradient(to right,var(--tint),var(--next));
+}
+.flow-wire::after {
+  content:""; position:absolute; width:8px; height:8px; right:0; top:-4px; transform:rotate(45deg);
+  border:solid var(--next); border-width:2px 2px 0 0;
+}
+.flow-wire i {
+  position:absolute; top:-3px; left:0; width:8px; height:8px; border-radius:50%; background:var(--text);
+  opacity:0; box-shadow:0 0 0 3px color-mix(in srgb,var(--tint) 23%,transparent),0 0 9px var(--tint);
+}
+.flow-caption { gap:15px; padding:12px 20px; min-height:78px }
+.flow-index { font-size:13px; color:var(--accent); font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap }
+.flow-line { color:var(--text-2); font:400 16px/1.48 "Segoe UI",system-ui,sans-serif; flex:1; text-wrap:pretty }
+.flow-controls { gap:7px }
+.flow-controls button { border-radius:10px; width:35px; height:35px; color:var(--text-2); background:var(--bg); border:1px solid var(--border) }
+.flow-controls button:disabled { opacity:.38; cursor:default }
+.flow-controls button:enabled:hover { border-color:var(--accent); color:var(--accent) }
+.flow-controls .icon { width:16px; height:16px }
+.flow-tip { border-top:1px solid var(--edge); margin:0 20px; padding:0 }
+.flow-tip summary {
+  list-style:none; font-size:14px; cursor:pointer; font-weight:700; min-height:49px;
+  padding:11px 0; line-height:1.45; color:var(--accent);
+}
+.flow-tip summary::-webkit-details-marker { display:none }
+.flow-tip summary .icon:last-child { margin-left:auto; width:16px }
+.flow-tip[open] summary .icon:last-child { transform:rotate(90deg) }
+.flow-tip p { padding-bottom:17px; font:400 15px/1.5 "Segoe UI",system-ui,sans-serif }
+.flow-film-label { display:inline-flex; gap:5px; align-items:center; flex:none; color:var(--text-2); font-size:12px }
+.flow-film-label .icon { width:15px; height:15px }
+.flow-tip video {
+  /* Keep native controls clear of the on-screen captions, even when paused. */
+  display:block; width:min(100%,580px); height:calc(min(580px, 100cqi - 40px) * 760 / 1080 + 52px);
+  object-fit:contain; object-position:top; border-radius:14px;
+  margin:0 auto 19px; background:#101429; border:1px solid var(--edge);
+}
+.flow-tip .film-input {
+  margin:0 auto 12px; width:min(100%,580px); font:500 14px/1.65 Consolas,monospace;
+  overflow-x:auto; color:var(--text); background:var(--bg); padding:10px 14px;
+  border-radius:12px; border:1px solid var(--edge);
+}
+.flow-decision {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); margin:0 auto 16px;
+  font-size:14px; text-align:center; align-items:stretch; column-gap:12px;
+}
+.flow-decision strong { grid-column:1/-1; font-size:14px; font-weight:700; margin:2px 0 22px; position:relative }
+.flow-decision strong::before { content:""; position:absolute; left:50%; top:100%; height:11px; width:1px; background:var(--muted) }
+.flow-decision strong::after {
+  content:""; position:absolute; top:calc(100% + 10px); left:calc(25% - 3px); width:calc(50% + 6px);
+  height:11px; border:1px solid var(--muted); border-bottom:0; border-radius:8px 8px 0 0;
+}
+.flow-decision div {
+  display:flex; justify-content:center; align-items:center; gap:10px; padding:11px;
+  background:var(--bg); border-radius:11px; border:1px solid var(--edge); font-weight:600;
+}
+.flow-decision div span { color:var(--green); font-weight:800 }
+.flow-decision div:last-child span { color:var(--gold) }
+.flow-decision div .icon { color:var(--muted); width:15px }
+.flow-card :focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+@media (prefers-reduced-motion:no-preference) {
+  .flow-point:hover .flow-art { transform:translateY(-3px) }
+  .flow-card:not(.inspected) .flow-wire i { animation:packet .68s ease-in-out calc(.25s + var(--order) * .6s) both }
+  .flow-wire.carry i { animation:packet .58s ease-in-out }
+  .flow-point[aria-pressed=true] .signal { animation:light-dot .6s ease 2 alternate }
+  .flow-point[aria-pressed=true] .cursor { animation:point-click 1.2s ease }
+  .flow-point[aria-pressed=true] .lift { animation:lift .7s ease 2 alternate }
+  .flow-point[aria-pressed=true] .tick { animation:draw-tick .9s ease both }
+  .is-playing .flow-point[aria-pressed=true] .flow-art { animation:lift 1.5s ease-in-out infinite alternate }
+}
+@keyframes packet {
+  0% { opacity:0; left:0 } 18%,75% { opacity:1 } 100% { opacity:0; left:calc(100% - 5px) }
+}
+@keyframes light-dot { from { opacity:.18 } to { opacity:1 } }
+@keyframes point-click { 35%,60% { transform:translate(-9px,-2px) } }
+@keyframes lift { to { transform:translateY(-4px) } }
+@keyframes draw-tick { from { stroke-dasharray:0 100 } to { stroke-dasharray:100 100 } }
+
+@container (max-width:640px) {
+  .flow-heading { padding:12px 14px }
+  .flow-heading strong { font-size:15px }
+  .flow-heading .flow-play { padding:9px 10px }
+  .coach .request-flow { grid-template-columns:1fr; padding:9px 12px; gap:14px }
+  .request-flow .flow-point { flex-direction:row; text-align:left; padding:4px 10px; gap:15px; min-height:52px }
+  .flow-point[aria-pressed=true] { background:color-mix(in srgb,var(--tint) 7%,transparent) }
+  .flow-point[aria-pressed=true]::after { left:0; top:calc(50% - 12px); width:3px; height:24px }
+  .flow-art { width:44px; height:38px }
+  .flow-point small { margin-top:1px }
+  .flow-wire { left:23px; width:18px; top:calc(100% + 6px); transform:rotate(90deg) }
+  .flow-wire::after { width:5px; height:5px; top:-2.5px }
+  .flow-caption { flex-wrap:wrap; padding:13px 15px 8px; gap:7px; justify-content:space-between }
+  .flow-line { flex:0 0 100%; order:-1; font-size:15px; min-height:4.44em }
+  .flow-controls button { width:40px; height:36px }
+  .flow-tip { margin:0 15px }
+  .flow-tip .film-input { font-size:clamp(11px, 3.4cqi, 14px); padding-inline:9px }
+  .flow-tip video { height:calc(min(580px, 100cqi - 30px) * 760 / 1080 + 52px) }
+  .flow-decision div { flex-direction:column; gap:3px; font-size:13px; padding:9px 4px }
+  .flow-decision div .icon { transform:rotate(90deg) }
+}
+@container (max-width:410px) {
+  .flow-heading strong .icon { display:none }
+  .flow-heading { gap:6px }
+  .flow-heading .flow-play { font-size:12px; gap:4px; padding-inline:8px }
+}
+
+/* Short examples in the tutor use their own steps. Only sequential
+   examples get an arrow and playback. Alternatives stay side by side. */
+.lesson-visual:has(.trace-replay) figcaption { align-items:center }
+.md button.trace-replay {
+  display:inline-flex; align-items:center; justify-content:center; flex:none; margin-left:auto;
+  min-height:36px; font:700 13px/1.35 Manrope,system-ui,sans-serif; cursor:pointer; border:none;
+}
+.lv-steps.lv-flow { gap:0; --count:3 }
+.lv-steps.lv-flow.lv-count-4 { --count:4 }
+.lv-flow .lv-wire {
+  position:relative; display:block; width:0; align-self:flex-start; height:44px; pointer-events:none;
+}
+.lv-wire i {
+  position:absolute; display:block; height:2px; top:21px; left:0; transform:translateX(-50%);
+  width:calc(100cqi / var(--count) - 64px); background:color-mix(in srgb,var(--accent) 60%,var(--border));
+}
+.lv-wire i::after {
+  content:""; position:absolute; width:7px; height:7px; border:solid var(--accent);
+  border-width:2px 2px 0 0; transform:rotate(45deg); right:0; top:-3.5px;
+}
+.lv-wire i::before {
+  content:""; opacity:0; position:absolute; top:-2.5px; left:0; width:7px; height:7px;
+  border-radius:50%; background:var(--accent); box-shadow:0 0 7px var(--accent);
+}
+.lv-flow .tracing .lv-symbol { outline:2px solid var(--hue); outline-offset:3px }
+.lv-flow .tracing b { color:var(--hue) }
+.lv-stage .lv-flow { margin-top:5px }
+@container (max-width:490px) {
+  .lesson-visual:has(.trace-replay) figcaption { flex-wrap:wrap; gap:7px; justify-content:space-between }
+  .lesson-visual:has(.trace-replay) figcaption > span { display:none }
+  .md button.trace-replay { font-size:12px; padding:8px 11px }
+  .lv-flow .lv-wire { width:38px; height:27px }
+  .lv-wire i { width:14px; top:13px; left:12px; transform:rotate(90deg) }
+  .lv-wire i::after { width:5px; height:5px; top:-2.5px }
+}
+
+/* The optional prompt hint is a reusable outline, never the solution. */
+.answer-pattern { margin-top:12px }
+.answer-pattern [role=group] { display:flex; align-items:center; gap:9px }
+.answer-pattern [role=group] > .icon { width:16px; height:16px; flex:none; color:var(--muted) }
+.answer-pattern button {
+  background:var(--bg-subtle); border:1px solid var(--border); color:var(--text-2); border-radius:12px;
+  min-width:0; flex:1; display:flex; align-items:center; gap:9px; justify-content:center;
+  padding:12px 6px; font:650 14px/1.35 "Segoe UI",system-ui,sans-serif;
+}
+.answer-pattern button:hover { color:var(--accent); border-color:var(--accent) }
+.answer-pattern button[aria-pressed=true] { border-color:var(--accent); background:var(--accent-subtle); color:var(--accent) }
+.answer-pattern button .icon { width:18px; height:18px; flex:none }
+.md .prompt-hint .pattern-cue { margin:13px 0 0; color:var(--text); line-height:1.55 }
+.md .prompt-hint .answer-pattern + p { color:var(--muted); font-size:14px }
+@container(max-width:580px) {
+  .answer-pattern [role=group] { gap:4px }
+  .answer-pattern button { flex-direction:column; font-size:13px; padding:10px 2px; gap:5px }
+  .answer-pattern [role=group] > .icon { width:12px }
+}
+@container(max-width:390px) {
+  .answer-pattern [role=group] { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px }
+  .answer-pattern [role=group] > .icon { display:none }
+  .answer-pattern button { flex-direction:row; gap:6px; line-height:1.35; min-height:43px; overflow-wrap:anywhere }
+  .answer-pattern button:last-child:nth-child(5) { grid-column:1/-1 }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .trace-playing .tracing + .lv-wire i::before { animation:packet .72s ease-in .97s both }
+  .lv-flow .tracing .lv-symbol { animation:trace-pulse .6s ease-out both }
+  .lv-inline,.lesson-visual[data-frame] { --interval:.86s }
+  :is(.lv-inline,.lesson-visual[data-frame]) .lv-flow .lv-step + .lv-wire i::before {
+    animation:packet var(--interval) ease-in-out .18s both;
+  }
+  :is(.lv-inline,.lesson-visual[data-frame]) .lv-flow .lv-color-1 + .lv-wire i::before { animation-delay:1.04s }
+  :is(.lv-inline,.lesson-visual[data-frame]) .lv-flow .lv-color-2 + .lv-wire i::before { animation-delay:1.9s }
+  .answer-pattern button[aria-pressed=true] .icon { animation:trace-pulse .4s ease-out }
+  .scored-answer[open] .review-flow li { animation:review-highlight .88s ease both }
+  .scored-answer[open] .review-flow li:nth-child(2) { animation-delay:.72s }
+  .scored-answer[open] .review-flow li:nth-child(3) { animation-delay:1.44s }
+  .scored-answer[open] .review-flow li:nth-child(4) { animation-delay:2.16s }
+  .scored-answer[open] .review-flow li:nth-child(5) { animation-delay:2.88s }
+  .tutor-emblem .icon { animation:star-hello 1.35s ease-out }
+}
+@keyframes trace-pulse {
+  0%,100% { transform:scale(1) } 45% { transform:scale(1.13) }
+}
+@keyframes review-highlight {
+  40%,70% { color:var(--accent); border-color:var(--accent); background:var(--accent-subtle) }
+}
+@keyframes star-hello {
+  0% { opacity:.2; transform:rotate(-35deg) scale(.6) }
+  60% { opacity:1; transform:rotate(8deg) scale(1.1) }
+  100% { transform:rotate(0) scale(1) }
+}

@@ -29,6 +29,10 @@ import { buildRevision, loadRevisionPage, reviseFollowUps, revisePicker, reviseR
 import type { MockState } from "./chat-contracts.js";
 import { questionKey, searchQuestions, type SearchConfidence, type SearchResult } from "./question-search.js";
 import { needsProfile, PROFILE_NEEDED_MARKDOWN, withoutProfileChips } from "./profile-gate.js";
+import { guides, guideAnswer, conceptPrompt } from "./guide-library.js";
+import { lessonQuestions, lessons, neighbors, subject, upgradeSections } from "./lesson-search.js";
+import { askLink } from "./chat-guidance.js";
+import { TOPIC_LABELS } from "./topic-labels.js";
 
 /** Without a profile: leave out salary and work-abroad notes (as the Career Atlas does). */
 const profileSkip = (request: ChatRequest) => (request.profile ? undefined : (entry: QuestionEntry) => needsProfile(entry.source.path, entry.question));
@@ -128,6 +132,10 @@ export function distinctFollowUps(followUps: string[], request: ChatRequest, ans
   for (const chip of followUps) {
     const key = questionKey(chip);
     if (!key || asked.has(key) || kept.some(other => questionKey(other) === key)) continue;
+    if (!request.topic && lessons.has(subject(chip))) {
+      kept.push(chip);
+      continue;
+    }
     const search = searchQuestions(chip, { limit: 1 });
     const top = search.hits[0];
     // A chip the notes can't answer (no match, or only a weak one) would end in "not in your notes".
@@ -180,6 +188,8 @@ async function* builtAnswer(
 /** Next steps after a topic overview: the topic's first questions, in the order the notes teach them. */
 async function topicFollowUps(topic: string): Promise<string[]> {
   if (ATLAS_TOPICS.has(topic)) return [];
+  const guide=guides.get(topic);
+  if (guide) return guide.concepts.slice(0,3).map(conceptPrompt);
   // Notes mainly about this topic first, then beginner questions, then the order they are written in.
   const levels: Record<string, number> = { beginner: 0, intermediate: 2, advanced: 3 };
   const rank = (entry: QuestionEntry) => (entry.topics[0] === topic ? 0 : 10) + (entry.difficulty ? levels[entry.difficulty] ?? 1 : 1);
@@ -460,7 +470,72 @@ export async function* runChat(request: ChatRequest, options: ChatOptions = {}):
     return;
   }
 
+  // Let a short subject start a new thread even after an unrelated question.
+  const key = subject(request.message);
+  const broad = Object.keys(TOPIC_DESCRIPTIONS).find(id =>
+    !ATLAS_TOPICS.has(id) && (id === key || TOPIC_LABELS[id]?.toLowerCase() === key));
+  const bare = request.message.trim().toLowerCase().replace(/[?!.]+$/, "");
+  const upgradeKey = key.replace("before & after", "before and after")
+    .replace(/^before and after (?:in )?(.+)$/, "$1 before and after");
+  const upgrades = upgradeSections.get(upgradeKey);
+  if (!request.topic && (upgrades || upgradeKey === "before and after")) {
+    const choices = upgrades?.map(note => note.question) ?? [...upgradeSections.values()].map(notes => notes[0].section[0]);
+    const list = choices.map(name => "- " + askLink(name, name)).join("\n");
+    yield* builtAnswer(request, emptySearch({ mode: "browse" }), "overview", "**Before and after**\n\nChoose a lesson to see what changed, why and how to test it.\n\n" + list, []);
+    return;
+  }
+  const pair = key.split(/\s+(?:vs\.?|versus)\s+/);
+  if (!request.topic && pair.length === 2) {
+    const left = lessons.get(subject(pair[0]));
+    const right = lessons.get(subject(pair[1]));
+    if (left && right) {
+      const notes = left === right ? [left] : [left, { ...right, n: 2 }];
+      const comparison = notes.map(note => "**" + note.question + "**\n\n" + note.answer + " [" + note.n + "]").join("\n\n");
+      yield* builtAnswer(request, emptySearch({ intents: ["compare"] }), "answer", comparison,
+        notes.flatMap(neighbors).filter(name => !notes.some(note => note.question === name)), notes);
+      return;
+    }
+  }
+  const lesson = !request.topic && lessons.get(key);
+  const visualRequest = /\b(?:examples?|diagrams?|flow ?charts?|use cases?)\b/i.test(bare);
+  if (broad && (!request.topic || request.topic === broad) && (bare === key || key === "ai" || visualRequest)) {
+    const overview = await buildOverview(broad, profileSkip(request));
+    if (overview) {
+      yield* builtAnswer(request, emptySearch({ mode: "browse" }), "overview", overview.markdown, await topicFollowUps(broad));
+      return;
+    }
+  }
+  const concept = guideAnswer(request.message,request.topic)
+    ?? (visualRequest ? guideAnswer(key,request.topic) : undefined);
+  if (concept) {
+    const list = guides.get(concept.topics[0])!.concepts;
+    const i = list.indexOf(concept);
+    const [next,...others] = [...list.slice(i+1), ...list.slice(0,i)];
+    const more = next ? "\n\nExplore " + askLink(next.question,conceptPrompt(next)) + " next." : "";
+    const answer = "**"+concept.question+"** [1]\n\n"+concept.answer+more;
+    yield* builtAnswer(request,emptySearch({}),"answer",answer,others.slice(0,2).map(conceptPrompt),[concept]);
+    return;
+  }
+  if (lesson) {
+    const questions = await lessonQuestions(key, !!request.profile);
+    const links = questions.slice(0, 4).map(q => "- " + askLink(q, q)).join("\n");
+    const text = "**" + lesson.question + "** · " + lesson.section[0] + "\n\n" + lesson.answer + " [1]"
+      + (links ? "\n\n**Go deeper**\n\n" + links : "");
+    yield* builtAnswer(request, emptySearch({}), "answer", text, neighbors(lesson), [lesson]);
+    return;
+  }
   const found = searchWithContext(request);
+  if (!found.followUp && !broad && bare.split(/\s+/).length <= 3 && !/[?]/.test(request.message)
+      && !/^(why|what|how|when|show|explore|explain|compare|give|where|which|who)\b/.test(bare)
+      && !/\b(vs|versus|roadmap|code|example|diagram)\b/.test(bare)
+      && !isNotesQuestion(request.message, found.search)) {
+    const questions = await lessonQuestions(key, !!request.profile, request.topic);
+    if (questions.length && (found.search.mode === "browse" || /output|predict/i.test(found.search.hits[0]?.question ?? "") || / questions$/.test(bare))) {
+      const links = questions.map(q => "- " + askLink(q, q)).join("\n");
+      yield* builtAnswer(request, emptySearch({ mode: "browse" }), "overview", "**Choose a question**\n\n" + links, []);
+      return;
+    }
+  }
   const search = judgeMatch(found.search);
   let evidence = await buildEvidence(search);
   if (!request.profile) {

@@ -4,6 +4,8 @@ A comprehensive, step-by-step roadmap for a Full-Stack Developer. Covers modern 
 
 ## Start with the big picture
 
+- [From first click to production](big-picture/checkout.md) — learn how a shop works, then troubleshoot a missing order confirmation.
+
 - [🗺 The whole tech ecosystem, end to end](big-picture/README.md) — how frontend, backend, databases, messaging, security, CI/CD, cloud, AI and data connect, on one page
 
 ## Roadmap Areas

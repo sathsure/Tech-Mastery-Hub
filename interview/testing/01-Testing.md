@@ -8,7 +8,7 @@
 
 | Type | What it checks | Example | Speed |
 |---|---|---|---|
-| **Unit** | One class/function alone, dependencies mocked | `PriceCalculator.total()` | Milliseconds |
+| **Unit** | One small behavior in isolation | `PriceCalculator.total()` | Milliseconds |
 | **Integration** | Parts working together (DB, HTTP, Kafka) | Repository saves to a real Postgres | Seconds |
 | **End-to-end (E2E)** | The whole app like a user | Log in → add to cart → pay, in a browser | Minutes |
 | Contract | Two services agree on an API | Consumer-driven contract (Pact) | Fast |
@@ -16,18 +16,7 @@
 | Smoke | "Does it start and respond at all?" | Health check after deploy | Fast |
 | Regression | Old features still work after changes | Re-run the suite on every PR | — |
 
-**Test pyramid:** many fast unit tests at the bottom, fewer slow E2E tests at the top.
-
-```mermaid
-flowchart TB
-  E2E["E2E: few, slow, test like a user"]
-  INT["Integration: some, seconds each"]
-  UNIT["Unit: many, milliseconds each"]
-  E2E --- INT --- UNIT
-  style E2E fill:#fde2e1,stroke:#c0392b
-  style INT fill:#fff3cd,stroke:#b7950b
-  style UNIT fill:#d4efdf,stroke:#1e8449
-```
+A single test can fit several rows. For example, a browser test that catches an old checkout bug is both an end-to-end test and a regression test.
 
 ---
 
@@ -45,7 +34,7 @@ Write **many unit tests, fewer integration tests, very few E2E tests**.
     /--------\    Unit        – many, fast, cheap
 ```
 
-Why: unit tests are fast and point at the exact bug; E2E tests are slow and break for unrelated reasons (timing, test data).
+Try ten discount amounts in fast unit tests. Use one integration test to check the saved total and one browser test to check the receipt. If a discount rule breaks, the small test tells you which input failed.
 
 #### ↳ Follow-up: What is the "ice-cream cone" anti-pattern?
 
@@ -57,10 +46,9 @@ Why: unit tests are fast and point at the exact bug; E2E tests are slow and brea
 
 ### 📝 Answer
 
-Follow **FIRST** and **Arrange–Act–Assert**:
+Check one behavior with a clear expected result. A test should run quickly and give the same result on its own or in a suite.
 
-- **F**ast, **I**ndependent (no order dependence), **R**epeatable (same result every run), **S**elf-validating (pass/fail, no reading logs), **T**imely (written with the code).
-- One behaviour per test, with a name that says it: `returnsZeroWhenCartIsEmpty`.
+Suppose orders above 1,000 get 10% off. Start with 1,200, apply the rule and check for 1,080. These three steps are called Arrange, Act and Assert.
 
 ```java
 @Test
@@ -102,13 +90,13 @@ flowchart LR
 
 ### 📝 Answer
 
-Coverage = the percentage of lines/branches **executed** by tests (tool: JaCoCo for Java, Istanbul for JS).
+Line coverage tells you how many lines your tests ran. Branch coverage checks whether tests took different paths through decisions.
 
-100% is **not** the goal: a test can run a line without checking anything. Aim for good coverage (often 70–80%) of important logic, with real assertions. Branch coverage is more useful than line coverage.
+Even 100% coverage can miss a bug. A test might call the discount function and never check the result. For a discount above 1,000, check totals just below, exactly at and just above 1,000.
 
 #### ↳ Follow-up: What is mutation testing?
 
-↪ A tool (PIT) makes small changes to your code (e.g. `>` to `>=`); if no test fails, your tests aren't really checking that logic.
+↪ A tool such as PIT deliberately changes a rule from `>` to `>=` and reruns the tests. A test for exactly 1,000 should now fail. If it passes, check whether the test verifies the price.
 
 ---
 

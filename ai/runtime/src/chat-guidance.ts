@@ -6,6 +6,7 @@
  *
  * Links of the form (#ask:<question>) become buttons in the web app that ask that question.
  */
+import { guides, conceptPrompt } from "./guide-library.js";
 import { loadQuestionIndex } from "./question-index.js";
 import type { QuestionEntry } from "./question-index-contracts.js";
 import { PREREQUISITES, topicLevels, topicSlug, withPrerequisites } from "./roadmap-generator.js";
@@ -79,15 +80,38 @@ function hasStudyPath(entries: QuestionEntry[], topic: string): boolean {
 /** Glossary categories read best as chips of short terms; other sections as lists of questions. */
 const CHIP_TOPICS = new Set(["it-terminology", "it-roles", "tech-stack"]);
 
+// Each topic menu opens the same examples as its guide. Group longer lists by concept.
+function conceptCards(topic:string):TopicCard[] {
+  const groups = new Map<string,{label:string;ask:string}[]>();
+  for (const note of guides.get(topic)?.concepts ?? []) {
+    const name=note.question;
+    let title="Core concepts";
+    if (topic==="java") {
+      if (/List, Set|HashMap/.test(name)) title="Collections Framework";
+      else if (/Threads|Executors|Stack/.test(name)) title="Concurrency and memory";
+    } else if (topic==="spring") {
+      if (/REST|Controller|Request flow/.test(name)) title="Web requests";
+      else if (/JPA|Transactions|AOP/.test(name)) title="Data and transactions";
+      else if (/Configuration|tests/.test(name)) title="Configuration and tests";
+    } else if (topic==="angular") {
+      if (/Signals|Change detection|Lifecycle/.test(name)) title="Updates and lifecycle";
+      else if (/HttpClient|Routing|forms/.test(name)) title="APIs, routing and forms";
+    } else if (topic==="database/sql" && /Indexes|Transactions|locking|Replication/.test(name)) title="Performance and consistency";
+    groups.set(title,[...(groups.get(title) ?? []),{label:name,ask:conceptPrompt(note)}]);
+  }
+  return [...groups].map(([title,items])=>({type:"topic",title,items,description:null,chips:false,actions:[]}));
+}
+
 /** Topic overview: what the topic covers, then one card per section with its items. */
 export async function buildOverview(topic: string, skip?: (entry: QuestionEntry) => boolean): Promise<Overview | null> {
   const index = await loadQuestionIndex();
-  const sections = sectionsOf(index.entries, topic, skip);
-  if (!sections.size) return null;
+  const curated = conceptCards(topic);
+  const sections = curated.length ? new Map<string,QuestionEntry[]>() : sectionsOf(index.entries, topic, skip);
+  if (!curated.length && !sections.size) return null;
   const label = topicLabel(topic);
   const description = topicDescription(topic);
   const studyPath = hasStudyPath(index.entries, topic);
-  const cards: TopicCard[] = [...sections.entries()].map(([title, list]) => {
+  const cards: TopicCard[] = curated.length ? curated : [...sections.entries()].map(([title, list]) => {
     const items = list.slice(0, MAX_ITEMS_PER_SECTION).map(entry => ({ label: itemText(entry, title), ask: itemQuestion(entry) }));
     return {
       type: "topic",

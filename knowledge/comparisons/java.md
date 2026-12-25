@@ -1,5 +1,7 @@
 # Java — Comparisons
 
+[Before and after](before-after.md#java-before-and-after) explains javax, Jakarta and records.
+
 > The classic "X vs Y" questions, side by side.
 
 ## JDK vs JRE vs JVM

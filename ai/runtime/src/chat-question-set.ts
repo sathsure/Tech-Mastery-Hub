@@ -500,7 +500,7 @@ function chooseQuestions(entries: QuestionEntry[], slots: Slot[], settings: Sett
 }
 
 /** Two or three points a good answer must mention, taken from the model answer's own bullets. */
-export function keyPoints(entry: QuestionEntry): string[] {
+export function keyPoints(entry: Pick<QuestionEntry,"answer">): string[] {
   const lines = entry.answer.replace(/^\s*(```|~~~)[\s\S]*?^\s*\1\s*$/gm, "").split("\n");
   const bullets = lines
     .filter(line => /^\s*([-*]|\d+\.)\s+\S/.test(line) && !/^\s*[-*]\s*\[/.test(line))

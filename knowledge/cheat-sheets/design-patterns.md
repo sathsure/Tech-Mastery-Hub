@@ -2,7 +2,8 @@
 
 > **In one line:** proven ways to organise code so it's easy to change without breaking things. Examples in Java.
 
-## SOLID
+## SOLID principles
+
 - **S — Single Responsibility** — a class does one job. *Smell:* `UserService` also sends emails and builds PDFs.
 - **O — Open/Closed** — add new behaviour by adding code, not editing old code. *Smell:* a growing `if/else` on type.
 - **L — Liskov Substitution** — a child class must work wherever its parent works. *Smell:* `Square extends Rectangle` breaks `setWidth`.
@@ -19,10 +20,10 @@ class Checkout {                          // works with any payment method
 }
 ```
 
-## Other principles
-**DRY** (don't repeat yourself) · **KISS** (keep it simple) · **YAGNI** (don't build it until you need it) · **composition over inheritance**.
+> **Example** A receipt formatter handles presentation. A delivery service sends the result. Changing the receipt layout leaves delivery code untouched.
 
-## Creational — how objects are made
+## Factory, Builder and Singleton
+
 - **Singleton** — only one instance (config, logger). Spring beans are singletons by default.
 - **Factory** — create objects without naming the exact class: `NotificationFactory.create("sms")`.
 - **Builder** — build objects with many optional fields step by step: `User.builder().name("A").build()`.
@@ -32,14 +33,20 @@ class Checkout {                          // works with any payment method
 public enum AppConfig { INSTANCE; }      // simplest thread-safe singleton
 ```
 
-## Structural — how objects fit together
+> **Example** A factory selects the configured payment client. A builder supplies optional fields when creating a payment request.
+
+## Adapter, Decorator and Proxy
+
 - **Adapter** — make one interface fit another (wrap an old SDK).
 - **Decorator** — wrap an object to add behaviour: `new BufferedReader(new FileReader(f))`.
 - **Proxy** — a stand-in that controls access (Spring `@Transactional`, lazy loading).
 - **Facade** — one simple front for a complex system: `orderFacade.placeOrder()`.
 - **Composite** — treat a group and a single item the same (folders and files).
 
-## Behavioral — how objects work together
+> **Example** A courier SDK returns a vendor-specific response. An adapter maps it to the app's tracking format so the screen can work with several couriers.
+
+## Strategy, Observer and other behavioral patterns
+
 - **Strategy** — swap algorithms at runtime (payment methods, discount rules, `Comparator`).
 - **Observer** — notify subscribers when something changes (event listeners).
 - **Template method** — fixed steps; subclasses fill in some steps.
@@ -54,5 +61,4 @@ Map<String, Discount> rules = Map.of("FESTIVE", new FestiveDiscount(), "NONE", a
 BigDecimal total = rules.get(code).apply(amount);
 ```
 
-## How to answer "explain pattern X"
-1. The problem it solves. 2. How it works in one sentence. 3. A real example (Java/Spring). 4. When *not* to use it.
+> **Example** A checkout chooses a shipping strategy for pickup or delivery. After payment, subscribers can react independently to the order event.

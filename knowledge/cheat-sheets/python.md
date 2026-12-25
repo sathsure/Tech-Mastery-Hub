@@ -2,7 +2,8 @@
 
 > **In one line:** a simple, readable language used for backend APIs, data work, automation and AI.
 
-## Core types
+## Lists, tuples, sets and dictionaries
+
 - **Can't change (immutable):** `int`, `float`, `bool`, `str`, `tuple`.
 - **Can change (mutable):** `list`, `dict`, `set`.
 - Only immutable values can be dict keys or set items.
@@ -15,7 +16,10 @@ point = (1, 2)                   # tuple
 tags = {"a", "b"}                # set (unique values)
 ```
 
-## Handy syntax
+> **Example** Preserve every page visit in a list. `len(set(visits))` counts distinct visitors when the list contains visitor IDs.
+
+## Comprehensions and unpacking
+
 ```python
 squares = [n * n for n in range(5)]        # list comprehension → [0, 1, 4, 9, 16]
 by_id = {u.id: u for u in users}           # dict comprehension
@@ -23,12 +27,18 @@ nums[-1], nums[1:3], nums[::-1]            # last item, slice, reversed
 a, b = b, a                                # swap
 ```
 
-## Functions
+> **Example** `[n * 2 for n in [2, 5, 7] if n > 3]` returns `[10, 14]`. Filtering and transforming happen in one expression.
+
+## Function arguments
+
 - `*args` — extra positional arguments (a tuple). `**kwargs` — extra named arguments (a dict).
 - `lambda x: x * 2` — a small one-line function.
 - **Scope order (LEGB):** Local → Enclosing → Global → Built-in.
 
+> **Example** Use `items=None` and create a new list inside the function for each call. Otherwise different orders could share one mutable default.
+
 ## Decorators
+
 A function that wraps another to add behaviour (logging, timing, auth).
 ```python
 def log_calls(fn):
@@ -42,7 +52,10 @@ def greet(name): return f"Hi {name}"
 ```
 - Built-in ones: `@property`, `@staticmethod`, `@classmethod`, `@lru_cache`, `@dataclass`.
 
-## Generators
+> **Example** A timing decorator records how long a report takes without adding timing code to every report function.
+
+## Generators and yield
+
 - `yield` gives values one at a time — uses little memory for big data.
 ```python
 def read_lines(path):
@@ -51,7 +64,10 @@ def read_lines(path):
             yield line.strip()
 ```
 
-## Classes
+> **Example** Read a large log line by line and yield matching rows. The caller can stop at the first ten matches.
+
+## Classes and data classes
+
 - `__init__` — sets up a new object. `self` — the current object.
 - `@classmethod` — gets the class (`cls`); used for alternative constructors.
 - `@staticmethod` — a plain function inside a class.
@@ -59,7 +75,10 @@ def read_lines(path):
 - `@dataclass` — writes `__init__`, `__repr__` and `__eq__` for you.
 - `_name` means "internal" by convention (Python has no real private).
 
-## Concurrency
+> **Example** A shipment object stores its tracking ID and status. A method can reject a transition from delivered back to in transit.
+
+## Threads, processes and async I/O
+
 - **GIL** — only one thread runs Python code at a time.
 - **Waiting work** (network, files) → `asyncio` or threads.
 - **Heavy CPU work** → `multiprocessing` (separate processes).
@@ -67,16 +86,19 @@ def read_lines(path):
 results = await asyncio.gather(fetch(a), fetch(b))   # run both at once
 ```
 
-## Errors & files
+> **Example** A service can await several network calls. CPU-heavy image conversions can run in separate processes.
+
+## Exceptions and context managers
+
 - `try / except / else / finally`; `raise ValueError("bad input")`.
 - `with open("a.txt") as f:` closes the file automatically (a **context manager**).
 
-## Tooling
+> **Example** Use a `with open(path)` block when importing a report. The file closes even if parsing raises an exception.
+
+## Virtual environments and packages
+
 - `venv` — a separate environment per project. `pip install`, `requirements.txt` or `pyproject.toml`.
 - `if __name__ == "__main__":` — run only when the file is run directly.
 - Type hints `def add(a: int, b: int) -> int:`; check with mypy.
 
-## Web, tests, data
-- **FastAPI** (fast, async, auto docs), **Django** (full-featured), **Flask** (minimal).
-- **pytest** — plain `assert`, fixtures, `@pytest.mark.parametrize`.
-- **pandas** — tables (`DataFrame`): `read_csv`, `groupby`, `merge`. **NumPy** — fast arrays.
+> **Example** A legacy app and a new service can use different versions of a library by installing dependencies into separate environments.

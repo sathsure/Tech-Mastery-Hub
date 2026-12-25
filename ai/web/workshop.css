@@ -1,0 +1,47 @@
+.workshop {
+  width:min(720px,96vw); max-height:92dvh; margin:auto; padding:0;
+  background:var(--bg); color:var(--text); border:1px solid var(--border);
+  border-radius:22px; box-shadow:var(--shadow); overscroll-behavior:contain;
+}
+.workshop::backdrop { background:rgba(9,23,37,.58) }
+.workshop header,.lab-row,.workshop footer,.lab-steps {
+  display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;
+}
+.workshop header {
+  position:sticky; top:0; z-index:1; padding:12px 18px; background:var(--bg);
+  font-weight:bold; border-bottom:1px solid var(--border);
+}
+.lab-body { padding:clamp(14px,4vw,28px); overflow-wrap:anywhere }
+.lab-body h2 { font-size:clamp(23px,4vw,30px); line-height:1.2; letter-spacing:-.035em; margin:16px 0 10px }
+.lab-body h2:focus { outline:none }
+.lab-body h3 { margin:12px 0 8px; font-size:17px }
+.lab-body p { margin:8px 0 16px; color:var(--text-2) }
+.workshop progress { width:100%; height:9px; accent-color:var(--accent) }
+.lab-row,.workshop small { color:var(--muted); font-size:13px }
+.workshop button {
+  display:inline-flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:10px 14px; border:1px solid var(--border); border-radius:12px;
+  background:var(--bg); text-align:left; font-size:14px;
+}
+.workshop button:hover { border-color:var(--accent); background:var(--accent-subtle) }
+.workshop .lab-primary { background:var(--brand); color:white }
+.workshop .lab-primary:hover { background:#07594f }
+.lab-list,.lab-options { display:grid; gap:9px; margin:16px 0 }
+.lab-list b { display:block; font-size:16px; color:var(--text) }
+.lab-list button { color:var(--text-2); padding:15px }
+.lab-list strong,.workshop a,.workshop summary { color:var(--accent) }
+.lab-steps { justify-content:flex-start }
+.lab-body section { margin:16px 0; background:var(--bg-subtle); border-radius:14px; padding:16px }
+.lab-body section button { margin:4px }
+.lab-body pre { font:14px/1.6 monospace; background:#14293d; color:#d1fff2; padding:14px; white-space:pre-wrap; border-radius:10px; overflow-wrap:anywhere }
+.lab-body label,.lab-body output,.workshop summary { display:block; padding:9px 0; cursor:pointer }
+.lab-body output { color:var(--accent); font-weight:600 }
+.lab-body select { padding:6px; background:var(--bg); border:1px solid var(--border); border-radius:8px }
+.lab-body textarea { resize:vertical; width:100%; border:1px solid var(--border); border-radius:10px; background:var(--bg); padding:12px; font-size:16px }
+.workshop footer { border-top:1px solid var(--border); margin-top:18px; padding-top:14px }
+#lab-result { scroll-margin-bottom:18px }
+@media(max-width:530px) {
+  .workshop header span { display:none }
+  .lab-list button { padding:12px }
+  .workshop button { padding:9px 10px }
+}

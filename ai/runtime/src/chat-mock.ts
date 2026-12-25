@@ -1,5 +1,5 @@
 /**
- * Mock interview: the tutor asks questions from the notes one at a time, the user types an answer,
+ * Mock interview: the tutor asks questions from the notes one at a time, the user types or dictates an answer,
  * and each answer is scored 1–4 by how many of the model answer's key points it covers.
  *
  * The interview's state (questions, position, scores) travels with each request and comes back on the
@@ -13,9 +13,17 @@ import { getQuestionsByTopic, isContextQuestion, loadQuestionIndex } from "./que
 import { entityKey, loadVocabulary } from "./question-search.js";
 import { keyPoints } from "./chat-question-set.js";
 import { TOPIC_DESCRIPTIONS, topicLabel } from "./topic-labels.js";
+import { practiceEntries, selectPractice } from "./interview-skills.js";
+import type { InterviewPrompt } from "./interview-bank.js";
+import { answerGuide, coachingPoints, improveAnswer } from "./interview-coach.js";
+import { asInterview } from "./interview-prompts.js";
 
 export const MOCK_PREFIX = "Mock interview: ";
-export const MOCK_LENGTH = 5;
+const DEFAULT_MINUTES = 45;
+function begin(topic:string, picked:InterviewPrompt[], minutes:number):MockState {
+  return {topic, ids:picked.map(q=>q.id), index:0, scores:[], scenarioFrom:0, minutes,
+    endsAt:Date.now()+minutes*60000, coding:!!picked[0].solution};
+}
 export const SKIP = "Skip this question";
 export const END = "End the mock interview";
 
@@ -29,6 +37,7 @@ export function mockTopic(message: string): string | null {
   const text = ` ${entityKey(message)} `;
   const vocabulary = loadVocabulary();
   const names: Array<[string, string]> = [
+    ["ai","ai"], ["llms","ai"],
     ...Object.keys(TOPIC_DESCRIPTIONS).map(topic => [entityKey(topicLabel(topic)), topic] as [string, string]),
     ...Object.entries(vocabulary.topicAliases).flatMap(([topic, aliases]) => aliases.map(alias => [entityKey(alias), topic] as [string, string])),
   ];
@@ -58,21 +67,48 @@ async function mockTopics(): Promise<string[]> {
   const { entries } = await loadQuestionIndex();
   const counts = new Map<string, number>();
   for (const entry of entries) if (askable(entry) && entry.topics[0]) counts.set(entry.topics[0], (counts.get(entry.topics[0]) ?? 0) + 1);
-  return [...counts].filter(([topic, count]) => count >= MOCK_LENGTH && !ATLAS.has(topic)).map(([topic]) => topic).sort((a, b) => topicLabel(a).localeCompare(topicLabel(b)));
+  return [...counts].filter(([topic, count]) => count >= 2 && !ATLAS.has(topic)).map(([topic]) => topic).sort((a, b) => topicLabel(a).localeCompare(topicLabel(b)));
 }
 
-function questionBlock(entry: QuestionEntry, state: MockState): string {
-  return [`**Question ${state.index + 1} of ${state.ids.length}**`, "", `> ${entry.question}`, "", "_Type your answer below — aim for what it is, how it works, an example and a trade-off._"].join("\n");
+export async function interviewHelp(id: string) {
+  const entry = practiceEntries.find(e => e.id === id) ??
+    (await loadQuestionIndex()).entries.find(e => e.id === id && askable(e));
+  return entry ? answerGuide(asInterview(entry)) : null;
+}
+
+function questionBlock(entry: InterviewPrompt, state: MockState): string {
+  const {question}=entry;
+  const attribution=entry.official;
+  const origin = entry.report
+    ? `Candidate report · [${entry.report.company} interview](${entry.report.url}) · Paraphrased`
+    : attribution ? `${attribution.published?"Published example · Adapted":"Practice based on the hiring guide"} · [${attribution.company}](${attribution.url})`
+    : "Mock question · Tech Mastery Hub";
+  const tip=entry.solution?"Write your solution and explain a test case. Code is reviewed as text and is never executed."
+    : answerGuide(entry).approach;
+  return [`**Question ${state.index+1} of ${state.ids.length}**${entry.solution?" · Coding":""}`, "", origin, "", `> ${question}`, "", `_${tip}_`].join("\n");
 }
 
 /** Starts an interview, or asks which topic when none was named. */
 export async function startMock(message: string, random: () => number = Math.random): Promise<{ markdown: string; state: MockState | null; followUps: string[] }> {
+  if (/^Mock interview \(/i.test(message)) {
+    const { entries } = await loadQuestionIndex();
+    const session = selectPractice(message, entries.filter(askable), random);
+    if (session) {
+      const {picked, missing, minutes} = session;
+      if (!picked.length) return {markdown:session.mode==="reported"?"No candidate reports match these settings. Try a different source.":"No matching questions. Try another company or include coding.", state:null, followUps:["Mock interview"]};
+      const state=begin("resume",picked,minutes);
+      const intro: string[] = [`**${session.company || "Skills interview"} · ${minutes} min**`];
+      if (missing.length) intro.push("No report available for " + missing.join(", ") + ".");
+      intro.push(questionBlock(asInterview(picked[0]),state));
+      return { markdown:intro.join("\n\n"), state, followUps:[SKIP,END] };
+    }
+  }
   const topic = mockTopic(message);
   if (!topic) {
     const topics = await mockTopics();
     return {
       markdown: [
-        "**Mock interview** — I ask 5 questions from your notes, one at a time. You type your answer, and I score it 1–4 against the key points of the model answer, then show what you missed.",
+        "**Mock interview** — Speak or type your answer. Open the answer after each score. I’ll score your answer out of 4 and suggest one way to improve it.",
         "",
         "Pick a topic:",
         "",
@@ -86,14 +122,14 @@ export async function startMock(message: string, random: () => number = Math.ran
   if (pool.length < 2) {
     return { markdown: `Your notes don't have enough ${topicLabel(topic)} questions for a mock interview yet. Try another topic: ask "Mock interview".`, state: null, followUps: [] };
   }
-  const picked = shuffle(pool, random).slice(0, MOCK_LENGTH);
-  const state: MockState = { topic, ids: picked.map(entry => entry.id), index: 0, scores: [] };
+  const picked = shuffle(pool, random).slice(0, DEFAULT_MINUTES/3);
+  const state=begin(topic,picked,DEFAULT_MINUTES);
   const markdown = [
     `**${MOCK_PREFIX}${topicLabel(topic)}**`,
     "",
-    `${picked.length} questions from your notes. Answer each in your own words; I'll score it 1–4 and show what a strong answer covers. Say "skip" to move on, or end any time.`,
+    "Speak or type your answer. Select **View answer** after each score. Practice scores can miss valid wording.",
     "",
-    questionBlock(picked[0], state),
+    questionBlock(asInterview(picked[0]), state),
   ].join("\n");
   return { markdown, state, followUps: [SKIP, END] };
 }
@@ -106,7 +142,9 @@ const STOP = new Set("the a an is are was were be been to of and or in on for wi
 const stem = (word: string) => word.replace(/(ing|ed|es|s)$/, "").replace(/e$/, "");
 
 function words(text: string): string[] {
-  return [...new Set(text.toLowerCase().replace(/[^a-z0-9+#.\s-]/g, " ").split(/[\s-]+/).filter(word => word.length > 2 && !STOP.has(word)).map(stem))];
+  // Ignore sentence punctuation added by dictation while preserving names like .NET and Node.js.
+  const tokens = text.toLowerCase().replace(/[^a-z0-9+#.\s-]/g, " ").replace(/\.+(?=\s|$)/g, "").split(/[\s-]+/);
+  return [...new Set(tokens.filter(word => word.length > 2 && !STOP.has(word)).map(stem))];
 }
 
 export interface Grade {
@@ -116,9 +154,9 @@ export interface Grade {
 }
 
 /** Scores an answer by the share of key points it covers (a point counts when ~40% of its main words appear). */
-export function gradeAnswer(answer: string, entry: QuestionEntry): Grade {
+export function gradeAnswer(answer: string, entry: InterviewPrompt): Grade {
   const said = new Set(words(answer));
-  const points = keyPoints(entry);
+  const points = coachingPoints(entry);
   const covered: string[] = [];
   const missed: string[] = [];
   for (const point of points) {
@@ -157,13 +195,13 @@ Reply with only a JSON object, no other text:
 {"score": 1-4, "covered": ["short point the answer got right", ...], "missed": ["short important point it missed or got wrong", ...], "feedback": "one or two sentences of advice, addressed to the candidate"}`;
 
 /** Asks the model to grade; falls back to key-point matching if it is unavailable or replies with anything but valid JSON. */
-export async function gradeWithModel(answer: string, entry: QuestionEntry, model: AnswerModel | null, signal?: AbortSignal): Promise<ModelGrade> {
+export async function gradeWithModel(answer: string, entry: InterviewPrompt, model: AnswerModel | null, signal?: AbortSignal): Promise<ModelGrade> {
   const fallback = (): ModelGrade => ({ ...gradeAnswer(answer, entry), feedback: null, by: "notes" });
   if (!model) return fallback();
   const user = [
     `<question>${entry.question}</question>`,
-    `<model_answer>${entry.answer.slice(0, 4000)}</model_answer>`,
-    `<key_points>${keyPoints(entry).join("\n")}</key_points>`,
+    `<model_answer>${entry.answer.slice(0, 4000)}${entry.solution ? "\nReference implementation. Accept equivalent solutions in other languages.\n"+entry.solution : ""}</model_answer>`,
+    `<key_points>${coachingPoints(entry).join("\n")}</key_points>`,
     `<candidate_answer>${answer.slice(0, 4000)}</candidate_answer>`,
   ].join("\n\n");
   try {
@@ -183,61 +221,83 @@ export async function gradeWithModel(answer: string, entry: QuestionEntry, model
 }
 
 const SCORE_TEXT: Record<number, string> = {
-  1: "Not there yet — review this one.",
-  2: "Partly right — add how it works and an example.",
-  3: "Good — a little more depth or a trade-off makes it great.",
+  1: "Start with the main idea.",
+  2: "Explain how it works.",
+  3: "You’ve covered the main idea.",
   4: "Strong answer.",
 };
 
-const isSkip = (message: string) => /^\s*(skip|pass|next|i don'?t know|no idea|skip this question)\b/i.test(message);
-const isEnd = (message: string) => /^\s*(end|stop|finish|quit|end the mock interview|end interview)\b/i.test(message);
+// A spoken answer may start with "Next I would..." or "End-to-end testing...".
+// Only treat a complete command as navigation, allowing for dictation punctuation.
+const isSkip = (message: string) => /^\s*(?:skip(?: (?:this )?question)?|pass|next(?: question)?|i don['’]?t know|no idea)[.!?]*\s*$/i.test(message);
+const isEnd = (message: string) => /^\s*(?:end|stop|finish|quit)(?: (?:the )?(?:mock )?interview)?[.!?]*\s*$/i.test(message);
 
 /** Grades the answer to the current question, then asks the next one or closes with a summary. */
 export async function continueMock(message: string, state: MockState, model: AnswerModel | null = null, signal?: AbortSignal): Promise<{ markdown: string; state: MockState; followUps: string[] }> {
   const { entries } = await loadQuestionIndex();
-  const byId = new Map(entries.map(entry => [entry.id, entry]));
-  const questions = state.ids.map(id => byId.get(id)).filter((entry): entry is QuestionEntry => Boolean(entry));
+  const byId = new Map<string, InterviewPrompt>(entries.map(entry => [entry.id, entry]));
+  for (const entry of practiceEntries) byId.set(entry.id,entry);
+  // An older saved chat must be scored against the question already on screen.
+  const scenarioFrom = state.scenarioFrom ?? state.index + 1;
+  const questions = state.ids.map(id => byId.get(id)).filter((entry): entry is InterviewPrompt => Boolean(entry))
+    .map((entry,i) => i < scenarioFrom ? entry : asInterview(entry));
   const lines: string[] = [];
-  const next: MockState = { ...state, scores: [...state.scores] };
+  const next: MockState = { ...state, scenarioFrom, scores: [...state.scores] };
   const current = questions[state.index];
 
-  if (isEnd(message)) {
+  if (state.endsAt && Date.now() >= state.endsAt) {
+    lines.push("**Time is up.** Here’s how you did.");
+    next.index=state.ids.length;
+  } else if (isEnd(message)) {
     next.index = questions.length;
   } else if (current) {
     if (isSkip(message)) {
       next.scores[state.index] = null;
-      lines.push(`**Skipped.** A strong answer covers: ${keyPoints(current).join("; ")}.`, "", `- ${askLink("Full model answer", current.question)}`);
+      lines.push("**Skipped.** No score for this question.");
     } else {
       const grade = await gradeWithModel(message, current, model, signal);
       next.scores[state.index] = grade.score;
       lines.push(`**Score: ${grade.score}/4** — ${grade.feedback ?? SCORE_TEXT[grade.score]}`, "");
-      if (grade.covered.length) lines.push(`- **You covered:** ${grade.covered.join("; ")}`);
-      if (grade.missed.length) lines.push(`- **Missed:** ${grade.missed.join("; ")}`);
-      lines.push(`- **Model answer in short:** ${current.summary}`, `- ${askLink("Full model answer", current.question)}`);
+      const guide=answerGuide(current);
+      lines.push(`<details class="reveal scored-answer"><summary>View answer · Question ${state.index + 1}</summary>`,
+        "",`**${current.question}**`,"",guide.sample,"");
+      if (guide.steps?.length) {
+        lines.push('<ol class="review-flow">'+guide.steps.map(step=>"<li>"+step+"</li>").join("")+"</ol>","");
+      }
+      if (current.solution) lines.push("```"+current.solution+"\n```","");
+      if (grade.covered.length) lines.push(`- **You covered** — ${grade.covered[0]}`);
+      lines.push(`- **Try this** — ${improveAnswer(current, grade, message)}`);
+      lines.push("", "</details>");
       lines.push("", grade.by === "claude" ? "_Graded by Claude against the model answer in your notes._" : "_Graded by matching the key points in your notes._");
     }
     next.index = state.index + 1;
   }
 
+  if (next.index < questions.length && next.endsAt && Date.now()>=next.endsAt) {
+    lines.push("","**Time is up.**");
+    next.index=state.ids.length;
+  }
+  next.coding=!!questions[next.index]?.solution;
   if (next.index < questions.length) {
     lines.push("", "---", "", questionBlock(questions[next.index], next));
     return { markdown: lines.join("\n"), state: next, followUps: [SKIP, END] };
   }
   lines.push("", "---", "", ...summary(questions, next));
+  if (state.topic === "resume") return {markdown:lines.join("\n"),state:next,followUps:["Interviews","Mock interview"]};
   return { markdown: lines.join("\n"), state: next, followUps: [`${MOCK_PREFIX}${topicLabel(state.topic)}`, `${topicLabel(state.topic)} study path`, "Mock interview"] };
 }
 
-function summary(questions: QuestionEntry[], state: MockState): string[] {
+function summary(questions: InterviewPrompt[], state: MockState): string[] {
   const scored = state.scores.filter((score): score is number => typeof score === "number");
   const average = scored.length ? scored.reduce((sum, score) => sum + score, 0) / scored.length : 0;
-  const verdict = !scored.length ? "No answers scored." : average >= 3.25 ? "Interview-ready on this topic." : average >= 2.5 ? "Nearly there — review the weaker answers below." : "Needs more practice — go through the study path, then try again.";
-  const rows = questions.map((entry, i) => {
+  const verdict = !scored.length ? "No answers scored." : average >= 3.25 ? "Strong coverage of the sample answers." : average >= 2.5 ? "Review the weaker answers below." : "Review the key points and try explaining them again.";
+  const rows = questions.slice(0,state.scores.length).map((entry, i) => {
     const score = state.scores[i];
     return `| ${i + 1} | ${entry.question.replace(/\|/g, "\\|")} | ${score == null ? (i < state.index ? "skipped" : "—") : `${score}/4`} |`;
   });
-  const review = questions.filter((_, i) => state.scores[i] == null || (state.scores[i] ?? 0) <= 2);
+  const review = state.scores.flatMap((score,i)=>score && score<=2?[i+1]:[]);
   return [
-    `**Mock interview result: ${topicLabel(state.topic)}**`,
+    state.topic === "resume" ? "**Your skills review**" : `**Mock interview result: ${topicLabel(state.topic)}**`,
     "",
     `Average **${scored.length ? average.toFixed(1) : "–"}/4** over ${scored.length} answered question${scored.length === 1 ? "" : "s"}. ${verdict}`,
     "",
@@ -245,7 +305,7 @@ function summary(questions: QuestionEntry[], state: MockState): string[] {
     "|---|---|---|",
     ...rows,
     "",
-    ...(review.length ? ["**Review these:**", "", ...review.map(entry => `- ${askLink(entry.question, entry.question)}`), ""] : []),
+    ...(review.length ? ["Open **View answer** above to revisit questions "+review.join(", ")+".", ""] : []),
     "_Treat scores as a guide. Without an AI model they come from matching key points, so a correct answer in different words can score lower._",
   ];
 }

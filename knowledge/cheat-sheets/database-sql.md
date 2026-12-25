@@ -1,79 +1,139 @@
 # SQL & Databases — Cheat Sheet
 
-> **In one line:** a relational database keeps data in tables linked by keys; SQL is the language to read and change it.
+SQL reads and changes rows in related tables. Start with the result you need and work back to the tables that supply it.
 
-## SQL command groups
-- **DDL** — define tables: `CREATE`, `ALTER`, `DROP`, `TRUNCATE`.
-- **DML** — change rows: `INSERT`, `UPDATE`, `DELETE`.
-- **DQL** — read: `SELECT`.
-- **TCL** — transactions: `COMMIT`, `ROLLBACK`.
-- **DELETE** removes chosen rows (can undo); **TRUNCATE** empties the table fast; **DROP** removes the table.
+## Tables, primary keys and foreign keys
 
-## Order a query actually runs in
-`FROM → JOIN → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT`
-- **WHERE** filters rows; **HAVING** filters groups.
-
-## Joins
-- **INNER JOIN** — only rows that match in both tables.
-- **LEFT JOIN** — all rows from the left + matches (else NULL).
-- **RIGHT JOIN** — the opposite.
-- **FULL JOIN** — everything from both.
-- **SELF JOIN** — a table joined to itself (employee → manager).
+A primary key identifies one row. A foreign key links a row to an allowed value in another table.
 
 ```sql
--- customers who never ordered
-SELECT c.name
-FROM customers c LEFT JOIN orders o ON o.customer_id = c.id
-WHERE o.id IS NULL;
+CREATE TABLE customers (id INT PRIMARY KEY, name VARCHAR(80));
+CREATE TABLE orders (
+  id INT PRIMARY KEY,
+  customer_id INT NOT NULL REFERENCES customers(id),
+  total DECIMAL(10, 2) NOT NULL
+);
 ```
 
-## Keys
-- **Primary key** — unique id for each row, never NULL.
-- **Foreign key** — points to a primary key in another table.
-- **Unique**, **NOT NULL**, **CHECK**, **DEFAULT** constraints.
+> **Example** Customer 7 can place orders 101 and 102. Both rows store `customer_id = 7`. With the foreign key enforced, an order for missing customer 99 is rejected.
 
-## Grouping & window functions
-- `COUNT`, `SUM`, `AVG`, `MIN`, `MAX` with `GROUP BY`.
-- **Window functions** — calculate across rows *without* collapsing them: `ROW_NUMBER()`, `RANK()`, `DENSE_RANK()`, `LAG()`, `LEAD()`, running `SUM() OVER (...)`.
+## INNER JOIN and LEFT JOIN
+
+SQL joins connect rows across tables. An inner join returns matches. A left join also keeps rows from the left table when there is no match.
 
 ```sql
--- 2nd highest salary in each department
-SELECT * FROM (
-  SELECT e.*, DENSE_RANK() OVER (PARTITION BY dept ORDER BY salary DESC) AS rnk
-  FROM employees e
-) t WHERE rnk = 2;
+SELECT c.id, COUNT(o.id) AS orders_placed
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.id
+GROUP BY c.id;
 ```
 
-## Subqueries & CTEs
-- **Subquery** — a query inside a query.
-- **CTE** — `WITH name AS (...)` — a named temporary result; easier to read.
-- **UNION** removes duplicates; **UNION ALL** keeps them (faster).
+- `COUNT(o.id)` ignores the missing order ID. `COUNT(*)` would count the customer's row even without an order.
 
-## Indexes
-- Like a book's index: find rows without reading the whole table (a **B+ tree**).
-- Faster reads, slower writes, more disk.
-- **Clustered index** — the table itself is stored in this order (one per table).
-- **Composite index** `(a, b)` — works for `a` or `a + b`, not `b` alone.
-- **Covering index** — holds every column the query needs.
-- Check a query plan with `EXPLAIN`.
+> **Example** Mira has two orders and Ravi has none. This query returns 2 and 0. An inner join would omit Ravi.
 
-## Transactions & ACID
-- **Atomic** — all or nothing. **Consistent** — rules stay true.
-- **Isolated** — transactions don't see each other's half-done work. **Durable** — committed data survives a crash.
-- **Isolation levels** (weak → strong): Read Uncommitted → Read Committed → Repeatable Read → Serializable.
-- Problems they prevent: **dirty read** (seeing uncommitted data), **non-repeatable read** (a row changes between reads), **phantom read** (new rows appear).
-- **Optimistic locking** — a version column; fail if someone changed it. **Pessimistic** — lock the row (`SELECT … FOR UPDATE`).
+## WHERE, GROUP BY and HAVING
 
-## Normalization
-- **1NF** — one value per cell. **2NF** — every column depends on the whole key. **3NF** — no column depends on another non-key column.
-- **Denormalize** — copy data on purpose for faster reads (reports).
+Filter rows with `WHERE`. Combine them using `GROUP BY`. Filter the resulting groups with `HAVING`.
 
-## Scaling
-Read replicas · connection pooling · caching · **partitioning** (split a table) · **sharding** (split data across servers).
+```sql
+SELECT customer_id, SUM(total) AS spent
+FROM orders
+WHERE total > 0
+GROUP BY customer_id
+HAVING SUM(total) >= 100
+ORDER BY spent DESC;
+```
 
-## SQL vs NoSQL
-- **SQL** — fixed schema, joins, ACID. MySQL, PostgreSQL.
-- **NoSQL** — flexible, scales out easily. Document (MongoDB), key-value (Redis, DynamoDB), wide-column (Cassandra), graph (Neo4j).
+> **Example** Two orders worth 60 and 50 qualify a customer with 110. Filtering each row for 100 first would lose both purchases.
 
-## Classic interview queries
-Nth highest salary · find duplicates (`GROUP BY … HAVING COUNT(*) > 1`) · delete duplicates · employees earning more than their manager · running totals · top N per group.
+## Window functions and ranking
+
+A window function calculates across related rows while keeping each row visible.
+
+```sql
+SELECT customer_id, id, total,
+  ROW_NUMBER() OVER (
+    PARTITION BY customer_id ORDER BY total DESC, id
+  ) AS position
+FROM orders;
+```
+
+- `ROW_NUMBER` gives every row a position. The extra ID breaks ties.
+- When ordered by total alone, `RANK` leaves gaps after ties and `DENSE_RANK` skips no numbers.
+
+> **Example** For totals 90, 90 and 50, rank produces 1, 1, 3. Dense rank produces 1, 1, 2. Use dense rank to include everyone tied for the second highest total.
+
+## Subqueries and common table expressions
+
+A subquery puts one query inside another. A common table expression (CTE) names a result for use in the same statement.
+
+```sql
+WITH spend AS (
+  SELECT customer_id, SUM(total) AS amount
+  FROM orders GROUP BY customer_id
+)
+SELECT customer_id, amount
+FROM spend
+WHERE amount > (SELECT AVG(amount) FROM spend);
+```
+
+> **Example** Three buyers spent 20, 40 and 90. The average is 50. Only the buyer who spent 90 appears in the result.
+
+## Indexes and query plans
+
+An index helps the database locate rows. Each index also uses space and adds work when the table changes.
+
+```sql
+CREATE INDEX orders_customer_total ON orders(customer_id, total);
+EXPLAIN SELECT id, total FROM orders
+WHERE customer_id = 7 ORDER BY total;
+```
+
+- The first column helps locate customer 7. The second can supply totals in order for that customer.
+- `EXPLAIN` shows the chosen plan. A scan may be cheaper for a small table or a query returning most rows.
+
+> **Example** A customer history page is slow on a million orders. Compare the plan and measured latency before and after indexing the lookup.
+
+## Transactions and ACID
+
+A transaction treats related changes as one unit. Commit to save them together or roll back to cancel them.
+
+```sql
+BEGIN;
+INSERT INTO orders (id, customer_id, total) VALUES (101, 7, 45);
+INSERT INTO receipts (order_id) VALUES (101);
+COMMIT;
+```
+
+- **Atomicity** keeps both writes together. **Consistency** preserves defined rules.
+- **Isolation** controls what overlapping transactions can observe. **Durability** keeps committed changes after a crash.
+
+> **Example** The application needs both an order and a receipt record. If writing the receipt fails, roll back the transaction so a partial purchase is never committed.
+
+## Concurrent updates and locking
+
+Two requests can read the same stock level. Use an atomic conditional update to stop them selling the same last item.
+
+```sql
+UPDATE products
+SET stock = stock - 1
+WHERE id = 7 AND stock > 0;
+```
+
+- Check the affected row count. A zero means that this request did not reserve a unit.
+- Optimistic locking checks a version when saving. Pessimistic locking acquires a lock before making the decision.
+
+> **Example** Two shoppers try to reserve the final ticket. Complete the purchase only for a successful update and handle any transaction conflict before retrying.
+
+## Normalization and denormalization
+
+Normalization separates facts so each has a clear home. Denormalization copies selected data to simplify reads and adds a responsibility to keep copies up to date.
+
+> **Example** Keep a customer's current email in one table. For a frequently viewed dashboard, maintain a separate daily sales summary. Decide how fresh that summary must be.
+
+## Replication, partitioning and sharding
+
+Replication keeps copies. Partitioning splits a table into smaller pieces. Sharding distributes different pieces across database servers.
+
+> **Example** A reporting screen can read from a replica that lags slightly. A user looking for an order they just placed may need a read from the primary. Orders can also be partitioned by month to narrow date-range scans.

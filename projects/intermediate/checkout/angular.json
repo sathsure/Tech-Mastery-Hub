@@ -1,0 +1,10 @@
+{
+  "version":1,
+  "projects":{"checkout":{
+    "projectType":"application","root":"","sourceRoot":"ui",
+    "architect":{"build":{"builder":"@angular/build:application","options":{
+      "browser":"ui/main.ts","index":"ui/index.html","tsConfig":"tsconfig.json",
+      "outputPath":"dist/shop","optimization":{"fonts":false,"scripts":true,"styles":true}
+    }}}
+  }}
+}
