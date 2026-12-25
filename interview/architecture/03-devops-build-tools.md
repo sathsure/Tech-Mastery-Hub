@@ -6,27 +6,25 @@
 
 ### 📝 Answer
 
-A text file with **step-by-step instructions to build an image**. It makes builds repeatable and lives in Git with the code.
+A Dockerfile is a recipe for building an image. The image contains the files needed to run your app. A running copy is called a container.
 
 ```dockerfile
-FROM eclipse-temurin:21-jre      # base image
-WORKDIR /app                     # working folder
-COPY target/app.jar app.jar      # add the app
-EXPOSE 8080                      # document the port
-ENTRYPOINT ["java", "-jar", "app.jar"]   # start command
+FROM eclipse-temurin:21-jre
+WORKDIR /app
+COPY target/app.jar app.jar
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "app.jar"]
 ```
 
-Common instructions: `FROM`, `WORKDIR`, `COPY`, `RUN` (run a command at build time), `ENV`, `EXPOSE`, `CMD`/`ENTRYPOINT`.
+First build the Java app as `target/app.jar`. Docker starts with a Java runtime and copies in that file. When the container starts, it runs `java -jar app.jar`. EXPOSE documents where the app listens. Publishing the port is a separate step.
 
 ---
 
-### ❓ Why should applications inside Docker be stateless?
+### ❓ Why can an uploaded receipt disappear when you replace a container?
 
 ### 📝 Answer
 
-Containers are **replaced all the time** (new version, crash, scaling). If a container stores data locally — uploaded files, sessions — that data **disappears** when it's replaced, and other copies of the app can't see it.
-
-Keep state outside: database, Redis for sessions, S3 or a volume for files. Then any container can serve any request, and you can add or remove containers freely.
+A file saved only inside the old container stays there. Store receipts in shared storage such as S3 and keep their locations in the database. Any new copy of the app can then find them.
 
 ---
 

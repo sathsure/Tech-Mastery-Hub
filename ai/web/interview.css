@@ -1,0 +1,55 @@
+/* Round setup */
+#focus-count { font-size:12px; margin-left:8px; color:var(--accent); white-space:nowrap }
+#resume-tags { max-height:195px; overflow:auto; padding:3px }
+.round-options { display:grid; grid-template-columns:1fr 1.17fr; gap:22px; margin:22px 0 15px }
+.round-options label,.round-duration legend { font-size:15px; font-weight:750 }
+.company-field { min-width:0; position:relative }
+.company-field small { color:var(--muted); margin-left:6px; font-size:12px; font-weight:500 }
+.company-input { gap:8px; color:var(--muted); display:flex; align-items:center; border-radius:11px; padding:0 10px; margin-top:9px; border:1px solid var(--border); height:44px }
+.company-input:focus-within { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-subtle) }
+.company-input .icon { width:16px; flex:none }
+#company-search { flex:1; font:inherit; font-size:14px; color:var(--text); outline:none; border:none; background:none; width:100%; min-width:0; height:100% }
+#company-options { display:block; position:absolute; top:calc(100% + 4px); left:0; right:0; padding:4px; z-index:6; max-height:220px; overflow-y:auto; border:1px solid var(--border); border-radius:12px; background:var(--bg); box-shadow:var(--shadow) }
+#company-options[hidden],#round-clock[hidden] { display:none }
+#company-options button { padding:10px 12px; font-size:14px; width:100%; text-align:left; justify-content:space-between; border-radius:9px }
+#company-options button:hover,#company-options [aria-selected=true] { color:var(--accent); background:var(--accent-subtle) }
+.round-duration { border:none; margin:0; padding:0; min-width:0; display:grid; grid-template-columns:repeat(4,1fr); gap:4px }
+.round-duration legend { padding:0; margin-bottom:9px }
+.round-duration label { position:relative; display:block; cursor:pointer }
+.round-duration input { position:absolute; width:1px; height:1px; opacity:0 }
+.round-duration span { display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:650; white-space:nowrap; min-height:44px; color:var(--text-2); border-radius:10px; border:1px solid var(--border) }
+.round-duration input:checked + span { color:var(--accent); background:var(--accent-subtle); border-color:var(--accent) }
+.round-duration input:focus-visible + span { outline:2px solid var(--accent); outline-offset:2px }
+.round-coding { font-size:14px; display:inline-flex; gap:9px; align-items:center; cursor:pointer }
+.round-coding input { width:16px; height:16px; margin:0; accent-color:var(--accent) }
+#company-preview details { border:1px solid var(--border-muted); background:var(--bg-subtle); border-radius:14px; margin:15px 0; padding:0 16px }
+#company-preview summary { display:flex; align-items:center; gap:8px; color:var(--accent); font-weight:750; font-size:14px; padding:13px 0; list-style:none; cursor:pointer }
+#company-preview details[open] summary .icon { transform:rotate(90deg) }
+#company-preview p { font-size:13px; margin:0 0 10px; line-height:1.6; color:var(--text-2) }
+#company-preview ol { max-height:min(32vh,330px); overflow-y:auto; margin:0 0 14px; padding:0 9px 0 27px; border-top:1px solid var(--border) }
+#company-preview li { position:relative; font: 600 15px/1.5 "Segoe UI",system-ui,sans-serif; padding:12px 46px 12px 2px; border-bottom:1px solid var(--border-muted) }
+#company-preview [data-copy-question] { position:absolute; top:8px; right:0; display:grid; place-items:center; width:38px; height:38px; background:transparent; color:var(--text-2); border:1px solid transparent; border-radius:10px }
+#company-preview [data-copy-question]:hover { color:var(--accent); background:var(--bg-hover); border-color:var(--border) }
+#company-preview [data-copy-question] .icon { width:16px; height:16px }
+#company-preview li::marker { color:var(--accent); font-weight:750 }
+#company-preview small { display:block; margin-top:4px; color:var(--muted); font-size:12px }
+#company-preview a { color:var(--accent); font-weight:600 }
+#company-preview .icon { width:13px; height:13px; vertical-align:middle }
+#round-clock { display:flex; width:100%; gap:10px; justify-content:space-between; align-items:center; margin:0 auto 8px; font-size:13px; font-weight:700; color:var(--text-2) }
+#round-clock time { padding:4px 9px; background:var(--accent-subtle); border-radius:7px; color:var(--accent); font-variant-numeric:tabular-nums; white-space:nowrap }
+#round-clock.last-minute time { color:var(--danger); background:var(--bg-muted) }
+.composer.coding #input,.code-submission .bubble p { font-family:Consolas,monospace; font-size:14px; tab-size:4; white-space:pre-wrap }
+.composer.coding #input { min-height:88px }
+.interview-answer .md details.scored-answer { padding:0 16px; background:var(--bg-subtle); border:1px solid var(--border); border-radius:14px; margin:14px 0 }
+.interview-answer .md details.scored-answer > summary { padding:13px 0; color:var(--accent); font-weight:750; font-size:15px }
+.interview-answer .md .review-flow { display:flex; align-items:stretch; list-style:none; padding:0; gap:24px; margin:16px 0 }
+.interview-answer .md .review-flow li { display:flex; align-items:center; justify-content:center; position:relative; flex:1; margin:0; text-align:center; background:var(--bg); border:1px solid var(--border); font-size:14px; font-weight:650; line-height:1.4; padding:12px; border-radius:11px; overflow-wrap:anywhere }
+.interview-answer .md .review-flow li:last-child { color:var(--accent); background:var(--accent-subtle) }
+.interview-answer .md .review-flow li + li::before { content:"→"; position:absolute; left:-25px; width:24px; top:50%; transform:translateY(-50%); color:var(--accent); font-size:18px }
+@media(max-width:950px) {
+  .round-options { grid-template-columns:minmax(0,1fr); gap:16px }
+  .round-duration span { font-size:12px }
+  #company-search { font-size:16px }
+  .interview-answer .md .review-flow { flex-direction:column }
+  .interview-answer .md .review-flow li + li::before { content:"↓"; left:50%; top:-13px; transform:translate(-50%,-50%) }
+}

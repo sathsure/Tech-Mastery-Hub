@@ -32,6 +32,11 @@ export interface MockState {
   index: number;
   /** Score 1–4 per answered question; null when skipped. */
   scores: Array<number | null>;
+  /** First position using the new scenarios. Older saved chats lack this field. */
+  scenarioFrom?: number;
+  minutes?: number;
+  endsAt?: number;
+  coding?: boolean;
 }
 
 export interface PlanRequest {

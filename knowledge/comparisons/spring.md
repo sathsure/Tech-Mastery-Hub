@@ -1,5 +1,7 @@
 # Spring Boot — Comparisons
 
+[Before and after](before-after.md#spring-before-and-after) covers Boot 2 to 3 and Spring Security configuration.
+
 > The classic "X vs Y" questions, side by side.
 
 ## Spring vs Spring Boot

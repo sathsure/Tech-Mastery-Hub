@@ -1,4 +1,13 @@
 import { fetchCatalog, fetchEntry, searchNotes, streamChat, suggestQuestions } from "./api.js";
+import { openWorkshop, workshopShortcut } from "./workshop.js";
+import { coachPages, renderCoach, navigation, bindCoach, restoreCoach } from "./coach.js";
+import { guideId, guideTopic } from "./course.js";
+import { decisionPanel } from "./decisions.js";
+import { illustrateAnswer, answerWithExamples } from "./answer-visuals.js";
+import { setupVoice } from "./voice.js";
+import { mountBrain } from "./brain.js";
+import { presentChoices, presentInterview, presentPath } from "./chat-presenter.js";
+import { topicDot } from "./skill-profile.js";
 import { escapeHtml, icon, markdownToText, renderMarkdown, withCardsAsText } from "./render.js";
 import { deleteConversation, getConversation, listConversations, newConversation, saveConversation } from "./store.js";
 import { openZoom } from "./zoom.js";
@@ -7,11 +16,15 @@ import { enhanceScoring, isQuestionSet, refreshScoring, scorecardText } from "./
 const $ = selector => document.querySelector(selector);
 const thread = $("#thread");
 const input = $("#input");
+let countdown;
+const composer = $("#composer");
 const sendButton = $("#send");
+const voice = setupVoice(composer, input, autosize);
 const topicFilter = $("#topic-filter");
 
 const state = {
   catalog: null,
+  page: "home",
   labels: {},
   conversation: newConversation(),
   controller: null,
@@ -99,12 +112,14 @@ function sourceUrl(item) {
 // same scroll position, same open sections and ticked items, without asking anything again.
 
 function loadNav() {
+  // A fresh link in the same tab has no Forward history from the previous visit.
+  if (!Number.isInteger(history.state?.tmh)) return;
   try {
     Object.assign(nav, JSON.parse(sessionStorage.getItem(NAV_KEY) ?? "{}"));
   } catch {
     // Starts a fresh history; navigation still works.
   }
-  nav.at = Number.isInteger(history.state?.tmh) ? history.state.tmh : 0;
+  nav.at = history.state.tmh;
   nav.max = Math.max(nav.max, nav.at);
 }
 
@@ -116,7 +131,11 @@ function saveNav() {
   }
 }
 
-const screenUrl = id => (id ? `?c=${encodeURIComponent(id)}` : location.pathname);
+function screenUrl(id, page) {
+  if (id) return "?c=" + encodeURIComponent(id);
+  if (!page || page === "home") return location.pathname;
+  return "?view=" + encodeURIComponent(page);
+}
 
 /** Note where the current screen is scrolled to, so returning to it lands in the same place. */
 function rememberScroll() {
@@ -125,41 +144,48 @@ function rememberScroll() {
 }
 
 /** Start a new screen for chat `id`; screens ahead of the current one are dropped, as in a browser. */
-function pushScreen(id) {
+function pushScreen(id, page = null) {
   rememberScroll();
   nav.at += 1;
   nav.max = nav.at;
   for (const key of Object.keys(nav.scroll)) if (Number(key) >= nav.at) delete nav.scroll[key];
-  history.pushState({ tmh: nav.at, c: id }, "", screenUrl(id));
+  history.pushState({ tmh: nav.at, c: id, page }, "", screenUrl(id, page));
   saveNav();
   updateNavButtons();
 }
 
 /** Update the current screen's chat without adding a history entry. */
 function replaceScreen(id) {
-  history.replaceState({ tmh: nav.at, c: id }, "", screenUrl(id));
+  const url = ["brain","interview"].includes(state.page) && new URLSearchParams(location.search).get("view") === state.page
+    ? location.search : screenUrl(id, state.page);
+  history.replaceState({ ...history.state, tmh:nav.at, c:id, page:state.page }, "", url);
 }
 
 function updateNavButtons() {
-  // A new, empty chat is a fresh start: no Back there (the browser's own Back still works).
-  $("#back").hidden = nav.at <= 0 || !state.conversation?.messages.length;
+  $("#back").hidden = nav.at <= 0;
   $("#forward").hidden = nav.at >= nav.max;
 }
 
 /** The browser moved to another screen (Back or Forward): show it as it was left. */
 function showScreen(screen) {
+  voice.stop();
+  closeSidebar();
+  closeOverlays();
+  dismissMatches();
   rememberScroll();
   nav.at = screen.tmh;
   saveNav();
   updateNavButtons();
   const top = nav.scroll[nav.at];
-  if (screen.c === state.conversation.id) {
+  if (screen.c === state.conversation.id && !state.page) {
     if (top !== undefined) settleScroll(top);
     return;
   }
   // A different chat: stop any answer still being written there; it is saved as far as it got.
+  voice.leave();
   if (state.controller) state.controller.abort();
-  state.conversation = (screen.c && getConversation(screen.c)) || { ...newConversation(), ...(screen.c ? { id: screen.c } : {}) };
+  state.conversation = (screen.c && getConversation(screen.c)) || newConversation();
+  state.page = state.conversation.messages.length ? null : (Object.hasOwn(coachPages, screen.page) ? screen.page : "home");
   topicFilter.value = state.conversation.topic ?? "";
   withTransition(() => {
     renderThread({ scrollTop: top });
@@ -194,7 +220,10 @@ const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").match
 /** Run a DOM update as an animated page change (View Transitions API) where the browser supports it. */
 function withTransition(update) {
   if (!document.startViewTransition || reducedMotion() || document.hidden) return update();
-  document.startViewTransition(update);
+  // Resizing can cancel the visual snapshot while the navigation still completes.
+  const transition = document.startViewTransition(update);
+  transition.ready.catch(() => {});
+  return transition;
 }
 
 /** Line icon for each sidebar item. */
@@ -265,8 +294,9 @@ function stopFollowing() {
 }
 
 function setStreaming(active) {
+  if (active) voice.setEnabled(false);
   document.body.classList.toggle("is-streaming", active);
-  sendButton.innerHTML = icon(active ? "stop" : "send");
+  sendButton.innerHTML = icon(active ? "stop" : "up");
   sendButton.setAttribute("aria-label", active ? "Stop" : "Send");
   sendButton.classList.toggle("stop", active);
 }
@@ -303,7 +333,7 @@ function latestFollowUps() {
 /** The best completion of what is typed, or with nothing typed the latest answer's first next step. */
 function pickSuggestion(typed) {
   if (activeMock(state.conversation.messages) || typed.startsWith("/") || typed.includes("\n")) return "";
-  if (!typed.trim()) return latestFollowUps()[0] ?? "";
+  if (!typed.trim()) return "";
   if (typed.trim().length < 2) return "";
   const lower = typed.toLowerCase();
   const candidates = [...latestFollowUps(), ...suggest.hits, ...STARTERS];
@@ -312,7 +342,7 @@ function pickSuggestion(typed) {
 
 function renderSuggestion() {
   const typed = input.value;
-  const text = state.controller ? "" : pickSuggestion(typed);
+  const text = state.controller || composer.classList.contains("answering") ? "" : pickSuggestion(typed);
   suggest.text = text;
   const ghost = $("#ghost");
   ghost.hidden = !text;
@@ -326,17 +356,38 @@ function renderSuggestion() {
   autosize();
 }
 
-/** Questions from the notes that start with what is typed; fetched shortly after typing stops. */
-function fetchSuggestions() {
+const matches = $("#matches");
+let selection = -1;
+let lookup = 0;
+function dismissMatches() {
   clearTimeout(suggest.timer);
+  lookup++;
+  matches.hidden = true;
+  selection = -1;
+  input.removeAttribute("aria-activedescendant");
+  suggest.hits = [];
+}
+
+document.addEventListener("pointerdown", event => {
+  if (!matches.contains(event.target) && event.target !== input) dismissMatches();
+});
+
+function fetchSuggestions() {
+  dismissMatches();
+  const ticket = lookup;
   const typed = input.value.trim();
-  if (typed.length < 3 || typed.startsWith("/")) return;
+  if (typed.length < 2 || typed.length > 200 || typed.startsWith("/") || input.value.includes("\n") ||
+      state.controller || activeMock(state.conversation.messages)) return;
   suggest.timer = setTimeout(async () => {
     try {
-      const questions = await suggestQuestions(input.value);
-      if (input.value.trim() !== typed) return;
-      suggest.hits = questions;
+      const questions = await suggestQuestions(input.value, topicFilter.value);
+      if (ticket !== lookup || input.value.trim() !== typed) return;
+      suggest.hits = questions.filter(q => q.toLowerCase() !== typed.toLowerCase()).slice(0, 5);
+      matches.innerHTML = suggest.hits.map((q, i) =>
+        `<button type="button" tabindex="-1" role="option" aria-selected="false" id="match-${i}" data-ask="${escapeHtml(q)}">${icon("arrow")}<span>${escapeHtml(q)}</span></button>`).join("");
+      matches.hidden = !suggest.hits.length;
       renderSuggestion();
+      if (!matches.hidden) $("#ghost-hint").textContent += " Use arrow keys to choose a question and Enter to ask.";
     } catch {
       // No suggestions this time; typing still works.
     }
@@ -346,6 +397,7 @@ function fetchSuggestions() {
 /** Tab or → at the end of the text takes the suggestion. */
 function acceptSuggestion() {
   if (!suggest.text) return false;
+  dismissMatches();
   input.value = suggest.text;
   input.setSelectionRange(input.value.length, input.value.length);
   renderSuggestion();
@@ -359,17 +411,12 @@ function renderSidebar() {
   const { atlas } = state.catalog;
   // Names only, alphabetical: the sidebar is navigation, not statistics.
   const topics = [...state.catalog.topics].sort((a, b) => a.label.localeCompare(b.label));
-  // Each item opens an overview: what the section covers, then its parts to pick from.
-  const navItem = item => `<li><button type="button" class="nav-item" data-ask="${item.id === "roadmaps" ? "Roadmaps" : `Explore ${escapeHtml(item.label)}`}" data-overview="${item.id === "roadmaps" ? "roadmaps-hub" : escapeHtml(item.id)}" title="${escapeHtml(item.description ?? item.label)}">${icon(NAV_ICONS[item.id] ?? "book", "nav-ic")}<span>${escapeHtml(item.label)}</span></button></li>`;
-  // The Career Atlas opens as its own page over the chat. The card shows it holds many sections
-  // (roles, ladder, salary, tax, abroad, readiness test…), with an arrow for "opens a page".
-  // The Career Atlas: styled like the section headings around it; the "open" icon says it goes to another page.
-  $("#atlas-entry").innerHTML = `<button type="button" class="side-link" data-atlas="overview" title="Open the Career Atlas page">${icon("external", "side-link-ic")}<span>Career Atlas</span></button>`;
-  // The learning roadmaps come next. The glossary lives in the Career Atlas only.
-  const primary = ["roadmaps"].map(id => atlas.find(item => item.id === id)).filter(Boolean);
-  $("#primary-list").innerHTML = primary.map(navItem).join("");
-  $("#topic-list").innerHTML = topics.map(navItem).join("");
-  topicFilter.innerHTML = `<option value="">All notes</option>` + [...topics, ...atlas.filter(item => item.id !== "it-terminology")].map(topic => `<option value="${escapeHtml(topic.id)}">${escapeHtml(topic.label)}</option>`).join("");
+  const navItem = item => `<li><button type="button" class="nav-item" ${item.guide ? `data-page="${guideId(item.id)}"` : `data-ask="Explore ${escapeHtml(item.label)}" data-overview="${escapeHtml(item.id)}"`} title="${escapeHtml(item.description ?? item.label)}">${icon(NAV_ICONS[item.id] ?? "book", "nav-ic")}<span>${escapeHtml(item.label)}</span>${topicDot(item.id,item.label)}</button></li>`;
+  $("#hub-nav").innerHTML = navigation(topics.length);
+  syncPage();
+  const quick = ["java","spring","angular","database/sql","devops","python","ai"];
+  $("#topic-list").innerHTML = quick.map(id => topics.find(t=>t.id===id)).filter(Boolean).map(navItem).join("");
+  topicFilter.innerHTML = `<option value="">All topics</option>` + [...topics, ...atlas.filter(item => item.id !== "it-terminology")].map(topic => `<option value="${escapeHtml(topic.id)}">${escapeHtml(topic.label)}</option>`).join("");
   topicFilter.value = state.conversation.topic ?? "";
   const engine = $("#engine");
   const claude = state.catalog.answerMode === "claude";
@@ -378,8 +425,19 @@ function renderSidebar() {
   renderRecent();
 }
 
+// Keep the guide shortcuts and an open map in sync with saved changes,
+// including changes made to the profile from a second tab.
+addEventListener("tmh-skills", () => {
+  if (!state.catalog) return;
+  renderSidebar();
+  if (["brain","library"].includes(state.page) && !state.conversation.messages.length) {
+    renderThread({scrollTop:thread.scrollTop});
+  }
+});
+
 function renderRecent() {
   const list = listConversations();
+  $("#recent-list").closest("details").hidden = !list.length;
   $("#recent-list").innerHTML = list.length
     ? list
         .map(item => `<li class="${item.id === state.conversation.id ? "active" : ""}"><button type="button" class="nav-item" data-open="${escapeHtml(item.id)}">${icon("message", "nav-ic")}<span>${escapeHtml(item.title)}</span></button><button type="button" class="recent-del" data-delete="${escapeHtml(item.id)}" aria-label="Delete chat">${icon("trash")}<span class="del-confirm">Delete?</span></button></li>`)
@@ -431,7 +489,6 @@ function toggleTheme() {
 // "Chat" in the Atlas (or the browser's Back) returns to the same conversation and scroll position.
 const ATLAS_PAGE = "/atlas/IT_Roles_Terminology_Atlas.html";
 const atlasView = $("#atlas-view");
-const pageTitle = document.title;
 let atlasFrame = null;
 /** Marks the history entry openAtlas() created, so "Chat" can step back to the screen before it. */
 let atlasToken = null;
@@ -459,10 +516,11 @@ function syncAtlasTheme() {
 function atlasTransition(update) {
   if (!document.startViewTransition || reducedMotion() || document.hidden) return update();
   document.documentElement.classList.add("atlas-switch");
-  document.startViewTransition(update).finished.finally(() => document.documentElement.classList.remove("atlas-switch"));
+  withTransition(update).finished.finally(() => document.documentElement.classList.remove("atlas-switch"));
 }
 
 function showAtlas(section) {
+  voice.stop();
   section = section || "overview";
   syncAtlasTheme();
   if (!atlasFrame) {
@@ -483,6 +541,7 @@ function showAtlas(section) {
   }
   const reveal = () => {
     atlasView.hidden = false;
+    $("#shell").inert = true;
     document.body.classList.add("atlas-open");
     document.title = "Career Atlas · Tech-Mastery-Hub";
   };
@@ -498,9 +557,10 @@ function hideAtlas() {
   atlasTransition(() => {
     atlasView.hidden = true;
     document.body.classList.remove("atlas-open");
-    document.title = pageTitle;
+    $("#shell").inert = false;
+    document.title = $("#chat-title").textContent + " · Tech Mastery Hub";
+    (atlasReturnFocus?.isConnected ? atlasReturnFocus : thread).focus({ preventScroll: true });
   });
-  (atlasReturnFocus?.isConnected ? atlasReturnFocus : input).focus();
 }
 
 /** Open the Atlas as a new screen in the browser's history. */
@@ -509,7 +569,7 @@ function openAtlas(section = "overview") {
   closeSidebar();
   rememberScroll();
   atlasToken = `${Date.now()}`;
-  history.pushState({ tmh: nav.at, c: history.state?.c ?? null, atlas: section, opened: atlasToken }, "", atlasUrl(section));
+  history.pushState({ ...history.state, atlas: section, opened: atlasToken }, "", atlasUrl(section));
   // Screens ahead of this one are gone from the browser's history.
   nav.max = nav.at;
   saveNav();
@@ -522,7 +582,7 @@ function leaveAtlas() {
   // A new step for the chat (the Atlas pages you visited are steps of their own), so the browser's Back
   // returns to the Atlas page you left, then through the Atlas pages before it.
   hideAtlas();
-  pushScreen(state.conversation.id);
+  pushScreen(state.page ? null : state.conversation.id, state.page);
 }
 
 addEventListener("message", event => {
@@ -550,34 +610,54 @@ document.addEventListener("click", event => {
   openAtlas(target.dataset.atlas || "overview");
 });
 
-// ---------- Welcome ----------
-
-function renderWelcome() {
-  // A short hero, four ways in, and a few starter questions.
-  const features = [
-    { icon: "layers", title: "Explore topics", text: "Frontend, backend, data, cloud and more: pick an area, then a topic.", ask: "Explore topics", overview: "topics" },
-    { icon: "graduation", title: "Interview prep", text: "Model answers, key points and likely follow-ups.", ask: "Interview prep", overview: "interview-prep" },
-    { icon: "map", title: "Roadmaps", text: "Follow a learning track, or get a full roadmap for a job role.", ask: "Roadmaps", overview: "roadmaps-hub" },
-    { icon: "briefcase", title: "Career atlas", text: "IT roles, salaries in India and working abroad.", atlas: "overview" },
-  ];
-  const starters = ["How does the event loop work?", "What does a DevOps engineer do?", "How does HashMap work internally?", "Where do I start?"];
-  thread.innerHTML = `<div class="welcome">
-    <span class="hero-badge"><svg aria-hidden="true"><use href="#i-logo"></use></svg>Your notes, as a tutor</span>
-    <h2>Learn faster. <em>Interview with confidence.</em></h2>
-    <p>Answers come from your Tech-Mastery-Hub notes, with every source a click away on GitHub.</p>
-    <div class="features">${features.map(item => `<button type="button" class="feature" ${item.atlas ? `data-atlas="${item.atlas}"` : `data-ask="${escapeHtml(item.ask)}"`} ${item.overview ? `data-overview="${item.overview}"` : ""}><span class="feature-ic">${icon(item.icon)}</span><b>${escapeHtml(item.title)}</b><span>${escapeHtml(item.text)}</span></button>`).join("")}</div>
-    <p class="starters-label">Try asking</p>
-    <div class="starters">${starters.map(q => `<button type="button" class="starter" data-ask="${escapeHtml(q)}"><span>${escapeHtml(q)}</span>${icon("arrow")}</button>`).join("")}</div>
-  </div>`;
+// ---------- Learning pages ----------
+function syncPage() {
+  $("#more-actions").setAttribute("aria-expanded", "false");
+  if (!state.page && composer.parentElement !== $("#chat")) $("#chat").append(composer);
+  topicFilter.closest(".topic-filter").classList.toggle("active", Boolean(topicFilter.value));
+  const label = coachPages[state.page] || state.conversation.title;
+  $("#chat-title").textContent = label;
+  document.title = label + " · Tech Mastery Hub";
+  document.body.dataset.view = state.page || "chat";
+  const active = state.page !== "map" && state.catalog && guideTopic(state.page, state.catalog) ? "library" : state.page;
+  for (const link of document.querySelectorAll("#topic-list [data-page]")) {
+    if (link.dataset.page === state.page) link.setAttribute("aria-current","page");
+    else link.removeAttribute("aria-current");
+  }
+  for (const item of document.querySelectorAll("#hub-nav [data-page]")) {
+    if (item.dataset.page === active) item.setAttribute("aria-current", "page");
+    else item.removeAttribute("aria-current");
+  }
+  $("#jump").hidden = true;
+  updateNavButtons();
 }
 
+function openPage(page) {
+  if (!Object.hasOwn(coachPages, page)) return;
+  closeSidebar();
+  closeOverlays();
+  if (state.page !== page) pushScreen(null,page);
+  loadConversation(null, { page, remember: false });
+}
+
+bindCoach(thread);
+
 // ---------- Messages ----------
+
+function interviewLabel(text) {
+  const match=/^Mock interview \((mixed|practice|reported), (\d+) min, (coding|discussion)(?:, ([^()]+))?\): (.+)$/i.exec(text);
+  if(!match) return text.replace(/^Mock interview \((mixed|practice|reported)\): /i,"Interview me on ");
+  const skills=match[5].split(", ");
+  const focus=skills.length>6 ? skills.slice(0,4).join(", ")+" and "+(skills.length-4)+" more skills" : match[5];
+  return (match[4]||"Interview")+" · "+match[2]+" min · "+focus;
+}
 
 function userView(message) {
   const element = document.createElement("article");
   element.className = "msg user";
   element.innerHTML = `<div class="bubble"><p></p></div>`;
-  element.querySelector("p").textContent = message.content;
+  element.querySelector("p").textContent = interviewLabel(message.content);
+  if(message.mock?.coding) element.classList.add("code-submission");
   return element;
 }
 
@@ -604,11 +684,14 @@ function assistantHead(message) {
   if (!meta) return "";
   const mode = message.done?.answerMode ?? meta.answerMode;
   const model = mode === "claude" && message.done ? `<span class="mode">${escapeHtml(prettyModel(message.done.model ?? state.catalog?.model))}</span>` : "";
-  // Sources opens the main source file on GitHub; each [n] chip opens its own.
+  // Read the local source without losing the thread. GitHub is available in the viewer.
   const top = meta.evidence[0];
-  const url = sourceUrl(top);
-  const sources = url ? `<a class="src-btn" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(`${top.path} — open on GitHub`)}">${icon("file")}Sources${icon("external")}</a>` : "";
-  return `${model}${sources}`;
+  const sources = top ? `<button type="button" class="src-btn" data-entry-open="${escapeHtml(top.id)}">${icon("book")}Read source</button>` : "";
+  const mock = message.done?.mock;
+  const step = mock ? `<progress aria-label="Interview questions answered" value="${mock.index}" max="${mock.ids.length}"></progress>` : "";
+  const interviewing = mock || message.done?.view === "mock";
+  const tutor = interviewing ? "Interview coach" : "Tech tutor";
+  return `<span class="who">${icon(interviewing ? "message" : "graduation")}${tutor}</span>${step}${model}${sources}`;
 }
 
 function assistantView(message, index) {
@@ -617,9 +700,11 @@ function assistantView(message, index) {
   element.dataset.index = String(index);
   element.innerHTML = `<div class="bubble">
       <header class="msg-head"></header>
+      <div class="guide-slot"></div>
       <div class="status-line" aria-live="polite"><span class="status-text">Searching your notes</span></div>
       <div class="skeleton" aria-hidden="true"><span></span><span></span><span class="short"></span></div>
       <div class="md"></div>
+      <div class="decision-slot"></div>
       <div class="notice" hidden></div>
       <footer class="msg-foot" hidden></footer>
       <div class="followups"></div>
@@ -652,6 +737,7 @@ function planBarHtml(index, picked, prep = false) {
   return `<div class="plan-bar"><span>${planBarText(picked, prep)}</span><button type="button" class="btn btn-primary" data-plan="${index}" ${disabled}>${icon("list")}<span>${label}</span></button></div>`;
 }
 
+
 function renderAnswerBody(element, message, final, index) {
   const body = element.querySelector(".md");
   const evidence = message.meta?.evidence ?? [];
@@ -672,6 +758,14 @@ function renderAnswerBody(element, message, final, index) {
   }
   // An interviewer's question set becomes a live scoring sheet.
   if (final && isQuestionSet(message)) enhanceScoring(body, message);
+  if (!final) return;
+  illustrateAnswer(body,message);
+  const mock = message.done?.mock;
+  if (mock) presentInterview(body, mock, topicLabel(mock.topic));
+  else {
+    presentPath(body, state.catalog.topics, message.open);
+    presentChoices(body);
+  }
 }
 
 const retryButton = (index, label) =>
@@ -688,7 +782,7 @@ function renderNotice(element, message, index) {
 
 function renderFooter(element, message, final, index) {
   const foot = element.querySelector(".msg-foot");
-  foot.hidden = !final || !message.done;
+  foot.hidden = !final || !message.done || message.done.view === "mock";
   if (foot.hidden) return;
   const isLast = index === state.conversation.messages.length - 1;
   const copy = `<button type="button" class="ghost-btn" data-copy-answer="${index}">${icon("copy")}<span>Copy</span></button>`;
@@ -696,6 +790,20 @@ function renderFooter(element, message, final, index) {
 }
 
 function renderFollowUps(element, message, final) {
+  if (final && element.querySelector(".round-prompt")) {
+    if (Number(element.dataset.index) !== state.conversation.messages.length - 1) return;
+    element.querySelector(".followups").innerHTML = `<div class="round-actions">
+      <button type="button" data-ask="Skip this question">Skip question ${icon("arrow")}</button>
+      <button type="button" data-ask="End the mock interview">End interview</button></div>`;
+    return;
+  }
+  if (final && message.done?.view === "answer" && message.meta?.confidence === "none") {
+    element.querySelector(".followups").innerHTML = `<div class="practice-strip">
+      <b>Find another way in</b>
+      <button type="button" data-ask="Explore topics" data-overview="topics">Browse topics</button>
+      <button type="button" data-action="search-notes">Search notes</button></div>`;
+    return;
+  }
   const chips = final && message.done ? message.done.followUps.slice(0, 3) : [];
   const buttons = chips.map(text => `<button type="button" class="followup" data-ask="${escapeHtml(text)}"><span>${escapeHtml(text)}</span>${icon("arrow")}</button>`);
   element.querySelector(".followups").innerHTML = chips.length
@@ -704,7 +812,17 @@ function renderFollowUps(element, message, final) {
 }
 
 function updateAssistant(element, message, { final, status } = {}) {
+  element.classList.toggle("interview-answer", Boolean(message.done?.mock));
   const index = Number(element.dataset.index);
+  if (final && message.done) {
+    const question = state.conversation.messages[index-1]?.content ?? "";
+    const subject = question.trim().toLowerCase().replace(/^explore /, "");
+    const guide = state.catalog.topics.find(item => item.guide && item.label.toLowerCase() === subject);
+    if (guide && message.done.view === "overview") {
+      element.querySelector(".guide-slot").innerHTML = `<button data-page="${guideId(guide.id)}">${icon("book")} Open the full ${escapeHtml(guide.label)} guide ${icon("arrow")}</button>`;
+    }
+    element.querySelector(".decision-slot").innerHTML = decisionPanel(question, message.done.view);
+  }
   element.querySelector(".msg-head").innerHTML = assistantHead(message);
   const statusLine = element.querySelector(".status-line");
   statusLine.hidden = final || (Boolean(message.content) && !status);
@@ -720,10 +838,15 @@ function updateAssistant(element, message, { final, status } = {}) {
 /** Draw the whole chat. With `scrollTop`, return to that exact position (Back). */
 function renderThread({ scrollTop } = {}) {
   const messages = state.conversation.messages;
-  $("#chat-title").textContent = state.conversation.title;
-  updateNavButtons();
+  syncPage();
   if (!messages.length) {
-    renderWelcome();
+    $("#chat").append(composer);
+    thread.innerHTML = renderCoach(state.page, state.catalog);
+    if (state.page === "brain") mountBrain(thread.querySelector(".tech-brain"), () => pushScreen(null,"brain"));
+    $("#composer-home")?.append(composer);
+    restoreCoach(thread, state.catalog, scrollTop ?? nav.scroll[nav.at]);
+    thread.scrollTop = scrollTop ?? 0;
+    thread.focus({ preventScroll: true });
     updateComposerHint();
     return;
   }
@@ -741,14 +864,23 @@ function renderThread({ scrollTop } = {}) {
 
 // ---------- Overlays ----------
 
+let overlayFocus;
 function openOverlay(id) {
+  voice.stop();
+  if (!document.body.classList.contains("has-overlay")) overlayFocus = document.activeElement;
+  closeSidebar();
   for (const overlay of document.querySelectorAll(".overlay")) overlay.hidden = overlay.id !== id;
+  $("#shell").inert = true;
   document.body.classList.add("has-overlay");
+  $("#"+id).querySelector("input,button")?.focus();
 }
 
 function closeOverlays() {
+  if (!document.body.classList.contains("has-overlay")) return;
   for (const overlay of document.querySelectorAll(".overlay")) overlay.hidden = true;
+  $("#shell").inert = false;
   document.body.classList.remove("has-overlay");
+  overlayFocus?.focus({preventScroll:true});
 }
 
 async function openEntry(id) {
@@ -763,8 +895,17 @@ async function openEntry(id) {
     $("#viewer-meta").innerHTML = `<span class="kind ${KIND_CLASS[entry.kind] ?? ""}">${KIND_LABELS[entry.kind] ?? escapeHtml(entry.kind)}</span>${entry.topics.map(topic => `<span class="tag">${escapeHtml(topicLabel(topic))}</span>`).join("")}<code>${escapeHtml(entry.path)}:${entry.startLine}–${entry.endLine}</code>`;
     const markdown = [entry.parent ? `> Follow-up to: **${entry.parent.question}**` : "", entry.section.length ? `_${entry.section.join(" › ")}_` : "", entry.prompt ?? "", entry.answer].filter(Boolean).join("\n\n");
     renderMarkdown($("#viewer-body"), markdown, { final: true });
-    $("#viewer-foot").innerHTML = `${entry.followUps.length ? `<div class="viewer-follow"><span>Follow-ups</span>${entry.followUps.map(item => `<button type="button" class="chip" data-entry-open="${escapeHtml(item.id)}">${escapeHtml(item.question)}</button>`).join("")}</div>` : ""}
-      <div class="viewer-actions">${sourceUrl(entry) ? `<a class="ghost-btn" href="${escapeHtml(sourceUrl(entry))}" target="_blank" rel="noopener noreferrer">${icon("external")}<span>Open on GitHub</span></a>` : ""}<button type="button" class="ghost-btn" data-copy-path="${escapeHtml(`${entry.path}:${entry.startLine}`)}">${icon("copy")}<span>Copy path</span></button><button type="button" class="primary-btn" data-ask="${escapeHtml(entry.question)}">${icon("message")}<span>Ask the tutor about this</span></button></div>`;
+    if (entry.path.startsWith("roadmap/topics/")) presentPath($("#viewer-body"), state.catalog.topics, {}, entry.question);
+    const body = $("#viewer-body");
+    if (entry.followUps.length) {
+      body.insertAdjacentHTML("beforeend", `<div class="viewer-follow"><span>Follow-ups</span>${entry.followUps.map(item => `<button type="button" class="chip" data-entry-open="${escapeHtml(item.id)}">${escapeHtml(item.question)}</button>`).join("")}</div>`);
+    }
+    body.scrollTop = 0;
+    $("#viewer-foot").innerHTML = `<div class="viewer-actions">
+      ${sourceUrl(entry) ? `<a class="ghost-btn" href="${escapeHtml(sourceUrl(entry))}" target="_blank" rel="noopener noreferrer" aria-label="Open on GitHub">${icon("external")}<span>GitHub</span></a>` : ""}
+      <button type="button" class="ghost-btn" data-copy-path="${escapeHtml(`${entry.path}:${entry.startLine}`)}">${icon("copy")}<span>Copy path</span></button>
+      <button type="button" class="primary-btn" data-ask="${escapeHtml(entry.question)}">${icon("message")}<span>Ask tutor</span></button>
+    </div>`;
   } catch (error) {
     $("#viewer-title").textContent = "Could not open this source";
     $("#viewer-body").innerHTML = `<p>${escapeHtml(friendlyError(error.message))}</p>`;
@@ -902,39 +1043,64 @@ function failureMessage(error, assistant) {
  * Ask a question. options: replaceFrom (regenerate from this message), plan (items picked from a
  * checklist), overview (a topic id from the sidebar).
  */
-async function send(rawText, { replaceFrom, plan, overview, mock } = {}) {
-  const text = expandCommand(rawText);
+async function send(rawText, { replaceFrom, plan, overview, mock, fromComposer = false, timeout = false } = {}) {
+  const text = activeMock(state.conversation.messages) ? rawText.trim() : expandCommand(rawText);
   if (!text) return;
   // One answer at a time: a second click or Enter while answering does not send again.
   if (state.controller) return toast("Wait for this answer to finish, or press Stop");
+  if (!fromComposer) voice.cancel();
   const conversation = state.conversation;
   // During a mock interview, the next message is the answer to its current question.
   if (replaceFrom === undefined && !plan && !overview) mock = activeMock(conversation.messages);
-  // A new question is a new screen; Back returns to the answer you were reading.
-  if (replaceFrom === undefined && conversation.messages.length) pushScreen(conversation.id);
+  if (!mock && !plan && !overview && replaceFrom === undefined) {
+    if (/^(?:interviews|interview prep|practice my skills|resume interview|résumé interview)$/i.test(text) ||
+        (/\br[eé]sum[eé]/i.test(text) && /\b(interview|quiz|questions)\b/i.test(text))) {
+      input.value = "";
+      return openPage("interview");
+    }
+    const page = Object.keys(coachPages).find(name => coachPages[name].toLowerCase() === text.toLowerCase());
+    if (page) {
+      input.value = "";
+      return openPage(page);
+    }
+  }
+  const activity = !mock && !plan && !overview && workshopShortcut(text);
+  if (activity) {
+    input.value = "";
+    dismissMatches();
+    renderSuggestion();
+    return launchWorkshop(activity);
+  }
+  const keepTyping = document.activeElement === input;
+  if (replaceFrom === undefined) pushScreen(conversation.id);
+  state.page = null;
   if (replaceFrom !== undefined) conversation.messages.splice(replaceFrom);
   const turns = historyFor(conversation.messages);
   if (!conversation.messages.length) {
-    conversation.title = text.length > 60 ? `${text.slice(0, 57)}…` : text;
+    const title = interviewLabel(text);
+    conversation.title = title.length > 60 ? `${title.slice(0, 57)}…` : title;
     thread.innerHTML = "";
   }
-  $("#chat-title").textContent = conversation.title;
+  syncPage();
   const user = { role: "user", content: text, ...(plan ? { plan } : {}), ...(overview ? { overview } : {}), ...(mock ? { mock } : {}) };
   const assistant = { role: "assistant", content: "", meta: null, done: null, checks: {} };
   conversation.messages.push(user, assistant);
+  thread.querySelector(".round-actions")?.remove();
   updateNavButtons();
   const index = conversation.messages.length - 1;
   const questionView = userView(user);
+  if (fromComposer && mock) voice.attachTo(questionView.querySelector(".bubble"));
   questionView.classList.add("enter");
   thread.append(questionView);
   const view = assistantView(assistant, index);
   view.classList.add("enter");
   thread.append(view);
-  input.value = "";
-  suggest.hits = [];
+  if(!timeout) input.value = "";
+  dismissMatches();
   renderSuggestion();
   autosize();
   anchorToQuestion(questionView);
+  if (keepTyping) input.focus({preventScroll:true});
 
   const controller = new AbortController();
   state.controller = controller;
@@ -981,20 +1147,62 @@ function activeMock(messages) {
   return mock && mock.index < mock.ids.length ? mock : undefined;
 }
 
+function updateClock(mock) {
+  clearInterval(countdown);
+  const clock=$("#round-clock");
+  clock.hidden=!mock?.endsAt || !!state.page;
+  if(clock.hidden) return;
+  $("#question-position").textContent="Question "+(mock.index+1)+" of "+mock.ids.length+(mock.coding?" · Coding":"");
+  const tick=()=>{
+    const left=Math.max(0,Math.ceil((mock.endsAt-Date.now())/1000));
+    clock.querySelector("time").textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0")+" left";
+    clock.classList.toggle("last-minute",left<=60);
+    // Leave unfinished text in the editor. Never submit a draft or a recording on timeout.
+    if(!left && !state.controller && !state.page && !voice.busy && activeMock(state.conversation.messages)===mock) {
+      clearInterval(countdown);
+      send("End the mock interview",{timeout:true});
+    }
+  };
+  countdown=setInterval(tick,1000);
+  tick();
+}
+
+function updatePlaceholder() {
+  const mock = activeMock(state.conversation.messages);
+  const width = input.clientWidth;
+  if (mock?.coding) {
+    input.placeholder = width < 390 ? "Write your code…" : "Write code and explain it. Ctrl + Enter to send…";
+  } else if (mock) {
+    const label = width < 235 ? "Answer" : "Answer question";
+    input.placeholder = `${label} ${mock.index + 1} of ${mock.ids.length}…`;
+  } else {
+    input.placeholder = width < 215 ? "Ask the tutor…" : width < 410 ? "Ask a tech question…" :
+      "Ask about any topic, tool or interview question…";
+  }
+}
+
 /** The composer says when the next message is an interview answer. */
 function updateComposerHint() {
   const mock = activeMock(state.conversation.messages);
+  updateClock(mock);
+  composer.classList.toggle("coding",!!mock?.coding);
+  composer.classList.toggle("answering",Boolean(mock));
+  voice.setEnabled(Boolean(mock) && !state.controller && !state.page);
   queueMicrotask(renderSuggestion);
-  input.placeholder = mock ? `Your answer to question ${mock.index + 1} of ${mock.ids.length}… (Shift+Enter for a new line)` : "Ask a question…";
+  updatePlaceholder();
+  autosize();
 }
 
 /** Open a saved chat (or a new one). `animate: false` at startup, where later code needs the DOM at once. */
-function loadConversation(id, { animate = true, remember = true } = {}) {
+function loadConversation(id, { animate = true, remember = true, page = "home" } = {}) {
+  voice.leave();
+  dismissMatches();
+  if (state.controller) state.controller.abort();
   const stored = id ? getConversation(id) : null;
   const next = stored ?? newConversation();
-  // Leaving a chat that has messages is a new screen; an empty chat is simply replaced.
-  const push = remember && next.id !== state.conversation.id && state.conversation.messages.length > 0;
-  if (push) pushScreen(next.id);
+  state.page = next.messages.length ? null : page;
+  const push = remember && next.id !== state.conversation.id;
+  if (push) pushScreen(stored ? stored.id : null, state.page);
   state.conversation = next;
   topicFilter.value = state.conversation.topic ?? "";
   const draw = () => {
@@ -1013,7 +1221,7 @@ function exportConversation() {
   for (const message of conversation.messages) {
     if (message.role === "user") lines.push(`## You`, "", message.content, "");
     else {
-      lines.push(`## Tutor`, "", withCardsAsText(message.content), "");
+      lines.push(`## Tutor`, "", withCardsAsText(answerWithExamples(message)), "");
       if (message.meta?.evidence.length) lines.push("**Sources**", "", ...message.meta.evidence.map(item => `${item.n}. ${item.question} — \`${item.path}:${item.startLine}\``), "");
     }
   }
@@ -1027,13 +1235,76 @@ function exportConversation() {
 
 // ---------- Events ----------
 
-const closeSidebar = () => document.body.classList.remove("sidebar-open");
+let drawerTrigger;
+function closeSidebar() {
+  if (!document.body.classList.contains("sidebar-open")) return;
+  document.body.classList.remove("sidebar-open");
+  $("#chat").inert = false;
+  $("#sidebar").hidden = true;
+  $(".menu-toggle").setAttribute("aria-expanded","false");
+  drawerTrigger?.focus({ preventScroll:true });
+}
+const compactScreen = matchMedia("(max-width:960px)");
+function positionSidebar() {
+  closeSidebar();
+  $("#sidebar").hidden = compactScreen.matches;
+}
+positionSidebar();
+compactScreen.addEventListener("change", positionSidebar);
+
+const moreActions = $("#more-actions");
+function closeExtraActions() {
+  if (moreActions.getAttribute("aria-expanded") !== "true") return false;
+  moreActions.setAttribute("aria-expanded", "false");
+  if ($("#extra-actions").contains(document.activeElement)) moreActions.focus({ preventScroll:true });
+  return true;
+}
+document.addEventListener("click", event => {
+  if (event.target.closest("#more-actions")) {
+    if (!closeExtraActions()) moreActions.setAttribute("aria-expanded", "true");
+  } else {
+    closeExtraActions();
+  }
+});
+document.addEventListener("focusin", event => {
+  if (!event.target.closest("#more-actions, #extra-actions")) closeExtraActions();
+});
+matchMedia("(max-width:640px)").addEventListener("change", closeExtraActions);
+
+// A lookup from navigation or search must never be scored as an interview answer.
+// Keep the interview in recent chats and the Back history so the learner can resume.
+function askFromNavigation(question, options) {
+  if (!state.controller && (activeMock(state.conversation.messages) || topicFilter.value)) {
+    voice.leave();
+    state.conversation = newConversation();
+    topicFilter.value = "";
+  }
+  return send(question, options);
+}
+
+function launchWorkshop(id) {
+  voice.stop();
+  closeSidebar();
+  dismissMatches();
+  openWorkshop(id, question => {
+    if (topicFilter.value && !activeMock(state.conversation.messages)) {
+      toast("Choose All topics to ask the workshop question.");
+      return;
+    }
+    askFromNavigation(question);
+  });
+}
 
 /** Buttons with data-action="...". */
 const ACTIONS = {
+  workshop: () => launchWorkshop("home"),
+  "search-notes": openPalette,
   "new-chat": () => {
-    loadConversation(null);
+    closeOverlays();
+    loadConversation(null, { animate:false, page:"home" });
     closeSidebar();
+    input.value = "";
+    renderSuggestion();
     input.focus();
   },
   palette: () => openPalette(),
@@ -1047,7 +1318,16 @@ const ACTIONS = {
     input.focus();
   },
   "close-panels": closeSidebar,
-  "open-sidebar": () => document.body.classList.add("sidebar-open"),
+  "open-sidebar": () => {
+    voice.stop();
+    drawerTrigger = document.activeElement;
+    $("#sidebar").hidden = false;
+    $(".menu-toggle").setAttribute("aria-expanded","true");
+    document.body.classList.add("sidebar-open");
+    $(".side-scroll").scrollTop = 0;
+    $("#chat").inert = true;
+    $('[data-action="close-sidebar"]').focus();
+  },
   "close-sidebar": closeSidebar,
   "close-overlay": () => closeOverlays(),
   export: () => exportConversation(),
@@ -1058,12 +1338,9 @@ const ACTIONS = {
   },
 };
 
-/**
- * Touch screens have no hover to reveal the trash icon on purpose, so it is always shown there and
- * the first tap only asks "Delete?"; a second tap deletes. A mouse click deletes at once.
- */
+/** A second deliberate activation confirms deletion on all input devices. */
 function confirmDelete(id, button) {
-  if (matchMedia("(hover: hover)").matches || button.classList.contains("armed")) return deleteChat(id);
+  if (button.classList.contains("armed")) return deleteChat(id);
   for (const other of document.querySelectorAll(".recent-del.armed")) other.classList.remove("armed");
   button.classList.add("armed");
   setTimeout(() => button.classList.remove("armed"), 3000);
@@ -1083,12 +1360,15 @@ function retryAnswer(value) {
 
 /** Buttons identified by a data attribute, checked in this order: [dataset key, handler(value, button)]. */
 const DATA_HANDLERS = [
+  ["page", openPage],
+  ["workshop", launchWorkshop],
   [
     "ask",
     (value, target) => {
       closeOverlays();
       closeSidebar();
-      send(value, { overview: target.dataset.overview });
+      const ask = target.closest("#sidebar,.ask-link,.prompts,.path-section,.path-header,.path-prereqs,.topic-choices") ? askFromNavigation : send;
+      ask(value, { overview: target.dataset.overview });
     },
   ],
   ["plan", value => submitPlan(Number(value))],
@@ -1103,8 +1383,12 @@ const DATA_HANDLERS = [
   ["delete", (value, target) => confirmDelete(value, target)],
   ["entryOpen", value => openEntry(value)],
   ["copyPath", value => copyText(value, "Path copied")],
+  ["copyQuestion", (_, target) => {
+    const question = target.closest(".round-prompt, #company-preview li")?.querySelector("blockquote, .company-question");
+    if (question) copyText(question.textContent.trim(), "Question copied");
+  }],
   ["copy", (_, target) => copyText(target.closest(".code-block")?.querySelector("pre")?.innerText ?? "", "Code copied")],
-  ["copyAnswer", value => copyText(markdownToText(state.conversation.messages[Number(value)].content), "Answer copied")],
+  ["copyAnswer", value => copyText(markdownToText(answerWithExamples(state.conversation.messages[Number(value)])), "Answer copied")],
   ["retry", value => retryAnswer(value)],
 ];
 
@@ -1148,7 +1432,7 @@ document.addEventListener(
   "toggle",
   event => {
     const details = event.target;
-    if (!(details instanceof HTMLDetailsElement) || !details.matches("details.outline")) return;
+    if (!(details instanceof HTMLDetailsElement) || !details.matches(".msg details.outline:not([data-filtering])")) return;
     const message = state.conversation.messages[Number(details.closest(".msg")?.dataset.index)];
     if (!message) return;
     message.open = { ...(message.open ?? {}), [details.dataset.outline]: details.open };
@@ -1191,17 +1475,43 @@ document.addEventListener("change", event => {
 $("#composer").addEventListener("submit", event => {
   event.preventDefault();
   if (state.controller) return state.controller.abort();
-  send(input.value);
+  if (voice.busy || sendButton.disabled) return;
+  send(input.value, { fromComposer:true });
 });
 
 input.addEventListener("input", () => {
+  if(composer.classList.contains("answering")) {
+    dismissMatches();
+    renderSuggestion();
+    return;
+  }
   slashActive = 0;
   renderSlashMenu();
-  renderSuggestion();
   fetchSuggestions();
+  renderSuggestion();
 });
 
 input.addEventListener("keydown", event => {
+  if (event.isComposing) return;
+  if (event.key==="Enter" && composer.classList.contains("coding") && !event.ctrlKey && !event.metaKey) return;
+  if (event.key === "Escape") dismissMatches();
+  if (!matches.hidden && !event.shiftKey) {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      const n = suggest.hits.length;
+      selection = event.key === "ArrowDown" ? (selection + 1) % n : (selection < 1 ? n - 1 : selection - 1);
+      [...matches.children].forEach((item, i) => item.setAttribute("aria-selected", String(i === selection)));
+      const item = matches.children[selection];
+      input.setAttribute("aria-activedescendant", item.id);
+      item.scrollIntoView({ block: "nearest" });
+      return;
+    }
+    if (event.key === "Enter" && selection >= 0) {
+      event.preventDefault();
+      return matches.children[selection].click();
+    }
+    if (event.key === "Tab") dismissMatches();
+  }
   const menuOpen = !$("#slash-menu").hidden;
   if (menuOpen && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
     event.preventDefault();
@@ -1253,12 +1563,48 @@ thread.addEventListener(
   },
   { passive: true },
 );
-addEventListener("resize", () => {
-  thread.style.setProperty("--thread-h", `${thread.clientHeight}px`);
-  updateJump();
-});
+// Rewrap text after changes to the drawer, microphone or available screen width.
+let inputWidth = 0;
+new ResizeObserver(([entry]) => {
+  const width = entry.contentRect.width;
+  if (width !== inputWidth && width) {
+    updatePlaceholder();
+    autosize();
+  }
+  inputWidth = width;
+}).observe(composer.querySelector(".input-wrap"));
+
+// Some mobile browsers move the visual viewport over the page when the keyboard opens.
+// Follow that viewport only at normal scale, leaving pinch zoom under the user's control.
+let viewportFrame;
+function resizeWorkspace() {
+  cancelAnimationFrame(viewportFrame);
+  viewportFrame = requestAnimationFrame(() => {
+    const viewport = window.visualViewport;
+    const covered = viewport && Math.abs(viewport.scale - 1) < 0.01 && innerHeight - viewport.height > 80;
+    const root = document.documentElement.style;
+    root.setProperty("--app-h", covered ? `${viewport.height}px` : "");
+    root.setProperty("--app-y", covered ? `${viewport.offsetTop}px` : "");
+    document.body.classList.toggle("short-screen", (covered ? viewport.height : innerHeight) <= 520);
+    thread.style.setProperty("--thread-h", `${thread.clientHeight}px`);
+    updateJump();
+    revealInterviewQuestion();
+  });
+}
+function revealInterviewQuestion() {
+  if (document.activeElement !== input || !document.body.classList.contains("short-screen") ||
+      !composer.classList.contains("answering")) return;
+  const question = [...thread.querySelectorAll(".round-prompt blockquote")].at(-1);
+  if (question) thread.scrollTop += question.getBoundingClientRect().top - thread.getBoundingClientRect().top - 8;
+}
+input.addEventListener("focus", revealInterviewQuestion);
+window.visualViewport?.addEventListener("resize", resizeWorkspace);
+window.visualViewport?.addEventListener("scroll", resizeWorkspace);
+addEventListener("resize", resizeWorkspace);
+resizeWorkspace();
 
 topicFilter.addEventListener("change", () => {
+  fetchSuggestions();
   state.conversation.topic = topicFilter.value || null;
   topicFilter.closest(".topic-filter").classList.toggle("active", Boolean(topicFilter.value));
   if (topicFilter.value) toast(`Answers limited to ${topicLabel(topicFilter.value)}`);
@@ -1286,7 +1632,7 @@ $("#palette-results").addEventListener("click", event => {
   const text = hit?.question ?? (event.target.closest(".palette-empty") ? $("#palette-input").value.trim() : "");
   if (!text) return;
   closeOverlays();
-  send(text);
+  askFromNavigation(text);
 });
 // The row under the mouse is the one Enter would open.
 $("#palette-results").addEventListener("mousemove", event => {
@@ -1307,7 +1653,7 @@ $("#palette-input").addEventListener("keydown", event => {
     const text = hit?.question ?? event.target.value.trim();
     if (!text) return;
     closeOverlays();
-    send(text);
+    askFromNavigation(text);
   }
 });
 
@@ -1319,9 +1665,12 @@ document.addEventListener("keydown", event => {
   }
   if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.key.toLowerCase() === "o") {
     event.preventDefault();
-    return loadConversation(null);
+    return ACTIONS["new-chat"]();
   }
   if (event.key === "Escape") {
+    if (closeExtraActions()) return;
+    if (voice.busy) return voice.cancel();
+    if (document.body.classList.contains("sidebar-open")) return closeSidebar();
     if (!$("#slash-menu").hidden) {
       $("#slash-menu").hidden = true;
       return;
@@ -1329,8 +1678,9 @@ document.addEventListener("keydown", event => {
     if (document.body.classList.contains("has-overlay")) return closeOverlays();
     if (state.controller) return state.controller.abort();
   }
-  if (event.key === "/" && !typing && !document.body.classList.contains("has-overlay")) {
+  if (event.key === "/" && !typing && !voice.busy && !document.body.classList.contains("has-overlay")) {
     event.preventDefault();
+    if ($("#composer").offsetParent === null) ACTIONS["new-chat"]();
     input.focus();
     input.value = "/";
     renderSlashMenu();
@@ -1360,11 +1710,15 @@ async function start() {
     return;
   }
   state.labels = Object.fromEntries([...state.catalog.topics, ...state.catalog.atlas].map(topic => [topic.id, topic.label]));
+  for (const topic of state.catalog.topics) if (topic.guide) coachPages[guideId(topic.id)] = topic.label + " guide";
   const params = new URLSearchParams(location.search);
   // Read before loading the chat: that resets the address for the chat and would drop #atlas/<section>.
   const section = atlasSection();
   loadNav();
-  loadConversation(params.get("c"), { animate: false, remember: false });
+  const view = params.get("view");
+  // Older film, outline and ?step= links open the continuous guide.
+  const page = ["film","guided"].includes(view) ? "map" : Object.hasOwn(coachPages, view) ? view : "home";
+  loadConversation(params.get("c"), { animate: false, remember: false, page });
   // After a reload, return to where this screen was scrolled.
   const top = nav.scroll[nav.at];
   if (top !== undefined && state.conversation.messages.length) requestAnimationFrame(() => settleScroll(top));
@@ -1378,7 +1732,7 @@ async function start() {
     history.replaceState({ ...(history.state ?? { tmh: nav.at }), atlas: section || "overview" }, "", atlasUrl(section || "overview"));
     showAtlas(section || "overview");
   } else if (params.get("q")) send(params.get("q"));
-  else input.focus();
+  else if (page === "ask") input.focus();
 }
 
 start();

@@ -4,12 +4,9 @@
 
 ### ❓ What is observability, and how is it different from monitoring?
 
-**Monitoring** watches known things you decided to check in advance (is CPU above 80%? is the site up?). **Observability** means the system emits enough data that you can answer *new* questions about it — including problems you never predicted.
+**Monitoring** checks signals you chose in advance. An alert tells you that checkout failures doubled.
 
-- Monitoring: "Is it broken?" Observability: "Why is it broken, and for whom?"
-- You build observability from three kinds of data: **logs, metrics and traces**.
-
-**Example:** monitoring alerts that checkout errors are up; observability lets you find that only users of one payment provider in one region are failing, after a specific deploy.
+**Observability** is how well you can investigate what happened using data the app recorded. Can you tell which payment provider failed, in which region and after which release?
 
 ---
 

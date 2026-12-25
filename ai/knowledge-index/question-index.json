@@ -1,18 +1,18 @@
 {
   "schema_version": "1.0.0",
   "repository": "Tech-Mastery-Hub",
-  "generated_at": "2026-11-15T18:03:33.662Z",
-  "source_fingerprint": "e3dbcb9cd2fde046551df510852879ffc5193b08ced21da83480f56545a69213",
+  "generated_at": "2026-12-25T09:18:55.706Z",
+  "source_fingerprint": "58c02d6927484c22a4d545606d80e45bdeeb6e64de1cb2cb87f9c2e1770ed920",
   "stats": {
-    "files": 203,
-    "entries": 2834,
+    "files": 204,
+    "entries": 2840,
     "questions": 1707,
     "followUps": 448,
-    "notes": 117,
+    "notes": 123,
     "roles": 74,
     "terms": 378,
     "roadmaps": 110,
-    "codeBlocks": 1661,
+    "codeBlocks": 1664,
     "visuals": 132,
     "missingVisuals": 0
   },
@@ -935,6 +935,17 @@
       "questions": 0,
       "followUps": 0,
       "notes": 5,
+      "roles": 0,
+      "terms": 0,
+      "roadmaps": 0,
+      "withoutAnswer": 0,
+      "missingVisuals": 0
+    },
+    {
+      "path": "roadmap/big-picture/checkout.md",
+      "questions": 0,
+      "followUps": 0,
+      "notes": 6,
       "roles": 0,
       "terms": 0,
       "roadmaps": 0,
@@ -6180,12 +6191,12 @@
       "parentId": null,
       "question": "What is a Dockerfile?",
       "prompt": null,
-      "answer": "A text file with **step-by-step instructions to build an image**. It makes builds repeatable and lives in Git with the code.\n\n```dockerfile\nFROM eclipse-temurin:21-jre      # base image\nWORKDIR /app                     # working folder\nCOPY target/app.jar app.jar      # add the app\nEXPOSE 8080                      # document the port\nENTRYPOINT [\"java\", \"-jar\", \"app.jar\"]   # start command\n```\n\nCommon instructions: `FROM`, `WORKDIR`, `COPY`, `RUN` (run a command at build time), `ENV`, `EXPOSE`, `CMD`/`ENTRYPOINT`.",
-      "summary": "A text file with step-by-step instructions to build an image. It makes builds repeatable and lives in Git with the code.",
+      "answer": "A Dockerfile is a recipe for building an image. The image contains the files needed to run your app. A running copy is called a container.\n\n```dockerfile\nFROM eclipse-temurin:21-jre\nWORKDIR /app\nCOPY target/app.jar app.jar\nEXPOSE 8080\nENTRYPOINT [\"java\", \"-jar\", \"app.jar\"]\n```\n\nFirst build the Java app as `target/app.jar`. Docker starts with a Java runtime and copies in that file. When the container starts, it runs `java -jar app.jar`. EXPOSE documents where the app listens. Publishing the port is a separate step.",
+      "summary": "A Dockerfile is a recipe for building an image. The image contains the files needed to run your app. A running copy is called a container.",
       "codeBlocks": [
         {
           "language": "dockerfile",
-          "code": "FROM eclipse-temurin:21-jre      # base image\nWORKDIR /app                     # working folder\nCOPY target/app.jar app.jar      # add the app\nEXPOSE 8080                      # document the port\nENTRYPOINT [\"java\", \"-jar\", \"app.jar\"]   # start command"
+          "code": "FROM eclipse-temurin:21-jre\nWORKDIR /app\nCOPY target/app.jar app.jar\nEXPOSE 8080\nENTRYPOINT [\"java\", \"-jar\", \"app.jar\"]"
         }
       ],
       "visuals": [],
@@ -6207,16 +6218,16 @@
         "startLine": 5,
         "endLine": 19
       },
-      "contentHash": "dd992a5128116679"
+      "contentHash": "76c387e141ab9c72"
     },
     {
-      "id": "interview/architecture/03-devops-build-tools.md#why-should-applications-inside-docker-be-stateless",
+      "id": "interview/architecture/03-devops-build-tools.md#why-can-an-uploaded-receipt-disappear-when-you-replace-a",
       "kind": "question",
       "parentId": null,
-      "question": "Why should applications inside Docker be stateless?",
+      "question": "Why can an uploaded receipt disappear when you replace a container?",
       "prompt": null,
-      "answer": "Containers are **replaced all the time** (new version, crash, scaling). If a container stores data locally — uploaded files, sessions — that data **disappears** when it's replaced, and other copies of the app can't see it.\n\nKeep state outside: database, Redis for sessions, S3 or a volume for files. Then any container can serve any request, and you can add or remove containers freely.",
-      "summary": "Containers are replaced all the time (new version, crash, scaling). If a container stores data locally — uploaded files, sessions — that data disappears when it's replaced, and other copies of the app can't see it.",
+      "answer": "A file saved only inside the old container stays there. Store receipts in shared storage such as S3 and keep their locations in the database. Any new copy of the app can then find them.",
+      "summary": "A file saved only inside the old container stays there. Store receipts in shared storage such as S3 and keep their locations in the database. Any new copy of the app can then find them.",
       "codeBlocks": [],
       "visuals": [],
       "contentType": "interview",
@@ -6229,20 +6240,19 @@
       ],
       "difficulty": "beginner",
       "keywords": [
-        "applications",
-        "inside",
-        "docker",
-        "stateless",
-        "replaced all the time",
-        "disappears",
+        "uploaded",
+        "receipt",
+        "disappear",
+        "replace",
+        "container",
         "devops"
       ],
       "source": {
         "path": "interview/architecture/03-devops-build-tools.md",
         "startLine": 23,
-        "endLine": 29
+        "endLine": 27
       },
-      "contentHash": "825a0aaebbbe2473"
+      "contentHash": "28a189bf14d39487"
     },
     {
       "id": "interview/architecture/03-devops-build-tools.md#how-do-you-pass-configuration-to-a-docker-container",
@@ -6281,8 +6291,8 @@
       ],
       "source": {
         "path": "interview/architecture/03-devops-build-tools.md",
-        "startLine": 33,
-        "endLine": 44
+        "startLine": 31,
+        "endLine": 42
       },
       "contentHash": "026455d83c67d2f7"
     },
@@ -6314,8 +6324,8 @@
       ],
       "source": {
         "path": "interview/architecture/03-devops-build-tools.md",
-        "startLine": 48,
-        "endLine": 55
+        "startLine": 46,
+        "endLine": 53
       },
       "contentHash": "c3d3de78d3700617"
     },
@@ -6346,8 +6356,8 @@
       ],
       "source": {
         "path": "interview/architecture/03-devops-build-tools.md",
-        "startLine": 61,
-        "endLine": 65
+        "startLine": 59,
+        "endLine": 63
       },
       "contentHash": "7f743fba14488dbd"
     },
@@ -6385,8 +6395,8 @@
       ],
       "source": {
         "path": "interview/architecture/03-devops-build-tools.md",
-        "startLine": 69,
-        "endLine": 79
+        "startLine": 67,
+        "endLine": 77
       },
       "contentHash": "0e750ddf0f2c2ed7"
     },
@@ -6418,8 +6428,8 @@
       ],
       "source": {
         "path": "interview/architecture/03-devops-build-tools.md",
-        "startLine": 83,
-        "endLine": 94
+        "startLine": 81,
+        "endLine": 92
       },
       "contentHash": "799be7a881d961af"
     },
@@ -6450,8 +6460,8 @@
       ],
       "source": {
         "path": "interview/architecture/03-devops-build-tools.md",
-        "startLine": 98,
-        "endLine": 102
+        "startLine": 96,
+        "endLine": 100
       },
       "contentHash": "8d2bfb66021c4360"
     },
@@ -6487,8 +6497,8 @@
       ],
       "source": {
         "path": "interview/architecture/03-devops-build-tools.md",
-        "startLine": 106,
-        "endLine": 123
+        "startLine": 104,
+        "endLine": 121
       },
       "contentHash": "992406e5a1305fb2"
     },
@@ -6521,8 +6531,8 @@
       ],
       "source": {
         "path": "interview/architecture/03-devops-build-tools.md",
-        "startLine": 127,
-        "endLine": 131
+        "startLine": 125,
+        "endLine": 129
       },
       "contentHash": "feaeedc24fd44ee1"
     },
@@ -6552,8 +6562,8 @@
       ],
       "source": {
         "path": "interview/architecture/03-devops-build-tools.md",
-        "startLine": 135,
-        "endLine": 139
+        "startLine": 133,
+        "endLine": 137
       },
       "contentHash": "d606e7d796cb6263"
     },
@@ -6586,8 +6596,8 @@
       ],
       "source": {
         "path": "interview/architecture/03-devops-build-tools.md",
-        "startLine": 143,
-        "endLine": 147
+        "startLine": 141,
+        "endLine": 145
       },
       "contentHash": "fe555e6e8d1bf732"
     },
@@ -6619,8 +6629,8 @@
       ],
       "source": {
         "path": "interview/architecture/03-devops-build-tools.md",
-        "startLine": 151,
-        "endLine": 162
+        "startLine": 149,
+        "endLine": 160
       },
       "contentHash": "aa9fd91738c65490"
     },
@@ -6655,8 +6665,8 @@
       ],
       "source": {
         "path": "interview/architecture/03-devops-build-tools.md",
-        "startLine": 166,
-        "endLine": 173
+        "startLine": 164,
+        "endLine": 171
       },
       "contentHash": "0cbc0331360a46b7"
     },
@@ -6690,8 +6700,8 @@
       ],
       "source": {
         "path": "interview/architecture/03-devops-build-tools.md",
-        "startLine": 177,
-        "endLine": 181
+        "startLine": 175,
+        "endLine": 179
       },
       "contentHash": "4a8824c94168f018"
     },
@@ -6723,8 +6733,8 @@
       ],
       "source": {
         "path": "interview/architecture/03-devops-build-tools.md",
-        "startLine": 185,
-        "endLine": 192
+        "startLine": 183,
+        "endLine": 190
       },
       "contentHash": "2d5bffdabfaa86bb"
     },
@@ -6757,8 +6767,8 @@
       ],
       "source": {
         "path": "interview/architecture/03-devops-build-tools.md",
-        "startLine": 196,
-        "endLine": 202
+        "startLine": 194,
+        "endLine": 200
       },
       "contentHash": "78db6f6baa7d7050"
     },
@@ -6794,8 +6804,8 @@
       ],
       "source": {
         "path": "interview/architecture/03-devops-build-tools.md",
-        "startLine": 206,
-        "endLine": 216
+        "startLine": 204,
+        "endLine": 214
       },
       "contentHash": "5df69a16a24a73c4"
     },
@@ -6829,8 +6839,8 @@
       ],
       "source": {
         "path": "interview/architecture/03-devops-build-tools.md",
-        "startLine": 222,
-        "endLine": 228
+        "startLine": 220,
+        "endLine": 226
       },
       "contentHash": "58bcaba33414cc6a"
     },
@@ -6864,8 +6874,8 @@
       ],
       "source": {
         "path": "interview/architecture/03-devops-build-tools.md",
-        "startLine": 232,
-        "endLine": 240
+        "startLine": 230,
+        "endLine": 238
       },
       "contentHash": "4e7f6b93738dfd19"
     },
@@ -6898,8 +6908,8 @@
       ],
       "source": {
         "path": "interview/architecture/03-devops-build-tools.md",
-        "startLine": 244,
-        "endLine": 254
+        "startLine": 242,
+        "endLine": 252
       },
       "contentHash": "a1fa9900d5bcf3ed"
     },
@@ -6933,8 +6943,8 @@
       ],
       "source": {
         "path": "interview/architecture/03-devops-build-tools.md",
-        "startLine": 258,
-        "endLine": 270
+        "startLine": 256,
+        "endLine": 268
       },
       "contentHash": "9ab941ab8bd39518"
     },
@@ -6969,8 +6979,8 @@
       ],
       "source": {
         "path": "interview/architecture/03-devops-build-tools.md",
-        "startLine": 274,
-        "endLine": 283
+        "startLine": 272,
+        "endLine": 281
       },
       "contentHash": "ea3b32e2064fdf54"
     },
@@ -7003,8 +7013,8 @@
       ],
       "source": {
         "path": "interview/architecture/03-devops-build-tools.md",
-        "startLine": 287,
-        "endLine": 294
+        "startLine": 285,
+        "endLine": 292
       },
       "contentHash": "4024a79d0dd89650"
     },
@@ -7035,8 +7045,8 @@
       ],
       "source": {
         "path": "interview/architecture/03-devops-build-tools.md",
-        "startLine": 300,
-        "endLine": 310
+        "startLine": 298,
+        "endLine": 308
       },
       "contentHash": "d43c369e3135ee99"
     },
@@ -7073,8 +7083,8 @@
       ],
       "source": {
         "path": "interview/architecture/03-devops-build-tools.md",
-        "startLine": 314,
-        "endLine": 327
+        "startLine": 312,
+        "endLine": 325
       },
       "contentHash": "2c571fa055ddfce2"
     },
@@ -7112,8 +7122,8 @@
       ],
       "source": {
         "path": "interview/architecture/03-devops-build-tools.md",
-        "startLine": 331,
-        "endLine": 351
+        "startLine": 329,
+        "endLine": 349
       },
       "contentHash": "6c441d90a3fd400f"
     },
@@ -7146,8 +7156,8 @@
       ],
       "source": {
         "path": "interview/architecture/03-devops-build-tools.md",
-        "startLine": 355,
-        "endLine": 365
+        "startLine": 353,
+        "endLine": 363
       },
       "contentHash": "f44de8ed8e1508b1"
     },
@@ -7187,8 +7197,8 @@
       ],
       "source": {
         "path": "interview/architecture/03-devops-build-tools.md",
-        "startLine": 369,
-        "endLine": 393
+        "startLine": 367,
+        "endLine": 391
       },
       "contentHash": "faefeec550ae6d76"
     },
@@ -7219,8 +7229,8 @@
       ],
       "source": {
         "path": "interview/architecture/03-devops-build-tools.md",
-        "startLine": 397,
-        "endLine": 403
+        "startLine": 395,
+        "endLine": 401
       },
       "contentHash": "012465bea77cc4eb"
     },
@@ -7257,8 +7267,8 @@
       ],
       "source": {
         "path": "interview/architecture/03-devops-build-tools.md",
-        "startLine": 407,
-        "endLine": 423
+        "startLine": 405,
+        "endLine": 421
       },
       "contentHash": "ebb4de604baea4c0"
     },
@@ -7293,8 +7303,8 @@
       ],
       "source": {
         "path": "interview/architecture/03-devops-build-tools.md",
-        "startLine": 427,
-        "endLine": 433
+        "startLine": 425,
+        "endLine": 431
       },
       "contentHash": "3b58701fdc93d98f"
     },
@@ -7335,8 +7345,8 @@
       ],
       "source": {
         "path": "interview/architecture/03-devops-build-tools.md",
-        "startLine": 439,
-        "endLine": 457
+        "startLine": 437,
+        "endLine": 455
       },
       "contentHash": "ff436c5eefc56165"
     },
@@ -7371,8 +7381,8 @@
       ],
       "source": {
         "path": "interview/architecture/03-devops-build-tools.md",
-        "startLine": 461,
-        "endLine": 471
+        "startLine": 459,
+        "endLine": 469
       },
       "contentHash": "2e1cb1cda1ec93d2"
     },
@@ -7406,8 +7416,8 @@
       ],
       "source": {
         "path": "interview/architecture/03-devops-build-tools.md",
-        "startLine": 475,
-        "endLine": 481
+        "startLine": 473,
+        "endLine": 479
       },
       "contentHash": "381f53720eb32189"
     },
@@ -7442,8 +7452,8 @@
       ],
       "source": {
         "path": "interview/architecture/03-devops-build-tools.md",
-        "startLine": 485,
-        "endLine": 496
+        "startLine": 483,
+        "endLine": 494
       },
       "contentHash": "30a83ae66d4387b6"
     },
@@ -35892,8 +35902,7 @@
       "domain": "backend",
       "topics": [
         "design-patterns",
-        "java",
-        "behavioral"
+        "java"
       ],
       "section": [
         "Part 4 — Behavioral Patterns"
@@ -35903,8 +35912,7 @@
         "strategy",
         "pattern",
         "design-patterns",
-        "java",
-        "behavioral"
+        "java"
       ],
       "source": {
         "path": "interview/backend/java/10-Design-Patterns-SOLID.md",
@@ -35927,8 +35935,7 @@
       "domain": "backend",
       "topics": [
         "design-patterns",
-        "java",
-        "behavioral"
+        "java"
       ],
       "section": [
         "Part 4 — Behavioral Patterns"
@@ -35940,8 +35947,7 @@
         "which object to create",
         "which behaviour to run",
         "design-patterns",
-        "java",
-        "behavioral"
+        "java"
       ],
       "source": {
         "path": "interview/backend/java/10-Design-Patterns-SOLID.md",
@@ -35969,8 +35975,7 @@
       "domain": "backend",
       "topics": [
         "design-patterns",
-        "java",
-        "behavioral"
+        "java"
       ],
       "section": [
         "Part 4 — Behavioral Patterns"
@@ -35980,8 +35985,7 @@
         "observer",
         "pattern",
         "design-patterns",
-        "java",
-        "behavioral"
+        "java"
       ],
       "source": {
         "path": "interview/backend/java/10-Design-Patterns-SOLID.md",
@@ -36009,8 +36013,7 @@
       "domain": "backend",
       "topics": [
         "design-patterns",
-        "java",
-        "behavioral"
+        "java"
       ],
       "section": [
         "Part 4 — Behavioral Patterns"
@@ -36022,8 +36025,7 @@
         "pattern",
         "fixed steps",
         "design-patterns",
-        "java",
-        "behavioral"
+        "java"
       ],
       "source": {
         "path": "interview/backend/java/10-Design-Patterns-SOLID.md",
@@ -36051,8 +36053,7 @@
       "domain": "backend",
       "topics": [
         "design-patterns",
-        "java",
-        "behavioral"
+        "java"
       ],
       "section": [
         "Part 4 — Behavioral Patterns"
@@ -36066,8 +36067,7 @@
         "filters",
         "spring security filter chain",
         "design-patterns",
-        "java",
-        "behavioral"
+        "java"
       ],
       "source": {
         "path": "interview/backend/java/10-Design-Patterns-SOLID.md",
@@ -36090,8 +36090,7 @@
       "domain": "backend",
       "topics": [
         "design-patterns",
-        "java",
-        "behavioral"
+        "java"
       ],
       "section": [
         "Part 4 — Behavioral Patterns"
@@ -36102,8 +36101,7 @@
         "pattern",
         "object",
         "design-patterns",
-        "java",
-        "behavioral"
+        "java"
       ],
       "source": {
         "path": "interview/backend/java/10-Design-Patterns-SOLID.md",
@@ -50775,8 +50773,8 @@
       "parentId": null,
       "question": "What is observability, and how is it different from monitoring?",
       "prompt": null,
-      "answer": "**Monitoring** watches known things you decided to check in advance (is CPU above 80%? is the site up?). **Observability** means the system emits enough data that you can answer *new* questions about it — including problems you never predicted.\n\n- Monitoring: \"Is it broken?\" Observability: \"Why is it broken, and for whom?\"\n- You build observability from three kinds of data: **logs, metrics and traces**.\n\n**Example:** monitoring alerts that checkout errors are up; observability lets you find that only users of one payment provider in one region are failing, after a specific deploy.",
-      "summary": "Monitoring watches known things you decided to check in advance (is CPU above 80%? is the site up?). Observability means the system emits enough data that you can answer *new* questions about it — including problems you never predicted.",
+      "answer": "**Monitoring** checks signals you chose in advance. An alert tells you that checkout failures doubled.\n\n**Observability** is how well you can investigate what happened using data the app recorded. Can you tell which payment provider failed, in which region and after which release?",
+      "summary": "Monitoring checks signals you chose in advance. An alert tells you that checkout failures doubled.",
       "codeBlocks": [],
       "visuals": [],
       "contentType": "interview",
@@ -50790,15 +50788,14 @@
       "difficulty": "beginner",
       "keywords": [
         "observability",
-        "monitoring",
-        "logs, metrics and traces"
+        "monitoring"
       ],
       "source": {
         "path": "interview/devops/03-Observability-SRE.md",
         "startLine": 5,
-        "endLine": 12
+        "endLine": 9
       },
-      "contentHash": "184091f47093a6c9"
+      "contentHash": "a8afca649997ed8a"
     },
     {
       "id": "interview/devops/03-Observability-SRE.md#what-are-the-three-pillars-logs-metrics-and-traces",
@@ -50831,8 +50828,8 @@
       ],
       "source": {
         "path": "interview/devops/03-Observability-SRE.md",
-        "startLine": 16,
-        "endLine": 24
+        "startLine": 13,
+        "endLine": 21
       },
       "contentHash": "fc414cfa380d0981"
     },
@@ -50868,8 +50865,8 @@
       ],
       "source": {
         "path": "interview/devops/03-Observability-SRE.md",
-        "startLine": 28,
-        "endLine": 38
+        "startLine": 25,
+        "endLine": 35
       },
       "contentHash": "d7f119c0d9a74e63"
     },
@@ -50906,8 +50903,8 @@
       ],
       "source": {
         "path": "interview/devops/03-Observability-SRE.md",
-        "startLine": 42,
-        "endLine": 54
+        "startLine": 39,
+        "endLine": 51
       },
       "contentHash": "96762162e8d2f35b"
     },
@@ -50936,8 +50933,8 @@
       ],
       "source": {
         "path": "interview/devops/03-Observability-SRE.md",
-        "startLine": 58,
-        "endLine": 62
+        "startLine": 55,
+        "endLine": 59
       },
       "contentHash": "163cbe5d3ad45c62"
     },
@@ -50975,8 +50972,8 @@
       ],
       "source": {
         "path": "interview/devops/03-Observability-SRE.md",
-        "startLine": 68,
-        "endLine": 78
+        "startLine": 65,
+        "endLine": 75
       },
       "contentHash": "c11d6131403a38a9"
     },
@@ -51010,8 +51007,8 @@
       ],
       "source": {
         "path": "interview/devops/03-Observability-SRE.md",
-        "startLine": 82,
-        "endLine": 88
+        "startLine": 79,
+        "endLine": 85
       },
       "contentHash": "9c4c658490eb2509"
     },
@@ -51045,8 +51042,8 @@
       ],
       "source": {
         "path": "interview/devops/03-Observability-SRE.md",
-        "startLine": 92,
-        "endLine": 103
+        "startLine": 89,
+        "endLine": 100
       },
       "contentHash": "9c90252c4033dc39"
     },
@@ -51079,8 +51076,8 @@
       ],
       "source": {
         "path": "interview/devops/03-Observability-SRE.md",
-        "startLine": 109,
-        "endLine": 115
+        "startLine": 106,
+        "endLine": 112
       },
       "contentHash": "d2060d2293ffd63c"
     },
@@ -51114,8 +51111,8 @@
       ],
       "source": {
         "path": "interview/devops/03-Observability-SRE.md",
-        "startLine": 119,
-        "endLine": 128
+        "startLine": 116,
+        "endLine": 125
       },
       "contentHash": "c9bea36b493ecf1e"
     },
@@ -51146,8 +51143,8 @@
       ],
       "source": {
         "path": "interview/devops/03-Observability-SRE.md",
-        "startLine": 132,
-        "endLine": 142
+        "startLine": 129,
+        "endLine": 139
       },
       "contentHash": "908f0925856f642b"
     },
@@ -51178,8 +51175,8 @@
       ],
       "source": {
         "path": "interview/devops/03-Observability-SRE.md",
-        "startLine": 146,
-        "endLine": 152
+        "startLine": 143,
+        "endLine": 149
       },
       "contentHash": "40b13e7990827787"
     },
@@ -51213,8 +51210,8 @@
       ],
       "source": {
         "path": "interview/devops/03-Observability-SRE.md",
-        "startLine": 156,
-        "endLine": 164
+        "startLine": 153,
+        "endLine": 161
       },
       "contentHash": "45341bb1aa68e22b"
     },
@@ -51245,8 +51242,8 @@
       ],
       "source": {
         "path": "interview/devops/03-Observability-SRE.md",
-        "startLine": 168,
-        "endLine": 174
+        "startLine": 165,
+        "endLine": 171
       },
       "contentHash": "c1c141121e8188ff"
     },
@@ -51276,8 +51273,8 @@
       ],
       "source": {
         "path": "interview/devops/03-Observability-SRE.md",
-        "startLine": 178,
-        "endLine": 184
+        "startLine": 175,
+        "endLine": 181
       },
       "contentHash": "301a3a97c235f41a"
     },
@@ -51287,8 +51284,8 @@
       "parentId": null,
       "question": "What is Infrastructure as Code (IaC)?",
       "prompt": null,
-      "answer": "Defining servers, networks, databases and other infrastructure in **code files** instead of clicking in a cloud console. The code lives in Git, gets reviewed like application code, and creates the same environment every time.\n\n- **Repeatable:** dev, staging and prod built from the same code.\n- **Reviewable and auditable:** every change is a pull request with history.\n- **Recoverable:** rebuild an environment after a disaster.\n\nTools: **Terraform** / **OpenTofu**, AWS **CloudFormation** / CDK, **Pulumi**, Azure **Bicep**. Configuration tools like **Ansible** set up what runs *on* servers.",
-      "summary": "Defining servers, networks, databases and other infrastructure in code files instead of clicking in a cloud console. The code lives in Git, gets reviewed like application code, and creates the same environment every time.",
+      "answer": "You describe the resources your app needs in files. A tool such as Terraform or AWS CloudFormation reads them and creates or updates those resources.\n\nFor example, use the same template for one test server and three production servers. Review the change in Git before applying it. Rebuilding a database server still requires a separate backup to restore its data.",
+      "summary": "You describe the resources your app needs in files. A tool such as Terraform or AWS CloudFormation reads them and creates or updates those resources.",
       "codeBlocks": [],
       "visuals": [],
       "contentType": "interview",
@@ -51304,20 +51301,14 @@
         "infrastructure",
         "code",
         "iac",
-        "code files",
-        "terraform",
-        "opentofu",
-        "cloudformation",
-        "pulumi",
-        "bicep",
-        "ansible"
+        "terraform"
       ],
       "source": {
         "path": "interview/devops/04-Terraform-IaC.md",
         "startLine": 5,
-        "endLine": 13
+        "endLine": 9
       },
-      "contentHash": "947a37f00831685c"
+      "contentHash": "587b28f2634d443d"
     },
     {
       "id": "interview/devops/04-Terraform-IaC.md#what-is-terraform-and-how-does-it-work",
@@ -51353,8 +51344,8 @@
       ],
       "source": {
         "path": "interview/devops/04-Terraform-IaC.md",
-        "startLine": 17,
-        "endLine": 36
+        "startLine": 13,
+        "endLine": 32
       },
       "contentHash": "3761830cf315c864"
     },
@@ -51389,8 +51380,8 @@
       ],
       "source": {
         "path": "interview/devops/04-Terraform-IaC.md",
-        "startLine": 40,
-        "endLine": 51
+        "startLine": 36,
+        "endLine": 47
       },
       "contentHash": "6bbf73330da2ac82"
     },
@@ -51428,8 +51419,8 @@
       ],
       "source": {
         "path": "interview/devops/04-Terraform-IaC.md",
-        "startLine": 57,
-        "endLine": 78
+        "startLine": 53,
+        "endLine": 74
       },
       "contentHash": "4daa923ee67436c1"
     },
@@ -51459,8 +51450,8 @@
       ],
       "source": {
         "path": "interview/devops/04-Terraform-IaC.md",
-        "startLine": 82,
-        "endLine": 90
+        "startLine": 78,
+        "endLine": 86
       },
       "contentHash": "048c6011e04888f3"
     },
@@ -51498,8 +51489,8 @@
       ],
       "source": {
         "path": "interview/devops/04-Terraform-IaC.md",
-        "startLine": 94,
-        "endLine": 107
+        "startLine": 90,
+        "endLine": 103
       },
       "contentHash": "0ed6d7f46fa50322"
     },
@@ -51535,8 +51526,8 @@
       ],
       "source": {
         "path": "interview/devops/04-Terraform-IaC.md",
-        "startLine": 113,
-        "endLine": 136
+        "startLine": 109,
+        "endLine": 132
       },
       "contentHash": "3b9636d6b6203ba8"
     },
@@ -51570,8 +51561,8 @@
       ],
       "source": {
         "path": "interview/devops/04-Terraform-IaC.md",
-        "startLine": 140,
-        "endLine": 154
+        "startLine": 136,
+        "endLine": 150
       },
       "contentHash": "722318bffd9dc451"
     },
@@ -51606,8 +51597,8 @@
       ],
       "source": {
         "path": "interview/devops/04-Terraform-IaC.md",
-        "startLine": 158,
-        "endLine": 172
+        "startLine": 154,
+        "endLine": 168
       },
       "contentHash": "42423a2d75773eaf"
     },
@@ -51644,8 +51635,8 @@
       ],
       "source": {
         "path": "interview/devops/04-Terraform-IaC.md",
-        "startLine": 176,
-        "endLine": 186
+        "startLine": 172,
+        "endLine": 182
       },
       "contentHash": "1276381247366055"
     },
@@ -51676,8 +51667,8 @@
       ],
       "source": {
         "path": "interview/devops/04-Terraform-IaC.md",
-        "startLine": 190,
-        "endLine": 197
+        "startLine": 186,
+        "endLine": 193
       },
       "contentHash": "6fdd5a5ccaeeac50"
     },
@@ -51715,8 +51706,8 @@
       ],
       "source": {
         "path": "interview/devops/04-Terraform-IaC.md",
-        "startLine": 201,
-        "endLine": 217
+        "startLine": 197,
+        "endLine": 213
       },
       "contentHash": "eaef3e0864c2902f"
     },
@@ -51748,8 +51739,8 @@
       ],
       "source": {
         "path": "interview/devops/04-Terraform-IaC.md",
-        "startLine": 223,
-        "endLine": 232
+        "startLine": 219,
+        "endLine": 228
       },
       "contentHash": "be5f4982d576bece"
     },
@@ -51783,8 +51774,8 @@
       ],
       "source": {
         "path": "interview/devops/04-Terraform-IaC.md",
-        "startLine": 236,
-        "endLine": 247
+        "startLine": 232,
+        "endLine": 243
       },
       "contentHash": "c625056877cb8a20"
     },
@@ -69038,14 +69029,9 @@
       "parentId": null,
       "question": "What are the types of software tests?",
       "prompt": null,
-      "answer": "| Type | What it checks | Example | Speed |\n|---|---|---|---|\n| **Unit** | One class/function alone, dependencies mocked | `PriceCalculator.total()` | Milliseconds |\n| **Integration** | Parts working together (DB, HTTP, Kafka) | Repository saves to a real Postgres | Seconds |\n| **End-to-end (E2E)** | The whole app like a user | Log in → add to cart → pay, in a browser | Minutes |\n| Contract | Two services agree on an API | Consumer-driven contract (Pact) | Fast |\n| Performance / load | Speed under load | 1,000 users with JMeter / k6 | Long |\n| Smoke | \"Does it start and respond at all?\" | Health check after deploy | Fast |\n| Regression | Old features still work after changes | Re-run the suite on every PR | — |\n\n**Test pyramid:** many fast unit tests at the bottom, fewer slow E2E tests at the top.\n\n```mermaid\nflowchart TB\n  E2E[\"E2E: few, slow, test like a user\"]\n  INT[\"Integration: some, seconds each\"]\n  UNIT[\"Unit: many, milliseconds each\"]\n  E2E --- INT --- UNIT\n  style E2E fill:#fde2e1,stroke:#c0392b\n  style INT fill:#fff3cd,stroke:#b7950b\n  style UNIT fill:#d4efdf,stroke:#1e8449\n```",
-      "summary": "Test pyramid: many fast unit tests at the bottom, fewer slow E2E tests at the top.",
-      "codeBlocks": [
-        {
-          "language": "mermaid",
-          "code": "flowchart TB\n  E2E[\"E2E: few, slow, test like a user\"]\n  INT[\"Integration: some, seconds each\"]\n  UNIT[\"Unit: many, milliseconds each\"]\n  E2E --- INT --- UNIT\n  style E2E fill:#fde2e1,stroke:#c0392b\n  style INT fill:#fff3cd,stroke:#b7950b\n  style UNIT fill:#d4efdf,stroke:#1e8449"
-        }
-      ],
+      "answer": "| Type | What it checks | Example | Speed |\n|---|---|---|---|\n| **Unit** | One small behavior in isolation | `PriceCalculator.total()` | Milliseconds |\n| **Integration** | Parts working together (DB, HTTP, Kafka) | Repository saves to a real Postgres | Seconds |\n| **End-to-end (E2E)** | The whole app like a user | Log in → add to cart → pay, in a browser | Minutes |\n| Contract | Two services agree on an API | Consumer-driven contract (Pact) | Fast |\n| Performance / load | Speed under load | 1,000 users with JMeter / k6 | Long |\n| Smoke | \"Does it start and respond at all?\" | Health check after deploy | Fast |\n| Regression | Old features still work after changes | Re-run the suite on every PR | — |\n\nA single test can fit several rows. For example, a browser test that catches an old checkout bug is both an end-to-end test and a regression test.",
+      "summary": "A single test can fit several rows. For example, a browser test that catches an old checkout bug is both an end-to-end test and a regression test.",
+      "codeBlocks": [],
       "visuals": [],
       "contentType": "interview",
       "domain": "testing",
@@ -69068,9 +69054,9 @@
       "source": {
         "path": "interview/testing/01-Testing.md",
         "startLine": 5,
-        "endLine": 30
+        "endLine": 19
       },
-      "contentHash": "b50da8ae6f14f106"
+      "contentHash": "f7c64d5fa39121d7"
     },
     {
       "id": "interview/testing/01-Testing.md#what-is-the-test-pyramid",
@@ -69078,7 +69064,7 @@
       "parentId": null,
       "question": "What is the test pyramid?",
       "prompt": null,
-      "answer": "Write **many unit tests, fewer integration tests, very few E2E tests**.\n\n```text\n        /\\        E2E        – few, slow, brittle\n       /  \\\n      /----\\      Integration – some\n     /      \\\n    /--------\\    Unit        – many, fast, cheap\n```\n\nWhy: unit tests are fast and point at the exact bug; E2E tests are slow and break for unrelated reasons (timing, test data).",
+      "answer": "Write **many unit tests, fewer integration tests, very few E2E tests**.\n\n```text\n        /\\        E2E        – few, slow, brittle\n       /  \\\n      /----\\      Integration – some\n     /      \\\n    /--------\\    Unit        – many, fast, cheap\n```\n\nTry ten discount amounts in fast unit tests. Use one integration test to check the saved total and one browser test to check the receipt. If a discount rule breaks, the small test tells you which input failed.",
       "summary": "Write many unit tests, fewer integration tests, very few E2E tests.",
       "codeBlocks": [
         {
@@ -69103,10 +69089,10 @@
       ],
       "source": {
         "path": "interview/testing/01-Testing.md",
-        "startLine": 34,
-        "endLine": 48
+        "startLine": 23,
+        "endLine": 37
       },
-      "contentHash": "3885d0e236415d21"
+      "contentHash": "cba9117573cbbbb0"
     },
     {
       "id": "interview/testing/01-Testing.md#what-is-the-ice-cream-cone-anti-pattern",
@@ -69135,8 +69121,8 @@
       ],
       "source": {
         "path": "interview/testing/01-Testing.md",
-        "startLine": 50,
-        "endLine": 52
+        "startLine": 39,
+        "endLine": 41
       },
       "contentHash": "881a92ad7f6e2abe"
     },
@@ -69146,8 +69132,8 @@
       "parentId": null,
       "question": "What makes a good unit test?",
       "prompt": null,
-      "answer": "Follow **FIRST** and **Arrange–Act–Assert**:\n\n- **F**ast, **I**ndependent (no order dependence), **R**epeatable (same result every run), **S**elf-validating (pass/fail, no reading logs), **T**imely (written with the code).\n- One behaviour per test, with a name that says it: `returnsZeroWhenCartIsEmpty`.\n\n```java\n@Test\nvoid appliesTenPercentDiscountAboveThousand() {\n    // Arrange\n    var calc = new PriceCalculator();\n    // Act\n    double total = calc.total(1200);\n    // Assert\n    assertEquals(1080, total);\n}\n```",
-      "summary": "Follow FIRST and Arrange–Act–Assert:",
+      "answer": "Check one behavior with a clear expected result. A test should run quickly and give the same result on its own or in a suite.\n\nSuppose orders above 1,000 get 10% off. Start with 1,200, apply the rule and check for 1,080. These three steps are called Arrange, Act and Assert.\n\n```java\n@Test\nvoid appliesTenPercentDiscountAboveThousand() {\n    // Arrange\n    var calc = new PriceCalculator();\n    // Act\n    double total = calc.total(1200);\n    // Assert\n    assertEquals(1080, total);\n}\n```",
+      "summary": "Check one behavior with a clear expected result. A test should run quickly and give the same result on its own or in a suite.",
       "codeBlocks": [
         {
           "language": "java",
@@ -69169,19 +69155,14 @@
         "good",
         "unit",
         "test",
-        "first",
-        "arrange–act–assert",
-        "ast",
-        "ndependent (no order dependence)",
-        "epeatable (same result every run)",
         "testing"
       ],
       "source": {
         "path": "interview/testing/01-Testing.md",
-        "startLine": 56,
-        "endLine": 75
+        "startLine": 45,
+        "endLine": 63
       },
-      "contentHash": "bfe330bc2afe8e1e"
+      "contentHash": "8376095d19c7547d"
     },
     {
       "id": "interview/testing/01-Testing.md#what-are-tdd-and-bdd",
@@ -69220,8 +69201,8 @@
       ],
       "source": {
         "path": "interview/testing/01-Testing.md",
-        "startLine": 79,
-        "endLine": 97
+        "startLine": 67,
+        "endLine": 85
       },
       "contentHash": "9cb81717ea6449d9"
     },
@@ -69231,8 +69212,8 @@
       "parentId": null,
       "question": "What is code coverage, and is 100% coverage the goal?",
       "prompt": null,
-      "answer": "Coverage = the percentage of lines/branches **executed** by tests (tool: JaCoCo for Java, Istanbul for JS).\n\n100% is **not** the goal: a test can run a line without checking anything. Aim for good coverage (often 70–80%) of important logic, with real assertions. Branch coverage is more useful than line coverage.",
-      "summary": "Coverage = the percentage of lines/branches executed by tests (tool: JaCoCo for Java, Istanbul for JS).",
+      "answer": "Line coverage tells you how many lines your tests ran. Branch coverage checks whether tests took different paths through decisions.\n\nEven 100% coverage can miss a bug. A test might call the discount function and never check the result. For a discount above 1,000, check totals just below, exactly at and just above 1,000.",
+      "summary": "Line coverage tells you how many lines your tests ran. Branch coverage checks whether tests took different paths through decisions.",
       "codeBlocks": [],
       "visuals": [],
       "contentType": "interview",
@@ -69248,16 +69229,14 @@
         "code",
         "coverage",
         "goal",
-        "executed",
-        "not",
         "testing"
       ],
       "source": {
         "path": "interview/testing/01-Testing.md",
-        "startLine": 101,
-        "endLine": 107
+        "startLine": 89,
+        "endLine": 95
       },
-      "contentHash": "08e43e1751c84a50"
+      "contentHash": "b670f31cddc88bfb"
     },
     {
       "id": "interview/testing/01-Testing.md#what-is-mutation-testing",
@@ -69265,8 +69244,8 @@
       "parentId": "interview/testing/01-Testing.md#what-is-code-coverage-and-is-100-coverage-the-goal",
       "question": "What is mutation testing?",
       "prompt": null,
-      "answer": "↪ A tool (PIT) makes small changes to your code (e.g. `>` to `>=`); if no test fails, your tests aren't really checking that logic.",
-      "summary": "A tool (PIT) makes small changes to your code (e.g. > to >=); if no test fails, your tests aren't really checking that logic.",
+      "answer": "↪ A tool such as PIT deliberately changes a rule from `>` to `>=` and reruns the tests. A test for exactly 1,000 should now fail. If it passes, check whether the test verifies the price.",
+      "summary": "A tool such as PIT deliberately changes a rule from > to >= and reruns the tests. A test for exactly 1,000 should now fail. If it passes, check whether the test verifies the price.",
       "codeBlocks": [],
       "visuals": [],
       "contentType": "interview",
@@ -69284,10 +69263,10 @@
       ],
       "source": {
         "path": "interview/testing/01-Testing.md",
-        "startLine": 109,
-        "endLine": 111
+        "startLine": 97,
+        "endLine": 99
       },
-      "contentHash": "9a16b175144d57c7"
+      "contentHash": "a742ded736f4a08d"
     },
     {
       "id": "interview/testing/01-Testing.md#what-are-the-main-junit-5-annotations",
@@ -69321,8 +69300,8 @@
       ],
       "source": {
         "path": "interview/testing/01-Testing.md",
-        "startLine": 117,
-        "endLine": 144
+        "startLine": 105,
+        "endLine": 132
       },
       "contentHash": "b5b47b75048be200"
     },
@@ -69359,8 +69338,8 @@
       ],
       "source": {
         "path": "interview/testing/01-Testing.md",
-        "startLine": 148,
-        "endLine": 172
+        "startLine": 136,
+        "endLine": 160
       },
       "contentHash": "006aa7efdbb2eac8"
     },
@@ -69393,8 +69372,8 @@
       ],
       "source": {
         "path": "interview/testing/01-Testing.md",
-        "startLine": 176,
-        "endLine": 187
+        "startLine": 164,
+        "endLine": 175
       },
       "contentHash": "16210717afe3bef3"
     },
@@ -69427,8 +69406,8 @@
       ],
       "source": {
         "path": "interview/testing/01-Testing.md",
-        "startLine": 189,
-        "endLine": 191
+        "startLine": 177,
+        "endLine": 179
       },
       "contentHash": "10beb5da1808096f"
     },
@@ -69466,8 +69445,8 @@
       ],
       "source": {
         "path": "interview/testing/01-Testing.md",
-        "startLine": 195,
-        "endLine": 212
+        "startLine": 183,
+        "endLine": 200
       },
       "contentHash": "665d4ed63581a852"
     },
@@ -69502,8 +69481,8 @@
       ],
       "source": {
         "path": "interview/testing/01-Testing.md",
-        "startLine": 216,
-        "endLine": 228
+        "startLine": 204,
+        "endLine": 216
       },
       "contentHash": "4904b044035bf38b"
     },
@@ -69543,8 +69522,8 @@
       ],
       "source": {
         "path": "interview/testing/01-Testing.md",
-        "startLine": 232,
-        "endLine": 249
+        "startLine": 220,
+        "endLine": 237
       },
       "contentHash": "b878926db28cd676"
     },
@@ -69583,8 +69562,8 @@
       ],
       "source": {
         "path": "interview/testing/01-Testing.md",
-        "startLine": 255,
-        "endLine": 281
+        "startLine": 243,
+        "endLine": 269
       },
       "contentHash": "c00644e42873f2b1"
     },
@@ -69618,8 +69597,8 @@
       ],
       "source": {
         "path": "interview/testing/01-Testing.md",
-        "startLine": 283,
-        "endLine": 285
+        "startLine": 271,
+        "endLine": 273
       },
       "contentHash": "c78e5051f77b17c5"
     },
@@ -69657,8 +69636,8 @@
       ],
       "source": {
         "path": "interview/testing/01-Testing.md",
-        "startLine": 289,
-        "endLine": 306
+        "startLine": 277,
+        "endLine": 294
       },
       "contentHash": "48dabdba3d3d3b9b"
     },
@@ -69696,8 +69675,8 @@
       ],
       "source": {
         "path": "interview/testing/01-Testing.md",
-        "startLine": 312,
-        "endLine": 328
+        "startLine": 300,
+        "endLine": 316
       },
       "contentHash": "dfddb82cb18e2ecb"
     },
@@ -69728,8 +69707,8 @@
       ],
       "source": {
         "path": "interview/testing/01-Testing.md",
-        "startLine": 330,
-        "endLine": 332
+        "startLine": 318,
+        "endLine": 320
       },
       "contentHash": "aced6bc63150bbad"
     },
@@ -69768,8 +69747,8 @@
       ],
       "source": {
         "path": "interview/testing/01-Testing.md",
-        "startLine": 336,
-        "endLine": 354
+        "startLine": 324,
+        "endLine": 342
       },
       "contentHash": "7d03e0ca9bafb52f"
     },
@@ -69803,8 +69782,8 @@
       ],
       "source": {
         "path": "interview/testing/01-Testing.md",
-        "startLine": 358,
-        "endLine": 364
+        "startLine": 346,
+        "endLine": 352
       },
       "contentHash": "844987f316d99e6f"
     },
@@ -69840,8 +69819,8 @@
       ],
       "source": {
         "path": "interview/testing/01-Testing.md",
-        "startLine": 370,
-        "endLine": 383
+        "startLine": 358,
+        "endLine": 371
       },
       "contentHash": "c6fbbf547d0ac004"
     },
@@ -69874,8 +69853,8 @@
       ],
       "source": {
         "path": "interview/testing/01-Testing.md",
-        "startLine": 387,
-        "endLine": 397
+        "startLine": 375,
+        "endLine": 385
       },
       "contentHash": "9418235e61a08339"
     },
@@ -69908,8 +69887,8 @@
       ],
       "source": {
         "path": "interview/testing/01-Testing.md",
-        "startLine": 401,
-        "endLine": 407
+        "startLine": 389,
+        "endLine": 395
       },
       "contentHash": "3e81686d834257eb"
     },
@@ -69943,8 +69922,8 @@
       ],
       "source": {
         "path": "interview/testing/01-Testing.md",
-        "startLine": 411,
-        "endLine": 417
+        "startLine": 399,
+        "endLine": 405
       },
       "contentHash": "6bb93f96b430d340"
     },
@@ -69985,8 +69964,8 @@
       ],
       "source": {
         "path": "interview/testing/01-Testing.md",
-        "startLine": 425,
-        "endLine": 456
+        "startLine": 413,
+        "endLine": 444
       },
       "contentHash": "4ae5daa53e1e5bd5"
     },
@@ -70019,8 +69998,8 @@
       ],
       "source": {
         "path": "interview/testing/01-Testing.md",
-        "startLine": 458,
-        "endLine": 460
+        "startLine": 446,
+        "endLine": 448
       },
       "contentHash": "bbe540f98da49dcb"
     },
@@ -70061,8 +70040,8 @@
       ],
       "source": {
         "path": "interview/testing/01-Testing.md",
-        "startLine": 464,
-        "endLine": 507
+        "startLine": 452,
+        "endLine": 495
       },
       "contentHash": "42b69264c04adcfb"
     },
@@ -70093,8 +70072,8 @@
       ],
       "source": {
         "path": "interview/testing/01-Testing.md",
-        "startLine": 509,
-        "endLine": 511
+        "startLine": 497,
+        "endLine": 499
       },
       "contentHash": "caac8e6e8256d869"
     },
@@ -87493,12 +87472,212 @@
       "contentHash": "26a0c20d116f818a"
     },
     {
+      "id": "roadmap/big-picture/checkout.md#from-first-click-to-production",
+      "kind": "note",
+      "parentId": null,
+      "question": "From first click to production",
+      "prompt": null,
+      "answer": "Start with one question. **I clicked Buy and got no reply. Should I click again?** By the end you can explain why the answer depends on how the server saves orders.\n\n[Open the offline lab](../../practice/scenarios/checkout.html) · [Compare tools by job](../../knowledge/comparisons/checkout-stack.md) · [See the whole ecosystem](README.md)\n\nIf you are reading on GitHub, download the HTML file and open it in a browser. No installation is needed.",
+      "summary": "Start with one question. I clicked Buy and got no reply. Should I click again? By the end you can explain why the answer depends on how the server saves orders.",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "big-picture",
+      "topics": [],
+      "section": [],
+      "difficulty": null,
+      "keywords": [
+        "first",
+        "click",
+        "production"
+      ],
+      "source": {
+        "path": "roadmap/big-picture/checkout.md",
+        "startLine": 1,
+        "endLine": 7
+      },
+      "contentHash": "ee3fc39e1cf71120"
+    },
+    {
+      "id": "roadmap/big-picture/checkout.md#beginner-follow-one-book",
+      "kind": "note",
+      "parentId": null,
+      "question": "Beginner — follow one book",
+      "prompt": null,
+      "answer": "Read the arrows aloud. The browser is the frontend. Everything the shop runs behind the web address is the backend.\n\n```text\nShopper presses Buy\n  ↓\nBrowser sends POST /orders with a book ID and quantity\n  ↓\nGateway checks the request and forwards it\n  ↓\nOrder service checks the shopper, stock and price\n  ↓\nMariaDB saves order 42 and a pending OrderPlaced event\n  ↑\nService returns 201 Created and order number 42 through the gateway\n  ↑\nBrowser displays “Order 42 confirmed”\n\nSeparately, after the save\n  Pending event → publisher → message broker → email worker → receipt\n                                            → warehouse worker → packing\n```\n\nA service is a program with a job. A broker holds and routes messages. A worker is a program that picks up a job. The server can reply before the receipt arrives. A real shop also needs payment and inventory handling. This exercise focuses on saving an order.\n\n**Try it.** In the lab choose “Receipt worker paused.” Place the order. Before you resume the worker, explain why you already have an order number.",
+      "summary": "Read the arrows aloud. The browser is the frontend. Everything the shop runs behind the web address is the backend.",
+      "codeBlocks": [
+        {
+          "language": "text",
+          "code": "Shopper presses Buy\n  ↓\nBrowser sends POST /orders with a book ID and quantity\n  ↓\nGateway checks the request and forwards it\n  ↓\nOrder service checks the shopper, stock and price\n  ↓\nMariaDB saves order 42 and a pending OrderPlaced event\n  ↑\nService returns 201 Created and order number 42 through the gateway\n  ↑\nBrowser displays “Order 42 confirmed”\n\nSeparately, after the save\n  Pending event → publisher → message broker → email worker → receipt\n                                            → warehouse worker → packing"
+        }
+      ],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "big-picture",
+      "topics": [],
+      "section": [
+        "From first click to production"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "beginner",
+        "follow",
+        "one",
+        "book",
+        "try it"
+      ],
+      "source": {
+        "path": "roadmap/big-picture/checkout.md",
+        "startLine": 9,
+        "endLine": 35
+      },
+      "contentHash": "1d83cc77b6b2250a"
+    },
+    {
+      "id": "roadmap/big-picture/checkout.md#builder-read-the-same-order-in-three-forms",
+      "kind": "note",
+      "parentId": null,
+      "question": "Builder — read the same order in three forms",
+      "prompt": null,
+      "answer": "The browser sends the shopper's choice. The server looks up the price so a shopper cannot set it by editing the page.\n\n```http\nPOST /orders HTTP/1.1\nHost: shop.example\nContent-Type: application/json\nIdempotency-Key: A\nContent-Length: 25\n\n{\"bookId\":7,\"quantity\":1}\n```\n\nAn idempotency key identifies one purchase attempt. Reuse it for retries. A new purchase gets a fresh key.\n\nThe service sends a small reply after the save.\n\n```json\n{\"orderId\":42,\"status\":\"confirmed\"}\n```\n\nA support engineer with database access can check the saved row.\n\n```sql\nSELECT id, status FROM orders WHERE id = 42;\n```\n\n**Try it.** Change the quantity to two on paper. Which fields should the browser send? Where would you check if two copies are available? The server checks stock against shared data because two shoppers may buy the last copy at once.\n\n**Build next.** Make a button and show the sample reply. Replace the sample with a real route, then save to a table. Refresh the page and fetch order 42 again. Study [HTML](../topics/html.md), [REST APIs](../topics/rest-api.md) and [SQL](../topics/database-sql.md) in that order.",
+      "summary": "The browser sends the shopper's choice. The server looks up the price so a shopper cannot set it by editing the page.",
+      "codeBlocks": [
+        {
+          "language": "http",
+          "code": "POST /orders HTTP/1.1\nHost: shop.example\nContent-Type: application/json\nIdempotency-Key: A\nContent-Length: 25\n\n{\"bookId\":7,\"quantity\":1}"
+        },
+        {
+          "language": "json",
+          "code": "{\"orderId\":42,\"status\":\"confirmed\"}"
+        },
+        {
+          "language": "sql",
+          "code": "SELECT id, status FROM orders WHERE id = 42;"
+        }
+      ],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "big-picture",
+      "topics": [],
+      "section": [
+        "From first click to production"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "builder",
+        "read",
+        "same",
+        "order",
+        "three",
+        "forms",
+        "try it",
+        "build next"
+      ],
+      "source": {
+        "path": "roadmap/big-picture/checkout.md",
+        "startLine": 37,
+        "endLine": 67
+      },
+      "contentHash": "99d5d5c024ffcfdf"
+    },
+    {
+      "id": "roadmap/big-picture/checkout.md#practitioner-release-a-change",
+      "kind": "note",
+      "parentId": null,
+      "question": "Practitioner — release a change",
+      "prompt": null,
+      "answer": "Suppose the shop now allows up to five books per order.\n\n1. Write the rule in Jira. Agree on examples for 0, 1, 5 and 6 books.\n2. Show errors next to the quantity box. Enforce the same rule on the server. A caller can skip the screen.\n3. Push the code to GitHub. Have Jenkins run the tests using Gradle. Check that rejected requests create zero rows.\n4. Package the app with Docker. Deploy to a test environment on Kubernetes. Use Playwright to buy five books and try six.\n5. Release to a small group. Compare failed orders and response times with the previous version. Keep the previous image available for rollback.\n\n**Check yourself.** If Jenkins stops after a successful release, can shoppers still order? Yes, provided the running app and its dependencies are healthy. The build service is outside the request path.",
+      "summary": "Suppose the shop now allows up to five books per order.",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "big-picture",
+      "topics": [],
+      "section": [
+        "From first click to production"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "practitioner",
+        "release",
+        "change",
+        "check yourself"
+      ],
+      "source": {
+        "path": "roadmap/big-picture/checkout.md",
+        "startLine": 69,
+        "endLine": 79
+      },
+      "contentHash": "3571e5768b93163a"
+    },
+    {
+      "id": "roadmap/big-picture/checkout.md#advanced-recover-from-a-timeout",
+      "kind": "note",
+      "parentId": null,
+      "question": "Advanced — recover from a timeout",
+      "prompt": null,
+      "answer": "Run “Database unavailable” and “Response lost after save.” Both shoppers lack confirmation. Only the second order exists.\n\n| Lab scenario after two clicks | Orders | Waiting events | Receipts |\n|---|---:|---:|---:|\n| Normal | 1 | 0 | 1 |\n| Database unavailable | 0 | 0 | 0 |\n| Response lost after save | 1 | 0 | 1 |\n| Worker paused, before resume | 1 | 1 | 0 |\n\n**Why does a retry work?** The lab remembers a single key in memory. A real service stores the key with the shopper ID and order in a database. A unique constraint on the shopper and key prevents simultaneous retries from creating two rows. If the same key arrives with different contents, reject it. If the original is still processing, wait or ask the client to check back.\n\n**What if the server crashes before publishing?** Save the event in an outbox table in the same transaction as the order. Both writes succeed or both fail. A publisher can find unsent events after restart. A crash after publishing can cause a second delivery, so carry an event ID and use it to prevent repeated side effects, including at the email provider if supported.",
+      "summary": "Run “Database unavailable” and “Response lost after save.” Both shoppers lack confirmation. Only the second order exists.",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "big-picture",
+      "topics": [],
+      "section": [
+        "From first click to production"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "advanced",
+        "recover",
+        "timeout"
+      ],
+      "source": {
+        "path": "roadmap/big-picture/checkout.md",
+        "startLine": 81,
+        "endLine": 94
+      },
+      "contentHash": "7a4a2c2e190c61ed"
+    },
+    {
+      "id": "roadmap/big-picture/checkout.md#expert-challenge-defend-a-design",
+      "kind": "note",
+      "parentId": null,
+      "question": "Expert challenge — defend a design",
+      "prompt": null,
+      "answer": "Checkout takes three seconds. A trace shows 2.7 seconds waiting for one database query. Would you add servers, tune the JVM or inspect SQL first?\n\nStart with the query. Check its execution plan and whether it waits behind another transaction. Repeat the same load test after one change. Compare errors and the 95th percentile response time, the time within which 95 out of 100 requests finish.\n\n**Graduation exercise.** Draw the request and release paths from memory. Mark where a crash can lose work, where duplicates can happen and what measurement would reveal each failure. Explain which pieces you would leave out for a shop with ten customers. Then defend one change for a shop with ten thousand simultaneous shoppers.\n\nContinue with [messaging](../topics/messaging.md), [observability](../topics/observability.md) and [system design](../topics/system-design.md).",
+      "summary": "Checkout takes three seconds. A trace shows 2.7 seconds waiting for one database query. Would you add servers, tune the JVM or inspect SQL first?",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "big-picture",
+      "topics": [],
+      "section": [
+        "From first click to production"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "expert",
+        "challenge",
+        "defend",
+        "design",
+        "graduation exercise"
+      ],
+      "source": {
+        "path": "roadmap/big-picture/checkout.md",
+        "startLine": 96,
+        "endLine": 104
+      },
+      "contentHash": "a8e72806f8d46a74"
+    },
+    {
       "id": "roadmap/big-picture/README.md#the-big-picture-the-whole-tech-ecosystem-end-to-end",
       "kind": "note",
       "parentId": null,
       "question": "The Big Picture: The Whole Tech Ecosystem, End to End",
       "prompt": null,
-      "answer": "One page that shows **how every technology connects** — from the user's browser to the database, the message broker, the build pipeline and the cloud. Use it to see where a tool fits before you study it.\n\n**How to read it**\n\n- Each numbered section is one **layer**. Read top to bottom: a request flows down, a response flows back up.\n- `(…)` = what the thing is, in a few words.\n- `→` / `▼` = \"talks to\" or \"runs on\".\n- `OR` = interchangeable choices for the same job.\n- **📚 Learn it here** under each section links to the notes in this repo.",
+      "answer": "One page that shows **how every technology connects** — from the user's browser to the database, the message broker, the build pipeline and the cloud. Use it to see where a tool fits before you study it.\n\n**Start small.** [Follow one order and try the lab](checkout.md) or [look up a tool by its job](../../knowledge/comparisons/checkout-stack.md).\n\n**How to read it**\n\n- Follow the request down and the reply back up. Build tools run separately, and background work can finish after the reply.\n- `(…)` = what the thing is, in a few words.\n- `→` / `▼` = \"talks to\" or \"runs on\".\n- `OR` marks options for a similar job. Check their differences before switching.\n- **📚 Learn it here** under each section links to the notes in this repo.",
       "summary": "One page that shows how every technology connects — from the user's browser to the database, the message broker, the build pipeline and the cloud. Use it to see where a tool fits before you study it.",
       "codeBlocks": [],
       "visuals": [],
@@ -87515,16 +87694,16 @@
         "ecosystem",
         "end",
         "how every technology connects",
+        "start small",
         "how to read it",
-        "layer",
         "learn it here"
       ],
       "source": {
         "path": "roadmap/big-picture/README.md",
         "startLine": 1,
-        "endLine": 11
+        "endLine": 13
       },
-      "contentHash": "79e7188262351031"
+      "contentHash": "1ca169f0ae841527"
     },
     {
       "id": "roadmap/big-picture/README.md#the-whole-journey-on-one-page-how-frontend-backend-database-and",
@@ -87565,8 +87744,8 @@
       ],
       "source": {
         "path": "roadmap/big-picture/README.md",
-        "startLine": 15,
-        "endLine": 50
+        "startLine": 17,
+        "endLine": 52
       },
       "contentHash": "32cf03912c26904c"
     },
@@ -87599,8 +87778,8 @@
       ],
       "source": {
         "path": "roadmap/big-picture/README.md",
-        "startLine": 54,
-        "endLine": 91
+        "startLine": 56,
+        "endLine": 93
       },
       "contentHash": "6891e8116f0159a1"
     },
@@ -87632,8 +87811,8 @@
       ],
       "source": {
         "path": "roadmap/big-picture/README.md",
-        "startLine": 95,
-        "endLine": 267
+        "startLine": 97,
+        "endLine": 269
       },
       "contentHash": "973c4170e8ed34dc"
     },
@@ -87667,8 +87846,8 @@
       ],
       "source": {
         "path": "roadmap/big-picture/README.md",
-        "startLine": 271,
-        "endLine": 328
+        "startLine": 273,
+        "endLine": 330
       },
       "contentHash": "5118ec04fae44673"
     },
@@ -87703,8 +87882,8 @@
       ],
       "source": {
         "path": "roadmap/big-picture/README.md",
-        "startLine": 332,
-        "endLine": 436
+        "startLine": 334,
+        "endLine": 438
       },
       "contentHash": "a3f46ad06f3fa278"
     },
@@ -87739,8 +87918,8 @@
       ],
       "source": {
         "path": "roadmap/big-picture/README.md",
-        "startLine": 440,
-        "endLine": 499
+        "startLine": 442,
+        "endLine": 501
       },
       "contentHash": "c1f4665bf65cc4bb"
     },
@@ -87773,8 +87952,8 @@
       ],
       "source": {
         "path": "roadmap/big-picture/README.md",
-        "startLine": 503,
-        "endLine": 553
+        "startLine": 505,
+        "endLine": 555
       },
       "contentHash": "dd7b9ecb675adccf"
     },
@@ -87806,8 +87985,8 @@
       ],
       "source": {
         "path": "roadmap/big-picture/README.md",
-        "startLine": 557,
-        "endLine": 607
+        "startLine": 559,
+        "endLine": 609
       },
       "contentHash": "bf3159918df77df0"
     },
@@ -87841,8 +88020,8 @@
       ],
       "source": {
         "path": "roadmap/big-picture/README.md",
-        "startLine": 611,
-        "endLine": 756
+        "startLine": 613,
+        "endLine": 758
       },
       "contentHash": "58e7990824dd067f"
     },
@@ -87877,8 +88056,8 @@
       ],
       "source": {
         "path": "roadmap/big-picture/README.md",
-        "startLine": 760,
-        "endLine": 847
+        "startLine": 762,
+        "endLine": 849
       },
       "contentHash": "adf0983dba234039"
     },
@@ -87914,8 +88093,8 @@
       ],
       "source": {
         "path": "roadmap/big-picture/README.md",
-        "startLine": 851,
-        "endLine": 896
+        "startLine": 853,
+        "endLine": 898
       },
       "contentHash": "ef1d286f61a704b5"
     },
@@ -87950,8 +88129,8 @@
       ],
       "source": {
         "path": "roadmap/big-picture/README.md",
-        "startLine": 900,
-        "endLine": 950
+        "startLine": 902,
+        "endLine": 952
       },
       "contentHash": "e3d488aba1b62993"
     },
@@ -87986,8 +88165,8 @@
       ],
       "source": {
         "path": "roadmap/big-picture/README.md",
-        "startLine": 954,
-        "endLine": 1056
+        "startLine": 956,
+        "endLine": 1058
       },
       "contentHash": "457bd079fb816928"
     },
@@ -88022,8 +88201,8 @@
       ],
       "source": {
         "path": "roadmap/big-picture/README.md",
-        "startLine": 1060,
-        "endLine": 1098
+        "startLine": 1062,
+        "endLine": 1100
       },
       "contentHash": "ac5217c99a02bddb"
     },
@@ -88057,8 +88236,8 @@
       ],
       "source": {
         "path": "roadmap/big-picture/README.md",
-        "startLine": 1102,
-        "endLine": 1179
+        "startLine": 1104,
+        "endLine": 1181
       },
       "contentHash": "b8dd12bd064764fd"
     },
@@ -88095,8 +88274,8 @@
       ],
       "source": {
         "path": "roadmap/big-picture/README.md",
-        "startLine": 1183,
-        "endLine": 1213
+        "startLine": 1185,
+        "endLine": 1215
       },
       "contentHash": "872ba13577025b37"
     },
@@ -88129,8 +88308,8 @@
       ],
       "source": {
         "path": "roadmap/big-picture/README.md",
-        "startLine": 1217,
-        "endLine": 1241
+        "startLine": 1219,
+        "endLine": 1243
       },
       "contentHash": "dd2db7d1e1aae9cf"
     },
@@ -88166,8 +88345,8 @@
       ],
       "source": {
         "path": "roadmap/big-picture/README.md",
-        "startLine": 1245,
-        "endLine": 1273
+        "startLine": 1247,
+        "endLine": 1275
       },
       "contentHash": "2c06428ba80e9f8c"
     },
@@ -88201,8 +88380,8 @@
       ],
       "source": {
         "path": "roadmap/big-picture/README.md",
-        "startLine": 1277,
-        "endLine": 1562
+        "startLine": 1279,
+        "endLine": 1564
       },
       "contentHash": "2656098171b1a7db"
     },
@@ -88230,8 +88409,8 @@
       ],
       "source": {
         "path": "roadmap/big-picture/README.md",
-        "startLine": 1566,
-        "endLine": 1578
+        "startLine": 1568,
+        "endLine": 1580
       },
       "contentHash": "cecfc6788307073f"
     },
@@ -88865,8 +89044,8 @@
       "parentId": null,
       "question": "Start with the big picture",
       "prompt": null,
-      "answer": "- [🗺 The whole tech ecosystem, end to end](big-picture/README.md) — how frontend, backend, databases, messaging, security, CI/CD, cloud, AI and data connect, on one page",
-      "summary": "The whole tech ecosystem, end to end — how frontend, backend, databases, messaging, security, CI/CD, cloud, AI and data connect, on one page",
+      "answer": "- [From first click to production](big-picture/checkout.md) — learn how a shop works, then troubleshoot a missing order confirmation.\n\n- [🗺 The whole tech ecosystem, end to end](big-picture/README.md) — how frontend, backend, databases, messaging, security, CI/CD, cloud, AI and data connect, on one page",
+      "summary": "From first click to production — learn how a shop works, then troubleshoot a missing order confirmation.",
       "codeBlocks": [],
       "visuals": [],
       "contentType": "roadmap",
@@ -88884,9 +89063,9 @@
       "source": {
         "path": "roadmap/README.md",
         "startLine": 5,
-        "endLine": 7
+        "endLine": 9
       },
-      "contentHash": "446f38d961dc4218"
+      "contentHash": "6ab34edd457105f8"
     },
     {
       "id": "roadmap/README.md#roadmap-areas",
@@ -88911,8 +89090,8 @@
       ],
       "source": {
         "path": "roadmap/README.md",
-        "startLine": 9,
-        "endLine": 18
+        "startLine": 11,
+        "endLine": 20
       },
       "contentHash": "8a8c4173fce2e354"
     },
@@ -88943,8 +89122,8 @@
       ],
       "source": {
         "path": "roadmap/README.md",
-        "startLine": 20,
-        "endLine": 24
+        "startLine": 22,
+        "endLine": 26
       },
       "contentHash": "c9f4c9b44c35ff85"
     },
@@ -88970,8 +89149,8 @@
       ],
       "source": {
         "path": "roadmap/README.md",
-        "startLine": 26,
-        "endLine": 28
+        "startLine": 28,
+        "endLine": 30
       },
       "contentHash": "e18f70dcbfadb031"
     },
@@ -88997,8 +89176,8 @@
       ],
       "source": {
         "path": "roadmap/README.md",
-        "startLine": 30,
-        "endLine": 32
+        "startLine": 32,
+        "endLine": 34
       },
       "contentHash": "e9ee1639e199f7c1"
     },
@@ -92523,7 +92702,7 @@
       "parentId": null,
       "question": "Behavioral & HR study path",
       "prompt": null,
-      "answer": "## Prerequisites\n\n- None. This is a starting point.\n- Overview: [Behavioral & HR concepts](../../knowledge/concepts/behavioral/README.md)\n\n## 1. Part 4 — Behavioral Patterns\n\n1. [What is the Strategy pattern?](../../interview/backend/java/10-Design-Patterns-SOLID.md)\n   - [Strategy vs Factory?](../../interview/backend/java/10-Design-Patterns-SOLID.md)\n2. [What is the Observer pattern?](../../interview/backend/java/10-Design-Patterns-SOLID.md)\n3. [What is the Template Method pattern?](../../interview/backend/java/10-Design-Patterns-SOLID.md)\n4. [What is the Chain of Responsibility pattern?](../../interview/backend/java/10-Design-Patterns-SOLID.md)\n5. [What is the Command pattern?](../../interview/backend/java/10-Design-Patterns-SOLID.md)\n\n## 2. How to Answer\n\n1. [What is the STAR method?](../../interview/behavioral/01-Behavioral-HR.md)\n   - [What if I don't have work experience?](../../interview/behavioral/01-Behavioral-HR.md)\n2. [Tell me about yourself.](../../interview/behavioral/01-Behavioral-HR.md)\n\n## 3. Common Behavioral Questions\n\n1. [Tell me about a conflict with a teammate.](../../interview/behavioral/01-Behavioral-HR.md)\n2. [Tell me about a time you failed or made a mistake.](../../interview/behavioral/01-Behavioral-HR.md)\n3. [How do you handle tight deadlines or pressure?](../../interview/behavioral/01-Behavioral-HR.md)\n4. [Tell me about a time you showed leadership (without being a manager).](../../interview/behavioral/01-Behavioral-HR.md)\n5. [How do you learn a new technology quickly?](../../interview/behavioral/01-Behavioral-HR.md)\n6. [How do you handle disagreement with your manager or a decision you don't like?](../../interview/behavioral/01-Behavioral-HR.md)\n7. [Describe a challenging bug you fixed.](../../interview/behavioral/01-Behavioral-HR.md)\n\n## 4. HR Questions\n\n1. [Why do you want to leave your current job?](../../interview/behavioral/01-Behavioral-HR.md)\n2. [Why should we hire you? / Why this company?](../../interview/behavioral/01-Behavioral-HR.md)\n3. [What are your strengths and weaknesses?](../../interview/behavioral/01-Behavioral-HR.md)\n4. [Where do you see yourself in five years?](../../interview/behavioral/01-Behavioral-HR.md)\n5. [How do you answer salary expectation questions?](../../interview/behavioral/01-Behavioral-HR.md)\n6. [Do you have any questions for us?](../../interview/behavioral/01-Behavioral-HR.md)\n\n## 5. Tricky Questions\n\n1. [Tricky: \"Tell me about a time you disagreed with a technical decision and were wrong.\"](../../interview/behavioral/01-Behavioral-HR.md)\n2. [Tricky: You have a gap in your CV. How do you explain it?](../../interview/behavioral/01-Behavioral-HR.md)\n3. [Tricky: Do you have another offer?](../../interview/behavioral/01-Behavioral-HR.md)",
+      "answer": "## Prerequisites\n\n- None. This is a starting point.\n- Overview: [Behavioral & HR concepts](../../knowledge/concepts/behavioral/README.md)\n\n## 1. How to Answer\n\n1. [What is the STAR method?](../../interview/behavioral/01-Behavioral-HR.md)\n   - [What if I don't have work experience?](../../interview/behavioral/01-Behavioral-HR.md)\n2. [Tell me about yourself.](../../interview/behavioral/01-Behavioral-HR.md)\n\n## 2. Common Behavioral Questions\n\n1. [Tell me about a conflict with a teammate.](../../interview/behavioral/01-Behavioral-HR.md)\n2. [Tell me about a time you failed or made a mistake.](../../interview/behavioral/01-Behavioral-HR.md)\n3. [How do you handle tight deadlines or pressure?](../../interview/behavioral/01-Behavioral-HR.md)\n4. [Tell me about a time you showed leadership (without being a manager).](../../interview/behavioral/01-Behavioral-HR.md)\n5. [How do you learn a new technology quickly?](../../interview/behavioral/01-Behavioral-HR.md)\n6. [How do you handle disagreement with your manager or a decision you don't like?](../../interview/behavioral/01-Behavioral-HR.md)\n7. [Describe a challenging bug you fixed.](../../interview/behavioral/01-Behavioral-HR.md)\n\n## 3. HR Questions\n\n1. [Why do you want to leave your current job?](../../interview/behavioral/01-Behavioral-HR.md)\n2. [Why should we hire you? / Why this company?](../../interview/behavioral/01-Behavioral-HR.md)\n3. [What are your strengths and weaknesses?](../../interview/behavioral/01-Behavioral-HR.md)\n4. [Where do you see yourself in five years?](../../interview/behavioral/01-Behavioral-HR.md)\n5. [How do you answer salary expectation questions?](../../interview/behavioral/01-Behavioral-HR.md)\n6. [Do you have any questions for us?](../../interview/behavioral/01-Behavioral-HR.md)\n\n## 4. Tricky Questions\n\n1. [Tricky: \"Tell me about a time you disagreed with a technical decision and were wrong.\"](../../interview/behavioral/01-Behavioral-HR.md)\n2. [Tricky: You have a gap in your CV. How do you explain it?](../../interview/behavioral/01-Behavioral-HR.md)\n3. [Tricky: Do you have another offer?](../../interview/behavioral/01-Behavioral-HR.md)",
       "summary": "",
       "codeBlocks": [],
       "visuals": [],
@@ -92556,9 +92735,9 @@
       "source": {
         "path": "roadmap/topics/behavioral.md",
         "startLine": 2,
-        "endLine": 48
+        "endLine": 39
       },
-      "contentHash": "6ed6a63cb4e6de2a"
+      "contentHash": "7ef46449107329ca"
     },
     {
       "id": "roadmap/topics/caching.md#roadmap",
@@ -92794,7 +92973,7 @@
       "parentId": null,
       "question": "DevOps study path",
       "prompt": null,
-      "answer": "## Prerequisites\n\n- None. This is a starting point.\n- Overview: [DevOps concepts](../../knowledge/concepts/devops/README.md)\n\n## 1. Docker – Basic Conceptual Questions\n\n1. [What is a Dockerfile?](../../interview/architecture/03-devops-build-tools.md)\n2. [Why should applications inside Docker be stateless?](../../interview/architecture/03-devops-build-tools.md)\n3. [How do you pass configuration to a Docker container?](../../interview/architecture/03-devops-build-tools.md)\n4. [What are common benefits of using Docker in projects?](../../interview/architecture/03-devops-build-tools.md)\n\n## 2. Jenkins + Groovy – CI/CD Basics\n\n1. [What is Jenkins?](../../interview/architecture/03-devops-build-tools.md)\n2. [What is CI/CD?](../../interview/architecture/03-devops-build-tools.md)\n3. [Why do teams use Jenkins for CI/CD?](../../interview/architecture/03-devops-build-tools.md)\n4. [What is a Jenkins pipeline?](../../interview/architecture/03-devops-build-tools.md)\n5. [What is a Jenkinsfile?](../../interview/architecture/03-devops-build-tools.md)\n6. [Why is Jenkinsfile written in Groovy?](../../interview/architecture/03-devops-build-tools.md)\n7. [What is Groovy?](../../interview/architecture/03-devops-build-tools.md)\n8. [Is Groovy statically typed or dynamically typed?](../../interview/architecture/03-devops-build-tools.md)\n9. [What are common stages in a Jenkins pipeline?](../../interview/architecture/03-devops-build-tools.md)\n10. [How does Jenkins trigger a pipeline?](../../interview/architecture/03-devops-build-tools.md)\n11. [What happens when a Jenkins build fails?](../../interview/architecture/03-devops-build-tools.md)\n12. [What is the difference between Jenkins master and agent?](../../interview/architecture/03-devops-build-tools.md)\n13. [Where is Groovy mostly used in Jenkins?](../../interview/architecture/03-devops-build-tools.md)\n14. [What are common problems seen in Jenkins pipelines?](../../interview/architecture/03-devops-build-tools.md)\n\n## 3. Apache Tomcat\n\n1. [What kind of applications run on Tomcat?](../../interview/architecture/03-devops-build-tools.md)\n2. [How does Tomcat handle incoming requests?](../../interview/architecture/03-devops-build-tools.md)\n3. [What is a WAR file?](../../interview/architecture/03-devops-build-tools.md)\n4. [Difference between embedded Tomcat and external Tomcat?](../../interview/architecture/03-devops-build-tools.md)\n5. [What are common issues seen in Tomcat?](../../interview/architecture/03-devops-build-tools.md)\n6. [How do you restart or redeploy applications in Tomcat?](../../interview/architecture/03-devops-build-tools.md)\n\n## 4. Maven\n\n1. [What is Maven and why is it used?](../../interview/architecture/03-devops-build-tools.md)\n2. [What is a `pom.xml` file?](../../interview/architecture/03-devops-build-tools.md)\n3. [What is dependency management in Maven?](../../interview/architecture/03-devops-build-tools.md)\n4. [What are Maven repositories?](../../interview/architecture/03-devops-build-tools.md)\n5. [What is the Maven build lifecycle?](../../interview/architecture/03-devops-build-tools.md)\n6. [What is a Maven plugin?](../../interview/architecture/03-devops-build-tools.md)\n7. [What is a multi-module Maven project?](../../interview/architecture/03-devops-build-tools.md)\n8. [How does Maven help maintain consistency across environments?](../../interview/architecture/03-devops-build-tools.md)\n\n## 5. How the Tools Work Together\n\n1. [Typical CI/CD flow using these tools?](../../interview/architecture/03-devops-build-tools.md)\n2. [How do Maven, Jenkins, and Docker work together?](../../interview/architecture/03-devops-build-tools.md)\n3. [Where does Tomcat fit in this flow?](../../interview/architecture/03-devops-build-tools.md)\n4. [What problems do these tools solve together?](../../interview/architecture/03-devops-build-tools.md)\n\n## 6. Docker — Beyond the Basics\n\n1. [What does a good Dockerfile for a Spring Boot app look like?](../../interview/architecture/07-Docker-Kubernetes.md)\n2. [CMD vs ENTRYPOINT?](../../interview/architecture/07-Docker-Kubernetes.md)\n3. [What are Docker volumes?](../../interview/architecture/07-Docker-Kubernetes.md)\n4. [What is Docker Compose?](../../interview/architecture/07-Docker-Kubernetes.md)\n5. [How do you make a Docker image smaller and safer?](../../interview/architecture/07-Docker-Kubernetes.md)\n\n## 7. Kubernetes Basics\n\n1. [What is Kubernetes and why do we need it?](../../interview/architecture/07-Docker-Kubernetes.md)\n2. [What is the Kubernetes architecture?](../../interview/architecture/07-Docker-Kubernetes.md)\n3. [What is a Pod?](../../interview/architecture/07-Docker-Kubernetes.md)\n4. [Deployment vs ReplicaSet vs StatefulSet vs DaemonSet?](../../interview/architecture/07-Docker-Kubernetes.md)\n5. [What is a Service, and what are its types?](../../interview/architecture/07-Docker-Kubernetes.md)\n6. [What is an Ingress?](../../interview/architecture/07-Docker-Kubernetes.md)\n7. [ConfigMap vs Secret?](../../interview/architecture/07-Docker-Kubernetes.md)\n8. [Liveness vs readiness vs startup probes?](../../interview/architecture/07-Docker-Kubernetes.md)\n9. [What are resource requests and limits?](../../interview/architecture/07-Docker-Kubernetes.md)\n10. [How does a rolling update work, and how do you roll back?](../../interview/architecture/07-Docker-Kubernetes.md)\n   - [Blue-green vs canary deployment?](../../interview/architecture/07-Docker-Kubernetes.md)\n11. [How does autoscaling work in Kubernetes?](../../interview/architecture/07-Docker-Kubernetes.md)\n12. [What is a Namespace?](../../interview/architecture/07-Docker-Kubernetes.md)\n13. [What is Helm?](../../interview/architecture/07-Docker-Kubernetes.md)\n\n## 8. Troubleshooting\n\n1. [Which kubectl commands do you use every day?](../../interview/architecture/07-Docker-Kubernetes.md)\n2. [What do CrashLoopBackOff, ImagePullBackOff, Pending and OOMKilled mean?](../../interview/architecture/07-Docker-Kubernetes.md)\n\n## 9. Tricky Questions\n\n1. [Tricky: Docker vs Kubernetes — do you need both?](../../interview/architecture/07-Docker-Kubernetes.md)\n2. [Tricky: Why does my Java app get OOMKilled although the heap is smaller than the limit?](../../interview/architecture/07-Docker-Kubernetes.md)\n3. [Tricky: A Pod is running but users get 503 errors. Why?](../../interview/architecture/07-Docker-Kubernetes.md)\n\n## 10. Container Fundamentals (Beginner)\n\n1. [Container vs virtual machine — what's the difference?](../../interview/architecture/07-Docker-Kubernetes.md)\n   - [Can a Linux container run on Windows?](../../interview/architecture/07-Docker-Kubernetes.md)\n2. [What is the difference between a Docker image and a container?](../../interview/architecture/07-Docker-Kubernetes.md)\n   - [Why are images built in layers?](../../interview/architecture/07-Docker-Kubernetes.md)\n\n## 11. Release Strategies (Intermediate)\n\n1. [Blue-green vs canary vs rolling deployments — how do they differ?](../../interview/architecture/07-Docker-Kubernetes.md)\n   - [What makes blue-green hard with databases?](../../interview/architecture/07-Docker-Kubernetes.md)\n   - [How does a canary decide to continue?](../../interview/architecture/07-Docker-Kubernetes.md)\n\n## 12. Docker Networking (Intermediate)\n\n1. [How does Docker networking work — bridge, host and custom networks?](../../interview/architecture/07-Docker-Kubernetes.md)\n   - [Why can't my API connect to `localhost:5432`?](../../interview/architecture/07-Docker-Kubernetes.md)\n\n## 13. Deployment & Release Management (DevOps)\n\n1. [A backend change breaks the Angular app after deployment. How would you prevent this?](../../interview/backend/java/08-Architecture.md)\n2. [How would you roll out a risky backend change safely?](../../interview/backend/java/08-Architecture.md)\n\n## 14. Configuration & Environment Issues (DevOps)\n\n1. [Everything works locally but fails in staging or production. What would you check?](../../interview/backend/java/08-Architecture.md)\n2. [How do you ensure Angular points to the correct backend per environment?](../../interview/backend/java/08-Architecture.md)\n\n## 15. Virtual machines and containers (cloud & DevOps, any language)\n\n1. [What is the difference between a virtual machine and a container?](../../interview/under-the-hood/09-Virtual-Machines-and-Containers.md)\n2. [How does Docker build and run an image?](../../interview/under-the-hood/09-Virtual-Machines-and-Containers.md)\n3. [How does Kubernetes keep applications running?](../../interview/under-the-hood/09-Virtual-Machines-and-Containers.md)\n4. [How does code get from a developer's laptop to production?](../../interview/under-the-hood/09-Virtual-Machines-and-Containers.md)\n\n## 16. Reading config files (microservices: Spring Boot, Cloud Foundry, Docker, Kubernetes)\n\n1. [How do you read a YAML file?](../../interview/under-the-hood/16-Config-Files-in-Microservices.md)\n2. [What do the common settings in a microservice's application.yml mean?](../../interview/under-the-hood/16-Config-Files-in-Microservices.md)\n3. [What is manifest.yml, and how do you read one?](../../interview/under-the-hood/16-Config-Files-in-Microservices.md)\n4. [Which config file does what in a microservice project?](../../interview/under-the-hood/16-Config-Files-in-Microservices.md)\n\n## 17. Making data smaller and scannable: compression and QR codes (all computers)\n\n1. [How does ZIP or JPEG compression make files smaller?](../../interview/under-the-hood/18-How-Everyday-Tech-Works.md)\n2. [How does a QR code store data?](../../interview/under-the-hood/18-How-Everyday-Tech-Works.md)\n\n## 18. Keeping secrets: hashing and encryption (security, any language)\n\n1. [How are passwords stored safely, and why can't the website see yours?](../../interview/under-the-hood/18-How-Everyday-Tech-Works.md)\n2. [What is encryption, in plain words — and what are public and private keys?](../../interview/under-the-hood/18-How-Everyday-Tech-Works.md)\n\n## 19. Everyday journeys: email, payments and location (how it works)\n\n1. [What happens when you click \"Send\" on an email?](../../interview/under-the-hood/18-How-Everyday-Tech-Works.md)\n2. [How does a UPI payment travel from your phone to the shop's bank?](../../interview/under-the-hood/18-How-Everyday-Tech-Works.md)\n3. [How does GPS find your location?](../../interview/under-the-hood/18-How-Everyday-Tech-Works.md)\n\n## 20. Where code libraries come from (npm, Maven — any project)\n\n1. [What happens during npm install or a Maven build — where do the libraries come from?](../../interview/under-the-hood/18-How-Everyday-Tech-Works.md)\n\n## Diagrams\n\n- [Containers share one OS kernel through the container engine; each VM carries its own guest operating system](../../knowledge/visual-notes/under-the-hood/containers-vs-vms.png)\n- [Kubernetes architecture: the control plane manages worker nodes that run pods](../../knowledge/visual-notes/under-the-hood/kubernetes-architecture.png)\n- [Huffman tree for \"TO BE OR NOT TO BE\": frequent symbols get 2-bit codes, rare ones get 4-bit codes](../../knowledge/visual-notes/under-the-hood/huffman-tree.svg)\n- [The same photo saved with stronger and stronger JPEG compression](../../knowledge/visual-notes/under-the-hood/jpeg-quality.png)\n- [QR code parts: position squares, alignment squares, timing dots, format info and data area](../../knowledge/visual-notes/under-the-hood/qr-code-structure.svg)\n- [A hash function turns any input into a fixed-length digest](../../knowledge/visual-notes/under-the-hood/hash-function.svg)\n- [Public-key encryption: Bob encrypts with Alice's public key; only Alice's private key can decrypt it](../../knowledge/visual-notes/under-the-hood/public-key-encryption.svg)\n- [The GPS constellation: satellites on several orbits, so at least four are visible from almost anywhere](../../knowledge/visual-notes/under-the-hood/gps-constellation.jpg)\n\n## Related roles\n\n[AI Infrastructure / LLMOps Engineer](../roles/ai-infrastructure-llmops-engineer.md) · [AI Solutions Architect](../roles/ai-solutions-architect.md) · [Application Security / DevSecOps Engineer](../roles/application-security-devsecops-engineer.md) · [Cloud Architect](../roles/cloud-architect.md) · [Cloud Engineer](../roles/cloud-engineer.md) · [Cloud Security Engineer](../roles/cloud-security-engineer.md) · [DevOps Engineer](../roles/devops-engineer.md) · [Full Stack Developer](../roles/full-stack-developer.md) · [MLOps Engineer](../roles/mlops-engineer.md) · [Platform Engineer](../roles/platform-engineer.md) · [Production / Application Support](../roles/production-application-support.md) · [Release / Build Engineer](../roles/release-build-engineer.md) · [Security Analyst](../roles/security-analyst.md) · [Site Reliability Engineer](../roles/site-reliability-engineer.md)",
+      "answer": "## Prerequisites\n\n- None. This is a starting point.\n- Overview: [DevOps concepts](../../knowledge/concepts/devops/README.md)\n\n## 1. Docker – Basic Conceptual Questions\n\n1. [What is a Dockerfile?](../../interview/architecture/03-devops-build-tools.md)\n2. [Why can an uploaded receipt disappear when you replace a container?](../../interview/architecture/03-devops-build-tools.md)\n3. [How do you pass configuration to a Docker container?](../../interview/architecture/03-devops-build-tools.md)\n4. [What are common benefits of using Docker in projects?](../../interview/architecture/03-devops-build-tools.md)\n\n## 2. Jenkins + Groovy – CI/CD Basics\n\n1. [What is Jenkins?](../../interview/architecture/03-devops-build-tools.md)\n2. [What is CI/CD?](../../interview/architecture/03-devops-build-tools.md)\n3. [Why do teams use Jenkins for CI/CD?](../../interview/architecture/03-devops-build-tools.md)\n4. [What is a Jenkins pipeline?](../../interview/architecture/03-devops-build-tools.md)\n5. [What is a Jenkinsfile?](../../interview/architecture/03-devops-build-tools.md)\n6. [Why is Jenkinsfile written in Groovy?](../../interview/architecture/03-devops-build-tools.md)\n7. [What is Groovy?](../../interview/architecture/03-devops-build-tools.md)\n8. [Is Groovy statically typed or dynamically typed?](../../interview/architecture/03-devops-build-tools.md)\n9. [What are common stages in a Jenkins pipeline?](../../interview/architecture/03-devops-build-tools.md)\n10. [How does Jenkins trigger a pipeline?](../../interview/architecture/03-devops-build-tools.md)\n11. [What happens when a Jenkins build fails?](../../interview/architecture/03-devops-build-tools.md)\n12. [What is the difference between Jenkins master and agent?](../../interview/architecture/03-devops-build-tools.md)\n13. [Where is Groovy mostly used in Jenkins?](../../interview/architecture/03-devops-build-tools.md)\n14. [What are common problems seen in Jenkins pipelines?](../../interview/architecture/03-devops-build-tools.md)\n\n## 3. Apache Tomcat\n\n1. [What kind of applications run on Tomcat?](../../interview/architecture/03-devops-build-tools.md)\n2. [How does Tomcat handle incoming requests?](../../interview/architecture/03-devops-build-tools.md)\n3. [What is a WAR file?](../../interview/architecture/03-devops-build-tools.md)\n4. [Difference between embedded Tomcat and external Tomcat?](../../interview/architecture/03-devops-build-tools.md)\n5. [What are common issues seen in Tomcat?](../../interview/architecture/03-devops-build-tools.md)\n6. [How do you restart or redeploy applications in Tomcat?](../../interview/architecture/03-devops-build-tools.md)\n\n## 4. Maven\n\n1. [What is Maven and why is it used?](../../interview/architecture/03-devops-build-tools.md)\n2. [What is a `pom.xml` file?](../../interview/architecture/03-devops-build-tools.md)\n3. [What is dependency management in Maven?](../../interview/architecture/03-devops-build-tools.md)\n4. [What are Maven repositories?](../../interview/architecture/03-devops-build-tools.md)\n5. [What is the Maven build lifecycle?](../../interview/architecture/03-devops-build-tools.md)\n6. [What is a Maven plugin?](../../interview/architecture/03-devops-build-tools.md)\n7. [What is a multi-module Maven project?](../../interview/architecture/03-devops-build-tools.md)\n8. [How does Maven help maintain consistency across environments?](../../interview/architecture/03-devops-build-tools.md)\n\n## 5. How the Tools Work Together\n\n1. [Typical CI/CD flow using these tools?](../../interview/architecture/03-devops-build-tools.md)\n2. [How do Maven, Jenkins, and Docker work together?](../../interview/architecture/03-devops-build-tools.md)\n3. [Where does Tomcat fit in this flow?](../../interview/architecture/03-devops-build-tools.md)\n4. [What problems do these tools solve together?](../../interview/architecture/03-devops-build-tools.md)\n\n## 6. Docker — Beyond the Basics\n\n1. [What does a good Dockerfile for a Spring Boot app look like?](../../interview/architecture/07-Docker-Kubernetes.md)\n2. [CMD vs ENTRYPOINT?](../../interview/architecture/07-Docker-Kubernetes.md)\n3. [What are Docker volumes?](../../interview/architecture/07-Docker-Kubernetes.md)\n4. [What is Docker Compose?](../../interview/architecture/07-Docker-Kubernetes.md)\n5. [How do you make a Docker image smaller and safer?](../../interview/architecture/07-Docker-Kubernetes.md)\n\n## 7. Kubernetes Basics\n\n1. [What is Kubernetes and why do we need it?](../../interview/architecture/07-Docker-Kubernetes.md)\n2. [What is the Kubernetes architecture?](../../interview/architecture/07-Docker-Kubernetes.md)\n3. [What is a Pod?](../../interview/architecture/07-Docker-Kubernetes.md)\n4. [Deployment vs ReplicaSet vs StatefulSet vs DaemonSet?](../../interview/architecture/07-Docker-Kubernetes.md)\n5. [What is a Service, and what are its types?](../../interview/architecture/07-Docker-Kubernetes.md)\n6. [What is an Ingress?](../../interview/architecture/07-Docker-Kubernetes.md)\n7. [ConfigMap vs Secret?](../../interview/architecture/07-Docker-Kubernetes.md)\n8. [Liveness vs readiness vs startup probes?](../../interview/architecture/07-Docker-Kubernetes.md)\n9. [What are resource requests and limits?](../../interview/architecture/07-Docker-Kubernetes.md)\n10. [How does a rolling update work, and how do you roll back?](../../interview/architecture/07-Docker-Kubernetes.md)\n   - [Blue-green vs canary deployment?](../../interview/architecture/07-Docker-Kubernetes.md)\n11. [How does autoscaling work in Kubernetes?](../../interview/architecture/07-Docker-Kubernetes.md)\n12. [What is a Namespace?](../../interview/architecture/07-Docker-Kubernetes.md)\n13. [What is Helm?](../../interview/architecture/07-Docker-Kubernetes.md)\n\n## 8. Troubleshooting\n\n1. [Which kubectl commands do you use every day?](../../interview/architecture/07-Docker-Kubernetes.md)\n2. [What do CrashLoopBackOff, ImagePullBackOff, Pending and OOMKilled mean?](../../interview/architecture/07-Docker-Kubernetes.md)\n\n## 9. Tricky Questions\n\n1. [Tricky: Docker vs Kubernetes — do you need both?](../../interview/architecture/07-Docker-Kubernetes.md)\n2. [Tricky: Why does my Java app get OOMKilled although the heap is smaller than the limit?](../../interview/architecture/07-Docker-Kubernetes.md)\n3. [Tricky: A Pod is running but users get 503 errors. Why?](../../interview/architecture/07-Docker-Kubernetes.md)\n\n## 10. Container Fundamentals (Beginner)\n\n1. [Container vs virtual machine — what's the difference?](../../interview/architecture/07-Docker-Kubernetes.md)\n   - [Can a Linux container run on Windows?](../../interview/architecture/07-Docker-Kubernetes.md)\n2. [What is the difference between a Docker image and a container?](../../interview/architecture/07-Docker-Kubernetes.md)\n   - [Why are images built in layers?](../../interview/architecture/07-Docker-Kubernetes.md)\n\n## 11. Release Strategies (Intermediate)\n\n1. [Blue-green vs canary vs rolling deployments — how do they differ?](../../interview/architecture/07-Docker-Kubernetes.md)\n   - [What makes blue-green hard with databases?](../../interview/architecture/07-Docker-Kubernetes.md)\n   - [How does a canary decide to continue?](../../interview/architecture/07-Docker-Kubernetes.md)\n\n## 12. Docker Networking (Intermediate)\n\n1. [How does Docker networking work — bridge, host and custom networks?](../../interview/architecture/07-Docker-Kubernetes.md)\n   - [Why can't my API connect to `localhost:5432`?](../../interview/architecture/07-Docker-Kubernetes.md)\n\n## 13. Deployment & Release Management (DevOps)\n\n1. [A backend change breaks the Angular app after deployment. How would you prevent this?](../../interview/backend/java/08-Architecture.md)\n2. [How would you roll out a risky backend change safely?](../../interview/backend/java/08-Architecture.md)\n\n## 14. Configuration & Environment Issues (DevOps)\n\n1. [Everything works locally but fails in staging or production. What would you check?](../../interview/backend/java/08-Architecture.md)\n2. [How do you ensure Angular points to the correct backend per environment?](../../interview/backend/java/08-Architecture.md)\n\n## 15. Virtual machines and containers (cloud & DevOps, any language)\n\n1. [What is the difference between a virtual machine and a container?](../../interview/under-the-hood/09-Virtual-Machines-and-Containers.md)\n2. [How does Docker build and run an image?](../../interview/under-the-hood/09-Virtual-Machines-and-Containers.md)\n3. [How does Kubernetes keep applications running?](../../interview/under-the-hood/09-Virtual-Machines-and-Containers.md)\n4. [How does code get from a developer's laptop to production?](../../interview/under-the-hood/09-Virtual-Machines-and-Containers.md)\n\n## 16. Reading config files (microservices: Spring Boot, Cloud Foundry, Docker, Kubernetes)\n\n1. [How do you read a YAML file?](../../interview/under-the-hood/16-Config-Files-in-Microservices.md)\n2. [What do the common settings in a microservice's application.yml mean?](../../interview/under-the-hood/16-Config-Files-in-Microservices.md)\n3. [What is manifest.yml, and how do you read one?](../../interview/under-the-hood/16-Config-Files-in-Microservices.md)\n4. [Which config file does what in a microservice project?](../../interview/under-the-hood/16-Config-Files-in-Microservices.md)\n\n## 17. Making data smaller and scannable: compression and QR codes (all computers)\n\n1. [How does ZIP or JPEG compression make files smaller?](../../interview/under-the-hood/18-How-Everyday-Tech-Works.md)\n2. [How does a QR code store data?](../../interview/under-the-hood/18-How-Everyday-Tech-Works.md)\n\n## 18. Keeping secrets: hashing and encryption (security, any language)\n\n1. [How are passwords stored safely, and why can't the website see yours?](../../interview/under-the-hood/18-How-Everyday-Tech-Works.md)\n2. [What is encryption, in plain words — and what are public and private keys?](../../interview/under-the-hood/18-How-Everyday-Tech-Works.md)\n\n## 19. Everyday journeys: email, payments and location (how it works)\n\n1. [What happens when you click \"Send\" on an email?](../../interview/under-the-hood/18-How-Everyday-Tech-Works.md)\n2. [How does a UPI payment travel from your phone to the shop's bank?](../../interview/under-the-hood/18-How-Everyday-Tech-Works.md)\n3. [How does GPS find your location?](../../interview/under-the-hood/18-How-Everyday-Tech-Works.md)\n\n## 20. Where code libraries come from (npm, Maven — any project)\n\n1. [What happens during npm install or a Maven build — where do the libraries come from?](../../interview/under-the-hood/18-How-Everyday-Tech-Works.md)\n\n## Diagrams\n\n- [Containers share one OS kernel through the container engine; each VM carries its own guest operating system](../../knowledge/visual-notes/under-the-hood/containers-vs-vms.png)\n- [Kubernetes architecture: the control plane manages worker nodes that run pods](../../knowledge/visual-notes/under-the-hood/kubernetes-architecture.png)\n- [Huffman tree for \"TO BE OR NOT TO BE\": frequent symbols get 2-bit codes, rare ones get 4-bit codes](../../knowledge/visual-notes/under-the-hood/huffman-tree.svg)\n- [The same photo saved with stronger and stronger JPEG compression](../../knowledge/visual-notes/under-the-hood/jpeg-quality.png)\n- [QR code parts: position squares, alignment squares, timing dots, format info and data area](../../knowledge/visual-notes/under-the-hood/qr-code-structure.svg)\n- [A hash function turns any input into a fixed-length digest](../../knowledge/visual-notes/under-the-hood/hash-function.svg)\n- [Public-key encryption: Bob encrypts with Alice's public key; only Alice's private key can decrypt it](../../knowledge/visual-notes/under-the-hood/public-key-encryption.svg)\n- [The GPS constellation: satellites on several orbits, so at least four are visible from almost anywhere](../../knowledge/visual-notes/under-the-hood/gps-constellation.jpg)\n\n## Related roles\n\n[AI Infrastructure / LLMOps Engineer](../roles/ai-infrastructure-llmops-engineer.md) · [AI Solutions Architect](../roles/ai-solutions-architect.md) · [Application Security / DevSecOps Engineer](../roles/application-security-devsecops-engineer.md) · [Cloud Architect](../roles/cloud-architect.md) · [Cloud Engineer](../roles/cloud-engineer.md) · [Cloud Security Engineer](../roles/cloud-security-engineer.md) · [DevOps Engineer](../roles/devops-engineer.md) · [Full Stack Developer](../roles/full-stack-developer.md) · [MLOps Engineer](../roles/mlops-engineer.md) · [Platform Engineer](../roles/platform-engineer.md) · [Production / Application Support](../roles/production-application-support.md) · [Release / Build Engineer](../roles/release-build-engineer.md) · [Security Analyst](../roles/security-analyst.md) · [Site Reliability Engineer](../roles/site-reliability-engineer.md)",
       "summary": "",
       "codeBlocks": [],
       "visuals": [],
@@ -92828,7 +93007,7 @@
         "startLine": 2,
         "endLine": 172
       },
-      "contentHash": "3396ff7cd30f5a3e"
+      "contentHash": "a28aeb736cc66594"
     },
     {
       "id": "roadmap/topics/dsa.md#roadmap",

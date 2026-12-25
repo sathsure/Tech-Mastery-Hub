@@ -1,0 +1,99 @@
+/* One continuous reference with in-page navigation. */
+.thread > .coach.guide-wrap { max-width:960px; margin:0 auto; min-width:0 }
+.thread:has(.topic-guide) { padding-top:0 }
+.guide-head { padding-top:22px }
+.guide-head .guide-meta .read-all { margin-left:auto; color:var(--text-2) }
+.guide-head .guide-meta .read-all:hover { color:var(--accent) }
+#topic-list [aria-current=page] { background:var(--accent-subtle); color:var(--accent); font-weight:750 }
+.guide-head { margin-bottom:20px }
+.guide-meta,.guide-meta label,.guide-head .guide-meta button,.guide-shortcuts,.guide-shortcuts button { display:flex; align-items:center }
+.guide-meta { justify-content:space-between; gap:14px; margin-bottom:23px }
+.guide-head .guide-meta button { font-size:14px; font-weight:700; color:var(--accent); gap:7px }
+.guide-meta .icon { width:17px; height:17px }
+.guide-meta label { border-radius:12px; gap:9px; min-width:0; color:var(--muted); background:var(--bg-subtle); border:1px solid var(--border); padding:8px 13px }
+.guide-meta label:focus-within { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-subtle) }
+.guide-meta input { border:0; outline:0; background:none; font-size:14px; width:174px; color:var(--text); min-width:0 }
+.guide-meta input::placeholder { color:var(--muted) }
+.guide-head h2 { font-size:clamp(34px,3.9vw,49px); letter-spacing:-.052em }
+.guide-head > p { font-size:clamp(16px,1.5vw,18px); margin-top:10px; max-width:760px; line-height:1.6 }
+.guide-body { min-width:0 }
+.guide-jumps { display:flex; position:sticky; top:0; z-index:4; background:var(--bg); border-bottom:1px solid var(--border); gap:5px; padding:9px 0; overflow:auto; scrollbar-width:thin }
+.guide-jumps button,.guide-shortcuts button { white-space:nowrap; font-size:14px; color:var(--text-2); font-weight:700; padding:8px 13px; border-radius:10px }
+.guide-jumps button:last-child { margin-left:auto }
+.guide-jumps .icon { width:18px }
+.guide-jumps button[aria-current],.guide-jumps button:hover,.guide-shortcuts button:hover { color:var(--accent); background:var(--accent-subtle) }
+.guide-results { padding-block:22px }
+.guide-section,.guide-related { padding:34px 0 8px; outline:none; min-width:0 }
+.guide-section > h3,.guide-related > h3 { font-size:clamp(22px,2.5vw,27px); margin-bottom:14px }
+.guide-section > p { max-width:790px; margin-bottom:17px }
+.guide-section h4 { font-size:16px; margin:20px 0 10px }
+.guide-insight { padding:15px 19px; background:var(--bg-subtle); border-radius:14px; border-left:3px solid var(--accent); margin-bottom:16px }
+[data-section=tricky] .guide-insight { border-color:#dc8a39 }
+.guide-insight p { font-size:15px; margin-top:4px }
+.dependency-list { margin:0; font-size:15px }
+.dependency-list div { display:grid; grid-template-columns:minmax(134px,24%) 1fr; gap:16px; padding-block:14px; border-bottom:1px solid var(--border-muted) }
+.dependency-list dt { font-weight:750 }
+.dependency-list dd { margin:0; color:var(--text-2) }
+.guide-notes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 28px }
+.guide-notes details,.quick-checks { min-width:0; border-bottom:1px solid var(--border-muted) }
+.guide-notes details[open] { grid-column:1/-1 }
+.guide-notes summary,.answer-help summary,.quick-checks summary { display:flex; align-items:center; justify-content:space-between; gap:8px; line-height:1.45; font-size:15px; cursor:pointer; font-weight:650; list-style:none; padding:15px 0; overflow-wrap:anywhere }
+.guide-notes summary::-webkit-details-marker,.answer-help summary::-webkit-details-marker,.quick-checks summary::-webkit-details-marker { display:none }
+.guide-notes summary:hover,.guide-notes details[open] > summary,.quick-checks summary:hover { color:var(--accent) }
+.guide-notes summary .icon,.answer-help summary .icon:last-child,.quick-checks summary .icon { width:16px; height:16px; flex:none; color:var(--muted); transition:transform .2s }
+.guide-notes details[open] > summary .icon,.answer-help[open] > summary .icon:last-child,.answer-help details[open] summary .icon,.quick-checks[open] > summary .icon { transform:rotate(90deg) }
+.guide-notes .md { font-size:15px; padding-bottom:18px; overflow-wrap:anywhere }
+.guide-notes .md p { font-size:inherit; margin-bottom:8px }
+.guide-notes details[open] > .md { line-height:1.65; animation:coach-enter .18s var(--ease) both }
+.guide-notes .md > p,.guide-notes .md > ul { max-width:82ch }
+.guide-notes .md > ul > li + li { margin-top:5px }
+.guide-notes .md .code-block { margin-block:14px; max-width:100%; min-width:0 }
+.guide-notes .md .code-block pre { max-width:100%; overflow:auto }
+.guide-notes .md > blockquote { border-left:3px solid var(--accent); border-radius:3px 12px 12px 3px; padding:12px 16px; margin:15px 0 3px; background:var(--accent-subtle); color:var(--text) }
+.guide-notes .md > blockquote p { margin:0; max-width:83ch }
+.guide-notes .md > blockquote strong:first-child { display:block; color:var(--accent); font-size:13px; font-weight:800; margin-bottom:2px }
+.guide-notes .guide-source { font-size:13px; color:var(--accent); display:inline-block; margin-top:10px }
+.guide-notes details { scroll-margin-top:90px }
+@media(prefers-reduced-motion:reduce) { .guide-notes details[open] > .md { animation:none } }
+.guide-notes .md ul,.guide-notes .md ol { padding-left:20px }
+.guide-notes .md table { display:block; overflow-x:auto; max-width:100% }
+.guide-section > pre { padding:20px; background:#151c32; color:#e7eeff; border-radius:15px; overflow:auto; line-height:1.65; font-size:14px }
+.guide-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:18px 0 }
+.quick-checks { margin-bottom:8px }
+.quick-checks summary,.coach .back-to-guide { color:var(--accent); font-weight:750 }
+.quick-checks .checkpoint { padding:0 0 14px }
+.coach .back-to-guide { margin-top:30px }
+.guide-shortcuts { justify-content:center; flex-wrap:wrap; gap:7px; margin-top:18px; color:var(--muted); font-size:13px }
+.guide-shortcuts button { gap:6px; display:inline-flex; border:1px solid var(--border-muted); background:var(--bg); font-size:13px; font-weight:650; padding:7px 10px }
+.guide-shortcuts .icon { width:15px; height:15px; color:var(--accent) }
+.interview-answer .answer-help { margin:15px 0 0; border-radius:14px; background:var(--bg-subtle); border:1px solid var(--border-muted); padding:0 15px }
+.answer-help summary { justify-content:flex-start; color:var(--accent); padding:12px 0; font-size:14px }
+.answer-help summary .icon:last-child { margin-left:auto }
+.answer-help [role=status] { font-size:15px; padding:3px 0 14px }
+.answer-help [role=status] p,.answer-help [role=status] ul { margin:0 0 7px }
+.answer-help details summary { padding-bottom:4px }
+.answer-help details p { margin-top:10px; padding:12px 16px; border-left:3px solid var(--accent); background:var(--bg); border-radius:3px 10px 10px 3px }
+.interview-answer .followup-list { display:flex; gap:8px; flex-wrap:wrap }
+.interview-answer .followup-list .followup { width:auto; font-size:13px }
+@media(max-width:1000px) {
+  .guide-jumps button { padding-inline:10px; font-size:13px }
+}
+@media(max-width:680px) {
+  .guide-head { margin-bottom:10px }
+  .guide-meta { gap:8px; flex-wrap:wrap; margin-bottom:15px }
+  .guide-meta label { width:100%; padding:7px 10px; gap:6px }
+  .guide-meta input { width:100%; font-size:16px }
+  .guide-meta .icon { flex:none }
+  .guide-head .guide-meta button { font-size:13px; white-space:nowrap }
+  .guide-jumps { gap:1px; display:grid; grid-template-columns:1fr 1.3fr 1fr 1fr; padding:5px 0 }
+  .guide-jumps button { padding:7px 1px; font-size:clamp(11px,3.2vw,14px) }
+  .guide-jumps button:last-child { margin:0 }
+  .guide-section { padding-top:24px }
+  .guide-notes { grid-template-columns:minmax(0,1fr) }
+  .dependency-list div { display:block; padding:11px 0 }
+  .dependency-list dt { margin-bottom:4px }
+  .guide-shortcuts span { display:none }
+  .guide-shortcuts { gap:5px; margin-top:12px }
+  .guide-shortcuts button { font-size:12px; padding:6px 7px }
+  .guide-notes summary { padding:12px 0 }
+}

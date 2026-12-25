@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Follow an order | Tech Mastery Hub</title>
+<style>
+body{max-width:46rem;margin:auto;padding:2rem 5%;background:#f4f7fa;color:#142841;font:1.05rem/1.55 system-ui}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:.5rem 0}
+small{color:#09665e;font-weight:bold;letter-spacing:.12em}
+section{background:white;border:1px solid #cbd6df;border-radius:1rem;padding:1.2rem;margin:1rem 0}
+button,select{font:inherit;padding:.6rem;border-radius:.5rem;border:1px solid #456;max-width:100%;margin:.3rem 0}
+button{background:#125350;color:white;cursor:pointer}
+button:disabled{background:#526374;cursor:default}
+button:focus-visible,select:focus-visible{outline:3px solid #ad4900;outline-offset:3px}
+li{padding:.35rem} output{font-weight:bold;color:#125350}
+body{background:#f6f7fc;color:#171e39}
+small,output{color:#5043d4}
+button{background:#5146db;border-color:transparent;font-weight:600}
+section{border-color:#dfe3ef;border-radius:18px}
+ol{padding-left:1.4rem}
+li::marker{font-weight:700;color:#5146db}
+@media(prefers-reduced-motion:no-preference){
+  li{animation:show .26s ease-out both}
+  li:nth-child(2){animation-delay:.08s}
+  li:nth-child(3){animation-delay:.16s}
+  li:nth-child(4){animation-delay:.24s}
+  @keyframes show{from{opacity:0;transform:translateY(5px)}}
+}
+</style>
+<main>
+<small>TECH MASTERY HUB / CHECKOUT LAB</small>
+<h1>Did my order go through?</h1>
+<p>One book, one checkout attempt. This offline simulation uses memory only. No payment or email is sent.</p>
+<section>
+<label for="scenario">Choose a scenario</label><br>
+<select id="scenario">
+<option value="ok">Normal checkout</option>
+<option value="lost">Response lost after save</option>
+<option value="paused">Receipt worker paused</option>
+<option value="failed">Database unavailable</option>
+</select>
+<p>Predict how many orders and receipts you’ll see after two clicks. Both clicks use the same request key, A.</p>
+<button id="buy">Place order</button>
+<button id="resume" disabled>Resume worker</button>
+<button id="reset">Reset</button>
+</section>
+<section aria-live="polite">
+<output id="counts"></output>
+<ol id="steps"></ol>
+<strong id="lesson"></strong>
+</section>
+<p>Try each failure. Which one needs a database fix? Which one only needs the email worker?</p>
+</main>
+<script>
+const byId = id => document.getElementById(id)
+const scenario = byId('scenario')
+const resume = byId('resume')
+const steps = byId('steps')
+let saved, pending, sent, paused
+
+function log(message) {
+  const item = document.createElement('li')
+  item.textContent = message
+  steps.append(item)
+}
+
+function show(message) {
+  byId('counts').textContent = `Orders ${saved} · Waiting events ${pending} · Receipts ${sent}`
+  byId('lesson').textContent = message
+  resume.disabled = !pending || !paused
+}
+
+function reset() {
+  saved = pending = sent = 0
+  paused = scenario.value === 'paused'
+  steps.replaceChildren()
+  show('Ready. Changing the scenario starts a fresh checkout.')
+}
+
+function deliver() {
+  if (!pending || paused) return
+  pending = 0
+  sent++
+  log('Worker reads OrderPlaced and sends the receipt.')
+}
+
+function checkout() {
+  steps.replaceChildren()
+  log('Browser sends POST /orders with key A. The gateway forwards it.')
+  if (scenario.value === 'failed') {
+    log('The server cannot reach the database. It returns 503 (unavailable).')
+    show('Nothing was saved. Restore the database and retry with the same key.')
+    return
+  }
+  if (saved) {
+    log('The server finds key A and returns the existing order 42.')
+    show('The retry created no extra order or event.')
+    return
+  }
+  saved = pending = 1
+  log('The database saves order 42, key A and its event together.')
+  const lost = scenario.value === 'lost'
+  log(lost ? 'The response gets lost. The browser times out.' :
+    'The browser receives 201 (created) and shows order 42.')
+  deliver()
+  show(lost ? 'A timeout leaves the outcome unknown to the shopper. Try the same key again.' :
+    paused ? 'The order exists. Resume the worker to finish the email.' :
+    'The order and receipt are complete. Try placing the order again.')
+}
+
+resume.onclick = () => {
+  paused = false
+  deliver()
+  show('The waiting event is complete. The order count stayed the same.')
+}
+byId('buy').onclick = checkout
+byId('reset').onclick = scenario.onchange = reset
+reset()
+</script>
+</html>

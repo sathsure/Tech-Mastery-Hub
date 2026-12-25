@@ -22,8 +22,10 @@ export function hasProfile() {
 const profileParam = () => (hasProfile() ? "&profile=1" : "");
 
 export const fetchCatalog = () => getJson("/catalog");
+export const fetchGuide = topic => getJson("/guide?topic=" + encodeURIComponent(topic));
+export const fetchAnswerGuide = id => getJson("/interview-help?id=" + encodeURIComponent(id));
 export const fetchEntry = id => getJson(`/entry?id=${encodeURIComponent(id)}${profileParam()}`);
-export const suggestQuestions = query => getJson(`/suggest?q=${encodeURIComponent(query)}${profileParam()}`);
+export const suggestQuestions = (query, topic) => getJson(`/suggest?q=${encodeURIComponent(query)}&topic=${encodeURIComponent(topic || "")}${profileParam()}`);
 export const searchNotes = (query, limit = 8) => getJson(`/search?q=${encodeURIComponent(query)}&limit=${limit}${profileParam()}`);
 
 /**

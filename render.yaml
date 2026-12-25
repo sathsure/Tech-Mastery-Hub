@@ -6,7 +6,7 @@ services:
     runtime: node
     plan: free
     # The server reads the notes from the whole repository, so build from the repo root.
-    buildCommand: cd ai/runtime && npm ci && npm run build
+    buildCommand: cd ai/runtime && npm ci && npm run build && npm run setup-voice
     startCommand: cd ai/runtime && npm run api
     healthCheckPath: /health
     autoDeploy: true

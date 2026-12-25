@@ -4,13 +4,9 @@
 
 ### ❓ What is Infrastructure as Code (IaC)?
 
-Defining servers, networks, databases and other infrastructure in **code files** instead of clicking in a cloud console. The code lives in Git, gets reviewed like application code, and creates the same environment every time.
+You describe the resources your app needs in files. A tool such as Terraform or AWS CloudFormation reads them and creates or updates those resources.
 
-- **Repeatable:** dev, staging and prod built from the same code.
-- **Reviewable and auditable:** every change is a pull request with history.
-- **Recoverable:** rebuild an environment after a disaster.
-
-Tools: **Terraform** / **OpenTofu**, AWS **CloudFormation** / CDK, **Pulumi**, Azure **Bicep**. Configuration tools like **Ansible** set up what runs *on* servers.
+For example, use the same template for one test server and three production servers. Review the change in Git before applying it. Rebuilding a database server still requires a separate backup to restore its data.
 
 ---
 

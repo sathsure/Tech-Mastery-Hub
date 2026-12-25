@@ -14,10 +14,17 @@ import { dirname, extname, isAbsolute, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { rewriteImages, visualUrl } from "./chat-evidence.js";
 import { createAnswerModel } from "./answer-model.js";
-import { loadQuestionIndex } from "./question-index.js";
+import { interviewSkills, companyQuestions } from "./interview-skills.js";
+import { isContextQuestion, loadQuestionIndex } from "./question-index.js";
 import { REPOSITORY_ROOT } from "./question-indexer.js";
 import { TOPIC_DESCRIPTIONS, TOPIC_LABELS } from "./topic-labels.js";
 import { needsProfile } from "./profile-gate.js";
+import { lessons, lessonQuestions, upgradeSections } from "./lesson-search.js";
+import { loadRevisionPage } from "./chat-revision.js";
+import { guides, conceptSources } from "./guide-library.js";
+import { interviewBank } from "./interview-bank.js";
+import { interviewHelp } from "./chat-mock.js";
+import { voiceAsset } from "./voice-assets.js";
 
 const RUNTIME_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -25,25 +32,38 @@ const RUNTIME_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "..");
  * GET /suggest?q=What is a clos → questions from the notes that start with the typed text
  * ("What is a closure?"), shortest first, for the composer's Tab-to-complete suggestion.
  */
-async function completions(typed: string, profile: boolean): Promise<string[]> {
+async function completions(typed: string, profile: boolean, topic?: string): Promise<string[]> {
   const prefix = typed.trimStart().toLowerCase();
-  if (prefix.trim().length < 3 || prefix.length > 200) return [];
+  if (prefix.trim().length < 2 || prefix.length > 200) return [];
   const { entries } = await loadQuestionIndex();
   const seen = new Set<string>();
   const found: string[] = [];
   for (const entry of entries) {
+    if (topic && !entry.topics.includes(topic)) continue;
     const question = entry.question.trim();
-    if (entry.kind === "roadmap" || question.length > 140 || !question.toLowerCase().startsWith(prefix) || seen.has(question)) continue;
+    if (entry.kind === "roadmap" || isContextQuestion(entry) || question.length > 140 || !question.toLowerCase().startsWith(prefix) || seen.has(question)) continue;
     if (!profile && needsProfile(entry.source.path, question)) continue;
     seen.add(question);
     found.push(question);
   }
-  return found.sort((a, b) => a.length - b.length).slice(0, 8);
+  const related = await lessonQuestions(prefix, profile, topic);
+  const tools = topic ? [] : [...lessons.keys()].filter(name => name.startsWith(prefix) && name !== prefix).slice(0, 2);
+  return [...new Set([...found.sort((a, b) => a.length - b.length), ...related, ...tools])].slice(0, 8);
 }
+const guideSkills: Record<string, string[]> = {
+  "database/sql":["SQL"], spring:["Spring Boot"], ai:["AI","RAG"], "rest-api":["REST API"],
+  devops:["DevOps","Docker","Kubernetes"], messaging:["Kafka"], testing:["Testing"],
+  caching:["Redis"], "system-design":["System Design"], "data-engineering":["Data Engineering"],
+  observability:["Observability"], terraform:["Terraform"], java:["Java"], angular:["Angular"],
+  "web-architecture":["REST API"], javascript:["JavaScript"], react:["React"], aws:["AWS"],
+};
 const WEB_DIR = resolve(REPOSITORY_ROOT, "ai/web");
 const ATLAS_DIR = resolve(REPOSITORY_ROOT, "IT_Roles_Terminology_Atlas");
 export const ATLAS_HOME = "/#atlas";
 const VENDOR: Record<string, string> = {
+  "pdf.mjs": "pdfjs-dist/build/pdf.min.mjs",
+  "pdf.worker.mjs": "pdfjs-dist/build/pdf.worker.min.mjs",
+  "fflate.js": "fflate/esm/browser.js",
   "marked.js": "marked/lib/marked.esm.js",
   "purify.js": "dompurify/dist/purify.es.mjs",
   "highlight.js": "@highlightjs/cdn-assets/es/highlight.min.js",
@@ -53,9 +73,15 @@ const TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".mjs": "text/javascript; charset=utf-8",
+  ".wasm": "application/wasm",
+  ".onnx": "application/octet-stream",
+  ".json": "application/json; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".svg": "image/svg+xml",
   ".png": "image/png",
+  ".woff2": "font/woff2",
+  ".mp4": "video/mp4",
+  ".gif": "image/gif",
   ".webmanifest": "application/manifest+json",
 };
 /** Scripts only from this server; inline styles are needed by Mermaid's SVG output. */
@@ -64,6 +90,7 @@ const CSP = [
   "script-src 'self'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https:",
+  "media-src 'self' blob:",
   "connect-src 'self'",
   "font-src 'self' data:",
   "object-src 'none'",
@@ -103,11 +130,32 @@ function inside(root: string, encodedName: string): string | null {
   return !path || path.startsWith("..") || isAbsolute(path) ? null : target;
 }
 
-async function serveStatic(response: ServerResponse, file: string | null, cache: string, csp = CSP): Promise<void> {
+// Browsers use single byte ranges to seek in the short, locally hosted lesson.
+function sendFilm(response: ServerResponse, film: Buffer, range?: string) {
+  response.setHeader("Accept-Ranges", "bytes");
+  const match = /^bytes=(\d*)-(\d*)$/.exec(range ?? "");
+  if (!match || (!match[1] && !match[2])) {
+    response.setHeader("Content-Length", film.length);
+    return sendFile(response, 200, film, "video/mp4", "no-cache");
+  }
+  const start = match[1] ? Number(match[1]) : Math.max(0, film.length - Number(match[2]));
+  const end = match[1] && match[2] ? Math.min(Number(match[2]), film.length - 1) : film.length - 1;
+  if (start > end) {
+    response.writeHead(416, { "Content-Range": `bytes */${film.length}` });
+    return response.end();
+  }
+  response.setHeader("Content-Range", `bytes ${start}-${end}/${film.length}`);
+  response.setHeader("Content-Length", end - start + 1);
+  sendFile(response, 206, film.subarray(start, end + 1), "video/mp4", "no-cache");
+}
+
+async function serveStatic(response: ServerResponse, file: string | null, cache: string, csp = CSP, range?: string): Promise<void> {
   const type = file ? TYPES[extname(file).toLowerCase()] : undefined;
   if (!file || !type) return sendJson(response, 404, { error: { code: "NOT_FOUND", message: "Not found." } });
   try {
-    sendFile(response, 200, await readFile(file), type, cache, csp);
+    const content = await readFile(file);
+    if (type === "video/mp4") sendFilm(response, content, range);
+    else sendFile(response, 200, content, type, cache, csp);
   } catch {
     sendJson(response, 404, { error: { code: "NOT_FOUND", message: "Not found." } });
   }
@@ -129,10 +177,12 @@ export async function buildCatalog() {
     const family = entry.section[1] ?? "Other";
     families.set(family, [...(families.get(family) ?? []), entry.question.replace(/^What does an? /, "").replace(/ do\?$/, "")]);
   }
-  const topic = (id: string) => ({ id, label: TOPIC_LABELS[id] ?? id, description: TOPIC_DESCRIPTIONS[id] ?? null, count: counts.get(id) ?? 0, samples: samples.get(id) ?? [] });
+  const topic = (id: string) => ({ id, label: TOPIC_LABELS[id] ?? id, description: TOPIC_DESCRIPTIONS[id] ?? null, count: counts.get(id) ?? 0, samples: samples.get(id) ?? [], guide: guides.has(id) });
   const model = createAnswerModel();
   return {
     answerMode: model ? "claude" : "repository",
+    interviewSkills,
+    companyQuestions,
     model: model?.model ?? null,
     github: `https://github.com/${GITHUB_REPO}/blob/${GITHUB_BRANCH}/`,
     stats: {
@@ -150,6 +200,8 @@ export async function buildCatalog() {
 }
 
 async function entryPayload(id: string) {
+  const lesson = conceptSources.get(id) ?? [...lessons.values()].find(item => item.id === id);
+  if (lesson) return { ...lesson, prompt: null, parent: null, followUps: [] };
   const index = await loadQuestionIndex();
   const entry = index.entries.find(item => item.id === id);
   if (!entry) return null;
@@ -179,12 +231,24 @@ export async function handleWebRoute(request: IncomingMessage, response: ServerR
   if (request.method !== "GET") return false;
   const url = new URL(request.url ?? "/", "http://localhost");
   const path = url.pathname;
+  if (["/sql/", "/sql/sql.css", "/sql/sql.js"].includes(path)) {
+    const file = path === "/sql/" ? "SQL_MasterClass.html" : path.slice(5);
+    await serveStatic(response, resolve(REPOSITORY_ROOT, "knowledge/masterclasses", file), "no-cache");
+    return true;
+  }
   if (path === "/" || path === "/index.html") {
     await serveStatic(response, resolve(WEB_DIR, "index.html"), "no-cache");
     return true;
   }
   if (path.startsWith("/app/")) {
-    await serveStatic(response, inside(WEB_DIR, path.slice("/app/".length)), "no-cache");
+    if (path === "/app/transcribe-worker.js") {
+      response.setHeader("content-security-policy", "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'");
+    }
+    await serveStatic(response, inside(WEB_DIR, path.slice("/app/".length)), "no-cache", CSP, request.headers.range);
+    return true;
+  }
+  if (path.startsWith("/speech/v1/")) {
+    await serveStatic(response, voiceAsset(path.slice("/speech/v1/".length)), "public, max-age=31536000, immutable");
     return true;
   }
   if (path.startsWith("/vendor/")) {
@@ -209,8 +273,36 @@ export async function handleWebRoute(request: IncomingMessage, response: ServerR
     sendJson(response, 200, { data: await buildCatalog() });
     return true;
   }
+  if (path === "/interview-help") {
+    const guide = await interviewHelp(url.searchParams.get("id") ?? "");
+    sendJson(response, guide ? 200 : 404, { data:guide });
+    return true;
+  }
+  if (path === "/guide") {
+    const topic = url.searchParams.get("topic") ?? "";
+    const guide=guides.get(topic);
+    if (guide && !guide.technical) {
+      const {sheet}=guide;
+      if (topic !== "map") {
+        sendJson(response, 200, {data:{sheet}});
+        return true;
+      }
+      const tools = [...new Set(lessons.values())].filter(entry => entry.path.endsWith("/checkout-stack.md"))
+        .map(entry => ({group:entry.section[0], name:entry.question, use:entry.answer}));
+      sendJson(response, 200, {data:{sheet,tools}});
+    } else if (guide) {
+      const kinds = ["vs", "traps", "snippets", "oneliners"] as const;
+      const pages = await Promise.all(kinds.map(async kind => [kind, await loadRevisionPage(kind,topic)]));
+      const changes = upgradeSections.get(topic + " before and after")?.map(item => ({name:item.question, text:item.answer}));
+      const skills = guideSkills[topic] ?? [TOPIC_LABELS[topic]];
+      const practice = interviewBank.filter(item => item.skills?.some(skill => skills.includes(skill)))
+        .map(({question,answer,report}) => ({name:question, text:answer, report}));
+      sendJson(response, 200, {data:{...Object.fromEntries(pages), sheet:guide.sheet, changes, practice}});
+    } else sendJson(response, 404, {error:{message:"Unknown topic guide."}});
+    return true;
+  }
   if (path === "/suggest") {
-    sendJson(response, 200, { data: await completions(url.searchParams.get("q") ?? "", url.searchParams.get("profile") === "1") });
+    sendJson(response, 200, { data: await completions(url.searchParams.get("q") ?? "", url.searchParams.get("profile") === "1", url.searchParams.get("topic") || undefined) });
     return true;
   }
   if (path === "/entry") {

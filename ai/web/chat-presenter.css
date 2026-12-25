@@ -1,0 +1,126 @@
+/* The question is the headline. Supporting copy uses the system reading face. */
+.interview-answer, .md .path-header, .md .path-section {
+  --reading: "Segoe UI", system-ui, sans-serif;
+}
+.interview-answer .md { font: 400 16px/1.6 var(--reading); color: var(--text-2) }
+.interview-answer .msg-head .who { font-size: 16px; font-weight: 750; letter-spacing: -.02em }
+.interview-answer .md .round-prompt {
+  border: 1px solid var(--border); border-radius: 20px; padding: clamp(16px,3vw,28px);
+  color: var(--text); background: var(--bg); box-shadow: var(--shadow-sm);
+  container-type: inline-size;
+}
+.round-heading, .prompt-intro, .round-actions, .path-header, .path-tools {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.prompt-intro { flex-wrap: wrap; justify-content: start; gap: 7px 12px; color: var(--text-2); font-size: 14px }
+.interview-answer .md .prompt-position {
+  color: var(--accent); margin: 0; font: 700 13px/1.4 Manrope, var(--reading);
+  padding: 6px 11px; background: var(--accent-subtle); border-radius: 8px;
+}
+.round-heading button, .round-actions button, .path-tools button, .md .path-header button.repo-link {
+  display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 7px;
+  font: 650 13px/1.4 Manrope, system-ui, sans-serif; min-height: 38px; padding: 8px 12px;
+  border: 1px solid var(--border); border-radius: 11px; color: var(--text-2); background: var(--bg);
+}
+.round-heading .icon, .round-actions .icon, .md .path-header .icon { width: 16px; height: 16px }
+.interview-answer .md .round-prompt blockquote {
+  background: transparent; border: 0; border-radius: 0; margin: 19px 0 13px; padding: 0;
+}
+.interview-answer .md .round-prompt blockquote p {
+  margin: 0; color: var(--text); font: 750 clamp(20px, 3.9cqi, 25px)/1.42 Manrope, var(--reading);
+  letter-spacing: -.025em; text-wrap: pretty;
+}
+.interview-answer .md p.prompt-source, .interview-answer .md .grade-note {
+  font: 400 14px/1.5 var(--reading); color: var(--muted); margin: 0;
+}
+.md .prompt-hint { margin: 21px 0 0; border-top: 1px solid var(--border); padding-top: 12px }
+.md .prompt-hint summary {
+  cursor: pointer; list-style: none; display: flex; align-items: center; gap: 9px;
+  font: 600 14px/1.4 var(--reading); color: var(--accent); min-height: 34px;
+}
+.md .prompt-hint summary::-webkit-details-marker { display: none }
+.prompt-hint > summary .icon:last-child { margin-left: auto }
+.md .prompt-hint p { margin: 5px 0 0; color: var(--text-2); font-size: 15px }
+.md .prompt-hint em, .md .grade-note em { font-style: normal }
+.round-actions { justify-content: start; flex-wrap: wrap; gap: 8px }
+.interview-answer .followups:has(.round-actions) { margin-top: 14px; padding: 0; border: none }
+.round-actions button:last-child { color: var(--muted); border-color: transparent; background: transparent }
+.interview-answer .md .grade-line { font-size: 16px; margin: 0 0 14px }
+.interview-answer .grade-line strong { display: inline-block; font: 750 18px/1.5 Manrope, var(--reading); color: var(--text) }
+.interview-answer .md details.scored-answer {
+  padding: 12px 16px; margin: 0 0 16px; color: var(--text-2); background: var(--bg-subtle); border-color: var(--border);
+}
+.interview-answer .md .scored-answer summary { font: 700 14px/1.5 Manrope, var(--reading) }
+.interview-answer .md .scored-answer + hr { display: none }
+@container (max-width: 445px) {
+  .copy-question span { display: none }
+  .round-heading .copy-question { min-width: 40px; min-height: 40px; padding: 8px }
+  .round-heading { align-items: start }
+}
+
+/* A common outline for tutor answers and the source reader. */
+.md .path-header { flex-wrap: wrap; margin: 0 0 18px }
+.md .path-label { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-size: 13px; font-weight: 700 }
+.md .path-header h2 {
+  margin: 3px 0 0; padding: 0; border: none; color: var(--text);
+  font: 780 clamp(23px,3vw,29px)/1.25 Manrope, var(--reading); letter-spacing: -.035em;
+}
+.md ul.path-prereqs { display: flex; gap: 6px; flex-wrap: wrap; list-style: none; margin: 4px 0 12px; padding: 0 }
+.md .path-prereqs li { margin: 0 }
+.md .path-prereqs .repo-link { padding: 5px 9px; border-radius: 7px; background: var(--accent-subtle); font-size: 14px }
+.path-tools { margin-bottom: 18px; gap: 9px }
+.path-search {
+  flex: 1; display: flex; gap: 10px; align-items: center; padding: 0 14px; min-width: 0;
+  border-radius: 12px; background: var(--bg-subtle); border: 1px solid var(--border); color: var(--muted);
+}
+.path-search:focus-within { outline: 2px solid var(--accent); outline-offset: 2px }
+.path-search input { min-width: 0; width: 100%; height: 43px; border: none; outline: none; background: transparent; font: 400 16px "Segoe UI",system-ui; color: var(--text) }
+.path-search input::placeholder { color: var(--muted) }
+.path-tools button { font-size: 13px; padding-inline: 6px; border-color: transparent; background: transparent; color: var(--accent) }
+.md .path-section { border-radius: 14px; overflow: clip; margin: 0 0 10px; padding: 0; color: var(--text); background: var(--bg); border: 1px solid var(--border) }
+.md .path-section > summary {
+  gap: 11px; font-weight: 700; font-size: 16px; line-height: 1.4;
+  min-height: 60px; padding: 11px 16px; border-radius: 0; color: var(--text);
+}
+.md .path-section > summary::before { display: none }
+.path-order, .path-count { flex: none; font: 650 13px/1.5 var(--reading); font-variant-numeric: tabular-nums }
+.path-order { display: grid; place-items: center; background: var(--bg-muted); border-radius: 9px; color: var(--text-2); width: 32px; height: 32px }
+.path-count { margin-left: auto; color: var(--muted) }
+.md .path-section[open] > summary { background: var(--bg-subtle); border-bottom: 1px solid var(--border-muted) }
+.path-section[open] > summary .path-order { color: #fff; background: #564bd9 }
+.path-section summary .icon, .prompt-hint summary .icon:last-child { flex: none; transition: transform .18s }
+.path-section[open] > summary .icon, .prompt-hint[open] summary .icon:last-child { transform: rotate(90deg) }
+.md .path-section :is(ul,ol) { list-style: none; margin: 0; padding: 0 }
+.md .path-section li { margin: 0; padding: 0; font: 400 16px/1.45 var(--reading) }
+.md .path-section > :is(ul,ol) > li + li { border-top: 1px solid var(--border-muted) }
+.md .path-section li > :is(.repo-link,.ask-link,a) {
+  display: flex; align-items: center; justify-content: space-between; gap: 15px;
+  padding: 12px 20px; min-height: 46px; color: var(--text); font: inherit; width: 100%; text-align: left;
+}
+.md .path-section li > :is(.repo-link,.ask-link,a)::after {
+  content: ""; height: 7px; width: 7px; flex: none;
+  border: solid var(--muted); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg);
+}
+.md .path-section li ul { margin: 0 0 9px 22px; border-left: 2px solid var(--border) }
+.md .path-section li li .repo-link { font-size: 15px; color: var(--text-2); padding-block: 8px; min-height: 38px }
+.md .path-section > p { padding: 12px 15px; font-size: 15px }
+.path-empty { color: var(--text-2); font-size: 15px; padding: 10px }
+.md .topic-choices { display: grid; gap: 8px; margin: 12px 0; grid-template-columns: repeat(auto-fit,minmax(min(100%,190px),1fr)) }
+.md .topic-choices button {
+  font: 600 15px/1.4 "Segoe UI",system-ui,sans-serif; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg); padding: 12px 14px; color: var(--text); text-align: left;
+}
+.md .topic-choices button[hidden], .path-section [hidden], .md .path-section[hidden] { display: none }
+.md .topic-choices button:hover, .md .path-section li :is(.repo-link,a):hover, .md .path-header button:hover,
+.path-tools button:hover, .round-heading button:hover, .round-actions button:hover, .md .path-section > summary:hover {
+  background: var(--bg-hover); color: var(--accent); text-decoration: none;
+}
+.round-actions button:last-child:hover { color: var(--danger) }
+@media (max-width: 540px) {
+  .md .path-section > summary { padding: 10px; font-size: 15px; gap: 8px }
+  .md .path-section li > :is(.repo-link,.ask-link,a) { padding-inline: 13px }
+  .md .path-section li ul { margin-left: 14px }
+  .path-tools { gap: 4px }
+  .path-search { padding-inline: 10px; gap: 6px }
+  .md .path-header { gap: 8px }
+}

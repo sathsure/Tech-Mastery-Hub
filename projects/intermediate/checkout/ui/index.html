@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <base href="/"><title>Checkout | Tech Mastery Hub</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0 auto;padding:22px;max-width:1000px;background:#f5f6fc;color:#19213d;font:1rem/1.55 system-ui}
+    header,.total,label{display:flex;justify-content:space-between;align-items:center;margin:0 0 24px;gap:8px}
+    header,a{color:#5043d4}
+    a{display:block;margin-top:8px;font-size:14px}
+    #status{scroll-margin:16px}
+    main{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    section{background:white;padding:clamp(18px,3vw,32px);border:1px solid #dee1ed;border-radius:20px;min-width:0}
+    small{font-weight:700;color:#5043d4;letter-spacing:.08em;font-size:12px}
+    h1,h2{line-height:1.2;letter-spacing:-.04em;margin:10px 0}
+    .cover{height:174px;background:linear-gradient(130deg,#2a216a,#6352d9);border-radius:14px;display:grid;place-items:center;margin-bottom:18px}
+    .cover b{display:grid;place-items:center;width:95px;height:120px;transform:rotate(-13deg);background:#a5ffed;border-radius:3px 10px 10px 3px;border-left:11px solid #36bcae;box-shadow:0 5px white,0 9px #1d938c,0 20px 20px #221767aa;color:#106058;font-size:26px}
+    button,select{font:inherit;border-radius:10px;padding:10px 16px;border:1px solid #d1d7e8;cursor:pointer}
+    button{background:#5143dc;color:white;font-weight:600;border:0;margin:6px 5px 6px 0}
+    button:disabled{opacity:.65;cursor:default}
+    .secondary{background:#efeefd;color:#4436be}
+    .total{border-top:1px solid #dee1ed;padding-top:16px;margin-bottom:14px}
+    p,details{color:#52607a}
+    ol{list-style:none;counter-reset:stage;padding:0;margin:24px 0}
+    li{position:relative;margin-left:14px;padding:0 0 20px 28px;border-left:2px solid #dcdfea;color:#59617b;font-size:15px}
+    li:last-child{border-left-color:transparent;padding-bottom:0}
+    li b{display:block;color:#19213d}
+    li::before{counter-increment:stage;content:counter(stage);position:absolute;left:-15px;top:0;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#eeeef9;color:#444783;font-weight:bold}
+    li.active::before{background:#5043d4;color:white}
+    output{display:block;overflow-wrap:anywhere;background:#e1f6ef;color:#14594a;padding:12px;border-radius:12px;font-size:14px;margin-bottom:8px}
+    summary{cursor:pointer;font-weight:600;margin:12px 0;color:#5043d4}
+    [role=alert]:empty{display:none}
+    @media(max-width:720px){body{padding:14px}main{grid-template-columns:1fr}.cover{height:110px}.cover b{scale:.65}}
+    @media(prefers-reduced-motion:no-preference){li::before,button{transition:background .3s,transform .3s}button:hover{transform:translateY(-2px)}output{animation:reveal .32s ease-out}@keyframes reveal{from{opacity:0;transform:translateY(6px)}}}
+  </style>
+</head>
+<body><shop-root>Loading checkout…</shop-root></body>
+</html>

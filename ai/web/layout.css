@@ -1,0 +1,186 @@
+/* Shared viewport and touch rules for the tutor, guides, map and interviews. */
+:root {
+  --app-h: 100vh;
+  --app-y: 0px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+@supports (height: 100dvh) {
+  :root { --app-h: 100dvh }
+}
+@media screen {
+  .shell {
+    height: var(--app-h);
+    position: relative;
+    top: var(--app-y);
+    padding: var(--safe-top) var(--safe-right) 0 var(--safe-left);
+  }
+  .topbar { z-index: 8 }
+  .thread { min-height: 0; padding-bottom: max(46px, var(--safe-bottom)); overscroll-behavior-y: contain }
+  .thread > .welcome, .prompts span, .composer-bar { min-width: 0 }
+  .prompts span, #matches button { overflow-wrap: anywhere }
+  .welcome .prompt-head { margin-top: 20px }
+  .composer-tools { flex-wrap: wrap }
+  #round-clock { max-width: var(--content) }
+  .slash-menu, #matches, #composer-home #matches {
+    max-height: min(280px, var(--app-h) * .36);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  #extra-actions { display: flex; gap: inherit; align-items: center }
+  #more-actions, #extra-actions span, .suggest-use .icon { display: none }
+
+  /* Keep long source titles, paths and follow-ups inside the reader. */
+  .overlay {
+    top: calc(var(--app-y) + var(--safe-top));
+    height: calc(var(--app-h) - var(--safe-top) - var(--safe-bottom));
+    inset-inline: var(--safe-left) var(--safe-right);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .modal, .palette { min-width: 0; max-height: min(900px, 100%) }
+  .modal-head .icon-btn, .palette-input .icon-btn { flex: none }
+  .modal-meta, .modal h2, .modal-meta code { min-width: 0; overflow-wrap: anywhere; white-space: normal }
+  .modal-body, .palette-results { min-height: 0; overscroll-behavior: contain }
+  .modal-body { overflow: auto; overflow-wrap: anywhere }
+  .modal-body .viewer-follow { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border-muted) }
+  .viewer-follow .chip { height: auto; max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-align: left }
+  .palette { display: flex; flex-direction: column }
+  .palette-input { padding: 6px 12px }
+  .palette-item { grid-template-columns: minmax(0, 1fr) auto; min-height: 44px }
+  .palette-q { white-space: normal; overflow-wrap: anywhere }
+  .palette-results { max-height: min(520px, var(--app-h) * .62) }
+}
+@media (max-width: 960px) {
+  .shell .sidebar {
+    top: calc(var(--app-y) + var(--safe-top));
+    left: var(--safe-left);
+    height: calc(var(--app-h) - var(--safe-top) - var(--safe-bottom));
+    max-width: calc(100vw - var(--safe-left) - var(--safe-right));
+  }
+  .topbar { padding-inline: 8px }
+  .topbar-inner, .topbar-actions { gap: 3px }
+  .topbar .menu-toggle { margin: 0 }
+  .topbar h1 { padding-inline: 4px }
+}
+@media (pointer: coarse), (max-width: 960px) {
+  .topbar :is(.icon-btn, .back-btn, .jump-btn), .overlay .icon-btn, .composer .send-btn, #composer-home .send-btn {
+    min-width: 40px;
+    min-height: 40px;
+    flex-shrink: 0;
+  }
+  .guide-shortcuts button, .guide-jumps button, .guide-meta button, .welcome .prompt-head button,
+  .tech-brain :is(.tb-motion, .tb-more, .tb-edit), .lesson-visual .flow-play,
+  .round-heading button, .round-actions button, .path-tools button, .msg .src-btn, .viewer-follow .chip,
+  #resume-panel :is(.plain-link, .subject, .profile-editor button, .interview-modes label, .round-coding),
+  #composer-home :is(.resume-shortcut, .topic-filter), .composer :is(.tool-btn, .topic-filter) {
+    min-height: 40px;
+  }
+  .composer .input-wrap :is(.ghost, textarea), #profile-input, #company-search, #topic-query,
+  .guide-meta input, .path-tools input, #skill-picker, #composer-home #topic-filter, #topic-filter {
+    font-size: 16px;
+  }
+  .composer .suggest-use { display: inline-grid; place-items: center; width: 40px; padding: 0 }
+  .suggest-use span, .ghost-key { display: none }
+  .suggest-use .icon { display: block }
+  .palette-input { gap: 8px; padding: 6px 6px 6px 14px }
+  .palette-foot { display: none }
+}
+@media (max-width: 640px) {
+  [data-view=chat] #more-actions { display: inline-grid }
+  [data-view=chat] #extra-actions {
+    display: none;
+    position: absolute;
+    right: 10px;
+    top: calc(100% + 4px);
+    padding: 6px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg);
+    box-shadow: var(--shadow);
+  }
+  [data-view=chat] #more-actions[aria-expanded=true] + #extra-actions { display: grid }
+  [data-view=chat] #extra-actions .icon-btn {
+    width: 100%;
+    height: 44px;
+    display: flex;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 0 14px;
+    font-size: 14px;
+    color: var(--text);
+  }
+  #extra-actions span { display: inline }
+  [data-view=chat] .msg.assistant { padding-inline: 0 }
+  [data-view=chat] .composer .tool-btn, [data-view=chat] .composer .topic-filter {
+    min-width: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+  [data-view=chat] .composer-bar, [data-view=chat] .composer-tools { gap: 3px }
+  #composer-home .composer-tools { gap: 5px }
+  #composer-home .topic-filter select { padding: 0 }
+  #resume-panel { padding: 14px; border-radius: 16px }
+  .resume-entry, .interview-modes { gap: 4px 16px }
+  .profile-editor { padding: 10px 12px }
+  #company-preview details { padding-inline: 10px }
+  #company-preview ol { padding-inline: 22px 0 }
+  #company-preview li { padding: 12px 0 }
+  #company-preview li small { padding-right: 42px; min-height: 36px; display: flex; flex-wrap: wrap; align-items: center }
+  #company-preview [data-copy-question] { top: auto; bottom: 9px; width: 40px; height: 40px }
+  #begin-interview { width: 100%; justify-content: center }
+  .modal { padding: 10px 12px }
+  .modal h2 { margin: 6px 0 12px; font-size: 17px }
+  .modal-body { padding-right: 0 }
+  .modal-foot { padding-top: 10px; margin-top: 10px }
+  .viewer-actions { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: 6px }
+  .viewer-actions :is(a, button) { justify-content: center; min-height: 42px; height: auto; padding: 6px 4px; font-size: 13px; gap: 5px }
+  .palette-results { padding: 4px }
+  .palette-item { grid-template-columns: minmax(0, 1fr); padding: 10px }
+}
+@media (max-width: 440px) {
+  .viewer-actions .icon { display: none }
+  .topbar-inner, .topbar-actions { gap: 1px }
+  .topbar h1 { font-size: 15px }
+  #composer-home .topic-filter {
+    width: 40px;
+    justify-content: center;
+    padding: 0;
+  }
+  #composer-home .topic-filter select { position: absolute; inset: 0; width: 100%; opacity: 0 }
+  #composer-home .topic-filter .icon { display: block; width: 17px; height: 17px }
+  #resume-panel { padding: 12px }
+}
+@media (max-width: 360px) {
+  .topbar { padding-inline: 4px }
+  .viewer-actions :is(a, button) { font-size: 12px }
+  .profile-add { gap: 5px }
+  #profile-add { padding-inline: 10px }
+  #profile-input { padding-inline: 8px }
+}
+
+/* A phone in landscape and a phone with its keyboard open share a short reading area. */
+.short-screen .topbar { height: 46px; min-height: 46px }
+.short-screen .guide-jumps { padding-block: 3px }
+.short-screen .overlay { padding: 8px }
+.short-screen .overlay#palette { padding-top: 8px }
+.short-screen .palette-results { max-height: none }
+.short-screen .modal { overflow: auto; padding-block: 0 10px }
+.short-screen .modal-head { position: sticky; top: 0; z-index: 2; padding-block: 6px; background: var(--bg) }
+.short-screen .modal-body { overflow: visible; flex: none }
+.short-screen:is([data-view=home], [data-view=ask]) .thread { padding-block: 12px }
+.short-screen .welcome .tutor-emblem { display: none }
+.short-screen .welcome h2 { font-size: 23px; margin: 0 auto 5px; max-width: none }
+.short-screen #composer-home { margin-block: 14px }
+.short-screen #composer-home .composer-box { padding: 10px 12px }
+.short-screen #composer-home .composer-bar { margin-top: 6px }
+.short-screen #composer-home .input-wrap textarea { min-height: 27px; max-height: calc(var(--app-h) * .22) }
+.short-screen[data-view=chat] .thread { padding-block: 8px }
+.short-screen[data-view=chat] .composer { padding-block: 3px max(5px, var(--safe-bottom)) }
+.short-screen[data-view=chat] .composer-box { padding-block: 5px }
+.short-screen[data-view=chat] .composer .input-wrap textarea { max-height: calc(var(--app-h) * .19) }
+.short-screen .composer-note, .short-screen .composer:has(#input:focus) #voice-status.voice-idle { display: none }
+.short-screen #round-clock { margin-bottom: 4px }
+.short-screen #round-clock time { padding-block: 2px }

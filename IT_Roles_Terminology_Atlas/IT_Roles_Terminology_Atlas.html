@@ -16,7 +16,7 @@
 <body>
 <header class="topbar">
   <div class="topbar-inner">
-    <button id="backToChat" class="back-chat" type="button" hidden><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span>Chat</span></button>
+    <button id="backToChat" aria-label="Return to learning hub" class="back-chat" type="button" hidden><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span>Hub</span></button>
     <a class="brand" href="#overview" data-tab="overview"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span class="brand-text">Career Atlas</span></a>
     <div class="search-wrap">
       <svg class="search-ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
@@ -53,16 +53,22 @@
     <div class="panel-head">
       <div>
         <p class="eyebrow">Career Atlas</p>
-        <h1 class="h1">The IT industry, one step at a time</h1>
+        <h1 class="h1">Find your place in tech</h1>
+        <p class="career-intro">Start with the work you enjoy. Compare roles, follow a team through a release, then test your skills.</p>
         <p id="heroCounts" class="lead">Roles, career levels, terms, tools and salaries, explained simply.</p>
       </div>
     </div>
-    <h2 class="h3">Start here</h2>
+    <div class="career-route">
+      <button class="btn-link" data-tab="roles">Explore roles</button><span aria-hidden="true">→</span>
+      <button class="btn-link" data-tab="lifecycle">Meet the team</button><span aria-hidden="true">→</span>
+      <button class="btn-link" data-tab="stack">See their tools</button>
+    </div>
+    <h2 class="h3">Plan your next step</h2>
     <div class="quick">
       <button class="quick-card" data-tab="mypath"><b>Find my fit</b><span id="quickPath">Match your skills to roles</span></button>
-      <button class="quick-card" data-tab="salary"><b>Check my salary</b><span>Your likely range in India</span></button>
+      <button class="quick-card" data-tab="salary"><b>Compare pay</b><span>Indicative ranges for India</span></button>
       <button class="quick-card" data-tab="roletest"><b>Readiness test</b><span>Score yourself for a role</span></button>
-      <button class="quick-card" data-tab="abroad"><b>Work abroad</b><span>Visa odds and pay by country</span></button>
+      <button class="quick-card" data-tab="abroad"><b>Work abroad</b><span>Compare destinations and work routes</span></button>
     </div>
     <div class="section-head">
       <h2 class="h3">Role families</h2>
@@ -203,7 +209,7 @@
       <div>
         <p class="eyebrow">Pay &amp; moves</p>
         <h2 class="h2">Salary in India</h2>
-        <p class="lead">Add your skills, see your likely range. Got an offer? <a href="#pay" data-tab="pay">Work out take-home →</a></p>
+        <p class="lead">Use these estimates as a starting point. Check recent offers for the same role, city and experience level. <a href="#pay" data-tab="pay">Calculate take-home pay →</a></p>
       </div>
       <p class="guide-note est-note"><span class="hint-tip" tabindex="0" aria-describedby="salaryNote"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><span class="tip-box" role="tooltip" id="salaryNote"></span></span>Estimates only</p>
     </div>

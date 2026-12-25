@@ -2,13 +2,17 @@
 
 > **In one line:** automate building, testing and releasing software so small changes reach users often and safely.
 
-## CI/CD
+## Continuous integration and delivery
+
 - **CI (Continuous Integration)** — every push is built and tested automatically.
 - **Continuous Delivery** — every change is *ready* to release with one click.
 - **Continuous Deployment** — every passing change goes live automatically.
 - **DORA metrics** — how often you deploy, how fast changes reach prod, how often releases fail, how fast you recover.
 
-## A typical pipeline
+> **Example** A push starts tests. The pipeline builds a deployable artifact only when they pass. The team can choose whether production rollout is manual or automatic.
+
+## Build and release pipelines
+
 `code push → build → unit tests → code & security scans → build Docker image → push to registry → deploy to staging → integration tests → approve → deploy to prod → monitor`
 - Tools: GitHub Actions, GitLab CI, Jenkins, Azure DevOps, ArgoCD.
 
@@ -23,20 +27,23 @@ jobs:
       - run: ./mvnw -B verify
 ```
 
-## Docker
+> **Example** Build a versioned JAR once. Deploy that same artifact to staging and production so the tested version is the released version.
+
+## Docker images and containers
+
 - **Image** — a packaged app + everything it needs (read-only).
 - **Container** — a running image.
 - **Registry** — where images are stored (Docker Hub, AWS ECR).
 - **Container vs VM** — containers share the host's OS kernel (light, start in seconds); VMs each have a full OS (heavy).
 
 ```dockerfile
-# Multi-stage build: build with Maven, run on a small Java image
+# This build names its executable JAR app.jar
 FROM maven:3.9-eclipse-temurin-21 AS build
 WORKDIR /app
 COPY pom.xml .
-RUN mvn -q dependency:go-offline        # cached until pom.xml changes
+RUN mvn -q dependency:go-offline
 COPY src ./src
-RUN mvn -q package -DskipTests
+RUN mvn -q package
 
 FROM eclipse-temurin:21-jre-alpine
 COPY --from=build /app/target/app.jar /app.jar
@@ -47,7 +54,10 @@ ENTRYPOINT ["java", "-jar", "/app.jar"]
 - **Volumes** keep data after the container stops. **docker compose** runs several containers together locally.
 - Good habits: small base images, multi-stage builds, don't run as root, scan images.
 
-## Kubernetes (K8s)
+> **Example** A CI agent builds one image tagged with the commit ID. A cluster can run three independent containers from it.
+
+## Kubernetes pods, deployments and services
+
 Runs and manages containers across many machines.
 - **Pod** — the smallest unit: one or more containers.
 - **Deployment** — keeps N copies of a pod running; rolling updates and rollback.
@@ -67,14 +77,25 @@ kubectl describe pod api-7d9f    # why is it failing?
 kubectl logs -f api-7d9f
 ```
 
-## Release strategies
+> **Example** A deployment requests three replicas. If a pod disappears, Kubernetes creates a replacement and the Service routes to ready pods.
+
+## Rolling, blue-green and canary releases
+
 - **Rolling** — replace pods a few at a time.
 - **Blue-green** — two full environments; switch traffic at once (instant rollback).
 - **Canary** — send 5% of users to the new version first.
 - **Feature flags** — ship code turned off, switch it on later.
 
+> **Example** Send 5% of requests to the new checkout. Compare failed payments and response times before increasing traffic.
+
 ## GitOps
+
 Git holds the desired state of the cluster; ArgoCD/Flux keep the cluster matching it.
 
-## Secrets
+> **Example** A reviewed change raises the replica count from two to four. The GitOps controller reconciles the cluster with the desired state.
+
+## Managing secrets
+
 Never in code or images — use a vault or the cloud's secrets manager.
+
+> **Example** Inject the database credential at runtime from the environment's secret store. The same image can run in test and production.

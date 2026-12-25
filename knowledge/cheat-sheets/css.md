@@ -2,7 +2,8 @@
 
 > **In one line:** CSS decides how things look (colours, fonts) and where they sit (layout).
 
-## Box model
+## The box model
+
 Every element is a box: **content → padding → border → margin**.
 - `box-sizing: border-box` — `width` includes padding and border. Use it everywhere.
 
@@ -10,7 +11,10 @@ Every element is a box: **content → padding → border → margin**.
 *, *::before, *::after { box-sizing: border-box; }
 ```
 
-## Which rule wins? (specificity)
+> **Example** With `box-sizing: border-box`, a 200px card with 12px padding and a 1px border on each side has 174px of content width.
+
+## Cascade and specificity
+
 From strongest to weakest:
 1. `!important`
 2. Inline `style=""`
@@ -20,12 +24,18 @@ From strongest to weakest:
 - Same strength → the rule written later wins.
 - Some properties are inherited by children (`color`, `font`); others aren't (`margin`, `border`).
 
+> **Example** In the same cascade layer, `.cart button` beats `button` for an ordinary color declaration. Inspect the crossed-out rule in DevTools.
+
 ## Selectors
+
 - `A B` — B anywhere inside A. `A > B` — direct child. `A + B` — the next sibling.
 - `:hover`, `:focus`, `:nth-child(2)`, `:not(.x)`, `:has(img)` (parent selector).
 - `::before` / `::after` — add content before/after an element.
 
-## Position
+> **Example** `.order > button` selects direct child buttons. A button inside a nested dialog stays untouched.
+
+## Positioning
+
 - **static** — normal flow (default).
 - **relative** — moved from its normal spot; its space is kept.
 - **absolute** — placed relative to the nearest positioned parent; leaves the flow.
@@ -33,7 +43,10 @@ From strongest to weakest:
 - **sticky** — normal until you scroll past it, then sticks.
 - **z-index** — what's on top (only works on positioned elements).
 
-## Flexbox — one direction (row or column)
+> **Example** A sticky column heading stays visible as a long table scrolls. Give it `top: 0` inside its scrolling container.
+
+## Flexbox
+
 ```css
 .row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 ```
@@ -41,31 +54,30 @@ From strongest to weakest:
 - `flex: 1` — share the free space equally.
 - Centre anything: `display: flex; justify-content: center; align-items: center;`
 
-## Grid — two directions (rows and columns)
+> **Example** `display: flex; justify-content: space-between` places the shop name and basket at opposite ends of a header.
+
+## CSS Grid
+
 ```css
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
 ```
 - `fr` — a share of the free space.
 - Grid for page layout; Flexbox for things in a line.
 
-## Units
+> **Example** `grid-template-columns: repeat(3, 1fr)` gives a catalog three equal columns when the content fits.
+
+## Relative and absolute units
+
 - `px` — fixed. `%` — of the parent.
 - `rem` — of the root font size (predictable). `em` — of the element's own font size.
 - `vw` / `vh` — of the screen size.
 - `clamp(1rem, 2vw, 2rem)` — grows with the screen, between a min and a max.
 
-## Responsive design
+> **Example** Use `rem` for text that should scale with the root font size and `%` for a panel that follows its parent.
+
+## Responsive layouts
+
 - **Mobile first** — write phone styles, then add `@media (min-width: 768px) { … }` for bigger screens.
 - **Container queries** — style by the parent's size: `@container (min-width: 400px)`.
 
-## Hide things
-- `display: none` — gone, takes no space.
-- `visibility: hidden` — invisible, keeps its space.
-- `opacity: 0` — invisible, still clickable.
-
-## Modern & performance
-- **CSS variables** — `--brand: blue; color: var(--brand);`
-- **Animations** — `transition` (A → B) or `@keyframes` (many steps).
-- Animate only `transform` and `opacity` — they're smooth because they don't re-calculate layout.
-- **Reflow** — layout re-calculated (slow). **Repaint** — only pixels redrawn.
-- Naming: **BEM** `.card__title--active`; or CSS Modules, Tailwind.
+> **Example** Change a two-column checkout to one column on narrow screens so customers can read totals without scrolling sideways.

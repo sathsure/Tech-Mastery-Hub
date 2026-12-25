@@ -1,6 +1,6 @@
 # Web Architecture — Comparisons
 
-> The classic "X vs Y" questions, side by side.
+> [See how the tools work together in a checkout](checkout-stack.md).
 
 ## CSR vs SSR vs SSG vs ISR
 | | HTML built | SEO | First view | Fresh data |

@@ -9,7 +9,7 @@
 ## 1. Docker – Basic Conceptual Questions
 
 1. [What is a Dockerfile?](../../interview/architecture/03-devops-build-tools.md)
-2. [Why should applications inside Docker be stateless?](../../interview/architecture/03-devops-build-tools.md)
+2. [Why can an uploaded receipt disappear when you replace a container?](../../interview/architecture/03-devops-build-tools.md)
 3. [How do you pass configuration to a Docker container?](../../interview/architecture/03-devops-build-tools.md)
 4. [What are common benefits of using Docker in projects?](../../interview/architecture/03-devops-build-tools.md)
 

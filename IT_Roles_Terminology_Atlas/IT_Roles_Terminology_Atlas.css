@@ -1149,3 +1149,42 @@ footer { border-top: 1px solid var(--border); margin-top: 40px; padding: 18px 0 
 
 /* ===== Income tax by country ===== */
 .pt-equiv { margin: 0 0 10px; font-size: .9rem; }
+
+/* Keep the career pages visually connected to the tutor, including in offline mode. */
+@font-face { font-family:Manrope; src:url("/app/manrope.woff2"); font-weight:200 800; font-display:swap }
+:root { --font:Manrope,"Segoe UI",system-ui,sans-serif; --radius:15px }
+:root:not([data-theme=dark]) { --muted:#56627c; --bg:#f6f7fc; --accent:#5043d4; --border:#dfe3ef; --text:#171e39 }
+:root[data-theme=dark] { --bg:#0e1120; --surface:#15192b; --muted:#abb4d2; --accent:#b5adff; --border:#333b57 }
+.brand-text,.h1,.h2,.h3,.quick-card b,.fam-body b { font-weight:800; letter-spacing:-.025em }
+.brand-mark { background:#5346d9 }
+#overview .panel-head,.wl-hero {
+  border-radius:19px; padding:clamp(19px,3vw,36px); color:white; position:relative;
+  background:radial-gradient(ellipse at 100% 110%,#197fbc,transparent 50%),linear-gradient(112deg,#22205d,#5543d4);
+}
+#overview .panel-head { margin-bottom:12px }
+#overview .h1 { font-size:clamp(26px,3.5vw,38px); letter-spacing:-.04em }
+#overview .eyebrow,#overview .lead,.wl-hero p { color:#e0e6ff }
+#overview .lead { font-size:13px; font-weight:700 }
+.career-intro { max-width:60ch; margin:10px 0 18px; font-size:16px; color:#f4f4ff }
+.career-route { display:flex; flex-wrap:wrap; gap:12px; align-items:center; color:var(--muted); padding:8px 0 }
+.career-route button { padding:8px 13px; border-radius:10px; border:1px solid var(--border); background:var(--surface); font-weight:700 }
+.family { align-items:start; padding:16px; grid-template-columns:36px minmax(0,1fr) auto }
+.family .fam-body small { white-space:normal; font-size:13px }
+.family-grid { grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr)) }
+.quick-card:nth-child(2) .q-ic { background:#d7f6ef; color:#087e70 }
+.quick-card:nth-child(3) .q-ic { background:#fff0dc; color:#ac5408 }
+.quick-card:nth-child(4) .q-ic { background:#e2eeff; color:#2964c8 }
+.wl-hero { border-radius:0 }
+.wl-gets li { background:#ffffff20; color:white }
+@media(max-width:600px) {
+  .career-route { gap:6px }
+  .career-route button { font-size:12px; padding:8px }
+  .career-route span { display:none }
+  .career-intro { font-size:14px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .panel.active { animation:career-enter .24s ease-out both }
+  @keyframes career-enter { from { opacity:0; transform:translateY(5px) } }
+  .family,.quick-card { transition:transform .18s,border-color .18s,box-shadow .18s }
+  .family:hover,.quick-card:hover { transform:translateY(-2px) }
+}
