@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2560 11912" role="img" aria-labelledby="poster-title">
-<title id="poster-title">Tech brain · 284 tools and concepts, with an example connection for each</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2560 12297" role="img" aria-labelledby="poster-title">
+<title id="poster-title">Tech brain · 292 tools and concepts, with an example connection for each</title>
 <style>
   svg:root { width:100%;height:auto;display:block }
   text { font-family: 'Segoe UI',Arial,sans-serif }
@@ -10,7 +10,7 @@
 <rect width="100%" height="100%" fill="#f4f6fd"/>
 <text x="80" y="105" fill="#5943c4" font-size="27" font-weight="700">TECH MASTERY HUB     /     VISUAL REFERENCE</text>
 <text x="76" y="222" fill="#1b2341" font-size="104" font-weight="750">Tech brain</text>
-<text x="80" y="288" fill="#485679" font-size="36" font-weight="500">284 topics    ·    14 branches    ·    541 links in the interactive map</text>
+<text x="80" y="288" fill="#485679" font-size="36" font-weight="500">292 topics    ·    14 branches    ·    560 links in the interactive map</text>
 <rect x="74" y="349" width="1336" height="391" rx="32" fill="#202742"/>
 <text x="118" y="412" fill="#d0c7ff" font-size="32" font-weight="700">Follow an order</text>
 <text x="118" y="462" fill="white" font-size="35" font-weight="600">Angular  →  HTTP  →  Spring MVC  →  Hibernate  →  JDBC  →  MariaDB</text>
@@ -66,40 +66,44 @@
         <path d="M 344 111 V 101" stroke="#6544d6" opacity=".48" stroke-width="1.6"/>
         <circle cx="344" cy="111" r="9" fill="transparent"/><circle cx="344" cy="111" r="4" fill="#6544d6"/></g></g><g class="brain-arm" style="--tone:#3275cf">
       <path d="M 284 155 C 314 155 343 316 377 316" fill="none" stroke="#3275cf" opacity=".55" stroke-width="2.1"/>
-      <g class="brain-hub" data-group="wire" aria-label="Web &amp; APIs, 15 topics">
+      <g class="brain-hub" data-group="wire" aria-label="Web &amp; APIs, 17 topics">
         <rect class="pocket" x="102" y="134" rx="15" width="186" height="42"/>
         <text text-anchor="middle" x="195" y="160.5" font-size="16.5" font-weight="750">Web &amp; APIs</text>
-      </g><g class="brain-dot" data-tool="dns" aria-hidden="true"><title>DNS · Standard · Protocol</title>
-        <path d="M 125 124 V 134" stroke="#3275cf" opacity=".48" stroke-width="1.6"/>
-        <circle cx="125" cy="124" r="9" fill="transparent"/><circle cx="125" cy="124" r="4" fill="#3275cf"/></g><g class="brain-dot" data-tool="tcp" aria-hidden="true"><title>TCP · Standard · Protocol</title>
-        <path d="M 145 124 V 134" stroke="#3275cf" opacity=".48" stroke-width="1.6"/>
-        <circle cx="145" cy="124" r="9" fill="transparent"/><circle cx="145" cy="124" r="4" fill="#3275cf"/></g><g class="brain-dot" data-tool="udp" aria-hidden="true"><title>UDP · Standard · Protocol</title>
-        <path d="M 165 124 V 134" stroke="#3275cf" opacity=".48" stroke-width="1.6"/>
-        <circle cx="165" cy="124" r="9" fill="transparent"/><circle cx="165" cy="124" r="4" fill="#3275cf"/></g><g class="brain-dot" data-tool="ip" aria-hidden="true"><title>IP · Standard · Protocol</title>
-        <path d="M 185 124 V 134" stroke="#3275cf" opacity=".48" stroke-width="1.6"/>
-        <circle cx="185" cy="124" r="9" fill="transparent"/><circle cx="185" cy="124" r="4" fill="#3275cf"/></g><g class="brain-dot" data-tool="tls" aria-hidden="true"><title>TLS · Standard · Protocol</title>
-        <path d="M 205 124 V 134" stroke="#3275cf" opacity=".48" stroke-width="1.6"/>
-        <circle cx="205" cy="124" r="9" fill="transparent"/><circle cx="205" cy="124" r="4" fill="#3275cf"/></g><g class="brain-dot" data-tool="http" aria-hidden="true"><title>HTTP · Standard · Protocol</title>
-        <path d="M 225 124 V 134" stroke="#3275cf" opacity=".48" stroke-width="1.6"/>
-        <circle cx="225" cy="124" r="9" fill="transparent"/><circle cx="225" cy="124" r="4" fill="#3275cf"/></g><g class="brain-dot" data-tool="json" aria-hidden="true"><title>JSON · Standard · Format</title>
-        <path d="M 245 124 V 134" stroke="#3275cf" opacity=".48" stroke-width="1.6"/>
-        <circle cx="245" cy="124" r="9" fill="transparent"/><circle cx="245" cy="124" r="4" fill="#3275cf"/></g><g class="brain-dot" data-tool="rest" aria-hidden="true"><title>REST API · Concept · API style</title>
-        <path d="M 265 124 V 134" stroke="#3275cf" opacity=".48" stroke-width="1.6"/>
-        <circle cx="265" cy="124" r="9" fill="transparent"/><circle cx="265" cy="124" r="4" fill="#3275cf"/></g><g class="brain-dot" data-tool="odata" aria-hidden="true"><title>OData · Standard · Protocol</title>
-        <path d="M 135 186 V 176" stroke="#3275cf" opacity=".48" stroke-width="1.6"/>
-        <circle cx="135" cy="186" r="9" fill="transparent"/><circle cx="135" cy="186" r="4" fill="#3275cf"/></g><g class="brain-dot" data-tool="graphql" aria-hidden="true"><title>GraphQL · Language · Query</title>
-        <path d="M 155 186 V 176" stroke="#3275cf" opacity=".48" stroke-width="1.6"/>
-        <circle cx="155" cy="186" r="9" fill="transparent"/><circle cx="155" cy="186" r="4" fill="#3275cf"/></g><g class="brain-dot" data-tool="nginx" aria-hidden="true"><title>NGINX · Tool · Proxy server</title>
-        <path d="M 175 186 V 176" stroke="#3275cf" opacity=".48" stroke-width="1.6"/>
-        <circle cx="175" cy="186" r="9" fill="transparent"/><circle cx="175" cy="186" r="4" fill="#3275cf"/></g><g class="brain-dot" data-tool="gateway" aria-hidden="true"><title>API gateway · Concept · Infrastructure</title>
-        <path d="M 195 186 V 176" stroke="#3275cf" opacity=".48" stroke-width="1.6"/>
-        <circle cx="195" cy="186" r="9" fill="transparent"/><circle cx="195" cy="186" r="4" fill="#3275cf"/></g><g class="brain-dot" data-tool="kong" aria-hidden="true"><title>Kong · Tool · API gateway</title>
-        <path d="M 215 186 V 176" stroke="#3275cf" opacity=".48" stroke-width="1.6"/>
-        <circle cx="215" cy="186" r="9" fill="transparent"/><circle cx="215" cy="186" r="4" fill="#3275cf"/></g><g class="brain-dot" data-tool="apigee" aria-hidden="true"><title>Apigee · Platform · API management</title>
-        <path d="M 235 186 V 176" stroke="#3275cf" opacity=".48" stroke-width="1.6"/>
-        <circle cx="235" cy="186" r="9" fill="transparent"/><circle cx="235" cy="186" r="4" fill="#3275cf"/></g><g class="brain-dot" data-tool="cdn" aria-hidden="true"><title>CDN · Concept · Infrastructure</title>
-        <path d="M 255 186 V 176" stroke="#3275cf" opacity=".48" stroke-width="1.6"/>
-        <circle cx="255" cy="186" r="9" fill="transparent"/><circle cx="255" cy="186" r="4" fill="#3275cf"/></g></g><g class="brain-arm" style="--tone:#107c94">
+      </g><g class="brain-dot" data-tool="httpd" aria-hidden="true"><title>Apache HTTP Server · Tool · Web server</title>
+        <path d="M 115 124 V 134" stroke="#3275cf" opacity=".48" stroke-width="1.6"/>
+        <circle cx="115" cy="124" r="9" fill="transparent"/><circle cx="115" cy="124" r="4" fill="#3275cf"/></g><g class="brain-dot" data-tool="localhost" aria-hidden="true"><title>localhost · Concept · Networking</title>
+        <path d="M 135 124 V 134" stroke="#3275cf" opacity=".48" stroke-width="1.6"/>
+        <circle cx="135" cy="124" r="9" fill="transparent"/><circle cx="135" cy="124" r="4" fill="#3275cf"/></g><g class="brain-dot" data-tool="dns" aria-hidden="true"><title>DNS · Standard · Protocol</title>
+        <path d="M 155 124 V 134" stroke="#3275cf" opacity=".48" stroke-width="1.6"/>
+        <circle cx="155" cy="124" r="9" fill="transparent"/><circle cx="155" cy="124" r="4" fill="#3275cf"/></g><g class="brain-dot" data-tool="tcp" aria-hidden="true"><title>TCP · Standard · Protocol</title>
+        <path d="M 175 124 V 134" stroke="#3275cf" opacity=".48" stroke-width="1.6"/>
+        <circle cx="175" cy="124" r="9" fill="transparent"/><circle cx="175" cy="124" r="4" fill="#3275cf"/></g><g class="brain-dot" data-tool="udp" aria-hidden="true"><title>UDP · Standard · Protocol</title>
+        <path d="M 195 124 V 134" stroke="#3275cf" opacity=".48" stroke-width="1.6"/>
+        <circle cx="195" cy="124" r="9" fill="transparent"/><circle cx="195" cy="124" r="4" fill="#3275cf"/></g><g class="brain-dot" data-tool="ip" aria-hidden="true"><title>IP · Standard · Protocol</title>
+        <path d="M 215 124 V 134" stroke="#3275cf" opacity=".48" stroke-width="1.6"/>
+        <circle cx="215" cy="124" r="9" fill="transparent"/><circle cx="215" cy="124" r="4" fill="#3275cf"/></g><g class="brain-dot" data-tool="tls" aria-hidden="true"><title>TLS · Standard · Protocol</title>
+        <path d="M 235 124 V 134" stroke="#3275cf" opacity=".48" stroke-width="1.6"/>
+        <circle cx="235" cy="124" r="9" fill="transparent"/><circle cx="235" cy="124" r="4" fill="#3275cf"/></g><g class="brain-dot" data-tool="http" aria-hidden="true"><title>HTTP · Standard · Protocol</title>
+        <path d="M 255 124 V 134" stroke="#3275cf" opacity=".48" stroke-width="1.6"/>
+        <circle cx="255" cy="124" r="9" fill="transparent"/><circle cx="255" cy="124" r="4" fill="#3275cf"/></g><g class="brain-dot" data-tool="json" aria-hidden="true"><title>JSON · Standard · Format</title>
+        <path d="M 275 124 V 134" stroke="#3275cf" opacity=".48" stroke-width="1.6"/>
+        <circle cx="275" cy="124" r="9" fill="transparent"/><circle cx="275" cy="124" r="4" fill="#3275cf"/></g><g class="brain-dot" data-tool="rest" aria-hidden="true"><title>REST API · Concept · API style</title>
+        <path d="M 125 186 V 176" stroke="#3275cf" opacity=".48" stroke-width="1.6"/>
+        <circle cx="125" cy="186" r="9" fill="transparent"/><circle cx="125" cy="186" r="4" fill="#3275cf"/></g><g class="brain-dot" data-tool="odata" aria-hidden="true"><title>OData · Standard · Protocol</title>
+        <path d="M 145 186 V 176" stroke="#3275cf" opacity=".48" stroke-width="1.6"/>
+        <circle cx="145" cy="186" r="9" fill="transparent"/><circle cx="145" cy="186" r="4" fill="#3275cf"/></g><g class="brain-dot" data-tool="graphql" aria-hidden="true"><title>GraphQL · Language · Query</title>
+        <path d="M 165 186 V 176" stroke="#3275cf" opacity=".48" stroke-width="1.6"/>
+        <circle cx="165" cy="186" r="9" fill="transparent"/><circle cx="165" cy="186" r="4" fill="#3275cf"/></g><g class="brain-dot" data-tool="nginx" aria-hidden="true"><title>NGINX · Tool · Proxy server</title>
+        <path d="M 185 186 V 176" stroke="#3275cf" opacity=".48" stroke-width="1.6"/>
+        <circle cx="185" cy="186" r="9" fill="transparent"/><circle cx="185" cy="186" r="4" fill="#3275cf"/></g><g class="brain-dot" data-tool="gateway" aria-hidden="true"><title>API gateway · Concept · Infrastructure</title>
+        <path d="M 205 186 V 176" stroke="#3275cf" opacity=".48" stroke-width="1.6"/>
+        <circle cx="205" cy="186" r="9" fill="transparent"/><circle cx="205" cy="186" r="4" fill="#3275cf"/></g><g class="brain-dot" data-tool="kong" aria-hidden="true"><title>Kong · Tool · API gateway</title>
+        <path d="M 225 186 V 176" stroke="#3275cf" opacity=".48" stroke-width="1.6"/>
+        <circle cx="225" cy="186" r="9" fill="transparent"/><circle cx="225" cy="186" r="4" fill="#3275cf"/></g><g class="brain-dot" data-tool="apigee" aria-hidden="true"><title>Apigee · Platform · API management</title>
+        <path d="M 245 186 V 176" stroke="#3275cf" opacity=".48" stroke-width="1.6"/>
+        <circle cx="245" cy="186" r="9" fill="transparent"/><circle cx="245" cy="186" r="4" fill="#3275cf"/></g><g class="brain-dot" data-tool="cdn" aria-hidden="true"><title>CDN · Concept · Infrastructure</title>
+        <path d="M 265 186 V 176" stroke="#3275cf" opacity=".48" stroke-width="1.6"/>
+        <circle cx="265" cy="186" r="9" fill="transparent"/><circle cx="265" cy="186" r="4" fill="#3275cf"/></g></g><g class="brain-arm" style="--tone:#107c94">
       <path d="M 250 230 C 280 230 343 316 377 316" fill="none" stroke="#107c94" opacity=".55" stroke-width="2.1"/>
       <g class="brain-hub" data-group="auth" aria-label="Identity &amp; access, 13 topics">
         <rect class="pocket" x="68" y="209" rx="15" width="186" height="42"/>
@@ -132,44 +136,54 @@
         <path d="M 211 261 V 251" stroke="#107c94" opacity=".48" stroke-width="1.6"/>
         <circle cx="211" cy="261" r="9" fill="transparent"/><circle cx="211" cy="261" r="4" fill="#107c94"/></g></g><g class="brain-arm" style="--tone:#008573">
       <path d="M 242 305 C 272 305 343 316 377 316" fill="none" stroke="#008573" opacity=".55" stroke-width="2.1"/>
-      <g class="brain-hub" data-group="code" aria-label="App code, 17 topics">
+      <g class="brain-hub" data-group="code" aria-label="App code, 22 topics">
         <rect class="pocket" x="60" y="284" rx="15" width="186" height="42"/>
         <text text-anchor="middle" x="153" y="310.5" font-size="16.5" font-weight="750">App code</text>
-      </g><g class="brain-dot" data-tool="micro" aria-hidden="true"><title>Microservices · Concept · Architecture</title>
+      </g><g class="brain-dot" data-tool="concurrency" aria-hidden="true"><title>Concurrency · Concept · Execution model</title>
+        <path d="M 53 274 V 284" stroke="#008573" opacity=".48" stroke-width="1.6"/>
+        <circle cx="53" cy="274" r="9" fill="transparent"/><circle cx="53" cy="274" r="4" fill="#008573"/></g><g class="brain-dot" data-tool="threads" aria-hidden="true"><title>Multithreading · Concept · Execution model</title>
         <path d="M 73 274 V 284" stroke="#008573" opacity=".48" stroke-width="1.6"/>
-        <circle cx="73" cy="274" r="9" fill="transparent"/><circle cx="73" cy="274" r="4" fill="#008573"/></g><g class="brain-dot" data-tool="python" aria-hidden="true"><title>Python · Language · Programming</title>
+        <circle cx="73" cy="274" r="9" fill="transparent"/><circle cx="73" cy="274" r="4" fill="#008573"/></g><g class="brain-dot" data-tool="virtualthreads" aria-hidden="true"><title>Virtual threads · Concept · Execution model</title>
         <path d="M 93 274 V 284" stroke="#008573" opacity=".48" stroke-width="1.6"/>
-        <circle cx="93" cy="274" r="9" fill="transparent"/><circle cx="93" cy="274" r="4" fill="#008573"/></g><g class="brain-dot" data-tool="java" aria-hidden="true"><title>Java · Language · Programming</title>
+        <circle cx="93" cy="274" r="9" fill="transparent"/><circle cx="93" cy="274" r="4" fill="#008573"/></g><g class="brain-dot" data-tool="collections" aria-hidden="true"><title>Java Collections Framework · Library · Java API</title>
         <path d="M 113 274 V 284" stroke="#008573" opacity=".48" stroke-width="1.6"/>
-        <circle cx="113" cy="274" r="9" fill="transparent"/><circle cx="113" cy="274" r="4" fill="#008573"/></g><g class="brain-dot" data-tool="kotlin" aria-hidden="true"><title>Kotlin · Language · Programming</title>
+        <circle cx="113" cy="274" r="9" fill="transparent"/><circle cx="113" cy="274" r="4" fill="#008573"/></g><g class="brain-dot" data-tool="streams" aria-hidden="true"><title>Java Streams · Library · Java API</title>
         <path d="M 133 274 V 284" stroke="#008573" opacity=".48" stroke-width="1.6"/>
-        <circle cx="133" cy="274" r="9" fill="transparent"/><circle cx="133" cy="274" r="4" fill="#008573"/></g><g class="brain-dot" data-tool="jvm" aria-hidden="true"><title>JVM · Platform · Runtime</title>
+        <circle cx="133" cy="274" r="9" fill="transparent"/><circle cx="133" cy="274" r="4" fill="#008573"/></g><g class="brain-dot" data-tool="micro" aria-hidden="true"><title>Microservices · Concept · Architecture</title>
         <path d="M 153 274 V 284" stroke="#008573" opacity=".48" stroke-width="1.6"/>
-        <circle cx="153" cy="274" r="9" fill="transparent"/><circle cx="153" cy="274" r="4" fill="#008573"/></g><g class="brain-dot" data-tool="php" aria-hidden="true"><title>PHP · Language · Programming</title>
+        <circle cx="153" cy="274" r="9" fill="transparent"/><circle cx="153" cy="274" r="4" fill="#008573"/></g><g class="brain-dot" data-tool="python" aria-hidden="true"><title>Python · Language · Programming</title>
         <path d="M 173 274 V 284" stroke="#008573" opacity=".48" stroke-width="1.6"/>
-        <circle cx="173" cy="274" r="9" fill="transparent"/><circle cx="173" cy="274" r="4" fill="#008573"/></g><g class="brain-dot" data-tool="laravel" aria-hidden="true"><title>Laravel · Framework · Web app</title>
+        <circle cx="173" cy="274" r="9" fill="transparent"/><circle cx="173" cy="274" r="4" fill="#008573"/></g><g class="brain-dot" data-tool="java" aria-hidden="true"><title>Java · Language · Programming</title>
         <path d="M 193 274 V 284" stroke="#008573" opacity=".48" stroke-width="1.6"/>
-        <circle cx="193" cy="274" r="9" fill="transparent"/><circle cx="193" cy="274" r="4" fill="#008573"/></g><g class="brain-dot" data-tool="spring" aria-hidden="true"><title>Spring Framework · Framework · Application</title>
+        <circle cx="193" cy="274" r="9" fill="transparent"/><circle cx="193" cy="274" r="4" fill="#008573"/></g><g class="brain-dot" data-tool="kotlin" aria-hidden="true"><title>Kotlin · Language · Programming</title>
         <path d="M 213 274 V 284" stroke="#008573" opacity=".48" stroke-width="1.6"/>
-        <circle cx="213" cy="274" r="9" fill="transparent"/><circle cx="213" cy="274" r="4" fill="#008573"/></g><g class="brain-dot" data-tool="di" aria-hidden="true"><title>Dependency injection · Concept · Pattern</title>
+        <circle cx="213" cy="274" r="9" fill="transparent"/><circle cx="213" cy="274" r="4" fill="#008573"/></g><g class="brain-dot" data-tool="jvm" aria-hidden="true"><title>JVM · Platform · Runtime</title>
         <path d="M 233 274 V 284" stroke="#008573" opacity=".48" stroke-width="1.6"/>
-        <circle cx="233" cy="274" r="9" fill="transparent"/><circle cx="233" cy="274" r="4" fill="#008573"/></g><g class="brain-dot" data-tool="boot" aria-hidden="true"><title>Spring Boot · Framework · Application</title>
-        <path d="M 83 336 V 326" stroke="#008573" opacity=".48" stroke-width="1.6"/>
-        <circle cx="83" cy="336" r="9" fill="transparent"/><circle cx="83" cy="336" r="4" fill="#008573"/></g><g class="brain-dot" data-tool="mvc" aria-hidden="true"><title>Spring MVC · Framework · Web app</title>
-        <path d="M 103 336 V 326" stroke="#008573" opacity=".48" stroke-width="1.6"/>
-        <circle cx="103" cy="336" r="9" fill="transparent"/><circle cx="103" cy="336" r="4" fill="#008573"/></g><g class="brain-dot" data-tool="webflux" aria-hidden="true"><title>Spring WebFlux · Framework · Web app</title>
-        <path d="M 123 336 V 326" stroke="#008573" opacity=".48" stroke-width="1.6"/>
-        <circle cx="123" cy="336" r="9" fill="transparent"/><circle cx="123" cy="336" r="4" fill="#008573"/></g><g class="brain-dot" data-tool="reactor" aria-hidden="true"><title>Project Reactor · Library · Reactive</title>
-        <path d="M 143 336 V 326" stroke="#008573" opacity=".48" stroke-width="1.6"/>
-        <circle cx="143" cy="336" r="9" fill="transparent"/><circle cx="143" cy="336" r="4" fill="#008573"/></g><g class="brain-dot" data-tool="netty" aria-hidden="true"><title>Netty · Framework · Networking</title>
-        <path d="M 163 336 V 326" stroke="#008573" opacity=".48" stroke-width="1.6"/>
-        <circle cx="163" cy="336" r="9" fill="transparent"/><circle cx="163" cy="336" r="4" fill="#008573"/></g><g class="brain-dot" data-tool="aop" aria-hidden="true"><title>Spring AOP · Framework · Spring module</title>
-        <path d="M 183 336 V 326" stroke="#008573" opacity=".48" stroke-width="1.6"/>
-        <circle cx="183" cy="336" r="9" fill="transparent"/><circle cx="183" cy="336" r="4" fill="#008573"/></g><g class="brain-dot" data-tool="quarkus" aria-hidden="true"><title>Quarkus · Framework · Application</title>
-        <path d="M 203 336 V 326" stroke="#008573" opacity=".48" stroke-width="1.6"/>
-        <circle cx="203" cy="336" r="9" fill="transparent"/><circle cx="203" cy="336" r="4" fill="#008573"/></g><g class="brain-dot" data-tool="node" aria-hidden="true"><title>Node.js · Platform · Runtime</title>
-        <path d="M 223 336 V 326" stroke="#008573" opacity=".48" stroke-width="1.6"/>
-        <circle cx="223" cy="336" r="9" fill="transparent"/><circle cx="223" cy="336" r="4" fill="#008573"/></g></g><g class="brain-arm" style="--tone:#36743e">
+        <circle cx="233" cy="274" r="9" fill="transparent"/><circle cx="233" cy="274" r="4" fill="#008573"/></g><g class="brain-dot" data-tool="php" aria-hidden="true"><title>PHP · Language · Programming</title>
+        <path d="M 253 274 V 284" stroke="#008573" opacity=".48" stroke-width="1.6"/>
+        <circle cx="253" cy="274" r="9" fill="transparent"/><circle cx="253" cy="274" r="4" fill="#008573"/></g><g class="brain-dot" data-tool="laravel" aria-hidden="true"><title>Laravel · Framework · Web app</title>
+        <path d="M 53 336 V 326" stroke="#008573" opacity=".48" stroke-width="1.6"/>
+        <circle cx="53" cy="336" r="9" fill="transparent"/><circle cx="53" cy="336" r="4" fill="#008573"/></g><g class="brain-dot" data-tool="spring" aria-hidden="true"><title>Spring Framework · Framework · Application</title>
+        <path d="M 73 336 V 326" stroke="#008573" opacity=".48" stroke-width="1.6"/>
+        <circle cx="73" cy="336" r="9" fill="transparent"/><circle cx="73" cy="336" r="4" fill="#008573"/></g><g class="brain-dot" data-tool="di" aria-hidden="true"><title>Dependency injection · Concept · Pattern</title>
+        <path d="M 93 336 V 326" stroke="#008573" opacity=".48" stroke-width="1.6"/>
+        <circle cx="93" cy="336" r="9" fill="transparent"/><circle cx="93" cy="336" r="4" fill="#008573"/></g><g class="brain-dot" data-tool="boot" aria-hidden="true"><title>Spring Boot · Framework · Application</title>
+        <path d="M 113 336 V 326" stroke="#008573" opacity=".48" stroke-width="1.6"/>
+        <circle cx="113" cy="336" r="9" fill="transparent"/><circle cx="113" cy="336" r="4" fill="#008573"/></g><g class="brain-dot" data-tool="mvc" aria-hidden="true"><title>Spring MVC · Framework · Web app</title>
+        <path d="M 133 336 V 326" stroke="#008573" opacity=".48" stroke-width="1.6"/>
+        <circle cx="133" cy="336" r="9" fill="transparent"/><circle cx="133" cy="336" r="4" fill="#008573"/></g><g class="brain-dot" data-tool="webflux" aria-hidden="true"><title>Spring WebFlux · Framework · Web app</title>
+        <path d="M 153 336 V 326" stroke="#008573" opacity=".48" stroke-width="1.6"/>
+        <circle cx="153" cy="336" r="9" fill="transparent"/><circle cx="153" cy="336" r="4" fill="#008573"/></g><g class="brain-dot" data-tool="reactor" aria-hidden="true"><title>Project Reactor · Library · Reactive</title>
+        <path d="M 173 336 V 326" stroke="#008573" opacity=".48" stroke-width="1.6"/>
+        <circle cx="173" cy="336" r="9" fill="transparent"/><circle cx="173" cy="336" r="4" fill="#008573"/></g><g class="brain-dot" data-tool="netty" aria-hidden="true"><title>Netty · Framework · Networking</title>
+        <path d="M 193 336 V 326" stroke="#008573" opacity=".48" stroke-width="1.6"/>
+        <circle cx="193" cy="336" r="9" fill="transparent"/><circle cx="193" cy="336" r="4" fill="#008573"/></g><g class="brain-dot" data-tool="aop" aria-hidden="true"><title>Spring AOP · Framework · Spring module</title>
+        <path d="M 213 336 V 326" stroke="#008573" opacity=".48" stroke-width="1.6"/>
+        <circle cx="213" cy="336" r="9" fill="transparent"/><circle cx="213" cy="336" r="4" fill="#008573"/></g><g class="brain-dot" data-tool="quarkus" aria-hidden="true"><title>Quarkus · Framework · Application</title>
+        <path d="M 233 336 V 326" stroke="#008573" opacity=".48" stroke-width="1.6"/>
+        <circle cx="233" cy="336" r="9" fill="transparent"/><circle cx="233" cy="336" r="4" fill="#008573"/></g><g class="brain-dot" data-tool="node" aria-hidden="true"><title>Node.js · Platform · Runtime</title>
+        <path d="M 253 336 V 326" stroke="#008573" opacity=".48" stroke-width="1.6"/>
+        <circle cx="253" cy="336" r="9" fill="transparent"/><circle cx="253" cy="336" r="4" fill="#008573"/></g></g><g class="brain-arm" style="--tone:#36743e">
       <path d="M 253 380 C 283 380 343 316 377 316" fill="none" stroke="#36743e" opacity=".55" stroke-width="2.1"/>
       <g class="brain-hub" data-group="server" aria-label="Java web stack, 15 topics">
         <rect class="pocket" x="71" y="359" rx="15" width="186" height="42"/>
@@ -192,9 +206,9 @@
         <path d="M 234 349 V 359" stroke="#36743e" opacity=".48" stroke-width="1.6"/>
         <circle cx="234" cy="349" r="9" fill="transparent"/><circle cx="234" cy="349" r="4" fill="#36743e"/></g><g class="brain-dot" data-tool="struts" aria-hidden="true"><title>Struts · Framework · Web app</title>
         <path d="M 104 411 V 401" stroke="#36743e" opacity=".48" stroke-width="1.6"/>
-        <circle cx="104" cy="411" r="9" fill="transparent"/><circle cx="104" cy="411" r="4" fill="#36743e"/></g><g class="brain-dot" data-tool="tomcat" aria-hidden="true"><title>Tomcat · Tool · Web server</title>
+        <circle cx="104" cy="411" r="9" fill="transparent"/><circle cx="104" cy="411" r="4" fill="#36743e"/></g><g class="brain-dot" data-tool="tomcat" aria-hidden="true"><title>Apache Tomcat · Tool · Servlet container</title>
         <path d="M 124 411 V 401" stroke="#36743e" opacity=".48" stroke-width="1.6"/>
-        <circle cx="124" cy="411" r="9" fill="transparent"/><circle cx="124" cy="411" r="4" fill="#36743e"/></g><g class="brain-dot" data-tool="jetty" aria-hidden="true"><title>Jetty · Tool · Web server</title>
+        <circle cx="124" cy="411" r="9" fill="transparent"/><circle cx="124" cy="411" r="4" fill="#36743e"/></g><g class="brain-dot" data-tool="jetty" aria-hidden="true"><title>Jetty · Tool · Servlet container</title>
         <path d="M 144 411 V 401" stroke="#36743e" opacity=".48" stroke-width="1.6"/>
         <circle cx="144" cy="411" r="9" fill="transparent"/><circle cx="144" cy="411" r="4" fill="#36743e"/></g><g class="brain-dot" data-tool="jboss" aria-hidden="true"><title>JBoss EAP · Tool · App server</title>
         <path d="M 164 411 V 401" stroke="#36743e" opacity=".48" stroke-width="1.6"/>
@@ -206,26 +220,28 @@
         <path d="M 224 411 V 401" stroke="#36743e" opacity=".48" stroke-width="1.6"/>
         <circle cx="224" cy="411" r="9" fill="transparent"/><circle cx="224" cy="411" r="4" fill="#36743e"/></g></g><g class="brain-arm" style="--tone:#98611a">
       <path d="M 290 455 C 320 455 343 316 377 316" fill="none" stroke="#98611a" opacity=".55" stroke-width="2.1"/>
-      <g class="brain-hub" data-group="data" aria-label="Data &amp; storage, 16 topics">
+      <g class="brain-hub" data-group="data" aria-label="Data &amp; storage, 17 topics">
         <rect class="pocket" x="108" y="434" rx="15" width="186" height="42"/>
         <text text-anchor="middle" x="201" y="460.5" font-size="16.5" font-weight="750">Data &amp; storage</text>
-      </g><g class="brain-dot" data-tool="sql" aria-hidden="true"><title>SQL · Language · Query</title>
-        <path d="M 131 424 V 434" stroke="#98611a" opacity=".48" stroke-width="1.6"/>
-        <circle cx="131" cy="424" r="9" fill="transparent"/><circle cx="131" cy="424" r="4" fill="#98611a"/></g><g class="brain-dot" data-tool="tx" aria-hidden="true"><title>Transactions · Concept · Data</title>
-        <path d="M 151 424 V 434" stroke="#98611a" opacity=".48" stroke-width="1.6"/>
-        <circle cx="151" cy="424" r="9" fill="transparent"/><circle cx="151" cy="424" r="4" fill="#98611a"/></g><g class="brain-dot" data-tool="jdbc" aria-hidden="true"><title>JDBC · Standard · API</title>
-        <path d="M 171 424 V 434" stroke="#98611a" opacity=".48" stroke-width="1.6"/>
-        <circle cx="171" cy="424" r="9" fill="transparent"/><circle cx="171" cy="424" r="4" fill="#98611a"/></g><g class="brain-dot" data-tool="dbdriver" aria-hidden="true"><title>JDBC driver · Library · Driver</title>
-        <path d="M 191 424 V 434" stroke="#98611a" opacity=".48" stroke-width="1.6"/>
-        <circle cx="191" cy="424" r="9" fill="transparent"/><circle cx="191" cy="424" r="4" fill="#98611a"/></g><g class="brain-dot" data-tool="jpa" aria-hidden="true"><title>JPA · Standard · API</title>
-        <path d="M 211 424 V 434" stroke="#98611a" opacity=".48" stroke-width="1.6"/>
-        <circle cx="211" cy="424" r="9" fill="transparent"/><circle cx="211" cy="424" r="4" fill="#98611a"/></g><g class="brain-dot" data-tool="springdata" aria-hidden="true"><title>Spring Data JPA · Library · Data access</title>
-        <path d="M 231 424 V 434" stroke="#98611a" opacity=".48" stroke-width="1.6"/>
-        <circle cx="231" cy="424" r="9" fill="transparent"/><circle cx="231" cy="424" r="4" fill="#98611a"/></g><g class="brain-dot" data-tool="hibernate" aria-hidden="true"><title>Hibernate · Framework · Persistence</title>
-        <path d="M 251 424 V 434" stroke="#98611a" opacity=".48" stroke-width="1.6"/>
-        <circle cx="251" cy="424" r="9" fill="transparent"/><circle cx="251" cy="424" r="4" fill="#98611a"/></g><g class="brain-dot" data-tool="mariadb" aria-hidden="true"><title>MariaDB · Tool · SQL database</title>
-        <path d="M 271 424 V 434" stroke="#98611a" opacity=".48" stroke-width="1.6"/>
-        <circle cx="271" cy="424" r="9" fill="transparent"/><circle cx="271" cy="424" r="4" fill="#98611a"/></g><g class="brain-dot" data-tool="mysql" aria-hidden="true"><title>MySQL · Tool · SQL database</title>
+      </g><g class="brain-dot" data-tool="btree" aria-hidden="true"><title>B-tree index · Concept · Index structure</title>
+        <path d="M 121 424 V 434" stroke="#98611a" opacity=".48" stroke-width="1.6"/>
+        <circle cx="121" cy="424" r="9" fill="transparent"/><circle cx="121" cy="424" r="4" fill="#98611a"/></g><g class="brain-dot" data-tool="sql" aria-hidden="true"><title>SQL · Language · Query</title>
+        <path d="M 141 424 V 434" stroke="#98611a" opacity=".48" stroke-width="1.6"/>
+        <circle cx="141" cy="424" r="9" fill="transparent"/><circle cx="141" cy="424" r="4" fill="#98611a"/></g><g class="brain-dot" data-tool="tx" aria-hidden="true"><title>Transactions · Concept · Data</title>
+        <path d="M 161 424 V 434" stroke="#98611a" opacity=".48" stroke-width="1.6"/>
+        <circle cx="161" cy="424" r="9" fill="transparent"/><circle cx="161" cy="424" r="4" fill="#98611a"/></g><g class="brain-dot" data-tool="jdbc" aria-hidden="true"><title>JDBC · Standard · API</title>
+        <path d="M 181 424 V 434" stroke="#98611a" opacity=".48" stroke-width="1.6"/>
+        <circle cx="181" cy="424" r="9" fill="transparent"/><circle cx="181" cy="424" r="4" fill="#98611a"/></g><g class="brain-dot" data-tool="dbdriver" aria-hidden="true"><title>JDBC driver · Library · Driver</title>
+        <path d="M 201 424 V 434" stroke="#98611a" opacity=".48" stroke-width="1.6"/>
+        <circle cx="201" cy="424" r="9" fill="transparent"/><circle cx="201" cy="424" r="4" fill="#98611a"/></g><g class="brain-dot" data-tool="jpa" aria-hidden="true"><title>JPA · Standard · API</title>
+        <path d="M 221 424 V 434" stroke="#98611a" opacity=".48" stroke-width="1.6"/>
+        <circle cx="221" cy="424" r="9" fill="transparent"/><circle cx="221" cy="424" r="4" fill="#98611a"/></g><g class="brain-dot" data-tool="springdata" aria-hidden="true"><title>Spring Data JPA · Library · Data access</title>
+        <path d="M 241 424 V 434" stroke="#98611a" opacity=".48" stroke-width="1.6"/>
+        <circle cx="241" cy="424" r="9" fill="transparent"/><circle cx="241" cy="424" r="4" fill="#98611a"/></g><g class="brain-dot" data-tool="hibernate" aria-hidden="true"><title>Hibernate · Framework · Persistence</title>
+        <path d="M 261 424 V 434" stroke="#98611a" opacity=".48" stroke-width="1.6"/>
+        <circle cx="261" cy="424" r="9" fill="transparent"/><circle cx="261" cy="424" r="4" fill="#98611a"/></g><g class="brain-dot" data-tool="mariadb" aria-hidden="true"><title>MariaDB · Tool · SQL database</title>
+        <path d="M 281 424 V 434" stroke="#98611a" opacity=".48" stroke-width="1.6"/>
+        <circle cx="281" cy="424" r="9" fill="transparent"/><circle cx="281" cy="424" r="4" fill="#98611a"/></g><g class="brain-dot" data-tool="mysql" aria-hidden="true"><title>MySQL · Tool · SQL database</title>
         <path d="M 131 486 V 476" stroke="#98611a" opacity=".48" stroke-width="1.6"/>
         <circle cx="131" cy="486" r="9" fill="transparent"/><circle cx="131" cy="486" r="4" fill="#98611a"/></g><g class="brain-dot" data-tool="postgres" aria-hidden="true"><title>PostgreSQL · Tool · SQL database</title>
         <path d="M 151 486 V 476" stroke="#98611a" opacity=".48" stroke-width="1.6"/>
@@ -506,7 +522,7 @@
     <path d="M380 309L400 309L390 325Z" stroke="white" stroke-width="1.7" fill="none"/>
     <g fill="white"><circle cx="380" cy="309" r="4"/><circle cx="400" cy="309" r="4"/><circle cx="390" cy="325" r="4"/></g>
     </g></svg>
-<path d="M1280 818V11782" stroke="#cbc7ef" stroke-width="5" stroke-linecap="round"/>
+<path d="M1280 818V12167" stroke="#cbc7ef" stroke-width="5" stroke-linecap="round"/>
 <path d="M1280 867h-50" stroke="#6544d6" stroke-width="4"/>
       <circle cx="1280" cy="867" r="8" fill="#5943c4"/>
       <g transform="translate(70 816)">
@@ -523,12 +539,13 @@ HTML links to style rules in CSS
 HTML loads behavior written in JavaScript
 DOM represents a page in HTML
 WCAG AA guides accessible markup in HTML
+Apache HTTP Server can serve HTML
 NGINX can serve HTML
 CDN can deliver HTML
 PHP can produce HTML
 JSP usually generates HTML</title>
         <circle cx="39" r="6" fill="#6544d6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">1991</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">HTML</text>
         <text x="148" y="18" fill="#a83f7c" font-size="16" font-weight="600">Language · Markup</text>
@@ -570,7 +587,7 @@ Sass compiles to CSS
 Sass supports the syntax SCSS
 Write Sass styles · Sass, SCSS. These are two syntaxes for the same processor. Convert indentation and braces before switching.</title>
         <circle cx="39" r="6" fill="#6544d6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2006</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Sass</text>
         <text x="148" y="18" fill="#a83f7c" font-size="16" font-weight="600">Language · Styling</text>
@@ -616,12 +633,13 @@ RxJS is a library for JavaScript
 React uses JavaScript
 Vue uses JavaScript
 JSON can be read by JavaScript
+Concurrency can use the event loop in JavaScript
 Jasmine tests JavaScript
 Jest tests JavaScript
 Cypress runs tests written in JavaScript
 Author web code · JavaScript, TypeScript. TypeScript checks types and usually emits JavaScript. The runtime still executes JavaScript.</title>
         <circle cx="39" r="6" fill="#6544d6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">1995</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">JavaScript</text>
         <text x="148" y="18" fill="#a83f7c" font-size="16" font-weight="600">Language · Programming</text>
@@ -673,7 +691,7 @@ Selenium finds elements in the DOM
 Playwright interacts with the DOM
 Cypress interacts with the DOM</title>
         <circle cx="39" r="6" fill="#6544d6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">1998</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">DOM</text>
         <text x="148" y="18" fill="#6a40bb" font-size="16" font-weight="600">Standard · API</text>
@@ -711,7 +729,7 @@ Scopes, controllers, directives
 AngularJS requires migration to move to Angular
 AngularJS uses JavaScript</title>
         <circle cx="39" r="6" fill="#6544d6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2010</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">AngularJS</text>
         <text x="148" y="18" fill="#087465" font-size="16" font-weight="600">Framework · Web UI</text>
@@ -733,6 +751,7 @@ Angular uses streams from RxJS
 Angular can send requests over HTTP
 Angular renders components into DOM
 Storybook previews components in Angular
+localhost can use a development server for Angular
 Dependency injection is also used by Angular
 npm can install Angular
 Karma runs tests in older setups for Angular
@@ -757,7 +776,7 @@ Observables, operators, subscriptions
 Angular uses streams from RxJS
 RxJS is a library for JavaScript</title>
         <circle cx="39" r="6" fill="#6544d6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2021</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">RxJS</text>
         <text x="148" y="18" fill="#087465" font-size="16" font-weight="600">Library · Reactive</text>
@@ -804,7 +823,7 @@ Storybook previews components in Vue
 Vitest is often used with Vue
 Build a component UI · Angular, React, Vue. Angular includes a broad framework. React leaves more library choices to you. Vue combines templates and reactive state. Switching means rewriting components.</title>
         <circle cx="39" r="6" fill="#6544d6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2014</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Vue</text>
         <text x="148" y="18" fill="#087465" font-size="16" font-weight="600">Framework · Web UI</text>
@@ -845,7 +864,7 @@ WCAG AA guides accessible markup in HTML
 WCAG AA has checks you can run in Playwright
 BITV 2.0 shares criteria with WCAG AA</title>
         <circle cx="39" r="6" fill="#6544d6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2008</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">WCAG AA</text>
         <text x="148" y="18" fill="#6a40bb" font-size="16" font-weight="600">Standard · Accessibility</text>
@@ -892,7 +911,7 @@ Azure Resource Manager supports Infrastructure as code
 Infrastructure Manager supports Infrastructure as code
 OCI Resource Manager supports Infrastructure as code</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="22" font-weight="700">Infrastructure as code</text>
         <text x="148" y="18" fill="#a54c0c" font-size="16" font-weight="600">Concept · Practice</text>
@@ -959,7 +978,7 @@ Oracle Cloud can be configured with Terraform
 IBM Cloud can be configured with Terraform
 Provision AWS resources · Terraform, CloudFormation. Terraform supports multiple providers. CloudFormation manages AWS stacks. Import existing resources carefully to avoid duplicate creation.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2014</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Terraform</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · Infrastructure</text>
@@ -1002,7 +1021,7 @@ Docker builds a Container image
 Docker builds images usable by Kubernetes
 Docker can package Spring Boot</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2013</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Docker</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · Build &amp; run containers</text>
@@ -1050,7 +1069,7 @@ Artifact Registry is a managed Image registry
 OCI Container Registry is a managed Image registry
 IBM Cloud Container Registry is a managed Image registry</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2015</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Image registry</text>
         <text x="148" y="18" fill="#a54c0c" font-size="16" font-weight="600">Concept · Infrastructure</text>
@@ -1112,7 +1131,7 @@ OpenShift includes and extends Kubernetes
 OpenShift can include an Image registry
 Operate container workloads · Kubernetes, OpenShift. OpenShift includes Kubernetes and adds a supported platform. Check routes, permissions and operators when moving workloads.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2011</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">OpenShift</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Platform · Kubernetes distribution</text>
@@ -1149,7 +1168,7 @@ Kubernetes uses a node agent called Kubelet
 Kubelet talks to runtimes through Container Runtime Interface
 Kubelet manages Pods</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Kubelet</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · Node agent</text>
@@ -1186,7 +1205,7 @@ Container Runtime Interface can be implemented by containerd
 containerd can pull a Container image
 containerd can fetch images from an Image registry</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">containerd</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Platform · Runtime</text>
@@ -1243,7 +1262,7 @@ Azure OpenAI is part of Azure
 Azure Machine Learning is part of Azure
 Host applications in the cloud · AWS, Azure, Google Cloud, Oracle Cloud, IBM Cloud. All offer managed infrastructure. Compare the services below by job. Moving a workload also changes identity, network and deployment settings.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Azure</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Platform · Cloud provider</text>
@@ -1312,7 +1331,7 @@ OCI Generative AI is part of Oracle Cloud
 OCI Data Science is part of Oracle Cloud
 Host applications in the cloud · AWS, Azure, Google Cloud, Oracle Cloud, IBM Cloud. All offer managed infrastructure. Compare the services below by job. Moving a workload also changes identity, network and deployment settings.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Oracle Cloud</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Platform · Cloud provider</text>
@@ -1354,11 +1373,49 @@ Host applications in the cloud · AWS, Azure, Google Cloud, Oracle Cloud, IBM Cl
         </g></g><path d="M1280 2033h-50" stroke="#3275cf" stroke-width="4"/>
       <circle cx="1280" cy="2033" r="8" fill="#5943c4"/>
       <g transform="translate(70 1982)">
-      <rect width="1160" height="967" rx="30" fill="white" stroke="#dce1ef" stroke-width="2"/>
+      <rect width="1160" height="1077" rx="30" fill="white" stroke="#dce1ef" stroke-width="2"/>
       <rect x="28" y="30" width="9" height="40" rx="4" fill="#3275cf"/>
       <text x="58" y="60" fill="#3275cf" font-size="35" font-weight="700">Web &amp; APIs</text>
       <text x="58" y="99" fill="#485679" font-size="24" font-weight="400">Carry a request from a browser to the right service.</text>
-      <path d="M39 145v770" stroke="#3275cf" stroke-width="2" opacity=".36"/><g data-entry="dns" transform="translate(0 145)"><title>Standard · Protocol
+      <path d="M39 145v880" stroke="#3275cf" stroke-width="2" opacity=".36"/><g data-entry="httpd" transform="translate(0 145)"><title>Tool · Web server
+Serves web files and can forward requests to application servers.
+Virtual hosts, modules, reverse proxy
+Apache HTTP Server serves HTTP
+Apache HTTP Server can forward API requests to Apache Tomcat
+Apache HTTP Server can serve HTML
+Serve files or proxy HTTP · Apache HTTP Server, NGINX. Both can serve static content or forward traffic. Their configuration and module systems differ.</title>
+        <circle cx="39" r="6" fill="#3275cf"/>
+
+        <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
+        <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Apache HTTP Server</text>
+        <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · Web server</text>
+        <g data-link="use">
+          <text x="585" y="-2" text-anchor="middle" fill="#167772" font-weight="600" font-size="20">serves</text>
+          <circle cx="433" cy="11" r="4" fill="#167772"/>
+          <path d="M433 11H735" stroke="#167772" stroke-width="2.6"/>
+          <path d="M729 4l13 7-13 7Z" fill="#167772"/>
+        </g>
+        <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">HTTP</text>
+        <text x="768" y="18" fill="#6a40bb" font-size="16" font-weight="600">Standard · Protocol</text>
+        </g><g data-entry="localhost" transform="translate(0 200)"><title>Concept · Networking
+Refers to the current network environment through a loopback address.
+127.0.0.1, ::1, service ports
+localhost can be used to test services over HTTP
+localhost can use a development server for Angular</title>
+        <circle cx="39" r="6" fill="#3275cf"/>
+        <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
+        <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
+        <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">localhost</text>
+        <text x="148" y="18" fill="#a54c0c" font-size="16" font-weight="600">Concept · Networking</text>
+        <g data-link="use">
+          <text x="585" y="-2" text-anchor="middle" fill="#167772" font-weight="600" font-size="15">can be used to test services over</text>
+          <circle cx="433" cy="11" r="4" fill="#167772"/>
+          <path d="M433 11H735" stroke="#167772" stroke-width="2.6"/>
+          <path d="M729 4l13 7-13 7Z" fill="#167772"/>
+        </g>
+        <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">HTTP</text>
+        <text x="768" y="18" fill="#6a40bb" font-size="16" font-weight="600">Standard · Protocol</text>
+        </g><g data-entry="dns" transform="translate(0 255)"><title>Standard · Protocol
 Looks up the address for a host name.
 Resolvers, records, caches
 1983 · Introduction
@@ -1366,7 +1423,7 @@ DNS often queries over UDP
 DNS also supports queries over TCP
 HTTP often starts by using DNS</title>
         <circle cx="39" r="6" fill="#3275cf"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">1983</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">DNS</text>
         <text x="148" y="18" fill="#6a40bb" font-size="16" font-weight="600">Standard · Protocol</text>
@@ -1378,7 +1435,7 @@ HTTP often starts by using DNS</title>
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">UDP</text>
         <text x="768" y="18" fill="#6a40bb" font-size="16" font-weight="600">Standard · Protocol</text>
-        </g><g data-entry="tcp" transform="translate(0 200)"><title>Standard · Protocol
+        </g><g data-entry="tcp" transform="translate(0 310)"><title>Standard · Protocol
 Delivers an ordered stream of bytes and retries lost data.
 Connections, acknowledgments, flow control
 1981 · TCP specification
@@ -1401,7 +1458,7 @@ Move data · TCP, UDP. TCP handles order and retries. Choose UDP when the applic
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">IP</text>
         <text x="768" y="18" fill="#6a40bb" font-size="16" font-weight="600">Standard · Protocol</text>
-        </g><g data-entry="udp" transform="translate(0 255)"><title>Standard · Protocol
+        </g><g data-entry="udp" transform="translate(0 365)"><title>Standard · Protocol
 Sends separate messages with no built-in guarantee of delivery or order.
 Datagrams, ports, checksums
 1980 · UDP specification
@@ -1410,7 +1467,7 @@ UDP runs over IP
 Aeron can transport data over UDP
 Move data · TCP, UDP. TCP handles order and retries. Choose UDP when the application controls timing and loss handling. Both peers must agree.</title>
         <circle cx="39" r="6" fill="#3275cf"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">1980</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">UDP</text>
         <text x="148" y="18" fill="#6a40bb" font-size="16" font-weight="600">Standard · Protocol</text>
@@ -1422,7 +1479,7 @@ Move data · TCP, UDP. TCP handles order and retries. Choose UDP when the applic
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">IP</text>
         <text x="768" y="18" fill="#6a40bb" font-size="16" font-weight="600">Standard · Protocol</text>
-        </g><g data-entry="ip" transform="translate(0 310)"><title>Standard · Protocol
+        </g><g data-entry="ip" transform="translate(0 420)"><title>Standard · Protocol
 Routes packets between networks.
 Addresses, packets, routers
 1981 · IPv4 specification
@@ -1442,7 +1499,7 @@ IP addresses machines on AWS EC2</title>
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">AWS EC2</text>
         <text x="768" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Virtual machines</text>
-        </g><g data-entry="tls" transform="translate(0 365)"><title>Standard · Protocol
+        </g><g data-entry="tls" transform="translate(0 475)"><title>Standard · Protocol
 Protects traffic and helps verify the server’s identity.
 Handshake, certificates, encrypted records
 1999 · TLS 1.0
@@ -1450,7 +1507,7 @@ TLS often runs over TCP
 TLS can use approved modes of AES encryption
 HTTP becomes HTTPS with TLS</title>
         <circle cx="39" r="6" fill="#3275cf"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">1999</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">TLS</text>
         <text x="148" y="18" fill="#6a40bb" font-size="16" font-weight="600">Standard · Protocol</text>
@@ -1462,7 +1519,7 @@ HTTP becomes HTTPS with TLS</title>
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">TCP</text>
         <text x="768" y="18" fill="#6a40bb" font-size="16" font-weight="600">Standard · Protocol</text>
-        </g><g data-entry="http" transform="translate(0 420)"><title>Standard · Protocol
+        </g><g data-entry="http" transform="translate(0 530)"><title>Standard · Protocol
 Defines requests and responses for the web.
 Methods, paths, headers, status codes, body
 1991 · Introduction
@@ -1470,6 +1527,8 @@ Browser BOM can navigate to a URL over HTTP
 Angular can send requests over HTTP
 React can request data over HTTP
 Vue can request data over HTTP
+Apache HTTP Server serves HTTP
+localhost can be used to test services over HTTP
 HTTP becomes HTTPS with TLS
 HTTP often starts by using DNS
 HTTP requests can arrive at NGINX
@@ -1496,7 +1555,7 @@ JMeter can load test over HTTP</title>
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">TLS</text>
         <text x="768" y="18" fill="#6a40bb" font-size="16" font-weight="600">Standard · Protocol</text>
-        </g><g data-entry="json" transform="translate(0 475)"><title>Standard · Format
+        </g><g data-entry="json" transform="translate(0 585)"><title>Standard · Format
 Represents values as text for exchanging data.
 Objects, arrays, strings and numbers
 2001 · Early exchange
@@ -1507,7 +1566,7 @@ GraphQL usually returns JSON
 JWT encodes claims as JSON
 Elasticsearch indexes documents encoded in JSON</title>
         <circle cx="39" r="6" fill="#3275cf"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2001</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">JSON</text>
         <text x="148" y="18" fill="#6a40bb" font-size="16" font-weight="600">Standard · Format</text>
@@ -1519,7 +1578,7 @@ Elasticsearch indexes documents encoded in JSON</title>
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">JavaScript</text>
         <text x="768" y="18" fill="#a83f7c" font-size="16" font-weight="600">Language · Programming</text>
-        </g><g data-entry="rest" transform="translate(0 530)"><title>Concept · API style
+        </g><g data-entry="rest" transform="translate(0 640)"><title>Concept · API style
 Exposes resources such as orders using a consistent interface.
 Resource URLs, HTTP methods, status codes
 2000 · Architectural style described
@@ -1551,7 +1610,7 @@ Expose data · REST API, GraphQL, OData. REST organizes resources. OData adds qu
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">HTTP</text>
         <text x="768" y="18" fill="#6a40bb" font-size="16" font-weight="600">Standard · Protocol</text>
-        </g><g data-entry="odata" transform="translate(0 585)"><title>Standard · Protocol
+        </g><g data-entry="odata" transform="translate(0 695)"><title>Standard · Protocol
 Defines standard ways to filter, select and explore resources.
 Entity sets, metadata, $filter, $select
 2007 · Project started
@@ -1559,7 +1618,7 @@ OData adds conventions to a REST API
 OData uses HTTP
 Expose data · REST API, GraphQL, OData. REST organizes resources. OData adds query conventions. GraphQL uses a typed query schema. Changing contracts affects clients.</title>
         <circle cx="39" r="6" fill="#3275cf"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2007</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">OData</text>
         <text x="148" y="18" fill="#6a40bb" font-size="16" font-weight="600">Standard · Protocol</text>
@@ -1571,7 +1630,7 @@ Expose data · REST API, GraphQL, OData. REST organizes resources. OData adds qu
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">REST API</text>
         <text x="768" y="18" fill="#a54c0c" font-size="16" font-weight="600">Concept · API style</text>
-        </g><g data-entry="graphql" transform="translate(0 640)"><title>Language · Query
+        </g><g data-entry="graphql" transform="translate(0 750)"><title>Language · Query
 Lets a client ask for exactly the fields it needs.
 Schema, queries, mutations, resolvers
 2015 · Public release
@@ -1591,7 +1650,7 @@ Expose data · REST API, GraphQL, OData. REST organizes resources. OData adds qu
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">HTTP</text>
         <text x="768" y="18" fill="#6a40bb" font-size="16" font-weight="600">Standard · Protocol</text>
-        </g><g data-entry="nginx" transform="translate(0 695)"><title>Tool · Proxy server
+        </g><g data-entry="nginx" transform="translate(0 805)"><title>Tool · Proxy server
 Serves static files or forwards a request to an upstream service.
 Listeners, location rules, upstream pools
 2004 · Public release
@@ -1600,9 +1659,10 @@ NGINX can proxy requests to Kong
 NGINX can balance requests across Spring Boot
 NGINX can serve HTML
 Kong uses an OpenResty runtime based on NGINX
+Serve files or proxy HTTP · Apache HTTP Server, NGINX. Both can serve static content or forward traffic. Their configuration and module systems differ.
 Route API traffic · NGINX, Kong. Both can proxy requests. NGINX can also serve files. Check authentication, plugins and traffic policies before swapping.</title>
         <circle cx="39" r="6" fill="#3275cf"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2004</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">NGINX</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · Proxy server</text>
@@ -1614,7 +1674,7 @@ Route API traffic · NGINX, Kong. Both can proxy requests. NGINX can also serve 
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">Kong</text>
         <text x="768" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · API gateway</text>
-        </g><g data-entry="gateway" transform="translate(0 750)"><title>Concept · Infrastructure
+        </g><g data-entry="gateway" transform="translate(0 860)"><title>Concept · Infrastructure
 A common entry point for routing API calls and applying policies.
 Routing, rate limits, identity checks
 API gateway routes requests to a REST API
@@ -1638,7 +1698,7 @@ OCI API Gateway is a managed API gateway</title>
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">REST API</text>
         <text x="768" y="18" fill="#a54c0c" font-size="16" font-weight="600">Concept · API style</text>
-        </g><g data-entry="kong" transform="translate(0 805)"><title>Tool · API gateway
+        </g><g data-entry="kong" transform="translate(0 915)"><title>Tool · API gateway
 Runs a gateway with plugins for routing, access and traffic control.
 Services, routes, plugins, consumers
 2015 · Open source launch
@@ -1649,7 +1709,7 @@ Kong can validate JWT
 Manage APIs · Kong, Apigee, AWS API Gateway. Kong offers plugin-based control. Apigee includes API product management. AWS handles the infrastructure for its gateway. Recreate policies and routes.
 Route API traffic · NGINX, Kong. Both can proxy requests. NGINX can also serve files. Check authentication, plugins and traffic policies before swapping.</title>
         <circle cx="39" r="6" fill="#3275cf"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2015</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Kong</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · API gateway</text>
@@ -1661,7 +1721,7 @@ Route API traffic · NGINX, Kong. Both can proxy requests. NGINX can also serve 
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">API gateway</text>
         <text x="768" y="18" fill="#a54c0c" font-size="16" font-weight="600">Concept · Infrastructure</text>
-        </g><g data-entry="apigee" transform="translate(0 860)"><title>Platform · API management
+        </g><g data-entry="apigee" transform="translate(0 970)"><title>Platform · API management
 Manages and publishes APIs with reusable policies and analytics.
 API proxies, products, developer portal
 2016 · Joined Google
@@ -1681,7 +1741,7 @@ Manage APIs · Kong, Apigee, AWS API Gateway. Kong offers plugin-based control. 
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">API gateway</text>
         <text x="768" y="18" fill="#a54c0c" font-size="16" font-weight="600">Concept · Infrastructure</text>
-        </g><g data-entry="cdn" transform="translate(0 915)"><title>Concept · Infrastructure
+        </g><g data-entry="cdn" transform="translate(0 1025)"><title>Concept · Infrastructure
 Caches public assets near the people who request them.
 Edge locations, origin, cache rules
 CDN can fetch files from Amazon S3
@@ -1694,7 +1754,7 @@ CloudFront is a CDN
 Azure Front Door is a CDN
 Cloud CDN is a CDN</title>
         <circle cx="39" r="6" fill="#3275cf"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">CDN</text>
         <text x="148" y="18" fill="#a54c0c" font-size="16" font-weight="600">Concept · Infrastructure</text>
@@ -1709,7 +1769,7 @@ Cloud CDN is a CDN</title>
         </g></g><path d="M1280 2033h50" stroke="#108371" stroke-width="4"/>
       <circle cx="1280" cy="2033" r="8" fill="#5943c4"/>
       <g transform="translate(1330 1982)">
-      <rect width="1160" height="967" rx="30" fill="white" stroke="#dce1ef" stroke-width="2"/>
+      <rect width="1160" height="1077" rx="30" fill="white" stroke="#dce1ef" stroke-width="2"/>
       <rect x="28" y="30" width="9" height="40" rx="4" fill="#108371"/>
       <text x="58" y="60" fill="#108371" font-size="35" font-weight="700">Operations</text>
       <text x="58" y="99" fill="#485679" font-size="24" font-weight="400">Measure health and investigate a slow or broken request.</text>
@@ -1721,7 +1781,7 @@ Kubernetes can expose metrics to Prometheus
 Prometheus can collect metrics via OpenTelemetry
 Grafana can query Prometheus</title>
         <circle cx="39" r="6" fill="#108371"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2012</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Prometheus</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · Monitoring</text>
@@ -1759,7 +1819,7 @@ Inputs, indexes, SPL queries, dashboards
 2003 · Company founded
 Splunk can ingest telemetry from OpenTelemetry</title>
         <circle cx="39" r="6" fill="#108371"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2003</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Splunk</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Platform · Analytics</text>
@@ -1800,7 +1860,7 @@ Discover, visualizations, dashboards
 Kibana queries Elasticsearch
 Explore telemetry · Grafana, Kibana. Grafana works across multiple sources. Kibana focuses on Elasticsearch. Dashboards and query formats differ.</title>
         <circle cx="39" r="6" fill="#108371"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2013</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Kibana</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · Dashboard</text>
@@ -1842,7 +1902,7 @@ Splunk can ingest telemetry from OpenTelemetry
 OpenTelemetry can instrument Spring Boot
 OpenTelemetry can export data to Dynatrace</title>
         <circle cx="39" r="6" fill="#108371"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2019</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">OpenTelemetry</text>
         <text x="148" y="18" fill="#087465" font-size="16" font-weight="600">Framework · Telemetry</text>
@@ -1884,7 +1944,7 @@ Dynatrace can monitor Kubernetes
 Dynatrace can guide JVM performance tuning
 Trace application performance · AppDynamics, Dynatrace. Compare agent coverage, dashboards and how traces are collected.</title>
         <circle cx="39" r="6" fill="#108371"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2005</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Dynatrace</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · Monitoring</text>
@@ -1924,7 +1984,7 @@ JProfiler profiles the JVM
 JProfiler guides JVM performance tuning
 Diagnose JVM behavior · JFR, JProfiler. JFR collects events in the JVM. JProfiler adds interactive inspection. They can be used together.</title>
         <circle cx="39" r="6" fill="#108371"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2025</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">JProfiler</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · Profiling</text>
@@ -1964,7 +2024,7 @@ Connectors, analytics rules, incidents, playbooks
 2019 · Azure Sentinel generally available
 Microsoft Sentinel can open incidents in ServiceNow</title>
         <circle cx="39" r="6" fill="#108371"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2019</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Microsoft Sentinel</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Security</text>
@@ -1994,9 +2054,9 @@ Alibaba Sentinel can protect services built with Spring Boot</title>
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">Spring Boot</text>
         <text x="768" y="18" fill="#087465" font-size="16" font-weight="600">Framework · Application</text>
-        </g></g><path d="M1280 3034h-50" stroke="#107c94" stroke-width="4"/>
-      <circle cx="1280" cy="3034" r="8" fill="#5943c4"/>
-      <g transform="translate(70 2983)">
+        </g></g><path d="M1280 3144h-50" stroke="#107c94" stroke-width="4"/>
+      <circle cx="1280" cy="3144" r="8" fill="#5943c4"/>
+      <g transform="translate(70 3093)">
       <rect width="1160" height="912" rx="30" fill="white" stroke="#dce1ef" stroke-width="2"/>
       <rect x="28" y="30" width="9" height="40" rx="4" fill="#107c94"/>
       <text x="58" y="60" fill="#107c94" font-size="35" font-weight="700">Identity &amp; access</text>
@@ -2007,7 +2067,7 @@ Knowledge, possession, biometric factors
 Multi-factor sign-in strengthens Authentication
 Multi-factor sign-in can secure sign-in for AWS IAM</title>
         <circle cx="39" r="6" fill="#107c94"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Multi-factor sign-in</text>
         <text x="148" y="18" fill="#a54c0c" font-size="16" font-weight="600">Concept · Access control</text>
@@ -2048,7 +2108,7 @@ Authentication usually comes before Authorization
 Sessions preserve the result of Authentication
 Spring Security handles Authentication</title>
         <circle cx="39" r="6" fill="#107c94"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Authentication</text>
         <text x="148" y="18" fill="#a54c0c" font-size="16" font-weight="600">Concept · Access control</text>
@@ -2094,7 +2154,7 @@ Roles, role assignments, permissions
 Authorization may use RBAC
 RBAC can be modeled with AWS IAM</title>
         <circle cx="39" r="6" fill="#107c94"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">1992</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">RBAC</text>
         <text x="148" y="18" fill="#a54c0c" font-size="16" font-weight="600">Concept · Access control</text>
@@ -2136,7 +2196,7 @@ Sessions can store server state in Redis
 Sessions preserve the result of Authentication
 Remember a signed-in caller · Sessions, JWT. A server session can be revoked centrally. A self-contained token needs expiry and revocation planning. A cookie can carry either.</title>
         <circle cx="39" r="6" fill="#107c94"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Sessions</text>
         <text x="148" y="18" fill="#a54c0c" font-size="16" font-weight="600">Concept · Web mechanism</text>
@@ -2182,7 +2242,7 @@ OAuth 2.0 is a framework for Authorization
 OAuth 2.0 can use access tokens formatted as JWT
 OpenID Connect builds on OAuth 2.0</title>
         <circle cx="39" r="6" fill="#107c94"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2012</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">OAuth 2.0</text>
         <text x="148" y="18" fill="#6a40bb" font-size="16" font-weight="600">Standard · Authorization</text>
@@ -2226,7 +2286,7 @@ Spring Security can validate JWT
 CORS integrates with Spring Security
 Spring Boot can add Spring Security</title>
         <circle cx="39" r="6" fill="#107c94"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2008</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Spring Security</text>
         <text x="148" y="18" fill="#087465" font-size="16" font-weight="600">Framework · Security</text>
@@ -2264,7 +2324,7 @@ Allowed origins, response headers, preflight
 CORS uses headers in HTTP
 CORS integrates with Spring Security</title>
         <circle cx="39" r="6" fill="#107c94"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2014</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">CORS</text>
         <text x="148" y="18" fill="#a54c0c" font-size="16" font-weight="600">Concept · Web mechanism</text>
@@ -2276,9 +2336,9 @@ CORS integrates with Spring Security</title>
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">HTTP</text>
         <text x="768" y="18" fill="#6a40bb" font-size="16" font-weight="600">Standard · Protocol</text>
-        </g></g><path d="M1280 3034h50" stroke="#a95376" stroke-width="4"/>
-      <circle cx="1280" cy="3034" r="8" fill="#5943c4"/>
-      <g transform="translate(1330 2983)">
+        </g></g><path d="M1280 3144h50" stroke="#a95376" stroke-width="4"/>
+      <circle cx="1280" cy="3144" r="8" fill="#5943c4"/>
+      <g transform="translate(1330 3093)">
       <rect width="1160" height="912" rx="30" fill="white" stroke="#dce1ef" stroke-width="2"/>
       <rect x="28" y="30" width="9" height="40" rx="4" fill="#a95376"/>
       <text x="58" y="60" fill="#a95376" font-size="35" font-weight="700">AI &amp; vision</text>
@@ -2297,7 +2357,7 @@ Azure Machine Learning can train a Language model
 Vertex AI can train a Language model
 OCI Data Science can train a Language model</title>
         <circle cx="39" r="6" fill="#a95376"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Language model</text>
         <text x="148" y="18" fill="#a54c0c" font-size="16" font-weight="600">Concept · Model family</text>
@@ -2341,7 +2401,7 @@ LangChain can implement RAG
 LangChain can call Amazon Bedrock
 LangChain can retrieve from ChromaDB</title>
         <circle cx="39" r="6" fill="#a95376"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2022</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">LangChain</text>
         <text x="148" y="18" fill="#087465" font-size="16" font-weight="600">Framework · AI</text>
@@ -2380,7 +2440,7 @@ ChromaDB is a Vector database
 Weaviate is a Vector database
 Milvus is a Vector database</title>
         <circle cx="39" r="6" fill="#a95376"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Vector database</text>
         <text x="148" y="18" fill="#a54c0c" font-size="16" font-weight="600">Concept · Data</text>
@@ -2420,7 +2480,7 @@ Collections, vectors, filters, hybrid retrieval
 Weaviate is a Vector database
 Search by vector similarity · Weaviate, Milvus, ChromaDB. Choose based on scale, filters, deployment and hybrid search. Migrate indexes and keep the same embedding space.</title>
         <circle cx="39" r="6" fill="#a95376"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2019</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Weaviate</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · Vector database</text>
@@ -2460,7 +2520,7 @@ OpenCV can prepare images for YOLO
 OpenCV can prepare images for RetinaNet
 OpenCV can crop text for EasyOCR</title>
         <circle cx="39" r="6" fill="#a95376"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2000</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">OpenCV</text>
         <text x="148" y="18" fill="#087465" font-size="16" font-weight="600">Library · Computer vision</text>
@@ -2502,7 +2562,7 @@ RetinaNet can be implemented in PyTorch
 RetinaNet can find text for EasyOCR
 Detect objects · YOLO, RetinaNet. Compare speed and accuracy on the same labeled images. Model weights are specific to each architecture.</title>
         <circle cx="39" r="6" fill="#a95376"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2017</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">RetinaNet</text>
         <text x="148" y="18" fill="#a54c0c" font-size="16" font-weight="600">Concept · Model family</text>
@@ -2547,7 +2607,7 @@ EasyOCR uses PyTorch
 PyTorch can be used in SageMaker AI
 Train neural networks · TensorFlow, PyTorch. Their tensor and model APIs differ. Recheck model conversion, deployment and output quality.</title>
         <circle cx="39" r="6" fill="#a95376"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2016</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">PyTorch</text>
         <text x="148" y="18" fill="#087465" font-size="16" font-weight="600">Framework · AI</text>
@@ -2578,14 +2638,109 @@ Train neural networks · TensorFlow, PyTorch. Their tensor and model APIs differ
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">SageMaker AI</text>
         <text x="768" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Machine learning</text>
-        </g></g><path d="M1280 3980h-50" stroke="#008573" stroke-width="4"/>
-      <circle cx="1280" cy="3980" r="8" fill="#5943c4"/>
-      <g transform="translate(70 3929)">
-      <rect width="1160" height="1077" rx="30" fill="white" stroke="#dce1ef" stroke-width="2"/>
+        </g></g><path d="M1280 4090h-50" stroke="#008573" stroke-width="4"/>
+      <circle cx="1280" cy="4090" r="8" fill="#5943c4"/>
+      <g transform="translate(70 4039)">
+      <rect width="1160" height="1352" rx="30" fill="white" stroke="#dce1ef" stroke-width="2"/>
       <rect x="28" y="30" width="9" height="40" rx="4" fill="#008573"/>
       <text x="58" y="60" fill="#008573" font-size="35" font-weight="700">App code</text>
       <text x="58" y="99" fill="#485679" font-size="24" font-weight="400">Write business rules and expose them through an application.</text>
-      <path d="M39 145v880" stroke="#008573" stroke-width="2" opacity=".36"/><g data-entry="micro" transform="translate(0 145)"><title>Concept · Architecture
+      <path d="M39 145v1155" stroke="#008573" stroke-width="2" opacity=".36"/><g data-entry="concurrency" transform="translate(0 145)"><title>Concept · Execution model
+Lets multiple tasks make progress during overlapping periods.
+Task scheduling, synchronization, shared state
+Concurrency can use the event loop in JavaScript
+Concurrency can be managed with Spring WebFlux
+Multithreading is one way to achieve Concurrency</title>
+        <circle cx="39" r="6" fill="#008573"/>
+
+        <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
+        <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Concurrency</text>
+        <text x="148" y="18" fill="#a54c0c" font-size="16" font-weight="600">Concept · Execution model</text>
+        <g data-link="use">
+          <text x="585" y="-2" text-anchor="middle" fill="#167772" font-weight="600" font-size="20">can use the event loop in</text>
+          <circle cx="433" cy="11" r="4" fill="#167772"/>
+          <path d="M433 11H735" stroke="#167772" stroke-width="2.6"/>
+          <path d="M729 4l13 7-13 7Z" fill="#167772"/>
+        </g>
+        <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">JavaScript</text>
+        <text x="768" y="18" fill="#a83f7c" font-size="16" font-weight="600">Language · Programming</text>
+        </g><g data-entry="threads" transform="translate(0 200)"><title>Concept · Execution model
+Uses multiple threads inside a process to run tasks.
+Thread stacks, scheduling, locks, worker pools
+Multithreading is one way to achieve Concurrency
+Multithreading is used by Apache Tomcat
+Multithreading is supported by the JVM
+Virtual threads are a form of Multithreading
+Java Streams can run in parallel using Multithreading</title>
+        <circle cx="39" r="6" fill="#008573"/>
+        <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
+        <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
+        <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Multithreading</text>
+        <text x="148" y="18" fill="#a54c0c" font-size="16" font-weight="600">Concept · Execution model</text>
+        <g data-link="use">
+          <text x="585" y="-2" text-anchor="middle" fill="#167772" font-weight="600" font-size="20">is one way to achieve</text>
+          <circle cx="433" cy="11" r="4" fill="#167772"/>
+          <path d="M433 11H735" stroke="#167772" stroke-width="2.6"/>
+          <path d="M729 4l13 7-13 7Z" fill="#167772"/>
+        </g>
+        <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">Concurrency</text>
+        <text x="768" y="18" fill="#a54c0c" font-size="16" font-weight="600">Concept · Execution model</text>
+        </g><g data-entry="virtualthreads" transform="translate(0 255)"><title>Concept · Execution model
+Let the Java runtime schedule many tasks that spend time waiting for I/O.
+Carrier threads, scheduling, blocking operations
+Virtual threads are a form of Multithreading
+Virtual threads are scheduled by the JVM</title>
+        <circle cx="39" r="6" fill="#008573"/>
+
+        <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
+        <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Virtual threads</text>
+        <text x="148" y="18" fill="#a54c0c" font-size="16" font-weight="600">Concept · Execution model</text>
+        <g data-link="use">
+          <text x="585" y="-2" text-anchor="middle" fill="#167772" font-weight="600" font-size="20">are a form of</text>
+          <circle cx="433" cy="11" r="4" fill="#167772"/>
+          <path d="M433 11H735" stroke="#167772" stroke-width="2.6"/>
+          <path d="M729 4l13 7-13 7Z" fill="#167772"/>
+        </g>
+        <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">Multithreading</text>
+        <text x="768" y="18" fill="#a54c0c" font-size="16" font-weight="600">Concept · Execution model</text>
+        </g><g data-entry="collections" transform="translate(0 310)"><title>Library · Java API
+Provides interfaces and implementations for groups of objects and key-value mappings.
+List, Set, Queue, Map
+Java Collections Framework is part of Java
+Java Collections Framework can supply data to Java Streams</title>
+        <circle cx="39" r="6" fill="#008573"/>
+        <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
+        <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
+        <text x="148" y="-2" fill="#1b2341" font-size="18" font-weight="700">Java Collections Framework</text>
+        <text x="148" y="18" fill="#087465" font-size="16" font-weight="600">Library · Java API</text>
+        <g data-link="definition">
+          <text x="585" y="-2" text-anchor="middle" fill="#7140ba" font-weight="600" font-size="20">is part of</text>
+          <circle cx="433" cy="11" r="4" fill="#7140ba"/>
+          <path d="M433 11H735" stroke="#7140ba" stroke-width="2.6"/>
+          <path d="M729 4l13 7-13 7Z" fill="#7140ba"/>
+        </g>
+        <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">Java</text>
+        <text x="768" y="18" fill="#a83f7c" font-size="16" font-weight="600">Language · Programming</text>
+        </g><g data-entry="streams" transform="translate(0 365)"><title>Library · Java API
+Describe a pipeline that processes values when a terminal operation runs.
+Source, filter, map, terminal operation
+Java Collections Framework can supply data to Java Streams
+Java Streams are part of Java
+Java Streams can run in parallel using Multithreading</title>
+        <circle cx="39" r="6" fill="#008573"/>
+
+        <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
+        <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Java Streams</text>
+        <text x="148" y="18" fill="#087465" font-size="16" font-weight="600">Library · Java API</text>
+        <g data-link="use">
+          <text x="585" y="-2" text-anchor="middle" fill="#167772" font-weight="600" font-size="20">are part of</text>
+          <circle cx="433" cy="11" r="4" fill="#167772"/>
+          <path d="M433 11H735" stroke="#167772" stroke-width="2.6"/>
+          <path d="M729 4l13 7-13 7Z" fill="#167772"/>
+        </g>
+        <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">Java</text>
+        <text x="768" y="18" fill="#a83f7c" font-size="16" font-weight="600">Language · Programming</text>
+        </g><g data-entry="micro" transform="translate(0 420)"><title>Concept · Architecture
 Split an application into services that can change and deploy independently.
 Service boundaries, APIs, data ownership
 Microservices can be built with Spring Boot
@@ -2597,7 +2752,7 @@ Azure Service Bus can distribute work between Microservices
 Cloud Tasks can distribute work between Microservices
 OCI Queue can distribute work between Microservices</title>
         <circle cx="39" r="6" fill="#008573"/>
-        
+        <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Microservices</text>
         <text x="148" y="18" fill="#a54c0c" font-size="16" font-weight="600">Concept · Architecture</text>
@@ -2609,7 +2764,7 @@ OCI Queue can distribute work between Microservices</title>
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">Spring Boot</text>
         <text x="768" y="18" fill="#087465" font-size="16" font-weight="600">Framework · Application</text>
-        </g><g data-entry="python" transform="translate(0 200)"><title>Language · Programming
+        </g><g data-entry="python" transform="translate(0 475)"><title>Language · Programming
 A programming language used for services, data processing and AI.
 Functions, modules, packages, interpreter
 1991 · Public USENET post
@@ -2617,7 +2772,7 @@ Python can train models with PyTorch
 Python has bindings for OpenCV
 Python can run on AWS Lambda</title>
         <circle cx="39" r="6" fill="#008573"/>
-        <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">1991</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Python</text>
         <text x="148" y="18" fill="#a83f7c" font-size="16" font-weight="600">Language · Programming</text>
@@ -2629,10 +2784,12 @@ Python can run on AWS Lambda</title>
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">PyTorch</text>
         <text x="768" y="18" fill="#087465" font-size="16" font-weight="600">Framework · AI</text>
-        </g><g data-entry="java" transform="translate(0 255)"><title>Language · Programming
+        </g><g data-entry="java" transform="translate(0 530)"><title>Language · Programming
 A language used to implement business rules and services.
 Classes, interfaces, collections, exceptions
 1995 · First appeared
+Java Collections Framework is part of Java
+Java Streams are part of Java
 Java compiles to bytecode for the JVM
 Java can build services with Spring Framework
 Java can access data through JDBC
@@ -2652,7 +2809,7 @@ Camunda BPM 7.x can run inside apps using Java
 Drools integrates with Java
 Write JVM applications · Java, Kotlin. They can share libraries and coexist. Kotlin adds nullability checks and a different syntax.</title>
         <circle cx="39" r="6" fill="#008573"/>
-        
+        <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">1995</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Java</text>
         <text x="148" y="18" fill="#a83f7c" font-size="16" font-weight="600">Language · Programming</text>
@@ -2664,7 +2821,7 @@ Write JVM applications · Java, Kotlin. They can share libraries and coexist. Ko
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">JVM</text>
         <text x="768" y="18" fill="#2464b9" font-size="16" font-weight="600">Platform · Runtime</text>
-        </g><g data-entry="kotlin" transform="translate(0 310)"><title>Language · Programming
+        </g><g data-entry="kotlin" transform="translate(0 585)"><title>Language · Programming
 A language with concise syntax and built-in nullability checks.
 Data classes, nullable types, coroutines
 2011 · First appeared
@@ -2675,7 +2832,7 @@ Kotlin can also use Quarkus
 Gradle can use scripts in Kotlin
 Write JVM applications · Java, Kotlin. They can share libraries and coexist. Kotlin adds nullability checks and a different syntax.</title>
         <circle cx="39" r="6" fill="#008573"/>
-        <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2011</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Kotlin</text>
         <text x="148" y="18" fill="#a83f7c" font-size="16" font-weight="600">Language · Programming</text>
@@ -2687,9 +2844,11 @@ Write JVM applications · Java, Kotlin. They can share libraries and coexist. Ko
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">JVM</text>
         <text x="768" y="18" fill="#2464b9" font-size="16" font-weight="600">Platform · Runtime</text>
-        </g><g data-entry="jvm" transform="translate(0 365)"><title>Platform · Runtime
+        </g><g data-entry="jvm" transform="translate(0 640)"><title>Platform · Runtime
 Executes Java bytecode and manages memory.
 Class loading, heap, garbage collector, JIT compiler
+Multithreading is supported by the JVM
+Virtual threads are scheduled by the JVM
 Java compiles to bytecode for the JVM
 Kotlin can target JVM
 JVM can record events with JFR
@@ -2697,13 +2856,13 @@ Project Reactor runs on JVM
 Quarkus can run on JVM
 JDK includes a JVM
 JRE includes a JVM
-Tomcat runs on JVM
+Apache Tomcat runs on JVM
 Jetty runs on JVM
 AppDynamics can instrument the JVM
 JProfiler profiles the JVM
 JVM performance tuning targets the JVM</title>
         <circle cx="39" r="6" fill="#008573"/>
-        
+        <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">JVM</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Platform · Runtime</text>
@@ -2715,7 +2874,7 @@ JVM performance tuning targets the JVM</title>
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">JFR</text>
         <text x="768" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · Profiling</text>
-        </g><g data-entry="php" transform="translate(0 420)"><title>Language · Programming
+        </g><g data-entry="php" transform="translate(0 695)"><title>Language · Programming
 A server language that can generate pages and APIs.
 Interpreter, functions, objects, extensions
 1995 · First appeared
@@ -2723,7 +2882,7 @@ PHP can produce HTML
 PHP can query MariaDB
 Laravel is written in PHP</title>
         <circle cx="39" r="6" fill="#008573"/>
-        <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">1995</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">PHP</text>
         <text x="148" y="18" fill="#a83f7c" font-size="16" font-weight="600">Language · Programming</text>
@@ -2735,7 +2894,7 @@ Laravel is written in PHP</title>
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">HTML</text>
         <text x="768" y="18" fill="#a83f7c" font-size="16" font-weight="600">Language · Markup</text>
-        </g><g data-entry="laravel" transform="translate(0 475)"><title>Framework · Web app
+        </g><g data-entry="laravel" transform="translate(0 750)"><title>Framework · Web app
 A web framework for PHP applications.
 Routes, controllers, Eloquent ORM, middleware
 2011 · Public release
@@ -2744,7 +2903,7 @@ Laravel can expose a REST API
 Laravel can use Redis
 Build a web API · Spring Boot, Quarkus, Laravel. Boot and Quarkus support Java. Laravel uses PHP. The HTTP contract can stay stable while the implementation changes.</title>
         <circle cx="39" r="6" fill="#008573"/>
-        
+        <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2011</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Laravel</text>
         <text x="148" y="18" fill="#087465" font-size="16" font-weight="600">Framework · Web app</text>
@@ -2756,7 +2915,7 @@ Build a web API · Spring Boot, Quarkus, Laravel. Boot and Quarkus support Java.
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">PHP</text>
         <text x="768" y="18" fill="#a83f7c" font-size="16" font-weight="600">Language · Programming</text>
-        </g><g data-entry="spring" transform="translate(0 530)"><title>Framework · Application
+        </g><g data-entry="spring" transform="translate(0 805)"><title>Framework · Application
 Creates and connects application objects called beans.
 Container, bean lifecycle, dependency injection
 2004 · Version 1.0
@@ -2768,7 +2927,7 @@ Spring Boot configures Spring Framework
 Spring WebFlux is part of Spring Framework
 Spring AOP wraps beans in Spring Framework</title>
         <circle cx="39" r="6" fill="#008573"/>
-        <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2004</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Spring Framework</text>
         <text x="148" y="18" fill="#087465" font-size="16" font-weight="600">Framework · Application</text>
@@ -2780,7 +2939,7 @@ Spring AOP wraps beans in Spring Framework</title>
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">Dependency injection</text>
         <text x="768" y="18" fill="#a54c0c" font-size="16" font-weight="600">Concept · Pattern</text>
-        </g><g data-entry="di" transform="translate(0 585)"><title>Concept · Pattern
+        </g><g data-entry="di" transform="translate(0 860)"><title>Concept · Pattern
 A class receives its collaborators rather than creating them itself.
 Constructor, dependencies, configuration
 2004 · Fowler’s explanation
@@ -2788,7 +2947,7 @@ Spring Framework implements Dependency injection
 Dependency injection is also used by Angular
 Dependency injection helps inject mocks from Mockito</title>
         <circle cx="39" r="6" fill="#008573"/>
-        
+        <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2004</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Dependency injection</text>
         <text x="148" y="18" fill="#a54c0c" font-size="16" font-weight="600">Concept · Pattern</text>
@@ -2800,7 +2959,7 @@ Dependency injection helps inject mocks from Mockito</title>
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">Angular</text>
         <text x="768" y="18" fill="#087465" font-size="16" font-weight="600">Framework · Web UI</text>
-        </g><g data-entry="boot" transform="translate(0 640)"><title>Framework · Application
+        </g><g data-entry="boot" transform="translate(0 915)"><title>Framework · Application
 Starts a Spring app with starter libraries and conditional defaults.
 Starters, auto-configuration, embedded server support
 2014 · Version 1.0
@@ -2810,7 +2969,7 @@ Kotlin can build applications with Spring Boot
 Spring Boot configures Spring Framework
 Spring Boot can run Spring MVC
 Spring Boot can also run Spring WebFlux
-Spring Boot can embed Tomcat
+Spring Boot can embed Apache Tomcat
 Spring Boot can add Spring Security
 Jetty can be embedded in Spring Boot
 Spring Data JPA is often configured by Spring Boot
@@ -2822,7 +2981,7 @@ OpenTelemetry can instrument Spring Boot
 Alibaba Sentinel can protect services built with Spring Boot
 Build a web API · Spring Boot, Quarkus, Laravel. Boot and Quarkus support Java. Laravel uses PHP. The HTTP contract can stay stable while the implementation changes.</title>
         <circle cx="39" r="6" fill="#008573"/>
-        <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2014</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Spring Boot</text>
         <text x="148" y="18" fill="#087465" font-size="16" font-weight="600">Framework · Application</text>
@@ -2834,7 +2993,7 @@ Build a web API · Spring Boot, Quarkus, Laravel. Boot and Quarkus support Java.
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">Spring Framework</text>
         <text x="768" y="18" fill="#087465" font-size="16" font-weight="600">Framework · Application</text>
-        </g><g data-entry="mvc" transform="translate(0 695)"><title>Framework · Web app
+        </g><g data-entry="mvc" transform="translate(0 970)"><title>Framework · Web app
 Maps HTTP calls to controllers on the servlet stack.
 DispatcherServlet, controller, message converter
 2007 · Annotated controllers
@@ -2845,7 +3004,7 @@ Spring MVC can expose a REST API
 Spring MVC can call services that use JPA
 Serve Spring requests · Spring MVC, Spring WebFlux. MVC works well with blocking JDBC calls. WebFlux suits an end-to-end nonblocking path. Review every data client.</title>
         <circle cx="39" r="6" fill="#008573"/>
-        
+        <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2007</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Spring MVC</text>
         <text x="148" y="18" fill="#087465" font-size="16" font-weight="600">Framework · Web app</text>
@@ -2857,17 +3016,18 @@ Serve Spring requests · Spring MVC, Spring WebFlux. MVC works well with blockin
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">Servlets</text>
         <text x="768" y="18" fill="#6a40bb" font-size="16" font-weight="600">Standard · API</text>
-        </g><g data-entry="webflux" transform="translate(0 750)"><title>Framework · Web app
+        </g><g data-entry="webflux" transform="translate(0 1025)"><title>Framework · Web app
 Handles web requests with reactive streams and nonblocking I/O.
 Router or controller, Mono, Flux
 2017 · Spring 5 release
+Concurrency can be managed with Spring WebFlux
 Spring Boot can also run Spring WebFlux
 Spring WebFlux is part of Spring Framework
 Spring WebFlux uses Project Reactor
 Spring WebFlux often runs on Netty
 Serve Spring requests · Spring MVC, Spring WebFlux. MVC works well with blocking JDBC calls. WebFlux suits an end-to-end nonblocking path. Review every data client.</title>
         <circle cx="39" r="6" fill="#008573"/>
-        <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2017</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Spring WebFlux</text>
         <text x="148" y="18" fill="#087465" font-size="16" font-weight="600">Framework · Web app</text>
@@ -2879,14 +3039,14 @@ Serve Spring requests · Spring MVC, Spring WebFlux. MVC works well with blockin
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">Spring Framework</text>
         <text x="768" y="18" fill="#087465" font-size="16" font-weight="600">Framework · Application</text>
-        </g><g data-entry="reactor" transform="translate(0 805)"><title>Library · Reactive
+        </g><g data-entry="reactor" transform="translate(0 1080)"><title>Library · Reactive
 Provides asynchronous streams for Java.
 Mono for up to one result, Flux for many
 2013 · Project announcement
 Spring WebFlux uses Project Reactor
 Project Reactor runs on JVM</title>
         <circle cx="39" r="6" fill="#008573"/>
-        
+        <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2013</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Project Reactor</text>
         <text x="148" y="18" fill="#087465" font-size="16" font-weight="600">Library · Reactive</text>
@@ -2898,7 +3058,7 @@ Project Reactor runs on JVM</title>
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">JVM</text>
         <text x="768" y="18" fill="#2464b9" font-size="16" font-weight="600">Platform · Runtime</text>
-        </g><g data-entry="netty" transform="translate(0 860)"><title>Framework · Networking
+        </g><g data-entry="netty" transform="translate(0 1135)"><title>Framework · Networking
 Handles network connections using event loops.
 Channels, handlers, pipelines
 2004 · Development began
@@ -2906,7 +3066,7 @@ Spring WebFlux often runs on Netty
 Netty can carry messages over TCP
 Netty can implement HTTP</title>
         <circle cx="39" r="6" fill="#008573"/>
-        <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2004</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Netty</text>
         <text x="148" y="18" fill="#087465" font-size="16" font-weight="600">Framework · Networking</text>
@@ -2918,7 +3078,7 @@ Netty can implement HTTP</title>
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">TCP</text>
         <text x="768" y="18" fill="#6a40bb" font-size="16" font-weight="600">Standard · Protocol</text>
-        </g><g data-entry="aop" transform="translate(0 915)"><title>Framework · Spring module
+        </g><g data-entry="aop" transform="translate(0 1190)"><title>Framework · Spring module
 Applies a shared behavior around matched method calls.
 Proxy, pointcut, advice
 2005 · Spring Framework 1.2
@@ -2926,7 +3086,7 @@ Spring Framework includes Spring AOP
 Spring AOP wraps beans in Spring Framework
 Spring AOP can manage boundaries for Transactions</title>
         <circle cx="39" r="6" fill="#008573"/>
-        
+        <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2005</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Spring AOP</text>
         <text x="148" y="18" fill="#087465" font-size="16" font-weight="600">Framework · Spring module</text>
@@ -2938,7 +3098,7 @@ Spring AOP can manage boundaries for Transactions</title>
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">Spring Framework</text>
         <text x="768" y="18" fill="#087465" font-size="16" font-weight="600">Framework · Application</text>
-        </g><g data-entry="quarkus" transform="translate(0 970)"><title>Framework · Application
+        </g><g data-entry="quarkus" transform="translate(0 1245)"><title>Framework · Application
 Builds Java services with much of the setup handled at build time.
 Extensions, dependency injection, native executable support
 2019 · Public release
@@ -2948,7 +3108,7 @@ Quarkus can integrate Hibernate
 Quarkus can deploy to Kubernetes
 Build a web API · Spring Boot, Quarkus, Laravel. Boot and Quarkus support Java. Laravel uses PHP. The HTTP contract can stay stable while the implementation changes.</title>
         <circle cx="39" r="6" fill="#008573"/>
-        <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2019</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Quarkus</text>
         <text x="148" y="18" fill="#087465" font-size="16" font-weight="600">Framework · Application</text>
@@ -2960,7 +3120,7 @@ Build a web API · Spring Boot, Quarkus, Laravel. Boot and Quarkus support Java.
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">JVM</text>
         <text x="768" y="18" fill="#2464b9" font-size="16" font-weight="600">Platform · Runtime</text>
-        </g><g data-entry="node" transform="translate(0 1025)"><title>Platform · Runtime
+        </g><g data-entry="node" transform="translate(0 1300)"><title>Platform · Runtime
 Runs JavaScript outside the browser, including on servers.
 V8 engine, event loop, standard modules
 2009 · Public release
@@ -2969,7 +3129,7 @@ Node.js can implement a REST API
 Node.js uses packages installed with npm
 AWS Lambda can run code with Node.js</title>
         <circle cx="39" r="6" fill="#008573"/>
-        
+        <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2009</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Node.js</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Platform · Runtime</text>
@@ -2981,10 +3141,10 @@ AWS Lambda can run code with Node.js</title>
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">REST API</text>
         <text x="768" y="18" fill="#a54c0c" font-size="16" font-weight="600">Concept · API style</text>
-        </g></g><path d="M1280 3980h50" stroke="#bf5e2b" stroke-width="4"/>
-      <circle cx="1280" cy="3980" r="8" fill="#5943c4"/>
-      <g transform="translate(1330 3929)">
-      <rect width="1160" height="1077" rx="30" fill="white" stroke="#dce1ef" stroke-width="2"/>
+        </g></g><path d="M1280 4090h50" stroke="#bf5e2b" stroke-width="4"/>
+      <circle cx="1280" cy="4090" r="8" fill="#5943c4"/>
+      <g transform="translate(1330 4039)">
+      <rect width="1160" height="1352" rx="30" fill="white" stroke="#dce1ef" stroke-width="2"/>
       <rect x="28" y="30" width="9" height="40" rx="4" fill="#bf5e2b"/>
       <text x="58" y="60" fill="#bf5e2b" font-size="35" font-weight="700">Workflows</text>
       <text x="58" y="99" fill="#485679" font-size="24" font-weight="400">Coordinate steps, business decisions, data movement and scheduled work.</text>
@@ -2995,7 +3155,7 @@ Events, tasks, gateways, sequence flows
 BPMN 2.0 executable models can run on Camunda
 Camunda 8 executes supported elements of BPMN 2.0</title>
         <circle cx="39" r="6" fill="#bf5e2b"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2011</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">BPMN 2.0</text>
         <text x="148" y="18" fill="#6a40bb" font-size="16" font-weight="600">Standard · Notation</text>
@@ -3038,7 +3198,7 @@ Camunda BPM 7.x is a generation of Camunda
 Camunda BPM 7.x can run inside apps using Java
 Camunda BPM 7.x requires migration to move to Camunda 8</title>
         <circle cx="39" r="6" fill="#bf5e2b"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2013</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Camunda BPM 7.x</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Platform · Workflow</text>
@@ -3077,7 +3237,7 @@ Facts, rules, working memory, agenda
 Camunda can delegate decisions to Drools
 Drools integrates with Java</title>
         <circle cx="39" r="6" fill="#bf5e2b"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2023</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Drools</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · Rules engine</text>
@@ -3117,7 +3277,7 @@ Channels, messages, integrations
 n8n can post a notification to Slack
 Slack can link to issues in Jira</title>
         <circle cx="39" r="6" fill="#bf5e2b"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2013</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Slack</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · Collaboration</text>
@@ -3158,7 +3318,7 @@ Informatica can extract records from MariaDB
 AutoSys can schedule data jobs in Informatica
 Integrate applications · SnapLogic, Informatica, n8n. n8n suits workflow automation. SnapLogic connects apps and data. Informatica also offers large-scale data management and governance.</title>
         <circle cx="39" r="6" fill="#bf5e2b"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">1993</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Informatica</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Platform · Integration</text>
@@ -3197,7 +3357,7 @@ Events, applications, job dependencies
 CA WA ESP can share job duties with AutoSys
 Schedule jobs · CA WA ESP, AutoSys. ESP has a mainframe focus. AutoSys is common in distributed environments. Recheck calendars, agents and dependencies.</title>
         <circle cx="39" r="6" fill="#bf5e2b"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2022</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">CA WA ESP</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · Scheduling</text>
@@ -3209,9 +3369,9 @@ Schedule jobs · CA WA ESP, AutoSys. ESP has a mainframe focus. AutoSys is commo
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">AutoSys</text>
         <text x="768" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · Scheduling</text>
-        </g></g><path d="M1280 5091h-50" stroke="#36743e" stroke-width="4"/>
-      <circle cx="1280" cy="5091" r="8" fill="#5943c4"/>
-      <g transform="translate(70 5040)">
+        </g></g><path d="M1280 5476h-50" stroke="#36743e" stroke-width="4"/>
+      <circle cx="1280" cy="5476" r="8" fill="#5943c4"/>
+      <g transform="translate(70 5425)">
       <rect width="1160" height="1242" rx="30" fill="white" stroke="#dce1ef" stroke-width="2"/>
       <rect x="28" y="30" width="9" height="40" rx="4" fill="#36743e"/>
       <text x="58" y="60" fill="#36743e" font-size="35" font-weight="700">Java web stack</text>
@@ -3225,7 +3385,7 @@ JDK includes a JVM
 JDK can supply the compiler for Maven
 JRE covers runtime features of the JDK</title>
         <circle cx="39" r="6" fill="#36743e"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">1996</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">JDK</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · Development</text>
@@ -3261,7 +3421,7 @@ Servlets, persistence, messaging APIs
 1999 · J2EE 1.2
 Java EE continued under the name Jakarta EE</title>
         <circle cx="39" r="6" fill="#36743e"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">1999</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Java EE</text>
         <text x="148" y="18" fill="#6a40bb" font-size="16" font-weight="600">Standard · Enterprise APIs</text>
@@ -3303,14 +3463,14 @@ Request, response, filters, lifecycle
 Spring MVC runs on Servlets
 Jakarta EE defines Servlets
 Servlets handle HTTP
-Servlets can run in Tomcat
+Servlets can run in Apache Tomcat
 Servlets can run in Jetty
 JSP is translated into Servlets
 Struts runs on Servlets
 WebLogic hosts Servlets
 WebSphere hosts Servlets</title>
         <circle cx="39" r="6" fill="#36743e"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">1997</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Servlets</text>
         <text x="148" y="18" fill="#6a40bb" font-size="16" font-weight="600">Standard · API</text>
@@ -3352,7 +3512,7 @@ Core tags, formatting tags, functions
 JSP can use JSTL
 JSTL is used inside JSP</title>
         <circle cx="39" r="6" fill="#36743e"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2002</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">JSTL</text>
         <text x="148" y="18" fill="#087465" font-size="16" font-weight="600">Library · Web tags</text>
@@ -3368,7 +3528,7 @@ JSTL is used inside JSP</title>
 Tomcat’s implementation of the JSP engine.
 Page compiler, generated servlet classes
 Tomcat Jasper compiles JSP
-Tomcat Jasper ships with Tomcat</title>
+Tomcat Jasper ships with Apache Tomcat</title>
         <circle cx="39" r="6" fill="#36743e"/>
         <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
@@ -3389,7 +3549,7 @@ Actions, interceptors, results
 Struts runs on Servlets
 Struts can render views with JSP</title>
         <circle cx="39" r="6" fill="#36743e"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2000</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Struts</text>
         <text x="148" y="18" fill="#087465" font-size="16" font-weight="600">Framework · Web app</text>
@@ -3401,21 +3561,23 @@ Struts can render views with JSP</title>
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">Servlets</text>
         <text x="768" y="18" fill="#6a40bb" font-size="16" font-weight="600">Standard · API</text>
-        </g><g data-entry="tomcat" transform="translate(0 640)"><title>Tool · Web server
-A servlet container that can run a web application.
+        </g><g data-entry="tomcat" transform="translate(0 640)"><title>Tool · Servlet container
+An HTTP server and servlet container that runs Java web applications.
 Connectors, servlet engine, JSP engine
 1999 · Public release
-Spring Boot can embed Tomcat
-Servlets can run in Tomcat
-Tomcat Jasper ships with Tomcat
-Tomcat runs on JVM
-IBM DevOps Deploy can deploy to Tomcat
-Host servlets · Tomcat, Jetty. Check servlet versions, JSP modules, configuration and packaging before changing containers.</title>
+Apache HTTP Server can forward API requests to Apache Tomcat
+Multithreading is used by Apache Tomcat
+Spring Boot can embed Apache Tomcat
+Servlets can run in Apache Tomcat
+Tomcat Jasper ships with Apache Tomcat
+Apache Tomcat runs on JVM
+IBM DevOps Deploy can deploy to Apache Tomcat
+Host servlets · Apache Tomcat, Jetty. Check servlet versions, JSP modules, configuration and packaging before changing containers.</title>
         <circle cx="39" r="6" fill="#36743e"/>
         <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">1999</text>
-        <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Tomcat</text>
-        <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · Web server</text>
+        <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Apache Tomcat</text>
+        <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · Servlet container</text>
         <g data-link="use">
           <text x="585" y="-2" text-anchor="middle" fill="#167772" font-weight="600" font-size="20">runs on</text>
           <circle cx="433" cy="11" r="4" fill="#167772"/>
@@ -3424,19 +3586,19 @@ Host servlets · Tomcat, Jetty. Check servlet versions, JSP modules, configurati
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">JVM</text>
         <text x="768" y="18" fill="#2464b9" font-size="16" font-weight="600">Platform · Runtime</text>
-        </g><g data-entry="jetty" transform="translate(0 695)"><title>Tool · Web server
+        </g><g data-entry="jetty" transform="translate(0 695)"><title>Tool · Servlet container
 An HTTP server and embeddable servlet container.
 Connectors, handlers, servlet support
 1995 · Initial release
 Servlets can run in Jetty
 Jetty runs on JVM
 Jetty can be embedded in Spring Boot
-Host servlets · Tomcat, Jetty. Check servlet versions, JSP modules, configuration and packaging before changing containers.</title>
+Host servlets · Apache Tomcat, Jetty. Check servlet versions, JSP modules, configuration and packaging before changing containers.</title>
         <circle cx="39" r="6" fill="#36743e"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">1995</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Jetty</text>
-        <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · Web server</text>
+        <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · Servlet container</text>
         <g data-link="use">
           <text x="585" y="-2" text-anchor="middle" fill="#167772" font-weight="600" font-size="20">runs on</text>
           <circle cx="433" cy="11" r="4" fill="#167772"/>
@@ -3473,7 +3635,7 @@ JBoss EAP is based on WildFly
 WildFly implements APIs from Jakarta EE
 Host enterprise Java · JBoss EAP, WebLogic, WebSphere, WildFly. Match supported Java and enterprise API versions, messaging, transaction behavior and vendor extensions.</title>
         <circle cx="39" r="6" fill="#36743e"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2014</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">WildFly</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · App server</text>
@@ -3515,7 +3677,7 @@ IBM RAD can deploy to WebSphere
 IBM DevOps Deploy can deploy to WebSphere
 Host enterprise Java · JBoss EAP, WebLogic, WebSphere, WildFly. Match supported Java and enterprise API versions, messaging, transaction behavior and vendor extensions.</title>
         <circle cx="39" r="6" fill="#36743e"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">1998</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">WebSphere</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · App server</text>
@@ -3527,9 +3689,9 @@ Host enterprise Java · JBoss EAP, WebLogic, WebSphere, WildFly. Match supported
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">Servlets</text>
         <text x="768" y="18" fill="#6a40bb" font-size="16" font-weight="600">Standard · API</text>
-        </g></g><path d="M1280 5091h50" stroke="#1375b6" stroke-width="4"/>
-      <circle cx="1280" cy="5091" r="8" fill="#5943c4"/>
-      <g transform="translate(1330 5040)">
+        </g></g><path d="M1280 5476h50" stroke="#1375b6" stroke-width="4"/>
+      <circle cx="1280" cy="5476" r="8" fill="#5943c4"/>
+      <g transform="translate(1330 5425)">
       <rect width="1160" height="1242" rx="30" fill="white" stroke="#dce1ef" stroke-width="2"/>
       <rect x="28" y="30" width="9" height="40" rx="4" fill="#1375b6"/>
       <text x="58" y="60" fill="#1375b6" font-size="35" font-weight="700">AWS services</text>
@@ -3550,7 +3712,7 @@ Ansible can configure hosts on AWS EC2
 Virtual machines · AWS EC2, Azure Virtual Machines, Compute Engine, OCI Compute, IBM Virtual Servers for VPC. Run a web server on a machine you manage. Verify APIs, permissions and limits before switching.
 Run application code · AWS EC2, AWS Lambda. EC2 gives you a machine to manage. Lambda runs bounded invocations. Long-lived processes may need a different design.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2006</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">AWS EC2</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Virtual machines</text>
@@ -3594,7 +3756,7 @@ Amazon EKS is part of AWS
 Amazon EKS manages clusters running Kubernetes
 Managed Kubernetes · Amazon EKS, Azure Kubernetes Service, Google Kubernetes Engine, OCI Kubernetes Engine, IBM Cloud Kubernetes Service. Run services as pods on a managed Kubernetes cluster. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Amazon EKS</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Managed Kubernetes</text>
@@ -3638,7 +3800,7 @@ SageMaker AI can read training data from Amazon S3
 EasyOCR can read images downloaded from Amazon S3
 Object storage · Amazon S3, Azure Blob Storage, Cloud Storage, OCI Object Storage, IBM Cloud Object Storage. Keep uploads and receipts as files in object storage. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2006</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Amazon S3</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Object storage</text>
@@ -3675,7 +3837,7 @@ Keys, records, indexing
 DynamoDB is part of AWS
 NoSQL database · DynamoDB, Azure Cosmos DB, Firestore. Look up a user profile by its ID. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">DynamoDB</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · NoSQL database</text>
@@ -3713,7 +3875,7 @@ Subnets, routing, firewall rules
 Amazon VPC is part of AWS
 Private network · Amazon VPC, Azure Virtual Network, Google Cloud VPC, OCI Virtual Cloud Network, IBM Cloud VPC. Control which services can reach a private database. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Amazon VPC</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Private network</text>
@@ -3760,7 +3922,7 @@ AWS API Gateway is part of AWS
 API gateway · AWS API Gateway, Azure API Management, Google Cloud API Gateway, OCI API Gateway. Expose an API and apply access rules before requests reach the service. Verify APIs, permissions and limits before switching.
 Manage APIs · Kong, Apigee, AWS API Gateway. Kong offers plugin-based control. Apigee includes API product management. AWS handles the infrastructure for its gateway. Recreate policies and routes.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2015</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">AWS API Gateway</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · API gateway</text>
@@ -3798,7 +3960,7 @@ Amazon SQS is part of AWS
 Amazon SQS can distribute work between Microservices
 Task queue · Amazon SQS, Azure Service Bus, Cloud Tasks, OCI Queue. Queue a shipping job for a worker to process later. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Amazon SQS</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Task queue</text>
@@ -3836,7 +3998,7 @@ Amazon ECR is part of AWS
 Amazon ECR is a managed Image registry
 Image registry · Amazon ECR, Azure Container Registry, Artifact Registry, OCI Container Registry, IBM Cloud Container Registry. Publish a versioned container image for deployment. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Amazon ECR</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Image registry</text>
@@ -3877,7 +4039,7 @@ CloudFormation can create instances in AWS EC2
 Infrastructure as code · CloudFormation, Azure Resource Manager, Infrastructure Manager, OCI Resource Manager. Describe a repeatable environment in configuration files. Verify APIs, permissions and limits before switching.
 Provision AWS resources · Terraform, CloudFormation. Terraform supports multiple providers. CloudFormation manages AWS stacks. Import existing resources carefully to avoid duplicate creation.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2011</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">CloudFormation</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Infrastructure as code</text>
@@ -3922,7 +4084,7 @@ Amazon Bedrock can support RAG
 Foundation models · Amazon Bedrock, Azure OpenAI, Gemini on Vertex AI, OCI Generative AI, IBM watsonx.ai. Call a hosted model to summarize a support request. Verify APIs, permissions and limits before switching.
 Serve AI models · Amazon Bedrock, SageMaker AI. Bedrock provides managed access to models. SageMaker AI offers training and hosting control. Custom workflows may need both.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2023</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Amazon Bedrock</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Foundation models</text>
@@ -3958,17 +4120,37 @@ Serve AI models · Amazon Bedrock, SageMaker AI. Bedrock provides managed access
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">Amazon S3</text>
         <text x="768" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Object storage</text>
-        </g></g><path d="M1280 6367h-50" stroke="#98611a" stroke-width="4"/>
-      <circle cx="1280" cy="6367" r="8" fill="#5943c4"/>
-      <g transform="translate(70 6316)">
+        </g></g><path d="M1280 6752h-50" stroke="#98611a" stroke-width="4"/>
+      <circle cx="1280" cy="6752" r="8" fill="#5943c4"/>
+      <g transform="translate(70 6701)">
       <rect width="1160" height="1242" rx="30" fill="white" stroke="#dce1ef" stroke-width="2"/>
       <rect x="28" y="30" width="9" height="40" rx="4" fill="#98611a"/>
       <text x="58" y="60" fill="#98611a" font-size="35" font-weight="700">Data &amp; storage</text>
       <text x="58" y="99" fill="#485679" font-size="24" font-weight="400">Keep records, look them up, change schemas and produce reports.</text>
-      <path d="M39 145v825" stroke="#98611a" stroke-width="2" opacity=".36"/><g data-entry="sql" transform="translate(0 145)"><title>Language · Query
+      <path d="M39 145v880" stroke="#98611a" stroke-width="2" opacity=".36"/><g data-entry="btree" transform="translate(0 145)"><title>Concept · Index structure
+Narrows a database lookup by following sorted keys through a balanced tree of pages.
+Root, separators, leaf pages, page splits
+B-tree index is supported by PostgreSQL
+B-tree index is supported by MySQL
+B-tree index can speed up queries written in SQL</title>
+        <circle cx="39" r="6" fill="#98611a"/>
+
+        <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
+        <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">B-tree index</text>
+        <text x="148" y="18" fill="#a54c0c" font-size="16" font-weight="600">Concept · Index structure</text>
+        <g data-link="implementation">
+          <text x="585" y="-2" text-anchor="middle" fill="#265ea8" font-weight="600" font-size="20">is supported by</text>
+          <circle cx="433" cy="11" r="4" fill="#265ea8"/>
+          <path d="M433 11H735" stroke="#265ea8" stroke-width="2.6"/>
+          <path d="M729 4l13 7-13 7Z" fill="#265ea8"/>
+        </g>
+        <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">PostgreSQL</text>
+        <text x="768" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · SQL database</text>
+        </g><g data-entry="sql" transform="translate(0 200)"><title>Language · Query
 A language for defining and querying related data.
 Tables, joins, indexes, transactions
 1974 · SEQUEL paper
+B-tree index can speed up queries written in SQL
 SQL runs on MariaDB
 SQL runs on PostgreSQL
 SQL runs on MySQL
@@ -3984,7 +4166,7 @@ Cloud SQL supports SQL
 Oracle Autonomous Database supports SQL
 IBM Cloud Databases for PostgreSQL supports SQL</title>
         <circle cx="39" r="6" fill="#98611a"/>
-        
+        <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">1974</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">SQL</text>
         <text x="148" y="18" fill="#a83f7c" font-size="16" font-weight="600">Language · Query</text>
@@ -3996,7 +4178,7 @@ IBM Cloud Databases for PostgreSQL supports SQL</title>
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">MariaDB</text>
         <text x="768" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · SQL database</text>
-        </g><g data-entry="tx" transform="translate(0 200)"><title>Concept · Data
+        </g><g data-entry="tx" transform="translate(0 255)"><title>Concept · Data
 Group related writes so they succeed or fail together.
 Begin, commit, rollback, isolation
 Spring AOP can manage boundaries for Transactions
@@ -4007,7 +4189,7 @@ MySQL supports Transactions
 PostgreSQL supports Transactions
 Transactional outbox stores records inside Transactions</title>
         <circle cx="39" r="6" fill="#98611a"/>
-        <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Transactions</text>
         <text x="148" y="18" fill="#a54c0c" font-size="16" font-weight="600">Concept · Data</text>
@@ -4019,7 +4201,7 @@ Transactional outbox stores records inside Transactions</title>
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">JDBC</text>
         <text x="768" y="18" fill="#6a40bb" font-size="16" font-weight="600">Standard · API</text>
-        </g><g data-entry="jdbc" transform="translate(0 255)"><title>Standard · API
+        </g><g data-entry="jdbc" transform="translate(0 310)"><title>Standard · API
 Java’s API for sending database commands through a driver.
 DataSource, Connection, PreparedStatement, ResultSet
 1997 · JDK 1.1
@@ -4033,7 +4215,7 @@ Liquibase can apply migrations over JDBC
 DBeaver connects through JDBC
 JasperReports can fetch rows with JDBC</title>
         <circle cx="39" r="6" fill="#98611a"/>
-        
+        <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">1997</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">JDBC</text>
         <text x="148" y="18" fill="#6a40bb" font-size="16" font-weight="600">Standard · API</text>
@@ -4045,14 +4227,14 @@ JasperReports can fetch rows with JDBC</title>
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">SQL</text>
         <text x="768" y="18" fill="#a83f7c" font-size="16" font-weight="600">Language · Query</text>
-        </g><g data-entry="dbdriver" transform="translate(0 310)"><title>Library · Driver
+        </g><g data-entry="dbdriver" transform="translate(0 365)"><title>Library · Driver
 Translates Java database calls into a specific database protocol.
 Connection handling, protocol, type mapping
 JDBC uses JDBC driver
 JDBC driver can target MariaDB
 JDBC driver can target PostgreSQL</title>
         <circle cx="39" r="6" fill="#98611a"/>
-        <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">JDBC driver</text>
         <text x="148" y="18" fill="#087465" font-size="16" font-weight="600">Library · Driver</text>
@@ -4064,7 +4246,7 @@ JDBC driver can target PostgreSQL</title>
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">MariaDB</text>
         <text x="768" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · SQL database</text>
-        </g><g data-entry="jpa" transform="translate(0 365)"><title>Standard · API
+        </g><g data-entry="jpa" transform="translate(0 420)"><title>Standard · API
 The Java persistence specification for mapping objects to tables.
 Entity, EntityManager, persistence context
 2006 · Specification
@@ -4074,7 +4256,7 @@ Transactions can wrap work done with JPA
 JPA can be implemented by Hibernate
 Spring Data JPA uses JPA</title>
         <circle cx="39" r="6" fill="#98611a"/>
-        
+        <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2006</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">JPA</text>
         <text x="148" y="18" fill="#6a40bb" font-size="16" font-weight="600">Standard · API</text>
@@ -4086,14 +4268,14 @@ Spring Data JPA uses JPA</title>
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">Hibernate</text>
         <text x="768" y="18" fill="#087465" font-size="16" font-weight="600">Framework · Persistence</text>
-        </g><g data-entry="springdata" transform="translate(0 420)"><title>Library · Data access
+        </g><g data-entry="springdata" transform="translate(0 475)"><title>Library · Data access
 Generates typical repository operations from Java interfaces.
 Repository interfaces, derived queries, paging
 2011 · Version 1.0
 Spring Data JPA uses JPA
 Spring Data JPA is often configured by Spring Boot</title>
         <circle cx="39" r="6" fill="#98611a"/>
-        <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2011</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Spring Data JPA</text>
         <text x="148" y="18" fill="#087465" font-size="16" font-weight="600">Library · Data access</text>
@@ -4105,7 +4287,7 @@ Spring Data JPA is often configured by Spring Boot</title>
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">JPA</text>
         <text x="768" y="18" fill="#6a40bb" font-size="16" font-weight="600">Standard · API</text>
-        </g><g data-entry="hibernate" transform="translate(0 475)"><title>Framework · Persistence
+        </g><g data-entry="hibernate" transform="translate(0 530)"><title>Framework · Persistence
 Maps Java objects to rows and tracks their changes.
 Entity mapping, session, dirty checking, lazy loading
 2001 · Public release
@@ -4114,7 +4296,7 @@ JPA can be implemented by Hibernate
 Hibernate typically uses JDBC
 Hibernate generates SQL</title>
         <circle cx="39" r="6" fill="#98611a"/>
-        
+        <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2001</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Hibernate</text>
         <text x="148" y="18" fill="#087465" font-size="16" font-weight="600">Framework · Persistence</text>
@@ -4126,7 +4308,7 @@ Hibernate generates SQL</title>
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">JDBC</text>
         <text x="768" y="18" fill="#6a40bb" font-size="16" font-weight="600">Standard · API</text>
-        </g><g data-entry="mariadb" transform="translate(0 530)"><title>Tool · SQL database
+        </g><g data-entry="mariadb" transform="translate(0 585)"><title>Tool · SQL database
 A relational database from the MySQL family.
 Tables, indexes, storage engines
 2009 · MySQL fork
@@ -4139,7 +4321,7 @@ Redis can cache results from MariaDB
 Informatica can extract records from MariaDB
 Store relational records · MariaDB, MySQL, PostgreSQL. MariaDB and MySQL share roots. PostgreSQL has its own SQL dialect. Test drivers, queries and data migration.</title>
         <circle cx="39" r="6" fill="#98611a"/>
-        <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2009</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">MariaDB</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · SQL database</text>
@@ -4151,16 +4333,17 @@ Store relational records · MariaDB, MySQL, PostgreSQL. MariaDB and MySQL share 
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">Transactions</text>
         <text x="768" y="18" fill="#a54c0c" font-size="16" font-weight="600">Concept · Data</text>
-        </g><g data-entry="mysql" transform="translate(0 585)"><title>Tool · SQL database
+        </g><g data-entry="mysql" transform="translate(0 640)"><title>Tool · SQL database
 A relational database often used for web applications.
 InnoDB, tables, indexes, replication
 1995 · Public release
+B-tree index is supported by MySQL
 SQL runs on MySQL
 MariaDB shares a common origin with MySQL
 MySQL supports Transactions
 Store relational records · MariaDB, MySQL, PostgreSQL. MariaDB and MySQL share roots. PostgreSQL has its own SQL dialect. Test drivers, queries and data migration.</title>
         <circle cx="39" r="6" fill="#98611a"/>
-        
+        <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">1995</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">MySQL</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · SQL database</text>
@@ -4172,16 +4355,17 @@ Store relational records · MariaDB, MySQL, PostgreSQL. MariaDB and MySQL share 
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">Transactions</text>
         <text x="768" y="18" fill="#a54c0c" font-size="16" font-weight="600">Concept · Data</text>
-        </g><g data-entry="postgres" transform="translate(0 640)"><title>Tool · SQL database
+        </g><g data-entry="postgres" transform="translate(0 695)"><title>Tool · SQL database
 A relational database with extensible types and queries.
 Tables, indexes, JSON support, extensions
 1996 · PostgreSQL name adopted
+B-tree index is supported by PostgreSQL
 SQL runs on PostgreSQL
 JDBC driver can target PostgreSQL
 PostgreSQL supports Transactions
 Store relational records · MariaDB, MySQL, PostgreSQL. MariaDB and MySQL share roots. PostgreSQL has its own SQL dialect. Test drivers, queries and data migration.</title>
         <circle cx="39" r="6" fill="#98611a"/>
-        <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">1996</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">PostgreSQL</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · SQL database</text>
@@ -4193,7 +4377,7 @@ Store relational records · MariaDB, MySQL, PostgreSQL. MariaDB and MySQL share 
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">Transactions</text>
         <text x="768" y="18" fill="#a54c0c" font-size="16" font-weight="600">Concept · Data</text>
-        </g><g data-entry="liquibase" transform="translate(0 695)"><title>Tool · Migration
+        </g><g data-entry="liquibase" transform="translate(0 750)"><title>Tool · Migration
 Applies and tracks database changes across environments.
 Changelogs, changesets, checksums
 2006 · Open sourced
@@ -4201,7 +4385,7 @@ Liquibase can apply migrations over JDBC
 Liquibase can run inside Jenkins
 Version the database · Liquibase, Flyway. Liquibase tracks changesets. Flyway runs versioned migrations. Keep one migration history per schema.</title>
         <circle cx="39" r="6" fill="#98611a"/>
-        
+        <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2006</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Liquibase</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · Migration</text>
@@ -4213,7 +4397,7 @@ Version the database · Liquibase, Flyway. Liquibase tracks changesets. Flyway r
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">JDBC</text>
         <text x="768" y="18" fill="#6a40bb" font-size="16" font-weight="600">Standard · API</text>
-        </g><g data-entry="flyway" transform="translate(0 750)"><title>Tool · Migration
+        </g><g data-entry="flyway" transform="translate(0 805)"><title>Tool · Migration
 Runs versioned database migrations in order.
 Migration scripts, history table
 2010 · First release
@@ -4221,7 +4405,7 @@ Flyway applies scripts written in SQL
 Flyway integrates with Spring Boot
 Version the database · Liquibase, Flyway. Liquibase tracks changesets. Flyway runs versioned migrations. Keep one migration history per schema.</title>
         <circle cx="39" r="6" fill="#98611a"/>
-        <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2010</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Flyway</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · Migration</text>
@@ -4233,14 +4417,14 @@ Version the database · Liquibase, Flyway. Liquibase tracks changesets. Flyway r
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">SQL</text>
         <text x="768" y="18" fill="#a83f7c" font-size="16" font-weight="600">Language · Query</text>
-        </g><g data-entry="dbeaver" transform="translate(0 805)"><title>Tool · Database client
+        </g><g data-entry="dbeaver" transform="translate(0 860)"><title>Tool · Database client
 A graphical client for exploring databases and running queries.
 Connection manager, SQL editor, result grid
 2010 · Project started
 DBeaver connects through JDBC
 DBeaver helps write SQL</title>
         <circle cx="39" r="6" fill="#98611a"/>
-        
+        <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2010</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">DBeaver</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · Database client</text>
@@ -4252,7 +4436,7 @@ DBeaver helps write SQL</title>
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">JDBC</text>
         <text x="768" y="18" fill="#6a40bb" font-size="16" font-weight="600">Standard · API</text>
-        </g><g data-entry="redis" transform="translate(0 860)"><title>Tool · Data store
+        </g><g data-entry="redis" transform="translate(0 915)"><title>Tool · Data store
 A fast data store often used for cached values and session records.
 Keys, values, data structures, expiry
 2009 · Public release
@@ -4260,7 +4444,7 @@ Sessions can store server state in Redis
 Laravel can use Redis
 Redis can cache results from MariaDB</title>
         <circle cx="39" r="6" fill="#98611a"/>
-        <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2009</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Redis</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · Data store</text>
@@ -4272,7 +4456,7 @@ Redis can cache results from MariaDB</title>
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">MariaDB</text>
         <text x="768" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · SQL database</text>
-        </g><g data-entry="snowflake" transform="translate(0 915)"><title>Platform · Data warehouse
+        </g><g data-entry="snowflake" transform="translate(0 970)"><title>Platform · Data warehouse
 An analytics platform for querying data from many systems.
 Storage, virtual warehouses, cloud services
 2015 · Public launch
@@ -4282,7 +4466,7 @@ Kafka can supply data to Snowflake
 SnapLogic can load data into Snowflake
 Informatica can load data into Snowflake</title>
         <circle cx="39" r="6" fill="#98611a"/>
-        
+        <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2015</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Snowflake</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Platform · Data warehouse</text>
@@ -4294,14 +4478,14 @@ Informatica can load data into Snowflake</title>
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">SQL</text>
         <text x="768" y="18" fill="#a83f7c" font-size="16" font-weight="600">Language · Query</text>
-        </g><g data-entry="jasper" transform="translate(0 970)"><title>Library · Reporting
+        </g><g data-entry="jasper" transform="translate(0 1025)"><title>Library · Reporting
 Turns application data into formatted documents such as invoices.
 JRXML template, data source, report exporter
 2001 · Project started
 JasperReports can fetch rows with JDBC
 JasperReports can run in apps using Java</title>
         <circle cx="39" r="6" fill="#98611a"/>
-        <rect x="57" width="1078" height="54" y="-27" rx="8" fill="#f6f8fc"/>
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2001</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">JasperReports</text>
         <text x="148" y="18" fill="#087465" font-size="16" font-weight="600">Library · Reporting</text>
@@ -4313,9 +4497,9 @@ JasperReports can run in apps using Java</title>
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">JDBC</text>
         <text x="768" y="18" fill="#6a40bb" font-size="16" font-weight="600">Standard · API</text>
-        </g></g><path d="M1280 6367h50" stroke="#1375b6" stroke-width="4"/>
-      <circle cx="1280" cy="6367" r="8" fill="#5943c4"/>
-      <g transform="translate(1330 6316)">
+        </g></g><path d="M1280 6752h50" stroke="#1375b6" stroke-width="4"/>
+      <circle cx="1280" cy="6752" r="8" fill="#5943c4"/>
+      <g transform="translate(1330 6701)">
       <rect width="1160" height="1242" rx="30" fill="white" stroke="#dce1ef" stroke-width="2"/>
       <rect x="28" y="30" width="9" height="40" rx="4" fill="#1375b6"/>
       <text x="58" y="60" fill="#1375b6" font-size="35" font-weight="700">Azure services</text>
@@ -4326,7 +4510,7 @@ Machine size, disk, network
 Azure Virtual Machines is part of Azure
 Virtual machines · AWS EC2, Azure Virtual Machines, Compute Engine, OCI Compute, IBM Virtual Servers for VPC. Run a web server on a machine you manage. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="22" font-weight="700">Azure Virtual Machines</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Virtual machines</text>
@@ -4363,7 +4547,7 @@ Azure Kubernetes Service is part of Azure
 Azure Kubernetes Service manages clusters running Kubernetes
 Managed Kubernetes · Amazon EKS, Azure Kubernetes Service, Google Kubernetes Engine, OCI Kubernetes Engine, IBM Cloud Kubernetes Service. Run services as pods on a managed Kubernetes cluster. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="20" font-weight="700">Azure Kubernetes Service</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Managed Kubernetes</text>
@@ -4400,7 +4584,7 @@ Azure Blob Storage is part of Azure
 Azure Blob Storage can supply files to a CDN
 Object storage · Amazon S3, Azure Blob Storage, Cloud Storage, OCI Object Storage, IBM Cloud Object Storage. Keep uploads and receipts as files in object storage. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Azure Blob Storage</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Object storage</text>
@@ -4437,7 +4621,7 @@ Keys, records, indexing
 Azure Cosmos DB is part of Azure
 NoSQL database · DynamoDB, Azure Cosmos DB, Firestore. Look up a user profile by its ID. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Azure Cosmos DB</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · NoSQL database</text>
@@ -4473,7 +4657,7 @@ Subnets, routing, firewall rules
 Azure Virtual Network is part of Azure
 Private network · Amazon VPC, Azure Virtual Network, Google Cloud VPC, OCI Virtual Cloud Network, IBM Cloud VPC. Control which services can reach a private database. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Azure Virtual Network</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Private network</text>
@@ -4511,7 +4695,7 @@ Azure API Management is part of Azure
 Azure API Management is a managed API gateway
 API gateway · AWS API Gateway, Azure API Management, Google Cloud API Gateway, OCI API Gateway. Expose an API and apply access rules before requests reach the service. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Azure API Management</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · API gateway</text>
@@ -4549,7 +4733,7 @@ Azure Service Bus is part of Azure
 Azure Service Bus can distribute work between Microservices
 Task queue · Amazon SQS, Azure Service Bus, Cloud Tasks, OCI Queue. Queue a shipping job for a worker to process later. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Azure Service Bus</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Task queue</text>
@@ -4587,7 +4771,7 @@ Azure Container Registry is part of Azure
 Azure Container Registry is a managed Image registry
 Image registry · Amazon ECR, Azure Container Registry, Artifact Registry, OCI Container Registry, IBM Cloud Container Registry. Publish a versioned container image for deployment. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="20" font-weight="700">Azure Container Registry</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Image registry</text>
@@ -4625,7 +4809,7 @@ Azure Resource Manager is part of Azure
 Azure Resource Manager supports Infrastructure as code
 Infrastructure as code · CloudFormation, Azure Resource Manager, Infrastructure Manager, OCI Resource Manager. Describe a repeatable environment in configuration files. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="22" font-weight="700">Azure Resource Manager</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Infrastructure as code</text>
@@ -4662,7 +4846,7 @@ Azure OpenAI is part of Azure
 Azure OpenAI can provide access to a Language model
 Foundation models · Amazon Bedrock, Azure OpenAI, Gemini on Vertex AI, OCI Generative AI, IBM watsonx.ai. Call a hosted model to summarize a support request. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Azure OpenAI</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Foundation models</text>
@@ -4693,9 +4877,9 @@ Machine learning · SageMaker AI, Azure Machine Learning, Vertex AI, OCI Data Sc
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">Azure</text>
         <text x="768" y="18" fill="#2464b9" font-size="16" font-weight="600">Platform · Cloud provider</text>
-        </g></g><path d="M1280 7643h-50" stroke="#bb5349" stroke-width="4"/>
-      <circle cx="1280" cy="7643" r="8" fill="#5943c4"/>
-      <g transform="translate(70 7592)">
+        </g></g><path d="M1280 8028h-50" stroke="#bb5349" stroke-width="4"/>
+      <circle cx="1280" cy="8028" r="8" fill="#5943c4"/>
+      <g transform="translate(70 7977)">
       <rect width="1160" height="1132" rx="30" fill="white" stroke="#dce1ef" stroke-width="2"/>
       <rect x="28" y="30" width="9" height="40" rx="4" fill="#bb5349"/>
       <text x="58" y="60" fill="#bb5349" font-size="35" font-weight="700">Messaging</text>
@@ -4708,7 +4892,7 @@ Webhook can start a build in Jenkins
 Webhook can trigger a workflow in n8n
 Event-driven architecture can use a Webhook</title>
         <circle cx="39" r="6" fill="#bb5349"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Webhook</text>
         <text x="148" y="18" fill="#a54c0c" font-size="16" font-weight="600">Concept · Pattern</text>
@@ -4757,7 +4941,7 @@ IBM MQ JMS client implements JMS
 RabbitMQ JMS client implements JMS
 Solace JMS client implements JMS</title>
         <circle cx="39" r="6" fill="#bb5349"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">1998</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">JMS</text>
         <text x="148" y="18" fill="#6a40bb" font-size="16" font-weight="600">Standard · API</text>
@@ -4795,7 +4979,7 @@ RabbitMQ JMS client implements JMS
 RabbitMQ JMS client connects to RabbitMQ
 Connect Java to a broker · IBM MQ JMS client, RabbitMQ JMS client, Solace JMS client. These libraries implement the messaging API. Match the library to your broker and API version. Connection settings and destinations may change.</title>
         <circle cx="39" r="6" fill="#bb5349"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">RabbitMQ JMS client</text>
         <text x="148" y="18" fill="#087465" font-size="16" font-weight="600">Library · Messaging client</text>
@@ -4837,7 +5021,7 @@ IBM MQ can supply messages to Camunda
 Queue messages for workers · IBM MQ, RabbitMQ, Solace. These brokers can hold work until a consumer is ready. Switching means changing the client setup and checking routing, retries and acknowledgments.
 Distribute events · IBM MQ, RabbitMQ, Solace, Kafka. Each can deliver events to subscribers. Kafka stores a log that consumers can reread by offset. Check retention, ordering and replay requirements before switching.</title>
         <circle cx="39" r="6" fill="#bb5349"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">1993</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">IBM MQ</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · Message broker</text>
@@ -4879,7 +5063,7 @@ Kafka can supply data to Snowflake
 Transactional outbox can publish to Kafka
 Distribute events · IBM MQ, RabbitMQ, Solace, Kafka. Each can deliver events to subscribers. Kafka stores a log that consumers can reread by offset. Check retention, ordering and replay requirements before switching.</title>
         <circle cx="39" r="6" fill="#bb5349"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2011</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Kafka</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Platform · Streaming</text>
@@ -4919,7 +5103,7 @@ Media driver, publications, subscriptions
 Aeron can transport data over UDP
 Aeron offers a client for Java</title>
         <circle cx="39" r="6" fill="#bb5349"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2014</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Aeron</text>
         <text x="148" y="18" fill="#087465" font-size="16" font-weight="600">Library · Messaging</text>
@@ -4949,9 +5133,9 @@ Transactional outbox can publish to Kafka</title>
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">Transactions</text>
         <text x="768" y="18" fill="#a54c0c" font-size="16" font-weight="600">Concept · Data</text>
-        </g></g><path d="M1280 7643h50" stroke="#1375b6" stroke-width="4"/>
-      <circle cx="1280" cy="7643" r="8" fill="#5943c4"/>
-      <g transform="translate(1330 7592)">
+        </g></g><path d="M1280 8028h50" stroke="#1375b6" stroke-width="4"/>
+      <circle cx="1280" cy="8028" r="8" fill="#5943c4"/>
+      <g transform="translate(1330 7977)">
       <rect width="1160" height="1132" rx="30" fill="white" stroke="#dce1ef" stroke-width="2"/>
       <rect x="28" y="30" width="9" height="40" rx="4" fill="#1375b6"/>
       <text x="58" y="60" fill="#1375b6" font-size="35" font-weight="700">Google Cloud services</text>
@@ -4962,7 +5146,7 @@ Machine size, disk, network
 Compute Engine is part of Google Cloud
 Virtual machines · AWS EC2, Azure Virtual Machines, Compute Engine, OCI Compute, IBM Virtual Servers for VPC. Run a web server on a machine you manage. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Compute Engine</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Virtual machines</text>
@@ -4999,7 +5183,7 @@ Google Kubernetes Engine is part of Google Cloud
 Google Kubernetes Engine manages clusters running Kubernetes
 Managed Kubernetes · Amazon EKS, Azure Kubernetes Service, Google Kubernetes Engine, OCI Kubernetes Engine, IBM Cloud Kubernetes Service. Run services as pods on a managed Kubernetes cluster. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="20" font-weight="700">Google Kubernetes Engine</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Managed Kubernetes</text>
@@ -5036,7 +5220,7 @@ Cloud Storage is part of Google Cloud
 Cloud Storage can supply files to a CDN
 Object storage · Amazon S3, Azure Blob Storage, Cloud Storage, OCI Object Storage, IBM Cloud Object Storage. Keep uploads and receipts as files in object storage. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Cloud Storage</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Object storage</text>
@@ -5073,7 +5257,7 @@ Keys, records, indexing
 Firestore is part of Google Cloud
 NoSQL database · DynamoDB, Azure Cosmos DB, Firestore. Look up a user profile by its ID. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Firestore</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · NoSQL database</text>
@@ -5110,7 +5294,7 @@ Google Cloud IAM is part of Google Cloud
 Google Cloud IAM enforces Authorization
 Access control · AWS IAM, Azure RBAC, Google Cloud IAM, OCI IAM, IBM Cloud IAM. Allow a service to read only the data it needs. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Google Cloud IAM</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Access control</text>
@@ -5148,7 +5332,7 @@ Cloud CDN is part of Google Cloud
 Cloud CDN is a CDN
 Content delivery · CloudFront, Azure Front Door, Cloud CDN. Serve cached images from a location near the visitor. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Cloud CDN</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Content delivery</text>
@@ -5186,7 +5370,7 @@ Cloud Pub/Sub is part of Google Cloud
 Cloud Pub/Sub can carry events for Event-driven architecture
 Publish and subscribe · Amazon SNS, Azure Event Grid, Cloud Pub/Sub, OCI Notifications. Notify billing and shipping when an order is placed. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Cloud Pub/Sub</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Publish and subscribe</text>
@@ -5224,7 +5408,7 @@ Cloud Monitoring is part of Google Cloud
 Cloud Monitoring can monitor Kubernetes
 Monitoring · CloudWatch, Azure Monitor, Cloud Monitoring, OCI Monitoring. Track response times and alert the team when requests fail. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Cloud Monitoring</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Monitoring</text>
@@ -5262,7 +5446,7 @@ Gemini on Vertex AI is part of Google Cloud
 Gemini on Vertex AI can provide access to a Language model
 Foundation models · Amazon Bedrock, Azure OpenAI, Gemini on Vertex AI, OCI Generative AI, IBM watsonx.ai. Call a hosted model to summarize a support request. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Gemini on Vertex AI</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Foundation models</text>
@@ -5293,9 +5477,9 @@ Machine learning · SageMaker AI, Azure Machine Learning, Vertex AI, OCI Data Sc
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">Google Cloud</text>
         <text x="768" y="18" fill="#2464b9" font-size="16" font-weight="600">Platform · Cloud provider</text>
-        </g></g><path d="M1280 8809h-50" stroke="#a63fb2" stroke-width="4"/>
-      <circle cx="1280" cy="8809" r="8" fill="#5943c4"/>
-      <g transform="translate(70 8758)">
+        </g></g><path d="M1280 9194h-50" stroke="#a63fb2" stroke-width="4"/>
+      <circle cx="1280" cy="9194" r="8" fill="#5943c4"/>
+      <g transform="translate(70 9143)">
       <rect width="1160" height="967" rx="30" fill="white" stroke="#dce1ef" stroke-width="2"/>
       <rect x="28" y="30" width="9" height="40" rx="4" fill="#a63fb2"/>
       <text x="58" y="60" fill="#a63fb2" font-size="35" font-weight="700">Design &amp; team</text>
@@ -5308,7 +5492,7 @@ High-level design can describe Event-driven architecture
 High-level design can outline a REST API
 Confluence can document High-level design</title>
         <circle cx="39" r="6" fill="#a63fb2"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">High-level design</text>
         <text x="148" y="18" fill="#a54c0c" font-size="16" font-weight="600">Concept · Design</text>
@@ -5350,7 +5534,7 @@ ServiceNow can send engineering tasks to Jira
 Slack can link to issues in Jira
 Track delivery · Jira, Rally. Teams can plan work in either. Migrate issue states, boards and integrations.</title>
         <circle cx="39" r="6" fill="#a63fb2"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2002</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Jira</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · Planning</text>
@@ -5389,7 +5573,7 @@ Backlogs, iterations, releases
 Rally can link tasks to commits in Git
 Track delivery · Jira, Rally. Teams can plan work in either. Migrate issue states, boards and integrations.</title>
         <circle cx="39" r="6" fill="#a63fb2"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2015</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Rally</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · Planning</text>
@@ -5429,7 +5613,7 @@ Cursor tracks files using Git
 Cursor can edit TypeScript
 Edit code · Cursor, IBM RAD. Cursor focuses on AI-assisted development. RAD adds enterprise Java tooling. Check your WebSphere workflow.</title>
         <circle cx="39" r="6" fill="#a63fb2"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2023</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Cursor</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · Development</text>
@@ -5468,7 +5652,7 @@ Saved sites, transfer queue, scripting
 WinSCP can upload to a host on AWS EC2
 WinSCP uses SFTP over SSH</title>
         <circle cx="39" r="6" fill="#a63fb2"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2000</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">WinSCP</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · File transfer</text>
@@ -5501,9 +5685,9 @@ Ansible commonly connects over SSH</title>
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">TCP</text>
         <text x="768" y="18" fill="#6a40bb" font-size="16" font-weight="600">Standard · Protocol</text>
-        </g></g><path d="M1280 8809h50" stroke="#1375b6" stroke-width="4"/>
-      <circle cx="1280" cy="8809" r="8" fill="#5943c4"/>
-      <g transform="translate(1330 8758)">
+        </g></g><path d="M1280 9194h50" stroke="#1375b6" stroke-width="4"/>
+      <circle cx="1280" cy="9194" r="8" fill="#5943c4"/>
+      <g transform="translate(1330 9143)">
       <rect width="1160" height="967" rx="30" fill="white" stroke="#dce1ef" stroke-width="2"/>
       <rect x="28" y="30" width="9" height="40" rx="4" fill="#1375b6"/>
       <text x="58" y="60" fill="#1375b6" font-size="35" font-weight="700">Oracle Cloud services</text>
@@ -5514,7 +5698,7 @@ Machine size, disk, network
 OCI Compute is part of Oracle Cloud
 Virtual machines · AWS EC2, Azure Virtual Machines, Compute Engine, OCI Compute, IBM Virtual Servers for VPC. Run a web server on a machine you manage. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">OCI Compute</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Virtual machines</text>
@@ -5551,7 +5735,7 @@ OCI Kubernetes Engine is part of Oracle Cloud
 OCI Kubernetes Engine manages clusters running Kubernetes
 Managed Kubernetes · Amazon EKS, Azure Kubernetes Service, Google Kubernetes Engine, OCI Kubernetes Engine, IBM Cloud Kubernetes Service. Run services as pods on a managed Kubernetes cluster. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">OCI Kubernetes Engine</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Managed Kubernetes</text>
@@ -5589,7 +5773,7 @@ Oracle Autonomous Database is part of Oracle Cloud
 Oracle Autonomous Database supports SQL
 Relational database · Amazon RDS, Azure SQL Database, Cloud SQL, Oracle Autonomous Database, IBM Cloud Databases for PostgreSQL. Store orders and payments in related SQL tables. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="18" font-weight="700">Oracle Autonomous Database</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Relational database</text>
@@ -5626,7 +5810,7 @@ OCI IAM is part of Oracle Cloud
 OCI IAM enforces Authorization
 Access control · AWS IAM, Azure RBAC, Google Cloud IAM, OCI IAM, IBM Cloud IAM. Allow a service to read only the data it needs. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">OCI IAM</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Access control</text>
@@ -5664,7 +5848,7 @@ OCI Queue is part of Oracle Cloud
 OCI Queue can distribute work between Microservices
 Task queue · Amazon SQS, Azure Service Bus, Cloud Tasks, OCI Queue. Queue a shipping job for a worker to process later. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">OCI Queue</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Task queue</text>
@@ -5702,7 +5886,7 @@ OCI Container Registry is part of Oracle Cloud
 OCI Container Registry is a managed Image registry
 Image registry · Amazon ECR, Azure Container Registry, Artifact Registry, OCI Container Registry, IBM Cloud Container Registry. Publish a versioned container image for deployment. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="22" font-weight="700">OCI Container Registry</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Image registry</text>
@@ -5740,7 +5924,7 @@ OCI Resource Manager is part of Oracle Cloud
 OCI Resource Manager supports Infrastructure as code
 Infrastructure as code · CloudFormation, Azure Resource Manager, Infrastructure Manager, OCI Resource Manager. Describe a repeatable environment in configuration files. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">OCI Resource Manager</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Infrastructure as code</text>
@@ -5778,7 +5962,7 @@ OCI Data Science is part of Oracle Cloud
 OCI Data Science can train a Language model
 Machine learning · SageMaker AI, Azure Machine Learning, Vertex AI, OCI Data Science. Train a prediction model and publish it as an endpoint. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">OCI Data Science</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Machine learning</text>
@@ -5790,9 +5974,9 @@ Machine learning · SageMaker AI, Azure Machine Learning, Vertex AI, OCI Data Sc
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">Oracle Cloud</text>
         <text x="768" y="18" fill="#2464b9" font-size="16" font-weight="600">Platform · Cloud provider</text>
-        </g></g><path d="M1280 9810h-50" stroke="#7a55ca" stroke-width="4"/>
-      <circle cx="1280" cy="9810" r="8" fill="#5943c4"/>
-      <g transform="translate(70 9759)">
+        </g></g><path d="M1280 10195h-50" stroke="#7a55ca" stroke-width="4"/>
+      <circle cx="1280" cy="10195" r="8" fill="#5943c4"/>
+      <g transform="translate(70 10144)">
       <rect width="1160" height="967" rx="30" fill="white" stroke="#dce1ef" stroke-width="2"/>
       <rect x="28" y="30" width="9" height="40" rx="4" fill="#7a55ca"/>
       <text x="58" y="60" fill="#7a55ca" font-size="35" font-weight="700">Build &amp; release</text>
@@ -5805,7 +5989,7 @@ Continuous integration can start with a commit in Git
 Continuous integration can run on Jenkins
 Continuous integration provides tested changes for Continuous delivery</title>
         <circle cx="39" r="6" fill="#7a55ca"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2000</text>
         <text x="148" y="-2" fill="#1b2341" font-size="22" font-weight="700">Continuous integration</text>
         <text x="148" y="18" fill="#a54c0c" font-size="16" font-weight="600">Concept · Practice</text>
@@ -5849,7 +6033,7 @@ Git can push a repository to GitLab
 Git can push a repository to AWS CodeCommit
 Infrastructure as code can be versioned in Git</title>
         <circle cx="39" r="6" fill="#7a55ca"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2005</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Git</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · Version control</text>
@@ -5894,7 +6078,7 @@ ShiftLeft tooling can scan code in GitLab
 Host Git repositories · GitHub, GitLab, AWS CodeCommit. Git history is portable. Reviews, permissions, CI jobs and issue data need separate migration.
 Run CI · Jenkins, TeamCity, GitHub Actions, GitLab. All can build and test commits. Compare runner hosting, secrets, plugins and pipeline syntax.</title>
         <circle cx="39" r="6" fill="#7a55ca"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2011</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">GitLab</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Platform · Development</text>
@@ -5939,7 +6123,7 @@ Maven compiles Java
 Jenkins can run Maven
 Build a JVM project · Ant, Maven, Gradle. Ant defines tasks explicitly. Maven follows a lifecycle. Gradle uses a configurable task graph. Recreate plugins and verify artifacts.</title>
         <circle cx="39" r="6" fill="#7a55ca"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2004</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Maven</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · Build</text>
@@ -5979,7 +6163,7 @@ Gradle can run JUnit
 TeamCity can run Gradle
 Build a JVM project · Ant, Maven, Gradle. Ant defines tasks explicitly. Maven follows a lifecycle. Gradle uses a configurable task graph. Recreate plugins and verify artifacts.</title>
         <circle cx="39" r="6" fill="#7a55ca"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2008</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Gradle</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · Build</text>
@@ -6019,7 +6203,7 @@ npm can install tooling for TypeScript
 npm can install Angular
 npm can install React</title>
         <circle cx="39" r="6" fill="#7a55ca"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2010</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">npm</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · Package manager</text>
@@ -6066,7 +6250,7 @@ TeamCity can run Gradle
 TeamCity can hand artifacts to IBM DevOps Deploy
 Run CI · Jenkins, TeamCity, GitHub Actions, GitLab. All can build and test commits. Compare runner hosting, secrets, plugins and pipeline syntax.</title>
         <circle cx="39" r="6" fill="#7a55ca"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2006</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">TeamCity</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · CI server</text>
@@ -6107,10 +6291,10 @@ Components, processes, environments, agents
 Continuous delivery can also use IBM DevOps Deploy
 TeamCity can hand artifacts to IBM DevOps Deploy
 IBM DevOps Deploy can deploy to WebSphere
-IBM DevOps Deploy can deploy to Tomcat
+IBM DevOps Deploy can deploy to Apache Tomcat
 Deploy a release · Spinnaker, IBM DevOps Deploy. Spinnaker emphasizes cloud rollout pipelines. DevOps Deploy promotes components through environments.</title>
         <circle cx="39" r="6" fill="#7a55ca"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2013</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">IBM DevOps Deploy</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · Delivery</text>
@@ -6122,9 +6306,9 @@ Deploy a release · Spinnaker, IBM DevOps Deploy. Spinnaker emphasizes cloud rol
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">WebSphere</text>
         <text x="768" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · App server</text>
-        </g></g><path d="M1280 9810h50" stroke="#1375b6" stroke-width="4"/>
-      <circle cx="1280" cy="9810" r="8" fill="#5943c4"/>
-      <g transform="translate(1330 9759)">
+        </g></g><path d="M1280 10195h50" stroke="#1375b6" stroke-width="4"/>
+      <circle cx="1280" cy="10195" r="8" fill="#5943c4"/>
+      <g transform="translate(1330 10144)">
       <rect width="1160" height="967" rx="30" fill="white" stroke="#dce1ef" stroke-width="2"/>
       <rect x="28" y="30" width="9" height="40" rx="4" fill="#1375b6"/>
       <text x="58" y="60" fill="#1375b6" font-size="35" font-weight="700">IBM Cloud services</text>
@@ -6135,7 +6319,7 @@ Machine size, disk, network
 IBM Virtual Servers for VPC is part of IBM Cloud
 Virtual machines · AWS EC2, Azure Virtual Machines, Compute Engine, OCI Compute, IBM Virtual Servers for VPC. Run a web server on a machine you manage. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="18" font-weight="700">IBM Virtual Servers for VPC</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Virtual machines</text>
@@ -6172,7 +6356,7 @@ Container image, service, scaling
 IBM Cloud Code Engine is part of IBM Cloud
 Container hosting · Amazon ECS, Azure Container Apps, Cloud Run, IBM Cloud Code Engine. Run a containerized API without managing a Kubernetes cluster yourself. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">IBM Cloud Code Engine</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Container hosting</text>
@@ -6210,7 +6394,7 @@ IBM Cloud Databases for PostgreSQL is part of IBM Cloud
 IBM Cloud Databases for PostgreSQL supports SQL
 Relational database · Amazon RDS, Azure SQL Database, Cloud SQL, Oracle Autonomous Database, IBM Cloud Databases for PostgreSQL. Store orders and payments in related SQL tables. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="14" font-weight="700">IBM Cloud Databases for PostgreSQL</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Relational database</text>
@@ -6247,7 +6431,7 @@ IBM Cloud IAM is part of IBM Cloud
 IBM Cloud IAM enforces Authorization
 Access control · AWS IAM, Azure RBAC, Google Cloud IAM, OCI IAM, IBM Cloud IAM. Allow a service to read only the data it needs. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">IBM Cloud IAM</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Access control</text>
@@ -6285,7 +6469,7 @@ IBM watsonx.ai is part of IBM Cloud
 IBM watsonx.ai can provide access to a Language model
 Foundation models · Amazon Bedrock, Azure OpenAI, Gemini on Vertex AI, OCI Generative AI, IBM watsonx.ai. Call a hosted model to summarize a support request. Verify APIs, permissions and limits before switching.</title>
         <circle cx="39" r="6" fill="#1375b6"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">IBM watsonx.ai</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Service · Foundation models</text>
@@ -6297,9 +6481,9 @@ Foundation models · Amazon Bedrock, Azure OpenAI, Gemini on Vertex AI, OCI Gene
         </g>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">IBM Cloud</text>
         <text x="768" y="18" fill="#2464b9" font-size="16" font-weight="600">Platform · Cloud provider</text>
-        </g></g><path d="M1280 10811h-50" stroke="#465cce" stroke-width="4"/>
-      <circle cx="1280" cy="10811" r="8" fill="#5943c4"/>
-      <g transform="translate(70 10760)">
+        </g></g><path d="M1280 11196h-50" stroke="#465cce" stroke-width="4"/>
+      <circle cx="1280" cy="11196" r="8" fill="#5943c4"/>
+      <g transform="translate(70 11145)">
       <rect width="1160" height="1022" rx="30" fill="white" stroke="#dce1ef" stroke-width="2"/>
       <rect x="28" y="30" width="9" height="40" rx="4" fill="#465cce"/>
       <text x="58" y="60" fill="#465cce" font-size="35" font-weight="700">Testing</text>
@@ -6312,7 +6496,7 @@ Jasmine tests JavaScript
 Jasmine specs can run under Karma
 Run JavaScript specs · Jasmine, Jest, Vitest. They share familiar assertions. Check browser support, module handling and mocks. Jasmine still needs a suitable runner.</title>
         <circle cx="39" r="6" fill="#465cce"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2010</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Jasmine</text>
         <text x="148" y="18" fill="#087465" font-size="16" font-weight="600">Framework · Testing</text>
@@ -6352,7 +6536,7 @@ Jest tests JavaScript
 Jest often tests components in React
 Run JavaScript specs · Jasmine, Jest, Vitest. They share familiar assertions. Check browser support, module handling and mocks. Jasmine still needs a suitable runner.</title>
         <circle cx="39" r="6" fill="#465cce"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2014</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Jest</text>
         <text x="148" y="18" fill="#087465" font-size="16" font-weight="600">Framework · Testing</text>
@@ -6397,7 +6581,7 @@ jMock works with JUnit
 PowerMockito is often used with version 4 of JUnit
 Selenium can be driven from JUnit</title>
         <circle cx="39" r="6" fill="#465cce"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">1997</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">JUnit</text>
         <text x="148" y="18" fill="#087465" font-size="16" font-weight="600">Framework · Testing</text>
@@ -6438,7 +6622,7 @@ Mock context, expectations, verification
 jMock works with JUnit
 Test with substitutes · jMock, Mockito, PowerMockito. Check expectations and runner support. PowerMockito relies on older test machinery. Prefer a simple injected collaborator where possible.</title>
         <circle cx="39" r="6" fill="#465cce"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2004</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">jMock</text>
         <text x="148" y="18" fill="#087465" font-size="16" font-weight="600">Library · Mocking</text>
@@ -6477,7 +6661,7 @@ Thread groups, samplers, assertions, listeners
 JMeter can load test over HTTP
 JMeter provides load for JVM performance tuning</title>
         <circle cx="39" r="6" fill="#465cce"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">1998</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">JMeter</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · Load testing</text>
@@ -6518,7 +6702,7 @@ Playwright interacts with the DOM
 Playwright can run tests written in TypeScript
 Test user journeys · Selenium, Playwright, Cypress. Compare browser support, test languages and waiting behavior. Selectors and tests need adaptation.</title>
         <circle cx="39" r="6" fill="#465cce"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2020</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Playwright</text>
         <text x="148" y="18" fill="#087465" font-size="16" font-weight="600">Framework · Testing</text>
@@ -6558,7 +6742,7 @@ Shift left can include early scans with Fortify
 ShiftLeft tooling can support Shift left
 Fortify can support Shift left</title>
         <circle cx="39" r="6" fill="#465cce"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">–</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Shift left</text>
         <text x="148" y="18" fill="#a54c0c" font-size="16" font-weight="600">Concept · Practice</text>
@@ -6597,7 +6781,7 @@ Shift left can include early scans with Fortify
 Fortify can integrate with Jenkins
 Fortify can support Shift left</title>
         <circle cx="39" r="6" fill="#465cce"/>
-        
+
         <text x="68" y="7" fill="#485679" font-size="21" font-weight="500">2003</text>
         <text x="148" y="-2" fill="#1b2341" font-size="23" font-weight="700">Fortify</text>
         <text x="148" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · Security</text>
@@ -6628,5 +6812,5 @@ HashiCorp Sentinel can check a plan in managed deployments of Terraform</title>
         <text x="768" y="-2" fill="#1b2341" font-size="23" font-weight="700">Terraform</text>
         <text x="768" y="18" fill="#2464b9" font-size="16" font-weight="600">Tool · Infrastructure</text>
         </g></g>
-<text x="74" y="11858" fill="#485679" font-size="27" font-weight="500">Dates show the earliest recorded event for the topic on the left. A dash means no date is listed. Open Timeline for sources.</text>
+<text x="74" y="12243" fill="#485679" font-size="27" font-weight="500">Dates show the earliest recorded event for the topic on the left. A dash means no date is listed. Open Timeline for sources.</text>
 </svg>

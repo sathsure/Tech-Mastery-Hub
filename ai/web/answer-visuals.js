@@ -52,6 +52,8 @@ function stepsMarkup(example) {
   return `<div class="lv-steps lv-${example.kind} lv-count-${cells.length}">${cells.join(example.kind==="flow" ? wire : "")}</div>`;
 }
 
+import { whenVisible } from "./autoplay.js";
+
 // Use the actual step order. A comparison or a set of components has no
 // implied direction, and the cache, deployment and join demos have controls.
 function traceExample(figure) {
@@ -82,7 +84,20 @@ function traceExample(figure) {
     }
     label();
   }
+  let manual=false;
+  whenVisible(figure,()=>{
+    if(!manual && !timer && index<steps.length-1){
+      advance();
+      figure.classList.toggle("trace-playing",!!timer);
+    }
+  },()=>{
+    clearTimeout(timer);
+    timer=undefined;
+    figure.classList.remove("trace-playing");
+    label();
+  });
   button.onclick=()=>{
+    manual=!!timer;
     if (timer) {
       clearTimeout(timer);
       timer=undefined;

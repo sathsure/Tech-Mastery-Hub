@@ -20,6 +20,15 @@ html[data-theme] {
 .sidebar .new-chat .icon { width:18px; height:18px }
 .side-scroll { padding-inline:13px }
 #hub-nav { padding-block:4px 12px }
+.hub-group > summary { display:flex; gap:12px; align-items:center; padding:12px; font-size:14px; font-weight:750; cursor:pointer; min-height:46px; border-radius:10px; list-style:none }
+.hub-group > summary:hover { background:var(--bg-hover) }
+.hub-group > summary::-webkit-details-marker { display:none }
+.hub-group > summary .icon { width:18px; height:18px; color:var(--muted) }
+.hub-group > summary .icon:last-child { margin-left:auto; width:16px; transition:transform .18s }
+.hub-group[open] > summary .icon:last-child { transform:rotate(90deg) }
+.hub-group:has([aria-current=page]) summary .icon:first-child { color:var(--accent) }
+.hub-group + .hub-group { margin-top:5px }
+#hub-nav .hub-group .nav-item { padding-left:26px }
 .sidebar .nav-item { min-height:42px; font-size:14px; font-weight:600; color:var(--text-2); padding:8px 15px; gap:13px }
 .sidebar .nav-item:hover { color:var(--accent); background:var(--accent-subtle) }
 .sidebar .nav-item > .topic-total { margin-left:auto; font-size:12px; color:var(--muted); flex:0 0 auto; padding:0 7px; background:var(--bg-muted); border-radius:6px }
@@ -154,7 +163,20 @@ html[data-theme] {
 .catalog-grid button { justify-content:space-between; padding:13px 15px; border-radius:12px; border:1px solid var(--border-muted); background:var(--bg-subtle); font-size:14px; text-align:left; font-weight:650; color:var(--text-2) }
 .catalog-grid button:hover { background:var(--accent-subtle); color:var(--accent) }
 .catalog-grid button .icon { color:var(--muted); width:15px }
-.other-guides { margin-top:42px }
+.catalog-category { border-bottom:1px solid var(--border-muted) }
+.catalog-category:first-child { margin-top:18px }
+.catalog-category summary {
+  display:flex; gap:12px; align-items:center; padding:16px 4px; list-style:none;
+  cursor:pointer; font-weight:700; line-height:1.4; font-size:clamp(14px,2vw,16px)
+}
+.catalog-category summary::-webkit-details-marker { display:none }
+.catalog-category summary small { margin-left:auto; color:var(--muted); font-variant-numeric:tabular-nums }
+.catalog-category summary .icon { width:18px; height:18px; color:var(--accent); flex:none }
+.catalog-category summary .icon:last-child { width:15px; color:var(--muted) }
+.catalog-category[open] summary, .catalog-category summary:hover { color:var(--accent) }
+.catalog-category[open] summary .icon:last-child { transform:rotate(90deg) }
+.catalog-category .catalog-grid { padding-bottom:18px }
+.other-guides { margin-top:26px }
 .other-guides h2 { font-size:26px }
 #resume-panel { padding:26px 29px; border:1px solid var(--border); border-radius:22px; box-shadow:0 6px 26px var(--glow) }
 .resume-entry,.skills-heading,.interview-modes { display:flex; flex-wrap:wrap; gap:12px 22px; align-items:center }

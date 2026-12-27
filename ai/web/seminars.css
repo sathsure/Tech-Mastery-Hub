@@ -1,0 +1,148 @@
+.seminars > header,.seminars aside h3,.sv-controls,.sv-meta,.sv-meta label,.seminars summary,.seminars details a {
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+}
+.seminars > header { margin-bottom:24px; flex-wrap:wrap }
+.seminars nav { display:flex; padding:4px; background:var(--bg-subtle); border:1px solid var(--border); border-radius:15px }
+.seminars nav button,.sv-controls button,.sv-controls a {
+  display:inline-flex; align-items:center; justify-content:center; min-height:42px; min-width:42px;
+  padding:8px 14px; font-size:14px; line-height:1.3; font-weight:750; border-radius:11px; color:var(--text-2);
+}
+.seminars .icon { width:18px; height:18px; flex-shrink:0 }
+.seminars button:hover,.sv-controls a:hover { background:var(--bg-hover); color:var(--accent) }
+.seminars button[aria-pressed=true],.seminars button[aria-current=true] { background:var(--accent-subtle); color:var(--accent) }
+.sv-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(282px,32%); gap:28px; align-items:start }
+.sv-layout .sv-browse { display:none }
+.sv-outline { grid-column:2; grid-row:1; position:sticky; top:12px; max-height:calc(var(--app-h) - 115px); overflow:auto }
+.sv-stage { grid-column:1; grid-row:1 }
+.seminars .sv-outline summary { gap:9px; padding:0 5px; font-size:14px }
+.sv-outline summary span { flex:1 }
+.sv-outline summary .icon:first-child { color:var(--accent) }
+.sv-outline details[open] summary .icon:first-child { transform:none }
+.sv-outline details:has([aria-current=true]) summary { color:var(--accent) }
+.sv-outline ol { padding-bottom:4px }
+.seminars .sv-outline details { padding:0 }
+.sv-heading > small { color:var(--accent); display:block; margin-bottom:6px }
+.sv-heading > small span { color:var(--muted); margin:0 4px }
+.sv-stage { min-width:0 }
+.sv-heading { margin:0 0 18px }
+.sv-heading h3 { font-size:clamp(21px,2vw,26px); margin-bottom:6px }
+.sv-heading p,.sv-watch p { font-size:15px }
+.sv-explore { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; flex-wrap:wrap }
+.sv-explore select,.sv-explore button,.sv-challenge [data-answer] { font:inherit; font-weight:750; font-size:14px; min-height:42px; color:var(--accent); padding:8px 10px; border:1px solid var(--border); border-radius:11px; background:var(--bg); cursor:pointer }
+.sv-explore select { max-width:50%; font-family:inherit }
+.sv-challenge { border-radius:16px; background:var(--bg-subtle); border:1px solid var(--border); padding:16px; margin:6px 0 12px; scroll-margin:12px }
+.sv-challenge h4 { margin:0 0 12px; font-size:17px; line-height:1.5 }
+.sv-challenge div { display:flex; flex-wrap:wrap; gap:8px }
+.sv-challenge p:not(:empty) { font-size:15px; line-height:1.65; margin:12px 0 4px }
+.sv-challenge [aria-pressed=true] { border-color:var(--accent) }
+.sv-challenge .plain-link { margin:6px 16px 0 0 }
+.sv-controls { justify-content:start; margin:10px 0; gap:5px }
+.sv-controls :is(button,a) { border:1px solid var(--border); padding:8px 11px }
+.sv-controls .sv-next { margin-left:auto; color:var(--accent); border-color:transparent }
+.sv-explore.sv-controls { display:flex; align-items:center; flex-wrap:wrap; gap:8px }
+.sv-explore .sv-predict { margin-right:auto }
+.sv-explore .sv-next { margin-left:0 }
+.sv-explore select { min-width:0; width:150px }
+@media (max-width:520px) {
+  .sv-explore.sv-controls { display:grid; grid-template-columns:minmax(0,1fr) auto auto auto; gap:4px }
+  .sv-explore.sv-controls select { width:100%; max-width:none }
+  .sv-explore .sv-predict .icon { display:none }
+}
+.sv-meta,.seminars small { font-size:13px; font-weight:650; line-height:1.45; color:var(--muted); font-variant-numeric:tabular-nums }
+.sv-meta { margin-bottom:14px; flex-wrap:wrap; gap:0 10px }
+.sv-meta label { cursor:pointer; gap:7px; min-height:38px }
+.sv-meta input { margin:0; accent-color:var(--accent); width:17px; height:17px }
+.seminars aside { padding:16px 10px 10px; border-radius:18px; border:1px solid var(--border) }
+.seminars aside h3 { margin:0 7px 12px; font-size:17px }
+.seminars ol { padding:0; list-style:none }
+.seminars li+li { margin-top:2px }
+.seminars li button,.seminars [data-chapter] {
+  display:grid; align-items:center; grid-template-columns:24px 1fr 36px; width:100%; text-align:left;
+  padding:13px 9px; border-radius:10px; font-size:14px; line-height:1.48; color:var(--text-2);
+}
+.seminars li button span { font-weight:750; color:var(--muted) }
+.seminars li button[aria-current=true] :is(span,small) { color:inherit }
+.seminars li small { text-align:right }
+.seminars details { border-top:1px solid var(--border); padding-bottom:6px }
+.seminars summary { list-style:none; min-height:50px; cursor:pointer; font-weight:800; font-size:16px }
+.seminars summary::-webkit-details-marker { display:none }
+.seminars details[open] summary .icon { transform:rotate(90deg) }
+.seminars [data-chapter] { grid-template-columns:48px 1fr; align-items:start; padding:11px; font-weight:750 }
+.seminars time { color:var(--accent); font-variant-numeric:tabular-nums }
+.seminars [data-chapter] span span { color:var(--text-2); font-weight:500; display:block; line-height:1.7; margin-top:5px }
+.sv-watch { max-width:780px }
+.sv-watch article { padding:22px 0; border-bottom:1px solid var(--border) }
+.sv-watch h3 { margin:6px 0 9px; font-size:19px }
+.seminars details a,.sv-watch a { color:var(--accent); text-decoration:none }
+.seminars details a { padding:11px 0; font-weight:700 }
+.sv-watch a:hover,.seminars details a:hover { text-decoration:underline }
+.wb-book { margin-bottom:12px; overflow-wrap:anywhere }
+.sv-stage button.sv-continue { display:grid; grid-template-columns:1fr auto; gap:4px 12px; width:100%; margin-top:15px; text-align:left; padding:15px 17px; border-radius:13px; background:var(--accent-subtle); color:var(--accent); font-weight:800 }
+.sv-stage .sv-continue span { grid-column:1/-1; font-size:12px; font-weight:650; color:var(--text-2) }
+.sv-stage .sv-continue:hover { transform:translateY(-2px) }
+.wb-book .wb-idea { font-size:16px; line-height:1.75; margin:8px 0 20px }
+.wb-book .wb > div { padding:4px 0 16px }
+.wb-book .wb p { font-size:15px; line-height:1.75 }
+.wb-book .wb p + p { margin-top:14px }
+.wb-book b { display:block; color:var(--accent); font-size:14px }
+.wb-book .wb-check { padding:4px 16px; border:1px solid var(--border); border-radius:14px; background:var(--bg-subtle) }
+.wb-book .wb-check summary { line-height:1.45; padding:9px 0 }
+.wb-sample { margin:8px 0 15px; background:#101528; color:#e8eefe; border-radius:15px; overflow:hidden }
+.wb-sample figcaption { padding:6px 15px; font-size:13px; font-weight:700; display:flex; gap:10px; align-items:center; justify-content:space-between; border-bottom:1px solid #303856; color:#b4ccff }
+.wb-sample pre { overflow:auto; background:transparent; margin:0; padding:16px; color:inherit; white-space:pre; overflow-wrap:normal }
+.wb-sample pre code { color:inherit; background:none; font:14px/1.7 Consolas,monospace; white-space:inherit; padding:0 }
+.wb-sample figcaption button { gap:6px; min-height:36px; padding:4px 6px; color:#e1e7fe; border-radius:7px; font-size:13px }
+.wb-sample figcaption .icon { width:15px }
+.wb-cases,.wb-versions { display:flex; gap:7px; flex-wrap:wrap; margin:12px 0 }
+.wb-book .wb h4 { margin:12px 0; font-size:16px }
+.wb-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr)); gap:12px; margin:0 0 16px }
+.wb-pair > div { padding:16px; background:var(--bg-subtle); border:1px solid var(--border); border-radius:14px }
+.wb-pair strong { display:block; font-size:16px; margin-bottom:6px }
+.wb-pair code { white-space:normal; overflow-wrap:anywhere }
+.wb-book .wb-pair p { line-height:1.6; font-size:14px; margin-top:6px }
+.wb-pair small { color:var(--accent); font-weight:750; margin-bottom:5px }
+.wb-cases { align-items:center }
+.wb-cases b { min-width:90px }
+.wb-cases button,.seminars .wb-versions a { min-height:40px; font-size:13px; padding:8px 12px; border:1px solid var(--border); border-radius:10px; font-weight:700 }
+.wb-cases button[aria-pressed=true] { border-color:var(--accent) }
+.wb-versions a .icon { width:14px }
+.cart-item,.cart-count,.cart-demo label { display:flex; align-items:center; gap:10px }
+.cart-item { margin:18px 0; flex-wrap:wrap; font-size:15px }
+.cart-book { width:34px; height:44px; margin-left:4px; background:#574add; border-radius:4px; box-shadow:-4px 0 #302b74,inset 0 -3px #b6b4ff; transform:rotate(-6deg) }
+.cart-book::before { display:block; content:""; margin:9px 6px; height:9px; border-radius:2px; background:white }
+.cart-count { margin-left:auto }
+.cart-count output { min-width:19px; text-align:center; font-weight:800 }
+.cart-demo label { font-size:14px; line-height:1.5; cursor:pointer }
+.cart-demo input { flex:none; accent-color:var(--brand); width:18px; height:18px }
+.seminars .cart-count button { color:var(--accent); background:var(--accent-subtle); border-radius:50%; font-size:22px; width:40px; height:40px }
+.cart-count button:disabled { opacity:.42; cursor:default }
+.seminars .cart-order { display:block; margin:15px 0; background:var(--brand); color:white; border-radius:12px; padding:12px 18px; font-weight:750 }
+.seminars .cart-order:hover { background:#4a39bf; color:white }
+.wb-book small { display:block; line-height:1.65 }
+@media(prefers-reduced-motion:no-preference) {
+  .wb-result figure,.wb[open] > div,.sv-outline details[open] ol,.sv-heading { animation:chapter-enter .23s ease-out }
+  @keyframes chapter-enter { from { transform:translateY(6px); opacity:0 } }
+}
+@media(max-width:1150px){
+  .sv-layout { grid-template-columns:1fr; gap:18px }
+  .sv-layout .sv-browse { display:flex; justify-content:flex-start; font-weight:750; color:var(--accent); border:1px solid var(--border); padding:10px 14px; border-radius:12px; min-height:44px }
+  .sv-browse .icon:last-child { margin-left:auto }
+  .sv-browse[aria-expanded=true] .icon:last-child { transform:rotate(90deg) }
+  .sv-browse[aria-expanded=false]+.sv-outline { display:none }
+  .sv-layout .sv-outline,.sv-stage { grid-column:auto; grid-row:auto; position:static; max-height:none; min-width:0 }
+}
+@media(max-width:650px){
+  .wb-cases b { flex-basis:100% }
+  .wb-sample pre { padding:12px }
+  .wb-book .wb-sample pre code { white-space:pre-wrap; overflow-wrap:anywhere; font-size:13px }
+  .sv-heading h3 { line-height:1.3; text-wrap:balance }
+  .sv-explore select,.sv-explore button { font-size:13px; padding-inline:8px }
+  .seminars > header { margin-bottom:16px; gap:15px }
+  .sv-layout aside ol { display:block }
+  .sv-heading { margin-bottom:12px }
+  .sv-controls :is(button,a) { font-size:13px; min-width:38px; padding:6px 9px; gap:5px }
+  .sv-controls .sv-next .icon { display:none }
+  .sv-meta { font-size:12px }
+  .seminars nav { width:100% }
+  .seminars nav button { flex:1 }
+}

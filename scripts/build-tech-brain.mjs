@@ -97,5 +97,5 @@ ${diagram}
 ${grid}
 ${label(74,y+42,"Dates show the earliest recorded event for the topic on the left. A dash means no date is listed. Open Timeline for sources.",27,500,secondary)}
 </svg>\n`;
-await writeFile(new URL("../ai/web/tech-brain.svg",import.meta.url),svg);
+await writeFile(new URL("../ai/web/tech-brain.svg",import.meta.url),svg.replace(/[ \t]+$/gm,""));
 console.log(`Wrote ${width} × ${height} SVG with ${tools.size} topics.`);

@@ -637,11 +637,11 @@ export const examples = new Map([
     ["filter","ETL","Clean the data, then load the report table"],
     ["database","ELT","Load permitted rows, then transform in the warehouse"]
   ], "Both produce data for analysis. The key difference is where the transformation runs.")],
-  ["Frontend, backend and database", flow("Reserving seat A7", [
-    ["panel","Frontend","Passenger selects A7"],
-    ["server","Backend","Checks availability"],
-    ["database","Database","Enforces one booking per seat and trip"]
-  ], "The database constraint prevents simultaneous requests from confirming the same seat twice.")],
+  ["How does the confirmation reach the screen?", flow("The response takes the return path", [
+    ["server","Orders API","201 Created"],
+    ["globe","Gateway","Forwards the response"],
+    ["panel","Browser","Shows order #42"]
+  ], "The shopper sees confirmation even if the email is still pending.")],
 ]);
 
 examples.set("INNER JOIN and LEFT JOIN", examples.get("SQL joins"));

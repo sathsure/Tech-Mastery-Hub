@@ -6,12 +6,34 @@
 
 - [All topics](http://127.0.0.1:8787/?view=library) lists every subject in the catalog. Filter by subject, tool or technology.
 - [Interview prep](http://127.0.0.1:8787/?view=interview) reads a résumé or accepts manually selected skills.
-- [How apps connect](http://127.0.0.1:8787/?view=map) follows checkout from screen to database and includes a searchable tool directory. Open [Java](http://127.0.0.1:8787/?view=java), [Spring Boot](http://127.0.0.1:8787/?view=spring), [Angular](http://127.0.0.1:8787/?view=angular) or [SQL](http://127.0.0.1:8787/?view=sql) for one continuous guide. Jump to a section, search within the guide or choose **Expand all** to read straight through.
+- [How apps connect](http://127.0.0.1:8787/?view=map) traces a single order from the browser to the database, confirmation and email receipt.
+- [Tool examples](http://127.0.0.1:8787/?view=tools) groups visual examples by use case. Open it from All topics or Tech Brain.
+- Open [Java](http://127.0.0.1:8787/?view=java), [Spring Boot](http://127.0.0.1:8787/?view=spring), [Angular](http://127.0.0.1:8787/?view=angular) or [SQL](http://127.0.0.1:8787/?view=sql) for one continuous guide. Jump to a section, search within the guide or choose **Expand all** to read straight through.
 - [Careers](http://127.0.0.1:8787/?view=market) compares roles, shows a dated hiring snapshot for India and checks up to five job descriptions locally.
+
+## Video seminars
+
+[Inside a checkout](http://127.0.0.1:8787/?view=seminars) follows one order through 14 narrated chapters in five folders. Begin with the trip from click to receipt. Compare REST, SOAP, JSON and XML in [Web APIs](http://127.0.0.1:8787/?view=seminars&film=rest), then follow the request from Angular to Java. Continue through identity and access, server internals and reliable checkout. Select a term or transcript timestamp to see it in context. Each chapter explains an advantage and a trade-off and includes a worked example, a comparison with an earlier approach, version references, troubleshooting, a self-check and a download. The first lesson has a local practice cart. Change the quantity, inspect POST /orders, and try both commit and rollback without placing a real order. The REST and SOAP examples use simulated requests and sample responses. [Recommended talks](http://127.0.0.1:8787/?view=seminars&tab=references) links to six external presentations.
+
+Videos start in view and pause offscreen. If the browser blocks sound, select the speaker beside **CC** on the timeline. English captions are on by default. Use **CC** to hide them in the app, including in the app’s fullscreen player. Each 30 fps MP4 includes a permanent caption band for downloads and native fullscreen, plus an optional English subtitle track. Inline playback replaces the band with responsive text synchronized to the same cues. **Jump to** moves to the welcome, main lesson, mid-lesson fact, trade-offs, takeaways or verdict. Select the highlighted term in a video or use **Jump to → Replay a term** to hear the example and its name again. Each “Did you know?” question leaves 1.5 seconds to think before the answer appears. **Quick check** pauses playback for a prediction and lets you resume or jump to the explanation. Select **Play next automatically** to watch consecutive chapters.
+
+The MP4s and timing data are included. Playback needs no renderer, voice service or model downloads. The presenter is an original Three.js model. The films use synthesized narration from [Piper’s US English LJSpeech medium model](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models) trained on the [LJ Speech dataset](https://keithito.com/LJ-Speech-Dataset/).
+
+For maintainers, edit the core scenes in `ai/web/checkout-story.js`, `ai/web/seminar-data.js` and `ai/web/api-chapters.js`. The checkout code and network shots live in `scripts/seminar-shots.mjs`. Related examples for the other chapters live in `scripts/seminar-examples.mjs`. The teaching order and spoken decision examples live in `syllabus.js`. Use `[[term]]` to mark the word the narrator names. Separate the example and the naming phrase with `\n` to time the label separately within a single shot. The renderer and player use the same phrase timestamps. Chapter openings, questions, recaps and verdicts live in `presentations.js`. Its origin map preserves the original zero-based scene numbers used by `chapter-terms.js`. Edit the animation in `scripts/seminar-scenes.mjs` and the poses in `scripts/seminar-robot.mjs`.
+
+To regenerate media locally, use Node 22, Chrome, `playwright-core`, `three@0.188.0`, `@napi-rs/canvas@1.2.1`, `sherpa-onnx-node@1.13.8` and FFmpeg with libx264, AAC and mov_text. Set `FFMPEG` if the executable is outside PATH. Extract `vits-piper-en_US-ljspeech-medium.tar.bz2` under `HUB_MEDIA` (by default the system temporary directory’s `hub-motion` folder). Run `node scripts/seminar-video.mjs checkout rest` from the repository root to synthesize, animate, encode and install those chapters. Omit IDs for a full rebuild. With the local server running, `node scripts/seminar-smoke.mjs` verifies captions, playback, chapter controls and mobile layout.
+
+## Developer fundamentals
+
+[Fundamentals](http://127.0.0.1:8787/?view=fundamentals) follows an Angular request through Spring MVC and SQL, then back to the screen. Select a stage, play the sequence or use the arrow buttons to move one step. Search the questions below it for a focused explanation. Open [Spring Boot startup](http://127.0.0.1:8787/?view=fundamentals&topic=boot-start) or [search a B+ tree](http://127.0.0.1:8787/?view=fundamentals&topic=btree).
+
+The tutor and this page share `knowledge/guide-notes/fundamentals.md`. Each question has a stable link ID, chat aliases, an answer and source links. Restart the local server after editing the notes. With the server running, Chrome and `playwright-core` available, run `node scripts/fundamentals-smoke.mjs` to test the visuals. Rebuild the silent videos with `node scripts/guide-clips.mjs spring-start cpu-time image-layers array-growth index-pages git-snapshots`.
+
+Use the download icon on the request player to [save the workflow GIF](http://127.0.0.1:8787/app/angular-to-sql.gif). Rebuild it with `node scripts/fundamentals-gif.mjs` while the server is running. This export also needs FFmpeg on PATH or the executable path in `FFMPEG`.
 
 ## Learn with examples
 
-Choose **Play flow** in a guide, or select any stage to read its caption. The arrow keys move between stages. Open the question or tip under the diagram for a common mistake, decision or shortcut. For example, [Spring Boot](http://127.0.0.1:8787/?view=spring) shows how to keep a retry from creating a second order.
+The guide starts tracing a request when the diagram comes into view. Select a stage to pause and read its caption. The arrow keys move between stages. Open the question or tip under the diagram for a common mistake, decision or shortcut. For example, [Spring Boot](http://127.0.0.1:8787/?view=spring) shows how to keep a retry from creating a second order.
 
 Three tips contain optional silent videos. See the [JavaScript event loop](http://127.0.0.1:8787/?view=javascript), [binary search](http://127.0.0.1:8787/?view=dsa) and [SQL left join](http://127.0.0.1:8787/?view=sql). The diagrams and captions also cover each example without video.
 
@@ -19,7 +41,7 @@ In a mock interview, open **How to approach this** and select a part of the answ
 
 Ask **Docker vs Kubernetes** and choose **Simulate a pod loss** to see how the service gets back to three copies. Ask **Redis** and choose **Request again** to see a cache hit. Ask **SQL joins** to switch between two results for the same customers. These examples run locally with sample data.
 
-A flow uses arrows to show the order of events. Side-by-side items show alternatives or different responsibilities. Find a specific example under **How apps connect → Tools** or expand a concept in a topic guide. Copying a tutor answer preserves the example as text.
+A flow uses arrows to show the order of events. Side-by-side items show alternatives or different responsibilities. Find a specific example under **All topics → Tool examples** or expand a concept in a topic guide. Copying a tutor answer preserves the example as text.
 
 The diagram data in `visual-examples.js` uses the headings in the guides and `knowledge/comparisons/checkout-stack.md`. Short glossary and interview answers use `practical-notes.js`. With the local tutor running, Chrome installed and `playwright-core` available, run `node scripts/visual-smoke.mjs` from the repository root.
 

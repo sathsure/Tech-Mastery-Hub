@@ -49,6 +49,7 @@ try {
     assert.deepEqual(overflow,[],page.url());
   };
   await page.goto(base);
+  await click("#hub-nav .hub-group:nth-child(2) summary");
   await click("#hub-nav [data-page=brain]");
   await find(".brain-dot");
   assert.equal(await page.locator(".brain-hub").count(),groups.size);
@@ -99,7 +100,9 @@ try {
   assert.equal(await page.locator(".tb-index .tb-chip").count(),groups.get("cloud").items.length);
   await click(".tb-tools [data-mode=map]");
   for(const [i,[label,ids]] of journeys.entries()) {
-    await click(".tb-stories [data-path='"+i+"']");
+    const step = ".tb-stories [data-path='"+i+"']";
+    if (!await page.locator(step).isVisible()) await click(".tb-examples summary:has-text('Follow a request')");
+    await click(step);
     assert.equal(await page.locator(".tb-steps li").count(),ids.length,label);
   }
   await click("[data-mode=compare]");

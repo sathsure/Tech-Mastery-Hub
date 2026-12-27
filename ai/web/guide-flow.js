@@ -1,6 +1,8 @@
 import {escapeHtml as esc, icon} from "./render.js";
 import {flowArt} from "./flow-art.js";
 import {stories} from "./guide-stories.js";
+import {mountPlayer} from "./video-player.js";
+import { whenVisible } from "./autoplay.js";
 
 const films = {
   dsa: ["binary-search","Find 7 by eliminating half the list"],
@@ -56,6 +58,9 @@ export function guideFlow(id) {
       <summary>${icon("sparkles")}${esc(tip[0])}${film ? `<span class="flow-film-label">${icon("play")}12s video</span>`:""}${icon("chevron")}</summary>
       ${decision ? fork(decision) : ""}
       <p>${esc(tip[1])}</p>
+      ${id === "under-the-hood" ? `<div><button class="subject" data-animation>Play animation</button>
+        <div id="memory" hidden></div></div>
+        <p class="fine-print">M17 · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Animation_of_the_Naive_Mark_and_Sweep_Garbage_Collector_Algorithm.gif" target="_blank" rel="noopener">Wikimedia Commons</a></p>` : ""}
       ${film?.[2] ? `<pre class="film-input"><code>${esc(film[2])}</code></pre>`:""}
       ${film ? `<video controls playsinline muted preload="metadata" width="1080" height="760"
         aria-label="${esc(film[1])}" data-film="/app/${film[0]}.mp4"></video>`:""}
@@ -63,8 +68,7 @@ export function guideFlow(id) {
   </section>`;
 }
 
-// A single pass with captions. Reading a tip or inspecting a step takes
-// control away from the timer. No global listener survives page navigation.
+// Reading a tip or inspecting a step takes control away from the timer.
 export function bindFlow(root) {
   const flow = root.querySelector(".flow-card");
   const {title,frames} = stories[root.dataset.guide];
@@ -73,6 +77,20 @@ export function bindFlow(root) {
   const [prev,next] = flow.querySelectorAll(".flow-controls button");
   const tip = flow.querySelector(".flow-tip");
   const video = tip.querySelector("video");
+  if(video) mountPlayer(video);
+  const animation = tip.querySelector("[data-animation]");
+  if(animation) {
+    const holder = tip.querySelector("#memory");
+    let stopped=false;
+    const display=show=>{
+      holder.hidden=!show;
+      holder.innerHTML=show?'<img src="/visuals/under-the-hood/mark-and-sweep-gc.gif" alt="Reachable objects are marked and the rest are reclaimed.">':"";
+      animation.textContent=show?"Stop animation":"Play animation";
+    };
+    whenVisible(animation.parentElement,()=>{ if(!stopped && tip.open)display(true); },()=>display(false));
+    animation.onclick=()=>{ stopped=!holder.hidden; display(!stopped); };
+  }
+  let manual=false;
   let index = 0;
   let timer;
   const last = frames.length-1;
@@ -115,6 +133,7 @@ export function bindFlow(root) {
   }
 
   function select(i) {
+    manual=true;
     stop();
     show(i);
   }
@@ -135,7 +154,7 @@ export function bindFlow(root) {
     if (tip.open) {
       stop();
       if (video && !video.src) video.src = video.dataset.film;
-    } else video?.pause();
+    }
   };
   function schedule() {
     if (index === last) return stop();
@@ -149,12 +168,19 @@ export function bindFlow(root) {
     },delay);
     label();
   }
-  play.onclick = () => {
-    if (timer) return stop();
+  function start() {
     tip.open = false;
     if (index === last) show(0);
     flow.classList.add("is-playing","inspected");
     schedule();
+  }
+  whenVisible(flow,()=>{
+    if (!manual && !timer && index!==last && !tip.open && !beforeSearch) start();
+  },stop);
+  play.onclick = () => {
+    manual=!!timer;
+    if(timer)stop();
+    else start();
   };
   let beforeSearch;
   return function filterFlow(query) {

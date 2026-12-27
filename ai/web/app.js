@@ -2,6 +2,7 @@ import { fetchCatalog, fetchEntry, searchNotes, streamChat, suggestQuestions } f
 import { openWorkshop, workshopShortcut } from "./workshop.js";
 import { coachPages, renderCoach, navigation, bindCoach, restoreCoach } from "./coach.js";
 import { guideId, guideTopic } from "./course.js";
+import { offerAnimation } from "./fundamentals.js";
 import { decisionPanel } from "./decisions.js";
 import { illustrateAnswer, answerWithExamples } from "./answer-visuals.js";
 import { setupVoice } from "./voice.js";
@@ -156,7 +157,7 @@ function pushScreen(id, page = null) {
 
 /** Update the current screen's chat without adding a history entry. */
 function replaceScreen(id) {
-  const url = ["brain","interview"].includes(state.page) && new URLSearchParams(location.search).get("view") === state.page
+  const url = ["brain","interview","fundamentals","seminars"].includes(state.page) && new URLSearchParams(location.search).get("view") === state.page
     ? location.search : screenUrl(id, state.page);
   history.replaceState({ ...history.state, tmh:nav.at, c:id, page:state.page }, "", url);
 }
@@ -612,7 +613,7 @@ document.addEventListener("click", event => {
 
 // ---------- Learning pages ----------
 function syncPage() {
-  $("#more-actions").setAttribute("aria-expanded", "false");
+  closeExtraActions();
   if (!state.page && composer.parentElement !== $("#chat")) $("#chat").append(composer);
   topicFilter.closest(".topic-filter").classList.toggle("active", Boolean(topicFilter.value));
   const label = coachPages[state.page] || state.conversation.title;
@@ -625,18 +626,30 @@ function syncPage() {
     else link.removeAttribute("aria-current");
   }
   for (const item of document.querySelectorAll("#hub-nav [data-page]")) {
-    if (item.dataset.page === active) item.setAttribute("aria-current", "page");
+    if (item.dataset.page === active) {
+      item.setAttribute("aria-current", "page");
+      item.closest(".hub-group").open = true;
+    }
     else item.removeAttribute("aria-current");
   }
   $("#jump").hidden = true;
   updateNavButtons();
 }
 
-function openPage(page) {
+function openPage(page, trigger) {
   if (!Object.hasOwn(coachPages, page)) return;
   closeSidebar();
   closeOverlays();
   if (state.page !== page) pushScreen(null,page);
+  if (page === "seminars" && trigger?.dataset.course) {
+    history.replaceState(history.state, "", "?view=seminars&film="+encodeURIComponent(trigger.dataset.course));
+  }
+  if (page === "fundamentals" && trigger?.dataset.fundamental) {
+    history.replaceState(history.state, "", "?view=fundamentals&topic="+encodeURIComponent(trigger.dataset.fundamental));
+  }
+  if (page === "interview" && trigger?.classList.contains("tb-edit")) {
+    history.replaceState({...history.state,editSkills:true}, "");
+  }
   loadConversation(null, { page, remember: false });
 }
 
@@ -760,6 +773,7 @@ function renderAnswerBody(element, message, final, index) {
   if (final && isQuestionSet(message)) enhanceScoring(body, message);
   if (!final) return;
   illustrateAnswer(body,message);
+  if (message.done?.view === "answer") offerAnimation(body,evidence[0]);
   const mock = message.done?.mock;
   if (mock) presentInterview(body, mock, topicLabel(mock.topic));
   else {

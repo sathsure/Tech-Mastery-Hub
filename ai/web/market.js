@@ -29,7 +29,7 @@ const skills = [
 ];
 
 export function marketPage() {
-  return `<header class="coach-intro"><h2>Explore careers</h2><p>Choose a role, then check which skills employers ask for.</p></header>
+  return `<header class="coach-intro"><h2>Explore careers</h2><p>Compare roles and see which skills appear in job listings.</p></header>
     <section class="rows">
     <button class="link-row" data-atlas="roles">${icon("briefcase")} Compare roles ${icon("chevron")}</button>
     <button class="link-row" data-atlas="roletest">${icon("target")} Check my skills ${icon("chevron")}</button>
@@ -38,9 +38,9 @@ export function marketPage() {
       <small>October 2026 vs October 2025 · India</small>
       <h3>Hiring grew at different rates</h3>
       <div class="signals">${hiring.map(([label,n])=>`<div><span>${label}</span><meter min="0" max="32" value="${n}" aria-label="${label} growth in percent"></meter><b>+${n}%</b></div>`).join("")}</div>
-      <p>A fast-growing specialty can still have fewer openings. Roles and sectors overlap, so these figures cannot be added. The festival calendar also affected the comparison.</p>
+      <p>Growth rates can hide small job counts. These categories overlap. The festival calendar also affected hiring.</p>
       <details><summary>How should I use these numbers?</summary>
-        <p>If you want a backend job, compare listings for your city and experience level. If four ask for SQL and one mentions AI, practice a database problem first. Bring the query, its test and your reason for choosing it to the interview.</p>
+        <p>Compare jobs in your city at your experience level. If four mention SQL and one mentions AI, practice SQL first.</p>
       </details>
       <a href="https://www.naukri.com/blog/naukri-jobspeak-white-collar-hiring-grows-14-in-october-manufacturing-roles-lead/" target="_blank" rel="noopener">Source · Naukri JobSpeak, October 2026 ${icon("external")}</a>
       <p class="fine-print">Dated snapshot of one platform. It cannot predict an individual offer or measure the odds of getting hired.</p>
@@ -54,7 +54,7 @@ export function marketPage() {
       <p class="fine-print">Processed here in your browser. Text is discarded when you leave this section. Matches ${skills.length} skill groups by keyword, including optional requirements.</p>
       <div id="skill-counts" aria-live="polite"></div>
     </article></details>
-    <details class="disclose"><summary>${icon("message")} Practice workplace decisions ${icon("chevron")}</summary>
+    <details class="disclose"><summary>${icon("message")} What each role does ${icon("chevron")}</summary>
     <div class="support-grid">${decisions.map(([area,tools,title,description,unit])=>`<article class="learn-panel"><small>${area} · ${tools}</small><h3>${title}</h3><p>${description}</p>
       <button class="subject" ${unit ? 'data-workshop="'+unit+'"' : 'data-ask="RAG"'}>Practice ${area} ${icon("arrow")}</button></article>`).join("")}</div>
     </details></section>`;

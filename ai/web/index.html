@@ -22,7 +22,10 @@
   <link rel="stylesheet" href="/app/answer-visuals.css" />
   <link rel="stylesheet" href="/app/chat-presenter.css" />
   <link rel="stylesheet" href="/app/flows.css" />
+  <link rel="stylesheet" href="/app/fundamentals.css" />
+  <link rel="stylesheet" href="/app/seminars.css" />
   <link rel="stylesheet" href="/app/layout.css" />
+  <link rel="stylesheet" href="/app/video-player.css" />
   <script type="module" src="/app/app.js"></script>
 </head>
 <body data-view="home">
@@ -101,6 +104,7 @@
     <symbol id="i-mic" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4m-4 0h8"/></symbol>
     <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></symbol>
     <symbol id="i-swap" viewBox="0 0 24 24"><path d="M3 7h17m-5-5 5 5-5 5m6 5H4m5-5-5 5 5 5"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
     <symbol id="i-more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.5" stroke-linecap="round"/></symbol>
   </svg>
 
@@ -118,8 +122,10 @@
 
       <nav class="side-scroll" aria-label="Topics and history">
         <div id="hub-nav"></div>
-        <div class="quick-head">Topic guides <button data-page="library">View all</button></div>
-        <ul class="nav-list" id="topic-list"></ul>
+        <details class="side-section" data-section="shortcuts">
+          <summary><svg class="icon chevron"><use href="#i-chevron"></use></svg>Topic shortcuts</summary>
+          <ul class="nav-list" id="topic-list"></ul>
+        </details>
         <details class="side-section" data-section="recent" open>
           <summary><svg class="icon chevron"><use href="#i-chevron"></use></svg>Recent chats</summary>
           <ul class="nav-list recent-list" id="recent-list"></ul>

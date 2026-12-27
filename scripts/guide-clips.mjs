@@ -7,7 +7,9 @@ const browser=await chromium.launch({channel:"chrome",headless:true});
 try {
   const page=await browser.newPage();
   const font=readFileSync("ai/web/manrope.woff2").toString("base64");
-  for (const clip of ["binary-search","event-loop","left-join"]) {
+  const available = ["binary-search","event-loop","left-join","spring-start","cpu-time","image-layers","array-growth","index-pages","git-snapshots"];
+  const selected = process.argv.slice(2);
+  for (const clip of available.filter(id=>!selected.length || selected.includes(id))) {
     const bytes=await page.evaluate(async ({clip,font})=>{
       const face=new FontFace("Manrope","url(data:font/woff2;base64,"+font+")",{weight:"200 800"});
       document.fonts.add(await face.load());
@@ -131,7 +133,150 @@ try {
         else if(t<7) caption("Lee has no order. Keep Lee’s row.","The missing order ID becomes NULL.");
         else caption("COUNT(orders.id) skips NULL.","COUNT(*) would count Lee’s row as one.");
       }
-      const draw={"binary-search":search,"event-loop":eventLoop,"left-join":join}[clip];
+      function travel(x1,y1,x2,y2,progress,color) {
+        line(x1,y1,x2,y2,"#536080");
+        const x=mix(x1,x2,progress), y=mix(y1,y2,progress);
+        box(x-6,y-6,12,12,color,color,6);
+      }
+      function startup(t) {
+        title("Starting Spring Boot","Order API");
+        const labels=["Repository","Service","Controller"];
+        const phase=t<3?0:t<6?1:t<9?2:3;
+        const colors=[blue,violet,mint];
+        text(phase===0?"SpringApplication.run()":phase===3?"Controller ready":"Resolving dependencies",270,84,20,white);
+        for(let i=0;i<2;i++) {
+          const f=tween(t,4.8+3*i,6+3*i);
+          if(t>4.8+3*i) travel(155+i*174,166,209+i*174,166,f,colors[i]);
+        }
+        labels.forEach((label,i)=>{
+          const ready=phase>i;
+          const x=96+174*i, y=mix(180,166,tween(t,3+i*3,3.6+i*3));
+          const ink=ready?colors[i]:gray;
+          box(x-70,y-34,140,68,ready?ink+"27":paper,ready?ink:"#46516a");
+          text(label,x,y-10,19,ink,760);
+          text(ready?"Created":"Definition",x,y+14,15,ink);
+        });
+        caption(...[
+          ["Spring finds three bean definitions.","Each describes an object to create."],
+          ["Resolve the repository first.","The service needs it as an argument."],
+          ["Spring passes it to the service.","Now the service can go to the controller."],
+          ["All three objects are connected.","This is constructor injection."]
+        ][phase]);
+      }
+      function cpu(t) {
+        title("Two tasks, A and B","CPU time");
+        const first=t<6, tick=(t%6)/5;
+        for(let i=0;i<2;i++){
+          const y=108+i*81;
+          text("Core "+(i+1),28,y,18,i&&!first?mint:gray,680,"left");
+          box(107,y-25,403,50,paper,"#3f5077");
+          const count=first?6:3;
+          if(i&&first) {text("Idle",303,y,18,gray);continue;}
+          for(let k=0;k<count;k++){
+            const w=397/count;
+            const f=Math.min(1,Math.max(0,tick*count-k));
+            const b=first?k%2:i;
+            if(!f) continue;
+            box(111+w*k,y-21,Math.max(.1,w*f-4),42,b?mint:blue,b?mint:blue,7);
+            if(f>.6) text(b?"B":"A",109+w*(k+.5),y,20,bg,800);
+          }
+        }
+        if(first) caption("One core switches between tasks.","Both make progress by taking turns.");
+        else caption("Two cores run at the same time.","This is parallel execution.");
+      }
+      function layers(t){
+        title("Building a Java image","Docker");
+        const parts=["Java runtime","shop.jar","Writable layer"];
+        const colors=[blue,violet,mint];
+        for(let i=0;i<3;i++) {
+          const f=tween(t,[0,3.1,8.1][i],[1.4,4.4,9.4][i]);
+          if(!f) continue;
+          const y=202-i*53-(1-f)*40;
+          c.save();c.globalAlpha=f;
+          box(24,y-21,247,43,colors[i]+"25",colors[i]);
+          text(parts[i],147,y,19,colors[i]);
+          c.restore();
+        }
+        const start=tween(t,5.6,6.9);
+        if(start) {
+          travel(272,176,338,176,start,gold);
+          if(start===1){
+            box(339,134,173,84,paper,t<9?gold:mint);
+            text(t<9?"Image":"Container",426,161,19,white);
+            text(t<9?"Ready to run":"JVM running",426,192,17,t<9?gold:mint);
+          }
+        }
+        if(t<3) caption("FROM selects the base image.","It already contains the Java runtime.");
+        else if(t<6) caption("COPY adds the application JAR.","Its files form another layer.");
+        else if(t<9) caption("ENTRYPOINT records a command.","Building the image does not start the app.");
+        else caption("Run a container from the image.","It gets a writable layer and starts Java.");
+      }
+      function growth(t){
+        title("ArrayList grows","Add D");
+        text("Old array",28,96,17,gray,700,"left");
+        if(t>2) text("New array",28,202,17,gray,700,"left");
+        const x=i=>158+i*78;
+        for(let i=0;i<5;i++) {
+          if(i<3) box(x(i)-31,68,62,56,paper,"#627197");
+          if(t>2) box(x(i)-31,174,62,56,paper,i===3?mint:"#627197");
+          if(i<3) {
+            const f=tween(t,3+i*1.5,4.3+i*1.5);
+            text("ABC"[i],x(i),96,24,gray);
+            if(f) text("ABC"[i],x(i),96+106*f,24,blue);
+          }
+        }
+        const dy=tween(t,8,9.4);
+        text("D",x(3),96+106*dy,24,mint,800);
+        if(t<3) caption("Three slots are already full.","Make a larger backing array.");
+        else if(t<8) caption("Copy the references across.","The objects themselves stay in place.");
+        else caption("Append D in the next free slot.","The extra capacity helps future appends.");
+      }
+      function pages(t) {
+        title("Find order 42","Index pages");
+        const indexed=t>=5;
+        const focus=indexed?(t>7.9?1:-1):Math.min(1,Math.floor(t/2));
+        if(indexed) {
+          box(182,65,176,48,paper,violet);
+          text("36   |   66",270,89,21,violet);
+          for(let j=0;j<3;j++) line(270,114,99+j*171,170,"#425379");
+          travel(270,114,270,170,tween(t,6.3,8),mint);
+        } else text("Check one page after another",270,100,20,gray);
+        for(let i=0;i<3;i++) {
+          const x=99+i*171;
+          box(x-74,170,148,62,paper,focus===i?mint:"#44537b");
+          [[8,12,19],[36,42,50],[66,78,90]][i].forEach((n,k)=>{
+            const hit=n===42 && focus===1;
+            if(hit) box(x-19,181,38,40,mint,mint,6);
+            text(n,x+(k-1)*44,202,20,hit?bg:white);
+          });
+        }
+        if(t<5) caption("A scan checks the rows in turn.","The match is on the second page.");
+        else if(t<8) caption("An index can skip whole pages.","42 falls between 36 and 66.");
+        else caption("Follow the middle pointer.","The leaf tells us where to find the row.");
+      }
+      function git(t) {
+        title("A Git commit","Local to remote");
+        const names=["Working tree","Staging area","Local history","Remote"];
+        const x=i=>78+128*i;
+        const f=[0,tween(t,1.3,3.3),tween(t,4.5,6.5),tween(t,7.8,10)];
+        for(let i=1;i<4;i++) {
+          line(x(i-1),163,x(i),163,"#415279");
+          if(f[i]) travel(x(i-1)+30,163,x(i)-30,163,f[i],mint);
+        }
+        for(let i=0;i<4;i++){
+          const on=i===0 || f[i]===1;
+          text(names[i],x(i),100,16,on?white:gray);
+          box(x(i)-33,130,66,66,on?mint+"20":paper,on?mint:"#435472",18);
+          text(on?(i<2?"v2":"C2"):"—",x(i),164,22,on?mint:gray,800);
+          if(i) text(["","add","commit","push"][i],x(i),221,16,blue);
+        }
+        if(t<4) caption("Edit a file and stage its content.","git add selects this version.");
+        else if(t<8) caption("Commit the staged snapshot.","It is now in your local history.");
+        else caption("Push the commit to the remote.","Others can fetch the shared history.");
+      }
+      const draw={"binary-search":search,"event-loop":eventLoop,"left-join":join,
+        "spring-start":startup,"cpu-time":cpu,"image-layers":layers,"array-growth":growth,
+        "index-pages":pages,"git-snapshots":git}[clip];
       function render(t) {
         c.fillStyle=bg;
         c.fillRect(0,0,540,380);

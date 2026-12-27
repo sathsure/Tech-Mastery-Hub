@@ -11,6 +11,7 @@ export const choices = [
   ["tcp udp","Move data","TCP handles order and retries. Choose UDP when the application controls timing and loss handling. Both peers must agree."],
   ["rest graphql odata","Expose data","REST organizes resources. OData adds query conventions. GraphQL uses a typed query schema. Changing contracts affects clients."],
   ["kong apigee awsgw","Manage APIs","Kong offers plugin-based control. Apigee includes API product management. AWS handles the infrastructure for its gateway. Recreate policies and routes."],
+  ["httpd nginx","Serve files or proxy HTTP","Both can serve static content or forward traffic. Their configuration and module systems differ."],
   ["nginx kong","Route API traffic","Both can proxy requests. NGINX can also serve files. Check authentication, plugins and traffic policies before swapping.","overlap"],
   ["session jwt","Remember a signed-in caller","A server session can be revoked centrally. A self-contained token needs expiry and revocation planning. A cookie can carry either."],
   ["java kotlin","Write JVM applications","They can share libraries and coexist. Kotlin adds nullability checks and a different syntax.","overlap"],
@@ -63,6 +64,8 @@ export const changes = [
 ];
 
 export const distinctions = {
+  httpd:"Apache HTTP Server can sit in front of Tomcat. It cannot execute Java servlets on its own.",
+  tomcat:"Tomcat can serve HTTP directly. Jetty is another servlet container. An Apache HTTP Server proxy is optional.",
   quarkus:"“Quarkusrbs-mm” is indexed here as Quarkus. The suffix rbs-mm is unverified.",
   mbom:"BOM can also mean the browser object model. That describes browser APIs and has no role in resolving dependencies.",
   bom:"In a Java build, BOM usually means a bill of materials. In text encoding it can mean a byte order mark.",

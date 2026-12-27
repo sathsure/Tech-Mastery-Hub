@@ -39,6 +39,9 @@ try {
   assert.deepEqual(new Set([...topics.filter(t=>t.guide).map(t=>t.id),"map"]),new Set(guides.keys()));
   const core="[data-section=core]";
   const rest=page.locator(core+" summary").filter({hasText:"REST controller"});
+  await page.waitForSelector(core+" .show-notes");
+  assert.equal(await page.locator(core+" [data-note]:visible").count(),4);
+  await page.click(core+" .show-notes");
   await rest.click();
   await page.waitForSelector(core+" [open] .copy-code");
   const text=await page.innerText(core+" [open]");
@@ -69,9 +72,10 @@ try {
       await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
       return {
         collapsed,
+        headings:[...document.querySelectorAll(".guide-section [data-note] > summary")].map(node=>node.textContent.toLowerCase().trim().replace(/[?!.]+$/,"")),
         labels:nodes.map(node=>node.querySelector("summary").textContent.trim()),
         missing:nodes.filter(node=>!node.querySelector(".md blockquote strong")).map(node=>node.querySelector("summary").textContent),
-        overflow:["#thread",".guide-jumps",".topic-guide"].filter(selector=>{
+        overflow:["#thread",".guide-jumps",".topic-guide"].filter(selector=>document.querySelector(selector)).filter(selector=>{
           const el=document.querySelector(selector);
           return el.scrollWidth>el.clientWidth+1;
         }),
@@ -80,6 +84,7 @@ try {
       };
     });
     assert.ok(checks.collapsed && checks.diagram>=3,id);
+    assert.equal(new Set(checks.headings).size,checks.headings.length,id+" has duplicate headings");
     assert.deepEqual(checks.labels,guide.concepts.map(note=>note.question),id);
     assert.deepEqual(checks.missing,[],id);
     assert.deepEqual(checks.overflow,[],id);

@@ -9,6 +9,7 @@ import { examples as visualExamples } from "./visual-examples.js";
 
 export const guideId = topic => topic === "database/sql" ? "sql" : topic;
 export function guideTopic(page, catalog) {
+  if (page === "tools") return {id:"tools", label:"Tool examples"};
   if (page === "map") return {id:"map", label:"How apps connect"};
   return catalog.topics.find(t => t.guide && guideId(t.id) === page);
 }
@@ -26,16 +27,17 @@ function dependencies(id) {
 export function guidePage(topic) {
   const {id, label} = topic;
   const info = connections[id];
-  const intro = id === "under-the-hood" ? "See how a computer runs your code, stores data and sends requests over a network." : topic.description;
+  const directory = id === "tools";
+  const search = directory ? "Find a tool or use case" : "Find in this guide";
+  const intro = directory ? "Choose a category to see each tool in action." : id === "under-the-hood" ? "See how a computer runs your code, stores data and sends requests over a network." : topic.description;
   return `<article class="topic-guide" data-guide="${esc(id)}">
     <header class="guide-head">
-      <div class="guide-meta"><button data-page="library">${icon("back")} All topics</button>
+      ${id === "map" ? "" : `<div class="guide-meta"><button data-page="library">${icon("back")} All topics</button>
         <button class="read-all" disabled>${icon("book")} Expand all</button>
-        <label>${icon("search")}<input type="search" placeholder="Find in this guide" aria-label="Find in this guide" disabled></label></div>
-      <h2>${esc(label)}</h2>
+        <label>${icon("search")}<input type="search" placeholder="${search}" aria-label="${search}" disabled></label></div>`}
+      <h2>${id === "map" ? "What happens when you tap Buy?" : esc(label)}</h2>
       <p>${esc(info?.intro || intro || label)}</p>
-      ${guideFlow(id)}
-      ${id === "map" ? `<button class="subject map-link" data-page="brain">${icon("network")} Explore the tech brain ${icon("arrow")}</button>` : ""}
+      ${directory ? "" : guideFlow(id)}
     </header>
     <div class="guide-body" aria-live="polite">Getting your guide…</div>
   </article>`;
@@ -70,68 +72,121 @@ function selfChecks(id) {
     <p role="status"></p></div>`).join("");
 }
 
+// Group related examples together even when they come from different chapters.
+function toolCategory({name,group}) {
+  if (name === "RBAC, AES encryption") return "Identity and access";
+  if (name === "CI/CD") return "Build and release";
+  const category = group.replace(/^\d+\.\s*/,"");
+  return ({
+    "Screen and accessibility":"Browser and accessibility",
+    "Browser code and styling":"Browser and accessibility",
+    "Save, find and report":"Data and reports",
+    "Work after checkout":"Messaging and workflows",
+    "Delivery and background work":"Messaging and workflows",
+    "Optional AI features":"AI and vision",
+    "From a team idea to running software":"Build and release",
+    "Test before releasing":"Testing",
+    "Find a production problem":"Monitoring and debugging"
+  })[category] || category;
+}
+
 function buildGuide(root, topic, material, filterFlow) {
   const {id, label} = topic;
   const info = connections[id];
-  const course = courses[id];
+  const singleSection = id === "map" || id === "tools";
   const rows = [];
   const panels = [];
   const panel = (key, body) => {
-    if (body) panels.push([key,`<section class="guide-section" data-section="${key}" tabindex="-1"><h3>${groupNames[key]}</h3>${body}</section>`]);
+    const title = id === "map" ? "Inside this request" : groupNames[key];
+    if (body) panels.push([key,`<section class="guide-section" data-section="${key}" tabindex="-1">${id === "tools" ? "" : `<h3>${title}</h3>`}${body}</section>`]);
   };
-  const notes = entries => entries?.length ? `<div class="guide-notes">${entries.map(row=>{
-    const n = rows.push(row)-1;
-    return `<details data-note="${n}"><summary>${esc(row.name)} ${icon("chevron")}</summary><div class="md"></div></details>`;
-  }).join("")}</div>` : "";
+  // A topic can occur in the reference, comparison and practice sources.
+  // Give each heading one home, keeping any code sample and interview attribution.
+  const byHeading = new Map();
+  function notes(entries = []) {
+    const items = [];
+    for (const row of entries) {
+      const key = row.name.toLowerCase().replace(/[?.!]+$/,"").replace(/\s+/g," ").trim();
+      const existing = byHeading.get(key);
+      if (existing) {
+        if (row.report) existing.report ??= row.report;
+        if (row.text.includes("```") && !existing.text.includes("```")) existing.text += "\n\n"+row.text;
+        continue;
+      }
+      const note = {...row};
+      byHeading.set(key,note);
+      const n = rows.push(note)-1;
+      items.push(`<details data-note="${n}"><summary>${esc(note.name)} ${icon("chevron")}</summary><div class="md"></div></details>`);
+    }
+    if (!items.length) return "";
+    const preview = !singleSection && items.length > 6;
+    const more = preview ? `<button type="button" class="show-notes" aria-expanded="false">
+      <span>Show ${items.length-4} more</span><span>Show fewer</span> ${icon("chevron")}</button>` : "";
+    return `<div class="guide-notes">${items.join("")}${more}</div>`;
+  }
   const para = text => text ? `<p>${esc(text)}</p>` : "";
   const featured = pair => pair ? `<div class="guide-insight"><strong>${esc(pair[0])}</strong>${para(pair[1])}</div>` : "";
   panel("core", notes(blocks(material.sheet).map(row=>({...row,concept:true}))));
-  if (info || ecosystem[id]) panel(info ? "dependencies" : "terms",`<dl class="dependency-list">${dependencies(id).map(([name,use])=>
+  if (info?.dependencies || ecosystem[id]) panel(info ? "dependencies" : "terms",`<dl class="dependency-list">${dependencies(id).map(([name,use])=>
     `<div><dt>${esc(name)}</dt><dd>${esc(use)}</dd></div>`).join("")}</dl>`);
   panel("compare",featured(info?.mix) + notes(blocks(material.vs)));
   panel("tricky",featured(info?.trap) + notes(blocks(material.traps)));
   if (material.tools) {
     const groups = new Map();
     for (const tool of material.tools) {
-      if (!groups.has(tool.group)) groups.set(tool.group,[]);
-      groups.get(tool.group).push({name:tool.name,text:tool.use,tool:true});
+      const category = toolCategory(tool);
+      if (!groups.has(category)) groups.set(category,[]);
+      groups.get(category).push({name:tool.name,text:tool.use,tool:true});
     }
-    panel("tools",[...groups].map(([group, entries])=>`<div class="tool-group"><h4>${esc(group.replace(/^\d+\.\s*/,""))}</h4>${notes(entries)}</div>`).join(""));
+    panel("tools",[...groups].map(([group, entries])=>`<details class="tool-group">
+      <summary>${esc(group)} ${icon("chevron")}</summary>${notes(entries)}
+    </details>`).join(""));
   }
   panel("changes",notes(material.changes));
   panel("code", notes(blocks(material.snippets)));
   const self = selfChecks(id);
-  const practice = !material.oneliners ? 'data-page="interview"' : `data-ask="Quiz me on ${esc(label)}"`;
-  panel("interview",`<div class="guide-actions">
-    <button class="coach-btn primary" ${practice}>${icon("mic")} Mock interview</button>
-    <button class="subject" data-ask="Explore ${esc(label)}" data-overview="${esc(id === "map" ? "web-architecture" : id)}">${icon("message")} Ask the tutor</button>
+  const practice = notes([...(material.practice || []), ...practiceQuestions(id, material.oneliners)]);
+  if (practice || self) panel("interview",`<div class="guide-actions">
+    <button class="coach-btn primary" data-ask="Quiz me on ${esc(label)}">${icon("mic")} Mock interview</button>
     ${id === "database/sql" ? '<a href="/sql/">Practice SQL queries</a>' : ""}
     </div>${self ? `<details class="quick-checks"><summary>Check your understanding ${icon("chevron")}</summary>${self}</details>` : ""}
-    ${notes([...(material.practice || []), ...practiceQuestions(id, material.oneliners)])}`);
-  const related = (course?.topics || []).filter(name=>name!==label);
+    ${practice}`);
   const body = root.querySelector(".guide-body");
   body.removeAttribute("aria-live");
-  body.innerHTML = `<nav aria-label="In this guide" class="guide-jumps">
+  const navigation = singleSection ? "" : `<nav aria-label="In this guide" class="guide-jumps">
     ${panels.map(([key])=>`<button data-jump="${key}">${shortNames[key]}</button>`).join("")}
     <button data-jump="top" aria-label="Top of guide">${icon("up")}</button>
-    </nav><p role="status" class="guide-results" hidden></p>${panels.map(([,markup])=>markup).join("")}
-    ${related.length ? `<section class="guide-related"><h3>Related topics</h3><div class="topic-strip">${related.map(t=>`<button class="subject" data-ask="${esc(t)}">${esc(t)}</button>`).join("")}</div></section>` : ""}
-    <button class="back-to-guide" data-jump="top">${icon("up")} Back to top</button>`;
+    </nav>`;
+  body.innerHTML = `${navigation}<p role="status" class="guide-results" hidden></p>${panels.map(([,markup])=>markup).join("")}`;
 
   const details = [...root.querySelectorAll("[data-note]")];
   const field = root.querySelector('input[type="search"]');
   const expand = root.querySelector(".read-all");
   const allOpen = () => details.filter(node=>!node.hidden).every(node=>node.open);
   const updateExpand = () => {
+    if (!expand) return;
     expand.disabled = !details.some(node=>!node.hidden);
     expand.innerHTML = icon("book") + (allOpen() && !expand.disabled ? " Collapse all" : " Expand all");
   };
-  expand.onclick = () => {
+  const toolGroups = [...root.querySelectorAll(".tool-group")];
+  const previews = [...root.querySelectorAll(".show-notes")];
+  for (const button of previews) {
+    button.onclick = () => {
+      const expanded = button.getAttribute("aria-expanded") === "true";
+      button.setAttribute("aria-expanded", String(!expanded));
+      if (expanded) {
+        for (const node of button.parentElement.querySelectorAll("[data-note]:nth-child(n+5)")) node.open = false;
+        button.scrollIntoView({block:"nearest"});
+      }
+    };
+  }
+  if (expand) expand.onclick = () => {
     const open = !allOpen();
-    for (const node of details) if (!node.hidden) node.open = open;
+    for (const button of previews) button.setAttribute("aria-expanded", String(open));
+    for (const node of [...toolGroups,...details]) if (!node.hidden) node.open = open;
   };
   let saveFrame;
-  field.disabled = false;
+  if (field) field.disabled = false;
   for (const node of details) {
     const row = rows[node.dataset.note];
     const render = () => {
@@ -166,19 +221,25 @@ function buildGuide(root, topic, material, filterFlow) {
       });
     });
     if (history.state?.opened?.includes(node.dataset.note)) {
+      const group = node.closest(".tool-group");
+      if (group) group.open = true;
+      if (node.matches(":nth-child(n+5)")) node.parentElement.querySelector(".show-notes")?.setAttribute("aria-expanded","true");
       node.open = true;
       render();
     }
   }
 
+  if (!field) return;
   updateExpand();
   function filter() {
     const term = field.value.trim().toLowerCase();
+    root.classList.toggle("filtering",!!term);
     for (const node of details) {
       const {name,text,tool,concept} = rows[node.dataset.note];
       const example=(tool||concept) && visualExamples.get(name);
       const extra=example ? [example.title, ...example.steps.map(([,label,detail])=>label+" "+detail),tool?example.takeaway:""].join(" ") : "";
-      node.hidden = !!term && !(name+" "+text+" "+extra).toLowerCase().includes(term);
+      const category = node.closest(".tool-group")?.querySelector("summary").textContent || "";
+      node.hidden = !!term && !(category+" "+name+" "+text+" "+extra).toLowerCase().includes(term);
     }
     for (const item of root.querySelectorAll(".dependency-list div,.guide-insight,.guide-section > p,.guide-section > pre,.checkpoint")) {
       item.hidden = !!term && !item.textContent.toLowerCase().includes(term);
@@ -186,15 +247,21 @@ function buildGuide(root, topic, material, filterFlow) {
     for (const el of root.querySelectorAll(".tool-group,.quick-checks,.guide-notes,.dependency-list")) {
       el.hidden = !el.querySelector(el.matches("dl") ? "div:not([hidden])" : "[data-note]:not([hidden]),.checkpoint:not([hidden])");
     }
+    if (!term) for (const button of previews) {
+      if (button.parentElement.querySelector("[data-note][open]:nth-child(n+5)")) button.setAttribute("aria-expanded","true");
+    }
     const result = root.querySelector(".guide-results");
     const matchedFlow = filterFlow(term);
-    root.querySelector(".guide-actions").hidden = !!term;
-    const related = root.querySelector(".guide-related");
-    if (related) related.hidden = !!term;
+    const actions = root.querySelector(".guide-actions");
+    if (actions) actions.hidden = !!term;
+    for (const group of toolGroups) {
+      group.open = term ? !group.hidden : !!group.querySelector("[data-note][open]");
+    }
     let matches = 0;
     for (const section of root.querySelectorAll(".guide-section")) {
       section.hidden = !section.querySelector(":scope > :not(h3):not([hidden])");
-      root.querySelector(`[data-jump="${section.dataset.section}"]`).hidden = section.hidden;
+      const tab = root.querySelector(`[data-jump="${section.dataset.section}"]`);
+      if (tab) tab.hidden = section.hidden;
       if (!section.hidden) matches++;
     }
     result.hidden = !term || matchedFlow || matches > 0;
@@ -209,6 +276,7 @@ function buildGuide(root, topic, material, filterFlow) {
   }
   const thread = root.closest("#thread");
   const jumps = root.querySelector(".guide-jumps");
+  if (!jumps) return;
   const sections = [...root.querySelectorAll(".guide-section")];
   function markSection() {
     if (!root.isConnected) return thread.removeEventListener("scroll",markSection);
@@ -237,7 +305,7 @@ export async function mountGuide(thread, catalog, scrollTop) {
   const root = thread.querySelector(".topic-guide");
   if (!root) return;
   const topic = guideTopic(guideId(root.dataset.guide), catalog);
-  const filterFlow = bindFlow(root);
+  const filterFlow = topic.id === "tools" ? () => false : bindFlow(root);
   try {
     const material = cache.get(topic.id) || await fetchGuide(topic.id);
     cache.set(topic.id,material);

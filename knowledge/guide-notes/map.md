@@ -1,35 +1,23 @@
-## Frontend, backend and database
+## What does the browser send?
 
-The browser presents the interface. The server checks the request and applies business rules. The database keeps records after the browser closes.
+A request names the action, the destination and the data the server needs. The server looks up the price.
 
-> **Example** A passenger selects seat A7. The server checks availability. A database constraint prevents two confirmed reservations for that seat on the same trip.
+> **Example** `POST /orders` with `{"productId":7,"quantity":2}` asks for two notebooks.
 
-## HTML, CSS and JavaScript
+## What does the server save together?
 
-HTML gives a control its meaning. CSS sets the layout. JavaScript handles an action and updates the screen.
+One database transaction saves the order and the instruction to email a receipt. If either write fails, the database rolls back both.
 
-> **Example** A real button is keyboard accessible. Its click handler reads the selected seats and submits a reservation.
+> **Example** Order #42 and its pending receipt appear together, or neither appears.
 
-## HTTP requests and API responses
+## How does the confirmation reach the screen?
 
-The API defines what a caller sends and receives. The server maps a method and path to code, validates the input and checks access.
+The API sends an HTTP response back through the gateway. The browser reads the order number and total from the response.
 
-> **Example** `POST /orders` with `{"productId":7,"quantity":2}` asks for two units. The server checks the current price and returns `201 Created` with the order ID.
+> **Example** `201 Created` with `{"orderId":42,"total":40}` lets the page show “Order #42 confirmed · $40”.
 
-## Database transactions
+## What if the reply gets lost?
 
-A transaction groups changes that must succeed together. Commit saves them. Rollback cancels the changes made in that transaction.
+The browser retries with the same purchase key. The server checks whether it already processed that request for this shopper. This makes the retry safe, a property called idempotency.
 
-> **Example** Save a reservation and reduce the available seats in one transaction. If no seats remain, roll back the reservation.
-
-## Retries and idempotency
-
-The server may finish even if the reply gets lost. A client can send the same key for each attempt at one operation. The server associates that key with the caller, request and saved result.
-
-> **Example** If the payment times out, a retry with the original key can return the first receipt. A different purchase needs a new key.
-
-## Background work and event delivery
-
-Move work that can finish later to a worker. Save an event alongside the order, publish it after commit and let the consumer recognize duplicates.
-
-> **Example** The customer sees the booking reference immediately. When the email provider recovers, a worker retries the confirmation without creating another booking.
+> **Example** After a timeout, a second request with the same key returns order #42 without creating order #43.

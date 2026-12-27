@@ -37,6 +37,8 @@ storybook|Storybook|Shows a component separately in states such as loading or fa
 wcag|WCAG AA|An accessibility conformance level covering applicable A and AA criteria for a particular WCAG version.|Keyboard access, contrast, focus, accessible names|html:guides accessible markup in;playwright:has checks you can run in|WCAG 2.2,accessibility
 bitv|BITV 2.0|German accessibility regulation for covered federal public bodies. Compliance also involves specific legal requirements.|Accessible content, declarations, feedback mechanisms|wcag:shares criteria with|BITV
 #wire
+httpd|Apache HTTP Server|Serves web files and can forward requests to application servers.|Virtual hosts, modules, reverse proxy|http:serves;tomcat:can forward API requests to;html:can serve|httpd,Apache httpd
+localhost|localhost|Refers to the current network environment through a loopback address.|127.0.0.1, ::1, service ports|http:can be used to test services over;angular:can use a development server for|loopback
 dns|DNS|Looks up the address for a host name.|Resolvers, records, caches|udp:often queries over;tcp:also supports queries over|Domain Name System
 tcp|TCP|Delivers an ordered stream of bytes and retries lost data.|Connections, acknowledgments, flow control|ip:runs over|Transmission Control Protocol
 udp|UDP|Sends separate messages with no built-in guarantee of delivery or order.|Datagrams, ports, checksums|ip:runs over|User Datagram Protocol
@@ -69,6 +71,11 @@ aes|AES encryption|A standard symmetric cipher used by established libraries and
 iam|AWS IAM|Controls access to AWS resources.|Users, roles, policies, temporary credentials|aws:controls access inside;lambda:grants permissions to|IAM
 cors|CORS|Browser rules for when a page can read a response from another origin.|Allowed origins, response headers, preflight|http:uses headers in;springsec:integrates with|Cross Origin Resource Sharing
 #code
+concurrency|Concurrency|Lets multiple tasks make progress during overlapping periods.|Task scheduling, synchronization, shared state|js:can use the event loop in;webflux:can be managed with|concurrent programming
+threads|Multithreading|Uses multiple threads inside a process to run tasks.|Thread stacks, scheduling, locks, worker pools|concurrency:is one way to achieve;tomcat:is used by;jvm:is supported by the|Java threads,thread pool
+virtualthreads|Virtual threads|Let the Java runtime schedule many tasks that spend time waiting for I/O.|Carrier threads, scheduling, blocking operations|threads:are a form of;jvm:are scheduled by the|Project Loom
+collections|Java Collections Framework|Provides interfaces and implementations for groups of objects and key-value mappings.|List, Set, Queue, Map|java:is part of;streams:can supply data to|ArrayList,HashMap,HashSet
+streams|Java Streams|Describe a pipeline that processes values when a terminal operation runs.|Source, filter, map, terminal operation|java:are part of;threads:can run in parallel using|Stream API
 micro|Microservices|Split an application into services that can change and deploy independently.|Service boundaries, APIs, data ownership|boot:can be built with;rest:can communicate through a;eda:can use;k8s:can run on|Microservice,Microservices architecture
 python|Python|A programming language used for services, data processing and AI.|Functions, modules, packages, interpreter|pytorch:can train models with;opencv:has bindings for;lambda:can run on|Py
 java|Java|A language used to implement business rules and services.|Classes, interfaces, collections, exceptions|jvm:compiles to bytecode for the;spring:can build services with;jdbc:can access data through
@@ -96,13 +103,14 @@ jsp|JSP|A page template rendered on a Java server.|Markup, expression language, 
 jstl|JSTL|Standard tags for loops, conditions and formatting in JSP.|Core tags, formatting tags, functions|jsp:is used inside|Jakarta Tags
 jasperengine|Tomcat Jasper|Tomcat’s implementation of the JSP engine.|Page compiler, generated servlet classes|jsp:compiles;tomcat:ships with|Jasper
 struts|Struts|An action-based MVC framework for Java web apps.|Actions, interceptors, results|servlet:runs on;jsp:can render views with|Apache Struts,Struts 2
-tomcat|Tomcat|A servlet container that can run a web application.|Connectors, servlet engine, JSP engine|jvm:runs on|Apache Tomcat
+tomcat|Apache Tomcat|An HTTP server and servlet container that runs Java web applications.|Connectors, servlet engine, JSP engine|jvm:runs on|Tomcat
 jetty|Jetty|An HTTP server and embeddable servlet container.|Connectors, handlers, servlet support|jvm:runs on;boot:can be embedded in|Eclipse Jetty
 jboss|JBoss EAP|Red Hat’s enterprise Java application server.|Web container, transactions, messaging, management|jakarta:implements APIs from;wildfly:is based on|JBoss
 wildfly|WildFly|Community application server in the JBoss lineage.|Undertow, deployment services, management model|jakarta:implements APIs from|JBoss AS
 weblogic|WebLogic|Oracle’s application server for enterprise Java workloads.|Domains, managed servers, data sources|jdbc:manages connection pools for;servlet:hosts|Oracle WebLogic
 websphere|WebSphere|IBM’s family of Java application runtimes.|Application hosting, administration, data sources|servlet:hosts;ibmmq:can integrate with|IBM WebSphere
 #data
+btree|B-tree index|Narrows a database lookup by following sorted keys through a balanced tree of pages.|Root, separators, leaf pages, page splits|postgres:is supported by;mysql:is supported by;sql:can speed up queries written in|B+ tree,B-tree,B+tree,B tree,indexing
 sql|SQL|A language for defining and querying related data.|Tables, joins, indexes, transactions|mariadb:runs on;postgres:runs on;mysql:runs on|Structured Query Language
 tx|Transactions|Group related writes so they succeed or fail together.|Begin, commit, rollback, isolation|jdbc:can be controlled through;jpa:can wrap work done with
 jdbc|JDBC|Java’s API for sending database commands through a driver.|DataSource, Connection, PreparedStatement, ResultSet|sql:executes;dbdriver:uses|Java Database Connectivity
@@ -209,7 +217,7 @@ appd|AppDynamics|Traces application transactions and finds slow components.|Agen
 dynatrace|Dynatrace|Monitors services, infrastructure and dependencies.|Agents, service maps, traces, alerts|k8s:can monitor;tuning:can guide
 jfr|JFR|Captures timestamped events from a running JVM.|Event types, recordings, stack traces|tuning:provides evidence for|Java Flight Recorder,JDK Flight Recorder
 jprofiler|JProfiler|Inspects JVM performance interactively.|CPU samples, memory analysis, thread views|jvm:profiles the;tuning:guides
-tuning|JVM performance tuning|Measure a bottleneck, change one thing, then compare under the same load.|Latency, CPU, memory, garbage collection, threads|jvm:targets the|Performance tuning Java JVM,Java JVM performance tuning
+tuning|JVM performance tuning|Measure a bottleneck, change one thing, then compare under the same load.|Latency, CPU, memory, garbage collection, threads|jvm:targets the|JVM tuning,Performance tuning Java JVM,Java JVM performance tuning
 ms|Microsoft Sentinel|Collects security events and helps teams investigate incidents.|Connectors, analytics rules, incidents, playbooks|servicenow:can open incidents in|Azure Sentinel,Sentinel tools
 sentinel|Alibaba Sentinel|Protects services from overload and cascading failures.|Flow limits, circuit breakers, runtime metrics|boot:can protect services built with|Sentinel tools
 #ai
