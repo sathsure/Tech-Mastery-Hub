@@ -30,7 +30,7 @@ import type { MockState } from "./chat-contracts.js";
 import { questionKey, searchQuestions, type SearchConfidence, type SearchResult } from "./question-search.js";
 import { needsProfile, PROFILE_NEEDED_MARKDOWN, withoutProfileChips } from "./profile-gate.js";
 import { guides, guideAnswer, conceptPrompt } from "./guide-library.js";
-import { lessonQuestions, lessons, neighbors, subject, upgradeSections } from "./lesson-search.js";
+import { lessonQuestions, lessons, neighbors, subject, upgradeSections, fundamentalLookup } from "./lesson-search.js";
 import { askLink } from "./chat-guidance.js";
 import { TOPIC_LABELS } from "./topic-labels.js";
 
@@ -482,6 +482,12 @@ export async function* runChat(request: ChatRequest, options: ChatOptions = {}):
     const choices = upgrades?.map(note => note.question) ?? [...upgradeSections.values()].map(notes => notes[0].section[0]);
     const list = choices.map(name => "- " + askLink(name, name)).join("\n");
     yield* builtAnswer(request, emptySearch({ mode: "browse" }), "overview", "**Before and after**\n\nChoose a lesson to see what changed, why and how to test it.\n\n" + list, []);
+    return;
+  }
+  const fundamental = !request.topic && fundamentalLookup.get(key);
+  if (fundamental && !broad && !guideAnswer(request.message)) {
+    const text = "**" + fundamental.question + "** [1]\n\n" + fundamental.answer;
+    yield* builtAnswer(request, emptySearch({}), "answer", text, neighbors(fundamental), [fundamental]);
     return;
   }
   const pair = key.split(/\s+(?:vs\.?|versus)\s+/);

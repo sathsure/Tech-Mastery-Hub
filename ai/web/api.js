@@ -22,6 +22,7 @@ export function hasProfile() {
 const profileParam = () => (hasProfile() ? "&profile=1" : "");
 
 export const fetchCatalog = () => getJson("/catalog");
+export const fetchFundamentals = () => getJson("/fundamentals");
 export const fetchGuide = topic => getJson("/guide?topic=" + encodeURIComponent(topic));
 export const fetchAnswerGuide = id => getJson("/interview-help?id=" + encodeURIComponent(id));
 export const fetchEntry = id => getJson(`/entry?id=${encodeURIComponent(id)}${profileParam()}`);

@@ -81,12 +81,8 @@
 .flow-tip p { padding-bottom:17px; font:400 15px/1.5 "Segoe UI",system-ui,sans-serif }
 .flow-film-label { display:inline-flex; gap:5px; align-items:center; flex:none; color:var(--text-2); font-size:12px }
 .flow-film-label .icon { width:15px; height:15px }
-.flow-tip video {
-  /* Keep native controls clear of the on-screen captions, even when paused. */
-  display:block; width:min(100%,580px); height:calc(min(580px, 100cqi - 40px) * 760 / 1080 + 52px);
-  object-fit:contain; object-position:top; border-radius:14px;
-  margin:0 auto 19px; background:#101429; border:1px solid var(--edge);
-}
+/* A lazy video must fit even before the interactive player attaches. */
+.flow-tip > video { display:block; width:100%; max-width:580px; height:auto; margin-inline:auto }
 .flow-tip .film-input {
   margin:0 auto 12px; width:min(100%,580px); font:500 14px/1.65 Consolas,monospace;
   overflow-x:auto; color:var(--text); background:var(--bg); padding:10px 14px;
@@ -145,7 +141,6 @@
   .flow-controls button { width:40px; height:36px }
   .flow-tip { margin:0 15px }
   .flow-tip .film-input { font-size:clamp(11px, 3.4cqi, 14px); padding-inline:9px }
-  .flow-tip video { height:calc(min(580px, 100cqi - 30px) * 760 / 1080 + 52px) }
   .flow-decision div { flex-direction:column; gap:3px; font-size:13px; padding:9px 4px }
   .flow-decision div .icon { transform:rotate(90deg) }
 }

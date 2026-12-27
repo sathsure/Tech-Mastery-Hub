@@ -12,7 +12,12 @@ try {
   page.setDefaultTimeout(7500);
   const click = selector => page.locator(selector).click();
   const wait = selector => page.waitForSelector(selector);
-  const open = name => click("#hub-nav [data-page=" + name + "]");
+  const open = async name => {
+    const link=page.locator("#hub-nav [data-page="+name+"]");
+    await link.waitFor({state:"attached"});
+    if(!await link.isVisible())await link.locator("..").locator("summary").click();
+    await link.click();
+  };
   const expand = text => page.locator("summary").filter({hasText:text}).click();
   const bodies = [];
   page.on("request",r => { if (r.postData()) bodies.push(r.postData()); });
@@ -28,23 +33,32 @@ try {
   await page.fill("#topic-query","docker");
   await wait('#topic-results [data-ask="Docker"]');
   await open("map");
+  await wait("[data-section=core] summary");
+  assert.equal(await page.locator(".guide-section").count(),1);
+  assert.equal(await page.locator(".guide-jumps, [data-section=tools], .guide-actions, .guide-related").count(),0);
+  await expand("How does the confirmation");
+  await wait(".guide-notes [open] code");
+  assert.match(await page.innerText(".guide-notes [open]"),/201 Created/);
+  await open("library");
+  await click(".topic-guides [data-page=tools]");
   await wait("[data-section=tools]");
   assert.ok(await page.locator("[data-section=tools] [data-note]").count() >= 60);
-  await click(".quick-checks summary");
-  await click('[data-example="0"] [data-choice="0"]');
-  assert.match(await page.innerText('[data-example="0"] p'), /Try again/);
-  await click('[data-example="0"] [data-choice="1"]');
-  await wait(".checkpoint.correct");
-  await click('.guide-related [data-ask="JPA"]');
+  assert.equal(await page.locator(".tool-group[open]").count(),0);
+  await click(".new-chat");
+  await page.fill("#input","JPA");
+  await page.keyboard.press("Enter");
   await click(".decision summary");
   await click(".src-btn");
   await wait("#viewer-body p");
   assert.match(await page.innerText("#viewer-title"), /JPA/);
   await page.keyboard.press("Escape");
   await click("#back");
+  await wait("#composer-home");
+  await click("#back");
   await wait("[data-section=tools]");
-  console.log("Passed continuous web flow, knowledge checks, source and Back.");
+  console.log("Passed focused request flow, tool directory, source and Back.");
 
+  await click('[data-section="shortcuts"] summary');
   for (const name of ["java","spring","angular"]) {
     await click("#topic-list [data-page=" + name + "]");
     await wait(".guide-notes");
@@ -58,6 +72,9 @@ try {
     await page.waitForFunction(()=>document.querySelector(".read-all").innerText.includes("Collapse"));
     await click(".read-all");
     await page.waitForFunction(()=>!document.querySelector("[data-note][open]"));
+    await click(".quick-checks summary");
+    await click('[data-example="0"] [data-choice="0"]');
+    await wait('[data-example="0"] p:not(:empty)');
     await click("[data-jump=compare]");
     await page.locator("[data-section=compare] summary").first().click();
     await wait("[data-section=compare] [open] .md > *");
@@ -72,11 +89,15 @@ try {
     }
   }
   await open("library");
-  await expand("memory");
-  await click("[data-animation]");
+  await expand("Architecture & fundamentals");
+  await click(".catalog-grid [data-page=under-the-hood]");
+  await click(".flow-tip summary");
+  await page.locator("[data-animation]").scrollIntoViewIfNeeded();
   await page.waitForFunction(()=>document.querySelector("#memory img")?.naturalWidth>0);
   await click("[data-animation]");
-  await click(".rows [data-action=workshop]");
+  assert.ok(await page.locator("#memory").isHidden());
+  await open("library");
+  await click(".topic-guides [data-action=workshop]");
   assert.equal(await page.locator("[data-lab=build]").count(),0);
   await click(".lab-list [data-lab=trace]");
   await click("[data-lab=pick-1]");
@@ -181,18 +202,18 @@ try {
   await click("a[href*=Quiz]");
   await wait(".interview-answer");
   await page.goto(base+"?view=film");
-  await wait("[data-section=tools]");
+  await wait("[data-guide=map] [data-section=core]");
   assert.equal(await page.locator("video").count(),0);
   for (const width of [320,375,390,420,640,768,821,1024,1366,1440]) {
     await page.setViewportSize({width,height:800});
-    for (const view of ["home","spring","map","library","interview","market"]) {
+    for (const view of ["home","spring","map","tools","library","interview","market"]) {
       await page.goto(base+"?view="+view);
       await wait(view==="home" ? "#composer-home" : ".coach");
       assert.ok(await page.evaluate(()=>["#thread",".topbar-inner"].every(selector=>{
         const el=document.querySelector(selector);
         return el.scrollWidth<=el.clientWidth+1;
       })),view+" overflow at "+width);
-      if (view==="spring" || view==="map") {
+      if (view==="spring") {
         await wait(".guide-jumps");
         assert.ok(await page.evaluate(() => document.querySelector(".guide-jumps").scrollWidth <= document.querySelector(".guide-jumps").clientWidth+1),view+" navigation overflow at "+width);
       }

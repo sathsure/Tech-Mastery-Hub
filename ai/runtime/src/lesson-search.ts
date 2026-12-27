@@ -103,6 +103,40 @@ for (let i = 0; i < lines.length; i++) {
   lessons.set(question.toLowerCase(), note);
 }
 
+// Use the same Markdown for the tutor, its source viewer and the Fundamentals page.
+const fundamentalsPath = "knowledge/guide-notes/fundamentals.md";
+const fundamentals = readFileSync(resolve(REPOSITORY_ROOT, fundamentalsPath), "utf8").split(/\r?\n/);
+export const fundamentalNotes: {id:string; category:string; question:string; answer:string; aliases:string[]}[] = [];
+export const fundamentalLookup = new Map<string, Evidence>();
+for (let i = 0; i < fundamentals.length; i++) {
+  const line = fundamentals[i];
+  if (line.startsWith("## ")) {
+    section = line.slice(3);
+    group = [];
+  }
+  if (!line.startsWith("### ")) continue;
+  const question = line.slice(4);
+  const meta = fundamentals[i+1]?.match(/^<!-- ([\w-]+) \| (.+) -->$/);
+  if (!meta || !section) throw new Error("Missing Fundamentals metadata for "+question);
+  const [, id, keywords] = meta;
+  const names = keywords.split(", ");
+  let end = i + 2;
+  while (end < fundamentals.length && !/^#{2,3} /.test(fundamentals[end])) end++;
+  const answer = fundamentals.slice(i+2,end).join("\n").trim();
+  const note: Evidence = {
+    id: fundamentalsPath+"#L"+(i+1), n:1, kind:"question", question, section:[section],
+    topics:[], relatedTopics:[], path:fundamentalsPath, startLine:i+1, endLine:end,
+    summary:answer.split("\n")[0], answer, codeLanguages:[], visuals:[], matchedBy:"name"
+  };
+  group.push(note);
+  groups.set(note.id, group);
+  fundamentalNotes.push({id, category:section, question, answer, aliases:names});
+  lessons.set(question.toLowerCase(), note);
+  for (const term of [question, ...names]) {
+    fundamentalLookup.set(subject(term),note);
+  }
+}
+
 export function neighbors(note: Evidence) {
   return groups.get(note.id)?.filter(other => other !== note)
     .sort((a, b) => Math.abs(a.startLine - note.startLine) - Math.abs(b.startLine - note.startLine))

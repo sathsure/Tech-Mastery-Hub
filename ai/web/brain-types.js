@@ -21,6 +21,10 @@ function tag(family, role, keys) {
   }
 }
 tag("idea","Architecture","eda micro");
+tag("idea","Execution model","concurrency threads virtualthreads");
+tag("idea","Networking","localhost");
+tag("idea","Index structure","btree");
+tag("lib","Java API","collections streams");
 tag("idea","Pattern","outbox di webhook");
 tag("idea","Practice","ci cd shift tuning iac");
 tag("idea","Design","hld lld");
@@ -73,7 +77,8 @@ tag("frame","Telemetry","otel");
 tag("tool","Message broker","ibmmq rabbit solace");
 tag("tool","API gateway","kong");
 tag("tool","Proxy server","nginx");
-tag("tool","Web server","tomcat jetty");
+tag("tool","Web server","httpd");
+tag("tool","Servlet container","tomcat jetty");
 tag("tool","JSP compiler","jasperengine");
 tag("tool","App server","jboss wildfly weblogic websphere");
 tag("tool","SQL database","mariadb postgres mysql");

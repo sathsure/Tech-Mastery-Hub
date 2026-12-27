@@ -6,11 +6,11 @@ function story(title, frames, tip, decision) {
 
 export const stories = {
   map: story("From checkout to confirmation", [
-    ["browser","Browser","2 notebooks","You tap Buy. The browser sends the quantity and a key for this purchase."],
+    ["browser","Browser","2 notebooks","You tap Buy. The browser sends the product ID, quantity and a key for this purchase."],
     ["gateway","Gateway","POST /orders","The gateway reads the request path and routes it to the orders API."],
     ["server","Orders API","2 × $20 = $40","The server looks up the price and calculates the total."],
-    ["database","Database","Order #42","The app saves the order and a pending receipt together. The browser can now show order #42."],
-    ["mail","Worker","Receipt sent","A worker picks up the pending receipt and sends the email in the background."]
+    ["database","Database","Order #42","The app saves the order and a pending receipt together. The API replies with order #42 and the $40 total."],
+    ["mail","Email worker","Receipt sent","The browser can show the confirmation right away. A separate worker sends the receipt in the background."]
   ], ["What if the email fails?","Keep the order. Retry the pending email using its receipt ID so a retry can be recognized. This is the transactional outbox pattern."],
   ["Did the email service accept the receipt?","Mark it as sent","Retry the receipt later"]),
   java: story("How Order.java runs", [
@@ -161,7 +161,7 @@ export const stories = {
     ["branch","Reference","Session → cart","A live session holds a reference, so the program can still reach the cart."],
     ["search","Unreachable","No live path","The session expires and the last reachable reference disappears."],
     ["cpu","Collect","Memory reused","During a later collection, the JVM can reclaim the space for other objects."]
-  ], ["A memory leak clue","An unwanted object can stay reachable through a growing cache. Check which object still holds the reference."]),
+  ], ["How does memory get reclaimed?","Each dot is an object. The collector marks reachable objects and frees the rest. A growing cache can keep unused objects reachable."]),
   "system-design": story("Scale a popular product lookup", [
     ["graph","Demand","1,000 reads/s","Estimate peak reads per second and how fresh the product data must be."],
     ["gateway","Balance","2 app servers","A load balancer distributes requests across available instances."],

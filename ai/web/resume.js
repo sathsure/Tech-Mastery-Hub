@@ -70,14 +70,14 @@ export function detectSkills(text, skills, longestOnly=false) {
 
 export function interviewPage(skills) {
   return `<header class="coach-intro"><h2>Practice for your interview</h2>
-    <p>Choose skills or a company. I’ll ask one question at a time and score each answer.</p></header>
+    <p>Choose skills or a company for a scored mock interview.</p></header>
     <section id="resume-panel">
       <div class="resume-entry">
         <input type="file" id="resume-file" accept=".pdf,.docx,.txt,.md" hidden>
         <button class="import-resume" id="choose-resume">${icon("file")} Choose résumé</button>
         <button class="plain-link" id="paste-toggle" aria-expanded="false" aria-controls="paste-area">Paste skills</button>
       </div>
-      <p class="fine-print">PDF, DOCX or text · Up to 8 MB · First 15 PDF pages. Files and pasted text stay in this browser.</p>
+      <p class="fine-print">PDF, DOCX or text · 8 MB max · First 15 PDF pages</p>
       <div id="paste-area" hidden>
         <textarea id="resume-text" rows="4" maxlength="60000" placeholder="Paste your technical skills or résumé here" aria-label="Résumé or skills" autocomplete="off" spellcheck="false"></textarea>
         <button class="subject" id="read-skills">Find my skills</button>
@@ -88,7 +88,7 @@ export function interviewPage(skills) {
           <button type="button" class="profile-toggle" id="edit-profile" aria-expanded="false" aria-controls="profile-fields">${icon("network")} My Tech Brain skills <span id="profile-count">0</span> ${icon("chevron")}</button>
         </div>
         <div id="profile-fields" hidden>
-          <p class="fine-print">Remove incorrect matches. Submit or start an interview to save these skill names in this browser.</p>
+          <p class="fine-print">Remove incorrect matches. Submit or start an interview to save your skills here.</p>
           <div id="profile-tags"></div>
           <div class="profile-add">
             <input id="profile-input" list="profile-options" aria-label="Other skills" placeholder="Add a skill" autocomplete="off">
@@ -117,12 +117,12 @@ export function interviewPage(skills) {
       ${roundControls()}
       <p class="fine-print" id="coverage" aria-live="polite"></p>
       <button class="coach-btn primary" id="begin-interview" disabled>Start interview ${icon("arrow")}</button>
-      <p class="fine-print">The tutor receives your selected skills, interview settings and answers. Your résumé stays in this browser.</p>
+      <p class="fine-print">Your résumé stays on this device. The tutor receives only your selections and answers.</p>
     </section>
-    <section class="rows">
-      <button class="link-row" data-ask="Interview prep" data-overview="interview-prep">${icon("briefcase")} Prepare for a role ${icon("chevron")}</button>
-      <button class="link-row" data-ask="Revise">${icon("layers")} Review flashcards ${icon("chevron")}</button>
-    </section>`;
+    <details class="disclose rows"><summary>${icon("layers")} More interview practice ${icon("chevron")}</summary>
+      <button class="link-row" data-ask="Interview prep" data-overview="interview-prep">Prepare for a role ${icon("chevron")}</button>
+      <button class="link-row" data-ask="Revise">Review flashcards ${icon("chevron")}</button>
+    </details>`;
 }
 
 export function setupInterview(root,skills,bank=[]) {
@@ -168,7 +168,8 @@ export function setupInterview(root,skills,bank=[]) {
     find("#profile-link").hidden=!saved.length || dirty;
     find("#reset-profile").hidden=!draft.size;
     result.hidden=!saved.length || dirty;
-    profileStatus.textContent=dirty?"Submit to update your Tech Brain map.":saved.length?"Saved in this browser. Select a color to see your map.":"Add skills or choose a résumé.";
+    find(".profile-bottom").hidden = !dirty && find("#profile-fields").hidden && !saved.length;
+    profileStatus.textContent=dirty?"Submit to update Tech Brain.":saved.length?"Skills saved on this device.":"Add skills or choose a résumé.";
   }
   function updateProfile() {
     updateActions();
@@ -182,7 +183,10 @@ export function setupInterview(root,skills,bank=[]) {
   }
   addInput.oninput=updateActions;
   paste.oninput=updateActions;
-  find("#edit-profile").onclick=()=>expandProfile(find("#profile-fields").hidden);
+  find("#edit-profile").onclick=()=>{
+    expandProfile(find("#profile-fields").hidden);
+    updateActions();
+  };
   find("#profile-tags").onclick=e=>{
     const target=e.target.closest("[data-remove-known]");
     if (!target) return;
@@ -244,7 +248,7 @@ export function setupInterview(root,skills,bank=[]) {
       addInput.focus({preventScroll:true});
     }
   };
-  expandProfile(true);
+  expandProfile(!!history.state?.editSkills);
   find("#reset-profile").onclick=()=>{
     draft.clear();
     imported=false;

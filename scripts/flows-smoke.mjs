@@ -25,7 +25,7 @@ try {
   const play=page.locator(".flow-play");
   const point=page.locator(".flow-point");
   const tip=page.locator(".flow-tip summary");
-  await play.click();
+  await page.waitForSelector(".flow-card.is-playing");
   await page.waitForSelector('.flow-point[data-frame="1"][aria-pressed=true]');
   await play.click();
   assert.match(await play.innerText(),/Resume/);
@@ -52,7 +52,7 @@ try {
     const clip=page.locator(".flow-tip video");
     assert.equal(await clip.getAttribute("src"),null);
     await tip.click();
-    await clip.evaluate(v=>v.play());
+    await clip.scrollIntoViewIfNeeded();
     await page.waitForFunction(()=>document.querySelector(".flow-tip video").currentTime>.1);
     assert.ok(await clip.evaluate(v=>v.duration>11.8 && v.duration<13 && v.videoWidth===1080 && v.seekable.length));
     await clip.evaluate(v=>{v.currentTime=9;});

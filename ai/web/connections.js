@@ -28,9 +28,7 @@ export const connections = {
     trap:["An old search result overwrites a new one","Typing quickly can start overlapping requests. Use switchMap for searches so the view listens to the latest request. Avoid cancelling writes that must finish."]
   },
   map: {
-    intro:"Follow one checkout from a browser click to a saved order. See which tools work together, which ones overlap, and what can go wrong.",
-    dependencies:[["Frontend","HTML, CSS and JavaScript handle the page. Angular and React are two ways to organize a complex interface."],["Network","DNS finds the host. HTTPS protects the request. A gateway can route it to the right service."],["Backend","A Java application with Spring Boot can check the shopper, validate the order and calculate the total."],["Storage","A database keeps the order. Redis may cache frequently read details. A message broker can deliver work to another service."],["Delivery","Git keeps the code. Jenkins can run tests. Docker packages the application and Kubernetes can run replicas."],["Operations","Prometheus measures. Grafana displays. Logs and traces help you locate a failing request."]],
-    trap:["A double click creates two orders","Disabling the button helps on one device. The server also needs a unique purchase key and a database rule to prevent duplicate requests from succeeding."]
+    intro:"Select a step to see what it sends or receives."
   }
 };
 

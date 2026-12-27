@@ -19,7 +19,7 @@ import { isContextQuestion, loadQuestionIndex } from "./question-index.js";
 import { REPOSITORY_ROOT } from "./question-indexer.js";
 import { TOPIC_DESCRIPTIONS, TOPIC_LABELS } from "./topic-labels.js";
 import { needsProfile } from "./profile-gate.js";
-import { lessons, lessonQuestions, upgradeSections } from "./lesson-search.js";
+import { lessons, lessonQuestions, upgradeSections, fundamentalNotes } from "./lesson-search.js";
 import { loadRevisionPage } from "./chat-revision.js";
 import { guides, conceptSources } from "./guide-library.js";
 import { interviewBank } from "./interview-bank.js";
@@ -278,18 +278,19 @@ export async function handleWebRoute(request: IncomingMessage, response: ServerR
     sendJson(response, guide ? 200 : 404, { data:guide });
     return true;
   }
+  if (path === "/fundamentals") {
+    sendJson(response, 200, {data:fundamentalNotes});
+    return true;
+  }
   if (path === "/guide") {
     const topic = url.searchParams.get("topic") ?? "";
     const guide=guides.get(topic);
-    if (guide && !guide.technical) {
-      const {sheet}=guide;
-      if (topic !== "map") {
-        sendJson(response, 200, {data:{sheet}});
-        return true;
-      }
+    if (topic === "tools") {
       const tools = [...new Set(lessons.values())].filter(entry => entry.path.endsWith("/checkout-stack.md"))
         .map(entry => ({group:entry.section[0], name:entry.question, use:entry.answer}));
-      sendJson(response, 200, {data:{sheet,tools}});
+      sendJson(response, 200, {data:{tools}});
+    } else if (guide && !guide.technical) {
+      sendJson(response, 200, {data:{sheet:guide.sheet}});
     } else if (guide) {
       const kinds = ["vs", "traps", "snippets", "oneliners"] as const;
       const pages = await Promise.all(kinds.map(async kind => [kind, await loadRevisionPage(kind,topic)]));

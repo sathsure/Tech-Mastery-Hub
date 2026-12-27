@@ -45,13 +45,15 @@ function eventStamp(id) {
 }
 function howToStart() {
   return `<aside class="tb-info">
-    <div class="tb-kicker">${icon("route")} Try a real example</div>
-    <h3>Follow one request</h3>
-    <p>See how a click becomes a saved order, or choose another example.</p>
+    <h3>Explore connections</h3>
+    <button class="tb-more" data-page="tools">${icon("layers")} Tool examples ${icon("arrow")}</button>
+    <button class="tb-more" data-group="cloud">${icon("cloud")} Cloud providers ${icon("arrow")}</button>
+    <details class="tb-examples"><summary>Follow a request</summary>
     <div class="tb-stories">${journeys.map(([label],i)=>`<button data-path="${i}">${icon(["panel","lock","branch","sparkles","message"][i])} ${label} ${icon("arrow")}</button>`).join("")}</div>
-    <button class="tb-more" data-group="cloud">${icon("cloud")} Browse cloud providers ${icon("arrow")}</button>
-    <h4>Common mix-ups</h4>
+    </details>
+    <details class="tb-examples"><summary>Common mix-ups</summary>
     <div class="tb-pairs">${[["jms","ibmmq"],["jpa","hibernate"],["jwt","cookie"],["docker","k8s"]].map(([a,b])=>`<button data-pair="${a} ${b}">${name(a)} &amp; ${name(b)} ${icon("swap")}</button>`).join("")}</div>
+    </details>
   </aside>`;
 }
 
@@ -285,6 +287,12 @@ function delivery() {
   </section>`;
 }
 
+const internals = {
+  httpd:"servers", tomcat:"servers", jetty:"servers", localhost:"localhost", mvc:"mvc", boot:"boot-start",
+  jdk:"jvm", jre:"jvm", jvm:"jvm", jfr:"tuning", tuning:"tuning", concurrency:"concurrency", threads:"thread",
+  virtualthreads:"virtual", collections:"collections", streams:"streams", btree:"btree", sql:"sql-order",
+  docker:"docker", git:"git", angular:"angular-click", webflux:"event-loop", jdbc:"pool"
+};
 function focus(group,id) {
   if (group==="cloud" && (!id || providers.has(id))) return cloudPanel(id);
   const provider=services.get(id)?.provider;
@@ -300,6 +308,7 @@ function focus(group,id) {
     <div class="tb-kicker">${icon(g.icon)} ${title(group)}</div>
     <h3>Key parts</h3><p>${esc(entry.inside)}</p>
     ${distinctions[id]?`<p class="tb-tip">${esc(distinctions[id])}</p>`:""}
+    ${internals[id] ? `<button class="tb-more" data-page="fundamentals" data-fundamental="${internals[id]}">${icon("play")} See how it works</button>` : ""}
     ${milestones(id)}
     ${changes.filter(([a,b])=>a===id||b===id).map(([, ,text,url])=>`<p class="tb-tip">${esc(text)} ${source(url)}</p>`).join("")}
     ${provider?source(providers.get(provider)[2],name(provider)+" catalog"):openGuide(g,id)}

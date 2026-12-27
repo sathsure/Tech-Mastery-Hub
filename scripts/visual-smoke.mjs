@@ -135,13 +135,13 @@ try {
   },samples);
   assert.deepEqual(missing,[]);
 
-  await page.goto(base+"?view=map");
+  await page.goto(base+"?view=tools");
   const tools="[data-section=tools] ";
-  await page.waitForSelector(tools+"[data-note]");
+  await page.waitForSelector(tools+".tool-group > summary");
   await page.fill(".guide-meta input","deploying a checkout service");
   assert.equal(await page.locator(tools+"[data-note]:visible").count(),1);
   await page.fill(".guide-meta input","");
-  await page.locator(tools+"[data-note]").evaluateAll(nodes=>nodes.forEach(node=>node.open=true));
+  await page.click(".read-all");
   await page.waitForFunction(n=>document.querySelectorAll("[data-section=tools] .lesson-visual").length===n,directory.length);
   for (const width of [1440,768,390,320]) {
     await page.setViewportSize({width,height:900});

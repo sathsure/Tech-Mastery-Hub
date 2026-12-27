@@ -147,7 +147,7 @@ body:not([data-view=chat]) [data-action=export] { display:none }
 .disclose summary { list-style:none }
 .disclose summary::-webkit-details-marker { display:none }
 .disclose summary .icon:first-child,.link-row .icon:first-child { width:19px; color:var(--accent) }
-.disclose summary .icon:last-child,.link-row .icon:last-child,.topic-guides > * > .icon { margin-left:auto }
+.disclose summary .icon:last-child,.link-row .icon:last-child,.topic-guides > * > .icon:last-child { margin-left:auto }
 .disclose[open] > summary > .icon:last-child { transform:rotate(90deg) }
 .disclose[open] > :not(summary) { margin:0 20px 17px; animation:coach-enter .25s var(--ease) }
 .disclose ol li { padding:4px }

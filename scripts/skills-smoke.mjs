@@ -66,6 +66,7 @@ try {
   }
   await wait("#resume-tags [data-skill=Angular] .skill-dot[data-level=known]");
   assert.equal(await page.locator("#resume-tags [aria-pressed=true]").count(),7);
+  await click('[data-section="shortcuts"] summary');
   await wait("#topic-list [data-page=java] [data-level=known]");
   await click("#profile-link");
   await wait(".tb-stage");
@@ -91,6 +92,7 @@ try {
   await wait(".tb-demo-body [data-tool=registry]");
   await fits();
   await click("#hub-nav [data-page=library]");
+  await click(".catalog-category summary:has-text('Frontend')");
   await wait(".catalog-grid [data-overview=angular] [data-level=known]");
   await wait(".catalog-grid [data-overview=typescript] [data-level=related]");
   await open("group=cloud");
