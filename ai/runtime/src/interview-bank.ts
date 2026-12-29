@@ -8,7 +8,7 @@ const reports = {
   fe1: { company: "Chubb", url: "https://www.geeksforgeeks.org/interview-experiences/chubb-interview-experience-assocaite-engineer-trainee-aet-on-campus/" },
   react2: { company: "ClearFeed", url: "https://www.geeksforgeeks.org/interview-experiences/clearfeed-interview-experience-for-sde-intern/" },
   ops0: { company: "HCLTech", url: "https://www.geeksforgeeks.org/interview-experiences/hcl-tech-azure-l3-support-devpos-interview-questions/" },
-  node0: { company: "TCS", url: "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-full-stack-developer-off-campus-2026/" },
+  node0: { interviewDate:"July 2026", checked:"2026-12-28", company: "TCS", url: "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-full-stack-developer-off-campus-2026/" },
   python0: { company: "Modak Analytics", url: "https://www.geeksforgeeks.org/interview-experiences/modak-analytics-interview-experience-software-developer/" },
   ai0: { company: "Welspun", url: "https://www.geeksforgeeks.org/interview-experiences/welspun-interview-experiance-for-sr-data-scientist/" },
   testing2: { company: "PayU", url: "https://www.geeksforgeeks.org/interview-experiences/payu-qa-intern-interview-experience-2026/" },
@@ -22,7 +22,7 @@ export interface InterviewPrompt {
   answer: string;
   summary: string;
   skills?: string[];
-  report?: { company:string; url:string };
+  report?: { interviewDate?:string; checked?:string; company:string; url:string };
   official?: { company:string; url:string; published:boolean };
   steps?: string[];
   /** Reference code, with its language on the first line. */
@@ -35,6 +35,14 @@ function prompt(id:string, skills:string, question:string, a:string, b:string, s
 }
 
 export const interviewBank = [
+  prompt("tcs-hooks","React|JavaScript","What do hooks let a React function component do?",
+    "Use useState to remember values across renders.", "Use useEffect to synchronize with an external system. Call hooks at the top level in the same order.", "node0"),
+  prompt("tcs-traversal","Data Structures|Java|Python","How do breadth-first and depth-first traversal explore a graph?",
+    "Breadth-first search uses a queue and visits neighbors layer by layer. It finds shortest paths in unweighted graphs.",
+    "Depth-first search follows a path before backtracking, using recursion or a stack. Track visited nodes to handle cycles.", "node0"),
+  prompt("tcs-middleware","Node.js|JavaScript","What does middleware do when Express receives a request?",
+    "Middleware can inspect or update a request before it reaches the handler.",
+    "It either sends a response or calls next to continue. A logger can record the route and then call next.", "node0"),
   prompt("s3","AWS|Data Engineering","How is data organized inside an Amazon S3 bucket?",
     "S3 stores objects identified by keys within a bucket.", "Prefixes in keys let you group objects and list them like folders.", "morgan"),
   prompt("merge","Git","How would you handle a merge conflict in Git?",

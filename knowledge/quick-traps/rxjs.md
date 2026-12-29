@@ -4,6 +4,7 @@
 
 ### 1. Nothing happens
 - ❌ `this.http.get(url).pipe(map(...))` with no subscribe.
+- **Why** Angular HttpClient returns a cold observable. Building the request describes the work. A subscription starts it.
 - ✅ Observables are lazy. Subscribe, or use the `async` pipe.
 
 ### 2. Nested subscribes

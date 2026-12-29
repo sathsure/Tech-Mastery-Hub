@@ -4,6 +4,7 @@
 
 ### 1. Local state in a team
 - ❌ `terraform.tfstate` on one laptop (or committed to Git).
+- **Why** Two independent state files can give teammates different answers about which resources are already managed.
 - ✅ Remote backend with locking (S3, Terraform Cloud).
 
 ### 2. Secrets in state

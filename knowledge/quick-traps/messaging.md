@@ -4,6 +4,7 @@
 
 ### 1. More consumers than partitions
 - ❌ 3 partitions, 6 consumers in a group → "6× faster".
+- **Why** With three partitions and five consumers in one standard Kafka group, at most three can own partitions at once.
 - ✅ Only 3 work; the rest sit idle. Partitions limit parallelism.
 
 ### 2. Ordering across a topic

@@ -82,6 +82,7 @@ export interface SearchResult {
 
 // ---------- Text processing ----------
 
+const TECH_TERMS = new Set(["list", "get", "let", "while"]);
 const STOPWORDS = new Set(
   ("a an and are as at be been being but by can could did do does doing for from had has have having how i if in into is it its " +
     "just me my of on or our should so some such than that the their them then there these they this those through to too us " +
@@ -149,7 +150,7 @@ function rawTokens(text: string): string[] {
 }
 
 export function terms(text: string): string[] {
-  return rawTokens(text).filter(token => !STOPWORDS.has(token)).map(stem);
+  return rawTokens(text).filter(token => TECH_TERMS.has(token) || !STOPWORDS.has(token)).map(stem);
 }
 
 /** Key for exact-name lookup: lower case, compounds split, light stemming ("CI/CD" → "ci cd"). */
@@ -606,7 +607,7 @@ function parseQuery(query: string, engineRef: Engine, forcedTopic?: string): Par
   // Only whole one-word aliases ("java"), not parts of longer ones ("lifecycle" in "request lifecycle").
   const aliasWords = new Set([...topicPhrases, ...domainPhrases].filter(item => !/\s/.test(item.phrase)).flatMap(item => terms(item.phrase)));
   const remaining = rawTokens(domainMatch.rest.replace(/\|/g, " ")).filter(token => !/[./-]/.test(token));
-  const subjectTokens = remaining.filter(token => !STOPWORDS.has(token) && !INTENT_WORDS.has(token));
+  const subjectTokens = remaining.length === 1 && TECH_TERMS.has(remaining[0]) ? remaining : remaining.filter(token => !STOPWORDS.has(token) && !INTENT_WORDS.has(token));
   const { weights, primary, corrections } = weighSubject(subjectTokens, engineRef, topics, topicPhrases, aliasWords);
   addSqlClauseSubject(text, topics, weights, primary);
 

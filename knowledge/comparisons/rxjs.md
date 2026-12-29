@@ -3,6 +3,9 @@
 > The classic "X vs Y" questions, side by side.
 
 ## Observable vs Promise
+
+A promise settles once with a fetched order. An observable can emit a new value for every change to the search box.
+
 | | Promise | Observable |
 |---|---|---|
 | Values | one | many |

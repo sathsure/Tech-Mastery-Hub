@@ -3,6 +3,9 @@
 > The classic "X vs Y" questions, side by side.
 
 ## Props vs state
+
+A product card receives its name from the parent as a prop. It can keep whether its description is expanded in local state.
+
 | | Props | State |
 |---|---|---|
 | Owned by | the parent | the component |

@@ -75,6 +75,7 @@ try {
   await page.tap('[aria-label="Close search"]');
   await page.fill("#input","Mock interview on Java");
   await page.tap("#send");
+  await page.tap("#practice-notes [data-ask]");
   await page.waitForSelector(".round-prompt blockquote");
   await page.fill("#input","A class receives its dependencies in the constructor. A test can then supply a mock client.");
   await fits();

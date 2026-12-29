@@ -53,3 +53,8 @@
   .interview-answer .md .review-flow { flex-direction:column }
   .interview-answer .md .review-flow li + li::before { content:"↓"; left:50%; top:-13px; transform:translate(-50%,-50%) }
 }
+
+#broaden-row[hidden]{display:none}
+#practice-topic{max-width:100%;background:var(--bg);color:inherit;border:1px solid var(--border);border-radius:10px;padding:10px;margin-block:12px}
+#practice-notes{padding-block:12px}
+#practice-notes summary{overflow-wrap:anywhere}

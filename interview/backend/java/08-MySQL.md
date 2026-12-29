@@ -926,12 +926,12 @@ SHOW REPLICA STATUS\G      -- MySQL 8.0.22+ (older versions: SHOW SLAVE STATUS)
 # Primary (Write)
 spring.datasource.primary.url=jdbc:mysql://192.168.1.10:3306/db
 spring.datasource.primary.username=admin
-spring.datasource.primary.password=pass
+spring.datasource.primary.password=${DB_PASSWORD}
 
 # Replica (Read)
 spring.datasource.replica.url=jdbc:mysql://192.168.1.50:3306/db
 spring.datasource.replica.username=admin
-spring.datasource.replica.password=pass
+spring.datasource.replica.password=${REPLICA_DB_PASSWORD}
 ```
 
 ```java

@@ -4,11 +4,11 @@ import { topicDot } from "./skill-profile.js";
 import { escapeHtml as esc, icon } from "./render.js";
 import { marketPage, bindMarket } from "./market.js";
 import { interviewPage, setupInterview, practiceSkills } from "./resume.js";
-import { guideId, guideTopic, guidePage, mountGuide, checkAnswer } from "./course.js";
+import { guideId, guideTopic, guidePage, mountGuide, checkAnswer, practiceLibrary, mountPractice } from "./course.js";
 
 export const coachPages = {
   seminars:"Course chapters",
-  home:"Tech tutor", fundamentals:"Fundamentals", library:"All topics", interview:"Interview prep", market:"Careers", guided:"How apps connect",
+  home:"Tech tutor", fundamentals:"Fundamentals", library:"All topics", interview:"Interview Preparations", market:"Careers", guided:"How apps connect",
   paths:"Learning paths", tools:"Tool examples", ask:"New chat", map:"How apps connect", brain:"Tech brain",
   java:"Java essentials", spring:"Spring Boot essentials", angular:"Angular essentials"
 };
@@ -34,8 +34,6 @@ function resources() {
   return `<nav class="topic-guides" aria-label="More ways to learn">
     <button data-page="tools">${icon("layers")} Tool examples ${icon("chevron")}</button>
     <button data-page="paths">${icon("map")} Learning paths ${icon("chevron")}</button>
-    <button data-action="workshop">${icon("puzzle")} Practice exercises ${icon("chevron")}</button>
-    <a href="/sql/">${icon("database")} SQL practice ${icon("chevron")}</a>
   </nav>`;
 }
 
@@ -48,11 +46,10 @@ const routes = [
 ];
 
 function paths() {
-  return intro("Learning paths","Pick a role. Follow the topics in order, then test yourself.") +
+  return intro("Learning paths","Pick a role. Follow the topics in order.") +
     `<section class="rows route-list">${routes.map(([name,symbol,...subjects]) => group(symbol,name,
       `<ol>${subjects.map(t=>`<li>${topic(t)}</li>`).join("")}</ol>`)).join("")}
       ${link("map","All roadmaps",'data-ask="Roadmaps" data-overview="roadmaps-hub"')}
-      ${link("target","Test my skills",'data-atlas="roletest"')}
     </section>`;
 }
 
@@ -99,16 +96,16 @@ function library(catalog) {
 }
 
 const starters = [
-  ["book","Explain how APIs work","Docker vs Kubernetes","Quiz me on Java"],
-  ["globe","How does DNS work?","Angular vs React","Quiz me on SQL"],
-  ["database","Explain SQL joins","JPA vs Hibernate","Quiz me on Spring Boot"],
-  ["sparkles","What is RAG?","TCP vs UDP","Quiz me on Python"]
+  ["book","What happens when I open a website?","How do apps share data?","What is a server?"],
+  ["globe","How does DNS work?","Angular vs React","What happens when I open a website?"],
+  ["database","Explain SQL joins","JPA vs Hibernate","How does a database store data?"],
+  ["sparkles","What is RAG?","TCP vs UDP","What is Python?"]
 ];
 let suggestion = 0;
 function ideas() {
   const skills = practiceSkills();
   const [symbol,...prompts] = skills.length && suggestion === 0 ?
-    ["book", "Explain " + skills[0], skills[1] ? "What is " + skills[1] + "?" : "How does DNS work?", "Practice my skills"] :
+    ["book", "Explain " + skills[0], skills[1] ? "What is " + skills[1] + "?" : "How does DNS work?", "How does a web app work?"] :
     starters[suggestion];
   return prompts.map((prompt,i)=>`<button data-ask="${esc(prompt)}">${icon([symbol,"swap","target"][i])}<span>${esc(prompt)}</span>${icon("arrow")}</button>`).join("");
 }
@@ -119,7 +116,7 @@ function welcome(count) {
     <h2>What would you like to learn?</h2>
     <p>Explore <button data-page="library">all ${count} topics</button> or ask a question.</p>
     <div id="composer-home"></div>
-    <div class="guide-shortcuts">${[["seminars","play","Course chapters"],["brain","network","Tech brain"],["interview","message","Interview prep"]].map(([page,symbol,label])=>`<button data-page="${page}">${icon(symbol)}${label}</button>`).join("")}</div>
+    <div class="guide-shortcuts">${[["fundamentals","book","Start here"],["brain","network","Tech brain"],["interview","message","Interview prep"]].map(([page,symbol,label])=>`<button data-page="${page}">${icon(symbol)}${label}</button>`).join("")}</div>
     <div class="prompt-head">Try asking <button type="button" data-fresh>${icon("refresh")} New ideas</button></div>
     <div class="prompts">${ideas()}</div>
   </div>`;
@@ -132,7 +129,7 @@ export function renderCoach(page, catalog) {
   if (page==="home" || page==="ask") return `<div class="welcome">${welcome(catalog.topics.length)}</div>`;
   const guide = guideTopic(page, catalog);
   const content = guide ? guidePage(guide)
-    : {paths, interview:()=>interviewPage(catalog.interviewSkills),market:marketPage,library:()=>library(catalog),
+    : {paths, interview:()=>interviewPage(catalog.interviewSkills) + practiceLibrary(catalog),market:marketPage,library:()=>library(catalog),
        guided:()=>guidePage(guideTopic("map",catalog))}[page]();
   return `<div class="coach${guide ? " guide-wrap" : ""}">${content}</div>`;
 }
@@ -143,6 +140,7 @@ export function restoreCoach(thread, catalog, scrollTop) {
   if (thread.querySelector(".fundamentals")) return mountFundamentals(thread,scrollTop);
   mountGuide(thread,catalog,scrollTop);
   setupInterview(thread, catalog.interviewSkills, catalog.companyQuestions);
+  mountPractice(thread);
   const filter = thread.querySelector("#topic-query");
   if (filter) {
     filter.value = history.state?.filter ?? "";

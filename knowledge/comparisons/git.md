@@ -3,6 +3,9 @@
 > The classic "X vs Y" questions, side by side.
 
 ## Merge vs rebase vs squash
+
+Keep both histories with a merge. Replay your private commits with rebase. Squash scratch commits when the feature should appear as one change.
+
 | | Merge | Rebase | Squash |
 |---|---|---|---|
 | History | real, with merge commits | straight line | one commit per branch |

@@ -3,6 +3,9 @@
 > The classic "X vs Y" questions, side by side.
 
 ## PUT vs PATCH vs POST
+
+Create an order with `POST /orders`. Replace a known address with PUT. Change just its postcode with a PATCH format the API supports.
+
 | | Purpose | Idempotent |
 |---|---|---|
 | POST | create / action | ❌ |

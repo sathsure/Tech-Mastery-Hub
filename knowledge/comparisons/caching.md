@@ -3,6 +3,9 @@
 > The classic "X vs Y" questions, side by side.
 
 ## Caching strategies
+
+A product page checks the cache, fetches a missing price from the database and stores it for the next visit. That is cache-aside.
+
 | | Read path | Write path | Risk |
 |---|---|---|---|
 | Cache-aside | app loads on miss | app writes DB, deletes key | stale data briefly |

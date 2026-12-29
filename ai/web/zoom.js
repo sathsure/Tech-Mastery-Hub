@@ -34,7 +34,7 @@ function sizeOf(element) {
 
 function apply(next, anchor) {
   const before = scale;
-  scale = Math.min(MAX, Math.max(MIN, next));
+  scale = Math.min(MAX, Math.max(Math.min(fit, MIN), next));
   // Keep the point under the cursor (or the centre) in place while zooming.
   const point = anchor ?? { x: stage.clientWidth / 2, y: stage.clientHeight / 2 };
   const contentX = (stage.scrollLeft + point.x - content.offsetLeft) / before;
@@ -125,6 +125,7 @@ stage.addEventListener("dblclick", event => {
 });
 
 stage.addEventListener("pointerdown", event => {
+  if (!event.isPrimary) return;
   if (event.button !== 0 || event.target.closest("[data-zoom]")) return;
   drag = { x: event.clientX, y: event.clientY, left: stage.scrollLeft, top: stage.scrollTop, moved: false, id: event.pointerId };
   stage.classList.add("dragging");

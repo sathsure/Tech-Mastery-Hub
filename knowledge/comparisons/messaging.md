@@ -3,6 +3,9 @@
 > The classic "X vs Y" questions, side by side.
 
 ## Kafka vs RabbitMQ
+
+For a sales report that must replay last week’s events, consider a retained Kafka log. For routing jobs to available workers, consider a RabbitMQ queue.
+
 | | Kafka | RabbitMQ |
 |---|---|---|
 | Model | distributed log | message broker |

@@ -54,7 +54,7 @@ try {
   await page.keyboard.type("second line");
   await page.press("#input","Control+Enter");
   await wait(".scored-answer summary");
-  assert.match(await page.locator(".interview-answer").last().innerText(),/Score: [1-4]\/4/);
+  assert.match(await page.locator(".interview-answer").last().innerText(),/Ungraded coding answer/);
   assert.equal(await page.locator(".scored-answer").first().evaluate(el=>el.open),false);
   await click(".scored-answer summary");
   await wait(".review-flow li");

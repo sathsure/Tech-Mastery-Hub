@@ -17,6 +17,7 @@ export interface ChatRequest {
   /** A topic id picked in the sidebar: answer with that topic's overview. */
   overview?: string;
   /** A mock interview in progress: the message is the answer to the current question. */
+  recentIds?: string[];
   mock?: MockState;
   /** The user has filled in their Career Atlas profile: salary and work-abroad details may be shown. */
   profile?: boolean;

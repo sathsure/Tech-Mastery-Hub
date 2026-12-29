@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "repository": "Tech-Mastery-Hub",
-  "generated_at": "2026-12-25T09:18:55.706Z",
-  "source_fingerprint": "58c02d6927484c22a4d545606d80e45bdeeb6e64de1cb2cb87f9c2e1770ed920",
+  "generated_at": "2026-12-28T10:20:24.115Z",
+  "source_fingerprint": "d40947e39ff6bd57813080cb8e50c9acec04b87fb4f0a5931f7cde99a725bfc0",
   "stats": {
     "files": 204,
     "entries": 2840,
@@ -22153,16 +22153,16 @@
       "parentId": null,
       "question": "What is Spring Profile?",
       "prompt": null,
-      "answer": "A Spring Profile is a way to activate different configurations for different environments (like `dev`, `test`, `qa`, `prod`) without changing code.\n\n1. **Using Profiles with `application.properties`**\n\n**application-dev.properties**\n\n```properties\nspring.datasource.url=jdbc:mysql://localhost:3306/devdb\nspring.datasource.username=devuser\nspring.datasource.password=devpass\n```\n\n**application-prod.properties**\n\n```properties\nspring.datasource.url=jdbc:mysql://prod-server:3306/proddb\nspring.datasource.username=produser\nspring.datasource.password=securepass\n```\n\n**Activate Profile**\n\n```properties\nspring.profiles.active=dev\n\n# Multiple Active Profiles\nspring.profiles.active=prod,cloud\n```\n\nIf **no profile is active**, Spring uses:\n\n```text\ndefault\n```\n\nYou can define:\n\n```properties\nspring.profiles.default=dev\n```\n\n> 📌 **Only `dev` configuration loads**\n\n2. **Using `@Profile` Annotation (Beans Level)**\n\n**Dev Configuration**\n\n```java\n@Configuration\n@Profile(\"dev\")\npublic class DevConfig {\n\n    @Bean\n    public DataSource dataSource() {\n        return new HikariDataSource();\n    }\n}\n```\n\n**Prod Configuration**\n\n```java\n@Configuration\n@Profile(\"prod\")\npublic class ProdConfig {\n\n    @Bean\n    public DataSource dataSource() {\n        return new HikariDataSource();\n    }\n}\n```\n\n> 📌 Only **one DataSource bean** is created based on active profile.\n\n3. **Profile-Specific Beans (Same Interface)**\n\n```java\npublic interface NotificationService {\n    void send(String message);\n}\n```\n\n**Dev Implementation**\n\n```java\n@Service\n@Profile(\"dev\")\npublic class ConsoleNotificationService implements NotificationService {\n    public void send(String message) {\n        System.out.println(\"DEV: \" + message);\n    }\n}\n```\n\n**Prod Implementation**\n\n```java\n@Service\n@Profile(\"prod\")\npublic class EmailNotificationService implements NotificationService {\n    public void send(String message) {\n        // Send real email\n    }\n}\n```\n\n> 📌 Spring injects the **correct implementation automatically**",
+      "answer": "A Spring Profile is a way to activate different configurations for different environments (like `dev`, `test`, `qa`, `prod`) without changing code.\n\n1. **Using Profiles with `application.properties`**\n\n**application-dev.properties**\n\n```properties\nspring.datasource.url=jdbc:mysql://localhost:3306/devdb\nspring.datasource.username=devuser\nspring.datasource.password=${DB_PASSWORD}\n```\n\n**application-prod.properties**\n\n```properties\nspring.datasource.url=jdbc:mysql://prod-server:3306/proddb\nspring.datasource.username=produser\nspring.datasource.password=${DB_PASSWORD}\n```\n\n**Activate Profile**\n\n```properties\nspring.profiles.active=dev\n\n# Multiple Active Profiles\nspring.profiles.active=prod,cloud\n```\n\nIf **no profile is active**, Spring uses:\n\n```text\ndefault\n```\n\nYou can define:\n\n```properties\nspring.profiles.default=dev\n```\n\n> 📌 **Only `dev` configuration loads**\n\n2. **Using `@Profile` Annotation (Beans Level)**\n\n**Dev Configuration**\n\n```java\n@Configuration\n@Profile(\"dev\")\npublic class DevConfig {\n\n    @Bean\n    public DataSource dataSource() {\n        return new HikariDataSource();\n    }\n}\n```\n\n**Prod Configuration**\n\n```java\n@Configuration\n@Profile(\"prod\")\npublic class ProdConfig {\n\n    @Bean\n    public DataSource dataSource() {\n        return new HikariDataSource();\n    }\n}\n```\n\n> 📌 Only **one DataSource bean** is created based on active profile.\n\n3. **Profile-Specific Beans (Same Interface)**\n\n```java\npublic interface NotificationService {\n    void send(String message);\n}\n```\n\n**Dev Implementation**\n\n```java\n@Service\n@Profile(\"dev\")\npublic class ConsoleNotificationService implements NotificationService {\n    public void send(String message) {\n        System.out.println(\"DEV: \" + message);\n    }\n}\n```\n\n**Prod Implementation**\n\n```java\n@Service\n@Profile(\"prod\")\npublic class EmailNotificationService implements NotificationService {\n    public void send(String message) {\n        // Send real email\n    }\n}\n```\n\n> 📌 Spring injects the **correct implementation automatically**",
       "summary": "A Spring Profile is a way to activate different configurations for different environments (like dev, test, qa, prod) without changing code.",
       "codeBlocks": [
         {
           "language": "properties",
-          "code": "spring.datasource.url=jdbc:mysql://localhost:3306/devdb\nspring.datasource.username=devuser\nspring.datasource.password=devpass"
+          "code": "spring.datasource.url=jdbc:mysql://localhost:3306/devdb\nspring.datasource.username=devuser\nspring.datasource.password=${DB_PASSWORD}"
         },
         {
           "language": "properties",
-          "code": "spring.datasource.url=jdbc:mysql://prod-server:3306/proddb\nspring.datasource.username=produser\nspring.datasource.password=securepass"
+          "code": "spring.datasource.url=jdbc:mysql://prod-server:3306/proddb\nspring.datasource.username=produser\nspring.datasource.password=${DB_PASSWORD}"
         },
         {
           "language": "properties",
@@ -22224,7 +22224,7 @@
         "startLine": 551,
         "endLine": 664
       },
-      "contentHash": "bab87ed1a229349e"
+      "contentHash": "23b32e96cf0c1249"
     },
     {
       "id": "interview/backend/java/03-Spring-1.md#can-multiple-profiles-be-active-at-the-same-time",
@@ -22843,16 +22843,16 @@
       "parentId": null,
       "question": "application.properties vs application.yml?",
       "prompt": null,
-      "answer": "Both are used to **configure Spring Boot applications** (DB config, server port, logging, etc.).\n\n| application.properties      | application.yml          |\n| --------------------------- | ------------------------ |\n| Key = value format          | YAML (indentation-based) |\n| Easy for small configs      | Best for complex configs |\n| Less readable for hierarchy | Very readable & clean    |\n| No indentation              | Indentation is mandatory |\n\nSpring Boot supports **both**, but **YAML is preferred** for large projects.\n\n**Example**\n\napplication.properties\n\n```properties\nserver.port=8081\nspring.datasource.url=jdbc:mysql://localhost:3306/testdb\nspring.datasource.username=root\nspring.datasource.password=admin\n```\n\napplication.yml\n\n```yaml\nserver:\n  port: 8081\n\nspring:\n  datasource:\n    url: jdbc:mysql://localhost:3306/testdb\n    username: root\n    password: admin\n```\n\n> prefer `application.yml` for readability when configs grow.",
+      "answer": "Both are used to **configure Spring Boot applications** (DB config, server port, logging, etc.).\n\n| application.properties      | application.yml          |\n| --------------------------- | ------------------------ |\n| Key = value format          | YAML (indentation-based) |\n| Easy for small configs      | Best for complex configs |\n| Less readable for hierarchy | Very readable & clean    |\n| No indentation              | Indentation is mandatory |\n\nSpring Boot supports **both**, but **YAML is preferred** for large projects.\n\n**Example**\n\napplication.properties\n\n```properties\nserver.port=8081\nspring.datasource.url=jdbc:mysql://localhost:3306/testdb\nspring.datasource.username=root\nspring.datasource.password=${DB_PASSWORD}\n```\n\napplication.yml\n\n```yaml\nserver:\n  port: 8081\n\nspring:\n  datasource:\n    url: jdbc:mysql://localhost:3306/testdb\n    username: root\n    password: ${DB_PASSWORD}\n```\n\n> prefer `application.yml` for readability when configs grow.",
       "summary": "Both are used to configure Spring Boot applications (DB config, server port, logging, etc.).",
       "codeBlocks": [
         {
           "language": "properties",
-          "code": "server.port=8081\nspring.datasource.url=jdbc:mysql://localhost:3306/testdb\nspring.datasource.username=root\nspring.datasource.password=admin"
+          "code": "server.port=8081\nspring.datasource.url=jdbc:mysql://localhost:3306/testdb\nspring.datasource.username=root\nspring.datasource.password=${DB_PASSWORD}"
         },
         {
           "language": "yaml",
-          "code": "server:\n  port: 8081\n\nspring:\n  datasource:\n    url: jdbc:mysql://localhost:3306/testdb\n    username: root\n    password: admin"
+          "code": "server:\n  port: 8081\n\nspring:\n  datasource:\n    url: jdbc:mysql://localhost:3306/testdb\n    username: root\n    password: ${DB_PASSWORD}"
         }
       ],
       "visuals": [],
@@ -22878,7 +22878,7 @@
         "startLine": 1008,
         "endLine": 1049
       },
-      "contentHash": "eb235625aceadf60"
+      "contentHash": "d31c582259b7309a"
     },
     {
       "id": "interview/backend/java/03-Spring-1.md#what-unit-testing-technique-you-used-in-java-and-spring",
@@ -33850,7 +33850,7 @@
       "parentId": "interview/backend/java/08-MySQL.md#database-replication",
       "question": "How to check Sync Status",
       "prompt": null,
-      "answer": "```sql\nSHOW REPLICA STATUS\\G      -- MySQL 8.0.22+ (older versions: SHOW SLAVE STATUS)\n```\n\n| Variable                 | Target Value | Meaning                                 |\n| ------------------------ | ------------ | --------------------------------------- |\n| `Replica_IO_Running`     | Yes          | Connected to Primary and receiving logs |\n| `Replica_SQL_Running`    | Yes          | Applying the logs to the data           |\n| `Seconds_Behind_Source`  | 0            | No replication lag                      |\n\n```properties\n# Primary (Write)\nspring.datasource.primary.url=jdbc:mysql://192.168.1.10:3306/db\nspring.datasource.primary.username=admin\nspring.datasource.primary.password=pass\n\n# Replica (Read)\nspring.datasource.replica.url=jdbc:mysql://192.168.1.50:3306/db\nspring.datasource.replica.username=admin\nspring.datasource.replica.password=pass\n```\n\n```java\npublic class RoutingDataSource extends AbstractRoutingDataSource {\n    @Override\n    protected Object determineCurrentLookupKey() {\n        return TransactionSynchronizationManager.isCurrentTransactionReadOnly()\n               ? \"READ\" : \"WRITE\";\n    }\n}\n\n@Configuration\npublic class DataSourceConfig {\n    @Bean\n    public DataSource dataSource() {\n        Map<Object, Object> targetDataSources = new HashMap<>();\n        targetDataSources.put(\"WRITE\", primaryDataSource());\n        targetDataSources.put(\"READ\", replicaDataSource());\n\n        RoutingDataSource routingDataSource = new RoutingDataSource();\n        routingDataSource.setTargetDataSources(targetDataSources);\n        routingDataSource.setDefaultTargetDataSource(primaryDataSource());\n        routingDataSource.afterPropertiesSet();\n        // ⚠️ Without this wrapper the connection is taken BEFORE @Transactional(readOnly = true)\n        // is applied, so every query would go to the primary.\n        return new LazyConnectionDataSourceProxy(routingDataSource);\n    }\n}\n\n@Service\npublic class OrderService {\n\n    // Goes to REPLICA (192.168.1.50)\n    @Transactional(readOnly = true)\n    public List<Order> getAllOrders() {\n        return orderRepository.findAll();\n    }\n\n    // Goes to PRIMARY (192.168.1.10)\n    @Transactional\n    public void createOrder(Order order) {\n        orderRepository.save(order);\n    }\n}\n```",
+      "answer": "```sql\nSHOW REPLICA STATUS\\G      -- MySQL 8.0.22+ (older versions: SHOW SLAVE STATUS)\n```\n\n| Variable                 | Target Value | Meaning                                 |\n| ------------------------ | ------------ | --------------------------------------- |\n| `Replica_IO_Running`     | Yes          | Connected to Primary and receiving logs |\n| `Replica_SQL_Running`    | Yes          | Applying the logs to the data           |\n| `Seconds_Behind_Source`  | 0            | No replication lag                      |\n\n```properties\n# Primary (Write)\nspring.datasource.primary.url=jdbc:mysql://192.168.1.10:3306/db\nspring.datasource.primary.username=admin\nspring.datasource.primary.password=${DB_PASSWORD}\n\n# Replica (Read)\nspring.datasource.replica.url=jdbc:mysql://192.168.1.50:3306/db\nspring.datasource.replica.username=admin\nspring.datasource.replica.password=${REPLICA_DB_PASSWORD}\n```\n\n```java\npublic class RoutingDataSource extends AbstractRoutingDataSource {\n    @Override\n    protected Object determineCurrentLookupKey() {\n        return TransactionSynchronizationManager.isCurrentTransactionReadOnly()\n               ? \"READ\" : \"WRITE\";\n    }\n}\n\n@Configuration\npublic class DataSourceConfig {\n    @Bean\n    public DataSource dataSource() {\n        Map<Object, Object> targetDataSources = new HashMap<>();\n        targetDataSources.put(\"WRITE\", primaryDataSource());\n        targetDataSources.put(\"READ\", replicaDataSource());\n\n        RoutingDataSource routingDataSource = new RoutingDataSource();\n        routingDataSource.setTargetDataSources(targetDataSources);\n        routingDataSource.setDefaultTargetDataSource(primaryDataSource());\n        routingDataSource.afterPropertiesSet();\n        // ⚠️ Without this wrapper the connection is taken BEFORE @Transactional(readOnly = true)\n        // is applied, so every query would go to the primary.\n        return new LazyConnectionDataSourceProxy(routingDataSource);\n    }\n}\n\n@Service\npublic class OrderService {\n\n    // Goes to REPLICA (192.168.1.50)\n    @Transactional(readOnly = true)\n    public List<Order> getAllOrders() {\n        return orderRepository.findAll();\n    }\n\n    // Goes to PRIMARY (192.168.1.10)\n    @Transactional\n    public void createOrder(Order order) {\n        orderRepository.save(order);\n    }\n}\n```",
       "summary": "Replica_IO_Running: Yes; Replica_SQL_Running: Yes; Seconds_Behind_Source: 0",
       "codeBlocks": [
         {
@@ -33859,7 +33859,7 @@
         },
         {
           "language": "properties",
-          "code": "# Primary (Write)\nspring.datasource.primary.url=jdbc:mysql://192.168.1.10:3306/db\nspring.datasource.primary.username=admin\nspring.datasource.primary.password=pass\n\n# Replica (Read)\nspring.datasource.replica.url=jdbc:mysql://192.168.1.50:3306/db\nspring.datasource.replica.username=admin\nspring.datasource.replica.password=pass"
+          "code": "# Primary (Write)\nspring.datasource.primary.url=jdbc:mysql://192.168.1.10:3306/db\nspring.datasource.primary.username=admin\nspring.datasource.primary.password=${DB_PASSWORD}\n\n# Replica (Read)\nspring.datasource.replica.url=jdbc:mysql://192.168.1.50:3306/db\nspring.datasource.replica.username=admin\nspring.datasource.replica.password=${REPLICA_DB_PASSWORD}"
         },
         {
           "language": "java",
@@ -33885,7 +33885,7 @@
         "startLine": 913,
         "endLine": 979
       },
-      "contentHash": "015c285b3c12f333"
+      "contentHash": "def58dd99a90bc5b"
     },
     {
       "id": "interview/backend/java/08-MySQL.md#production-bug-sql-issue-root-cause-analysis",
@@ -87192,13 +87192,13 @@
       "kind": "question",
       "parentId": null,
       "question": "How do you find the second highest salary?",
-      "prompt": null,
-      "answer": "```sql\n-- 1. Subquery: highest salary below the maximum\nSELECT MAX(salary) AS second_highest\nFROM employee\nWHERE salary < (SELECT MAX(salary) FROM employee);\n\n-- 2. LIMIT / OFFSET — DISTINCT is required\nSELECT DISTINCT salary\nFROM employee\nORDER BY salary DESC\nLIMIT 1 OFFSET 1;\n```\n\n> ⚠️ **Trap:** without `DISTINCT`, if two people share the top salary, query 2 returns the **top salary again**.\n\nFor the Nth highest, `DENSE_RANK()` is the cleanest — see the SQL interview queries notes.",
-      "summary": "> Trap: without DISTINCT, if two people share the top salary, query 2 returns the top salary again.",
+      "prompt": "Return exactly one row named `second_highest` with the second distinct non-NULL salary. If fewer than two distinct salaries exist, return one row containing NULL.",
+      "answer": "```sql\n-- 1. Subquery: highest salary below the maximum\nSELECT MAX(salary) AS second_highest\nFROM employee\nWHERE salary < (SELECT MAX(salary) FROM employee);\n\n-- 2. LIMIT / OFFSET — DISTINCT is required\nSELECT (\n    SELECT DISTINCT salary\n    FROM employee\n    WHERE salary IS NOT NULL\n    ORDER BY salary DESC\n    LIMIT 1 OFFSET 1\n) AS second_highest;\n```\n\nThe scalar subquery turns an empty result into NULL. Check both queries with `[100, 100, 80]` → `80`, `[100, 100]` → `NULL`, `[100, NULL]` → `NULL`, and an empty table → `NULL`.\n\n> ⚠️ **Trap:** without `DISTINCT`, if two people share the top salary, query 2 returns the **top salary again**.\n\nFor the Nth highest, `DENSE_RANK()` is the cleanest — see the SQL interview queries notes.",
+      "summary": "The scalar subquery turns an empty result into NULL. Check both queries with [100, 100, 80] → 80, [100, 100] → NULL, [100, NULL] → NULL, and an empty table → NULL.",
       "codeBlocks": [
         {
           "language": "sql",
-          "code": "-- 1. Subquery: highest salary below the maximum\nSELECT MAX(salary) AS second_highest\nFROM employee\nWHERE salary < (SELECT MAX(salary) FROM employee);\n\n-- 2. LIMIT / OFFSET — DISTINCT is required\nSELECT DISTINCT salary\nFROM employee\nORDER BY salary DESC\nLIMIT 1 OFFSET 1;"
+          "code": "-- 1. Subquery: highest salary below the maximum\nSELECT MAX(salary) AS second_highest\nFROM employee\nWHERE salary < (SELECT MAX(salary) FROM employee);\n\n-- 2. LIMIT / OFFSET — DISTINCT is required\nSELECT (\n    SELECT DISTINCT salary\n    FROM employee\n    WHERE salary IS NOT NULL\n    ORDER BY salary DESC\n    LIMIT 1 OFFSET 1\n) AS second_highest;"
         }
       ],
       "visuals": [],
@@ -87222,9 +87222,9 @@
       "source": {
         "path": "practice/coding/sql/02-MySQL-coding.md",
         "startLine": 79,
-        "endLine": 100
+        "endLine": 107
       },
-      "contentHash": "b527b045ea7d0495"
+      "contentHash": "4c0fd61434f3a25c"
     },
     {
       "id": "practice/coding/sql/02-MySQL-coding.md#how-do-you-find-duplicate-records",
@@ -87258,8 +87258,8 @@
       ],
       "source": {
         "path": "practice/coding/sql/02-MySQL-coding.md",
-        "startLine": 104,
-        "endLine": 117
+        "startLine": 111,
+        "endLine": 124
       },
       "contentHash": "cc68bda816f41313"
     },
@@ -87301,8 +87301,8 @@
       ],
       "source": {
         "path": "practice/coding/sql/02-MySQL-coding.md",
-        "startLine": 121,
-        "endLine": 173
+        "startLine": 128,
+        "endLine": 180
       },
       "contentHash": "62d76c7a9d0e4e01"
     },

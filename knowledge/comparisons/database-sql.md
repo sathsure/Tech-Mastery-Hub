@@ -3,6 +3,9 @@
 > The classic "X vs Y" questions, side by side.
 
 ## DELETE vs TRUNCATE vs DROP
+
+Remove cancelled orders with `DELETE ... WHERE`. Empty a disposable staging table with `TRUNCATE`. Only `DROP` removes the table definition too.
+
 | | DELETE | TRUNCATE | DROP |
 |---|---|---|---|
 | Removes | chosen rows | all rows | the table |

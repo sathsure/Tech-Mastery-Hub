@@ -1,7 +1,4 @@
 import {escapeHtml as esc,icon} from "./render.js";
-import {decisions,alternatives} from "./syllabus.js";
-import {notes,sourceFor} from "./chapter-notes.js";
-
 const snippet=(title,source,explanation)=>`<figure class="wb-sample">
   <figcaption>${esc(title)}<button type="button" data-copy-example>${icon("copy")}Copy</button></figcaption>
   <pre tabindex="0"><code>${esc(source)}</code></pre></figure>
@@ -88,28 +85,6 @@ function lab(){
     <small>Local examples with sample data and selected headers.</small>`;
 }
 
-function tradeoffs(id){
-  const [,gain,cost,pro,con]=decisions[id];
-  return `<div class="wb-pair">
-    <div><small>Advantage</small><strong>${esc(gain)}</strong><p>${esc(pro)}</p></div>
-    <div><small>Disadvantage</small><strong>${esc(cost)}</strong><p>${esc(con)}</p></div>
-  </div><p><b>When to reconsider</b>${esc(alternatives[id])}</p>`;
-}
-
-function apiChoices(){
-  return `<h4>1 · How do we ask for something?</h4>
-    <div class="wb-pair">
-      <div><strong>REST · Design style</strong><p>Read an order with <code>GET /orders/42</code>. Standard HTTP methods and caching rules work well for web clients. Teams still need to agree on field meanings and errors.</p></div>
-      <div><strong>SOAP · Messaging protocol</strong><p>Send a <code>CheckStock</code> operation inside an XML envelope. Tools can generate client code from the service description (WSDL). Both sides must match the message rules, version and namespaces.</p></div>
-    </div>
-    <h4>2 · How do we write the data?</h4>
-    <div class="wb-pair">
-      <div><strong>JSON · Fields and values</strong><code>{"quantity": 2}</code><p>Browsers can read it with built-in JavaScript tools. Dates and units still need agreed conventions.</p></div>
-      <div><strong>XML · Tags and attributes</strong><code>&lt;quantity&gt;2&lt;/quantity&gt;</code><p>A shared schema can check the structure of a document. Tags take more space and namespaces need care.</p></div>
-    </div>
-    <p>A REST endpoint can offer JSON, XML or both. SOAP requires XML. A plain XML file can stand on its own.</p>`;
-}
-
 function cartLab(){
   return `<div class="cart-demo">
     <p>Choose two notebooks. Compare what happens when stock is available and when another shopper buys the last one.</p>
@@ -154,40 +129,86 @@ function connectCart(cart){
   update();
 }
 
+// Each choice changes one input in the same worked example.
+const experiments={
+  identity:["Sign in on a new device","Enter the password, then complete the second check.",[
+    ["Password only","Password accepted","Waiting for a second factor","The shop still needs proof that you control the registered device."],
+    ["Verify device","Both checks passed","Signed in","The shop creates a session so you can open your orders."]]],
+  tokens:["Check an access token","This signed token expires at 10:15. The API checks it on each request, with no clock allowance.",[
+    ["10:14","GET /orders/42","200 OK","The token is valid and permits reading this order."],
+    ["10:15","GET /orders/42","401 Unauthorized","The token has expired. Obtain a new access token before retrying."],
+    ["10:16 with new token","GET /orders/42","200 OK","The replacement token is valid until 10:31."]]],
+  scale:["Route six requests","A load balancer takes turns sending requests to healthy copies of the shop.",[
+    ["Two servers","A B A B A B","3 requests each","Both servers pass the health check."],
+    ["B offline","A A A A A A","A handles all 6","The load balancer skips B. A now carries twice its usual load."],
+    ["Add C and D","A C D A C D","2 requests each","B is still offline. The new servers share the work once healthy."]]],
+  threads:["Borrow a database connection","Four request threads each need one connection at the same time.",[1,2,4].map(n=>[n===1?"1 connection":n+" connections",n+" running",(4-n)+" waiting","When a thread returns its connection, another can borrow it. The database still has to handle the work."])],
+  sql:["Find order 42","The table stores 12, 19, 26, 42 and 58 in that order. Compare two ways to find a unique ID.",[
+    ["Scan rows","12, 19, 26, 42","4 rows checked","The scan reads each row until it finds the ID."],
+    ["Use B+ tree","Root boundary 30","Right leaf [42, 58]","42 is above 30. The index skips the left leaf. On a tiny table a scan may still be faster."]]],
+  memory:["Restart the shop","The cart lives in application memory. The paid order was committed to durable storage.",[
+    ["Before restart","RAM holds the cart","Disk holds order 42","The app can show both."],
+    ["Restart process","Empty cart","Order 42 survives","The new process starts with a fresh heap. It can load the order from the database."]]],
+  payment:["Retry a payment","The gateway charged $40 but the reply was lost. This gateway remembers completed requests by key.",[
+    ["Reuse key A","A then A","$40 charged once","The gateway returns the first result for the same request. A is the idempotency key."],
+    ["Send new key B","A then B","$80 charged in total","The gateway treats B as a separate payment. Check the original payment before starting another."]]],
+  sagas:["Reserve the last notebook","The order service asks inventory to reserve a notebook before payment.",[
+    ["Payment accepted","Stock reserved","Order confirmed","The reservation becomes a sale."],
+    ["Payment declined","Release reservation","Order cancelled","The inventory service makes the notebook available again. This undo step is called compensation."]]],
+  choices:["Swap one part of the shop","Keep the same POST /orders API. Choose which part to replace.",[
+    ["UI framework","Angular to React","Same order JSON","Rewrite the screen and request code. The server can keep its contract."],
+    ["Java web server","Tomcat to Jetty","Same Spring MVC controller","Change the server dependency and test configuration, filters and timeouts."]]],
+  "angular-http":["Count network requests","Two views need the same order. Count requests made by Angular HttpClient.",[
+    ["Create observable","No subscriptions","0 requests","Preparing http.get() describes the request. It has not run yet."],
+    ["Subscribe twice","Two subscriptions","2 requests","Each subscription to the original observable starts a request."],
+    ["Share response","One shared subscription","1 request","Subscribe once and pass the result to both views."]]],
+  mvc:["Route a request","The controller accepts POST /orders with a positive quantity. Compare three requests.",[
+    ["GET /orders","Method mismatch","405 Method Not Allowed","The path matches, but this controller only accepts POST."],
+    ["POST quantity 0","Input validation fails","400 Bad Request","The web server accepted the request. Spring rejects the invalid input before the service runs."],
+    ["POST quantity 2","Controller to service","201 Created","The service saves the order through the repository and the transaction commits."]]],
+  jakarta:["Upgrade a servlet","Move a servlet from Tomcat 9 to a clean Tomcat 10.1 installation.",[
+    ["Keep old import","javax.servlet.Filter","Missing servlet type","The newer web server supplies the Jakarta Servlet API. Old binaries need migration."],
+    ["Migrate and rebuild","jakarta.servlet.Filter","Filter loads","Update the servlet dependency and compatible libraries together. Java SE packages like javax.sql stay unchanged."]]]
+};
+
+function result([,input,output,why]){
+  return `<div class="demo-flow"><span>${esc(input)}</span>${icon("arrow")}<strong>${esc(output)}</strong></div><p>${esc(why)}</p>`;
+}
+
 export function workbook(id){
-  const data=notes[id];
-  const api=id==="rest";
-  const sections=api?[data,notes.soap]:[data];
-  const versions=[...new Set(sections.flatMap(d=>d.deps))];
-  const paragraphs=field=>sections.map(d=>`<p>${esc(d[field])}</p>`).join("");
-  const section=(label,body,open=false)=>`<details class="wb" ${open?"open":""}><summary>${label} ${icon("chevron")}</summary><div>${body}</div></details>`;
-  const cart=id==="checkout";
-  const example=cart?cartLab():data.sample?snippet(...data.sample):lab();
-  return `<section class="wb-book">
-    <p class="wb-idea">${esc(data.idea)}</p>
-    ${api?section("REST, SOAP, JSON and XML compared",apiChoices(),true):""}
-    ${cart?section("Try the cart and inspect the JSON",example,true):""}
-    ${section(decisions[id][0],tradeoffs(id),!api&&!cart)}
-    ${cart?"":section(data.sample?"Worked example":"Explore the messages",example,api)}
-    ${section("What changed and why",sections.map((d,i)=>`${api?`<h4>${i?"Warehouse":"Website"}</h4>`:""}<p><b>Before</b>${esc(d.change[0])}</p><p><b>Today</b>${esc(d.change[1])}</p>`).join(""))}
-    ${section("Dependencies and versions",`${paragraphs("packages")}
-      <div class="wb-versions">${versions.map(key=>{const [version,url]=sourceFor(key);return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(version)}${icon("external")}</a>`;}).join("")}</div>
-      <small>Reference versions checked 27 Dec 2026. Follow each link for updates. For Spring Boot, use its managed dependency versions together.</small>`)}
-    ${section("What can go wrong?",paragraphs("trap"))}
-    <details class="wb wb-check"><summary>${esc(data.watch)} ${icon("chevron")}</summary><div><p>${esc(data.answer)}</p></div></details>
-  </section>`;
+  let title,body;
+  if(id==="checkout"){
+    title="Place an order";
+    body=cartLab();
+  }else if(id==="rest"){
+    title="Send an API request";
+    body=lab();
+  }else{
+    const [name,intro,choices]=experiments[id];
+    title=name;
+    body=`<p>${esc(intro)}</p><div class="wb-cases" role="group" aria-label="${esc(name)}">
+      ${choices.map(([label],i)=>`<button type="button" data-case="${i}" aria-pressed="${i===0}">${esc(label)}</button>`).join("")}
+      </div><div class="wb-result" aria-live="polite">${result(choices[0])}</div>`;
+  }
+  return `<section class="wb-book" data-demo="${id}"><details class="wb">
+    <summary><span><b>Example demo</b>${esc(title)}</span>${icon("chevron")}</summary>
+    <div>${body}</div></details></section>`;
 }
 
 export function bindWorkbook(stage) {
   const book=stage.querySelector(".wb-book");
+  if(!book)return;
   const cart=book.querySelector(".cart-demo");
   if(cart)connectCart(cart);
   book.onclick=async event=>{
     const button=event.target.closest("button");
     if(!button)return;
-    if(button.dataset.case){
-      for(const b of book.querySelectorAll("[data-case]")) b.setAttribute("aria-pressed",String(b===button));
-      book.querySelector(".wb-result").innerHTML=message(button.dataset.case);
+    if(button.hasAttribute("data-case")){
+      const id=book.dataset.demo;
+      for(const choice of book.querySelectorAll("[data-case]"))choice.setAttribute("aria-pressed",String(button===choice));
+      const key=button.dataset.case;
+      book.querySelector(".wb-result").innerHTML=id==="rest"?message(key):result(experiments[id][2][key]);
+      return;
     }
     if(button.hasAttribute("data-copy-example")){
       const code=button.closest("figure").querySelector("code");

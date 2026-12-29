@@ -3,8 +3,9 @@
 > Tricky spots interviewers love: what goes wrong, a tiny example, and the right answer.
 
 ### 1. `@Transactional` calling itself
-- ❌ `this.saveOrder()` inside the same class → no transaction.
-- ✅ Spring adds transactions through a proxy; internal calls skip it. Move the method to another bean.
+- ❌ `this.saveOrder()` inside the same class → no new transaction boundary.
+- **Why** With proxy-based transactions, an internal call skips the proxy. An existing transaction can still be active.
+- ✅ Call a separate bean when the inner method needs its own transaction rules.
 
 ### 2. `@Transactional` on private methods
 - ❌ `@Transactional private void save()` → ignored.

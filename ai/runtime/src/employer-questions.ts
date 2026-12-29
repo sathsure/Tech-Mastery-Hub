@@ -4,7 +4,7 @@ import type { InterviewPrompt } from "./interview-bank.js";
 export const employerGuides: Record<string,string> = {
   TCS:"https://www.tcs.com/careers/india/tcs-all-india-nqt-hiring",
   Amazon:"https://www.amazon.jobs/content/en-gb/how-we-hire/interview-prep/software-development-topics",
-  Microsoft:"https://careers.microsoft.com/v2/global/en/hiring-tips/technical-interviewing.html",
+  Microsoft:"https://careers.microsoft.com/v2/global/en/hiring-tips/technical-interviewing",
   Atlassian:"https://www.atlassian.com/company/careers/resources/interviewing/engineering",
   "Jane Street":"https://blog.janestreet.com/what-a-jane-street-dev-interview-is-like/",
 };
@@ -20,12 +20,30 @@ function task(source:Source,id:string,skills:string,question:string,a:string,b:s
   const report=Object.hasOwn(accounts,source) ? {
     company:"TCS",url:"https://www.geeksforgeeks.org/interview-experiences/"+accounts[source as keyof typeof accounts]+"/"
   } : undefined;
-  const official=report || source==="Hub" ? undefined : {company:source,url:employerGuides[source],published:source==="Jane Street"};
+  // A guide alone cannot establish that the employer published this exact prompt.
+  const official=report || source==="Hub" ? undefined : {company:source,url:employerGuides[source],published:false};
   return {id:"round/"+id,skills:skills.split("|"),question,report,official,summary:a+" "+b,answer:"- "+a+"\n- "+b,
     steps:walkthrough.split(" → "),solution};
 }
 const languages="Java|Python|JavaScript|TypeScript|Kotlin|C#|C++|GoLang|PHP";
 export const employerQuestions: InterviewPrompt[]=[
+  task("Microsoft","repeat-event","JavaScript|TypeScript|Testing","Return the first event ID that occurs twice as you scan a list. How would you test the empty case?",
+    "Use a set to remember earlier IDs. Return on the first repeat.",
+    "Return null for empty input or all unique IDs. Assume IDs are strings. Test adjacent and separated duplicates.",
+    "A, B, B, A \u2192 Remember A and B \u2192 Return B",
+    "javascript\nfunction firstRepeat(ids) {\n  const seen = new Set();\n  for (const id of ids) {\n    if (seen.has(id)) return id;\n    seen.add(id);\n  }\n  return null;\n}"),
+  task("Amazon","stock-hold","System Design|Microservices|AWS","A checkout reserves the last item and the payment call times out. How would you prevent overselling and double charges?",
+    "Use a conditional stock update and record the reservation with a unique order ID.",
+    "Reconcile an unknown payment outcome before retrying with the same key. Confirm or release the hold when the outcome is known.",
+    "Reserve stock \u2192 Reconcile payment \u2192 Confirm or release"),
+  task("Hub","investigation","Spring Boot|Java|SQL","The order API slows down during lunch. Which measurement would you check before increasing the connection pool?",
+    "Compare time waiting for a connection with time executing queries.",
+    "Check active connections, blocked queries and database capacity. A larger pool can increase load and make waits worse.",
+    "Trace a slow order \u2192 Separate wait and query time \u2192 Test one change under load"),
+  task("Hub","ownership","Java|Angular|React|Spring Boot","Describe a bug that reached a user. What did you personally change to prevent it happening again?",
+    "Describe the symptom, your responsibility and how you found the cause.",
+    "Explain your fix, the regression test and the result. A coursework example is fine if you have no production experience.",
+    "User impact \u2192 Your action \u2192 Evidence it worked"),
   task("dev","overload","Java","How would you show the difference between overloading and overriding with a Java example?",
     "Overloads share a name but take different parameters. The compiler picks a signature.",
     "An override replaces an inherited implementation. The actual object determines which method runs.",

@@ -4,7 +4,8 @@
 
 ### 1. HTTPS hides everything
 - ❌ "Nobody can see which site I visit over HTTPS."
-- ✅ The path and body are hidden, but the domain (SNI) and IP are visible.
+- **Why** An observer can see the destination IP. DNS and handshake details may also reveal the host, depending on configuration.
+- ✅ HTTPS protects the path and body in transit. Avoid promising that it conceals every destination.
 
 ### 2. DNS changes are instant
 - ❌ Updating a record and expecting everyone to see it now.

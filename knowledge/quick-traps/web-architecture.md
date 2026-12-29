@@ -4,6 +4,7 @@
 
 ### 1. SSR is always faster
 - ❌ "Switch to SSR and the page will be fast."
+- **Why** A slow server query can delay the first HTML even though the browser has less initial rendering work.
 - ✅ SSR waits for your APIs; slow APIs → slow first byte. Cache or stream it.
 
 ### 2. CSR for a public blog

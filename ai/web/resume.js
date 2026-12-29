@@ -44,7 +44,7 @@ export async function readResume(file) {
 }
 
 export function detectSkills(text, skills, longestOnly=false) {
-  const source = text.normalize("NFKC").replace(/\S+@\S+|https?:\/\/\S+/gi," ");
+  const source = text.normalize("NFKC").split(/\s+/).filter(token=>!token.includes("@") && !/^https?:\/\//i.test(token)).join(" ");
   const matches = [];
   for (const skill of skills) {
     for (const alias of [skill.name,...skill.aliases]) {
@@ -70,7 +70,7 @@ export function detectSkills(text, skills, longestOnly=false) {
 
 export function interviewPage(skills) {
   return `<header class="coach-intro"><h2>Practice for your interview</h2>
-    <p>Choose skills or a company for a scored mock interview.</p></header>
+    <p>Choose your skills or a company. Review the round before you start.</p></header>
     <section id="resume-panel">
       <div class="resume-entry">
         <input type="file" id="resume-file" accept=".pdf,.docx,.txt,.md" hidden>
@@ -297,7 +297,7 @@ export function setupInterview(root,skills,bank=[]) {
     selected.clear();
     tags = found.length ? found : defaults;
     found.forEach(name=>selected.add(name));
-    status.textContent = profileMatches.length ? "Found "+new Set(profileMatches.map(canonicalSkill)).size+" skills. Check the matches and choose an interview focus." :
+    status.textContent = profileMatches.length ? "Found "+new Set(profileMatches.map(item=>canonicalSkill(item))).size+" skills. Check the matches and choose an interview focus." :
       "No skills detected. For scanned files, paste the text or pick skills below.";
     clearPaste();
     refresh();

@@ -3,6 +3,9 @@
 > The classic "X vs Y" questions, side by side.
 
 ## Old Netflix stack vs today
+
+A service registry finds a destination. A load balancer picks an instance. A circuit breaker limits calls to a failing dependency. Check which role an older library filled before replacing it.
+
 | Need | Old | Today |
 |---|---|---|
 | Circuit breaker | Hystrix | Resilience4j |

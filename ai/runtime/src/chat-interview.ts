@@ -47,14 +47,14 @@ export function interviewTopics(relatedTopics: string[]): string[] {
 
 /** "Interview prep: Full Stack Developer", "Prepare me for a Full Stack Developer interview" → "Full Stack Developer". */
 export function interviewPrepRole(message: string): string | null {
-  const text = message.trim().replace(/[?.!]+$/, "");
-  const direct = /^interview prep(?:aration)?(?::| for)\s+(?:an?\s+)?(.+)$/i.exec(text);
+  const text = message.trim().replace(/\s+/g," ").replace(/[?.!]{1,16}$/, "");
+  const direct = /^interview prep(?:aration)?(?::| for) (?:an? )?(\S.*)$/i.exec(text);
   if (direct) return direct[1].trim();
-  const prepare = /^prepare me for an?\s+(.+?)\s+interview$/i.exec(text);
+  const prepare = /^prepare me for an? (.+) interview$/i.exec(text);
   return prepare ? prepare[1].trim() : null;
 }
 
-const clean = (name: string) => name.toLowerCase().replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s+/g, " ").trim();
+const clean = (name: string) => name.toLowerCase().replace(/\([^()]*\)/g, " ").replace(/\s+/g, " ").trim();
 
 /** The role entry whose name (or another name for it) matches. */
 export function findRole(name: string, entries: QuestionEntry[]): QuestionEntry | null {

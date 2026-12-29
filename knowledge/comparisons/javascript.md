@@ -3,6 +3,9 @@
 > The classic "X vs Y" questions, side by side.
 
 ## `var` vs `let` vs `const`
+
+Use `const` for a cart array you keep updating with `push`. Use `let` for a running total you reassign. A `const` binding still allows changes inside the array.
+
 | | `var` | `let` | `const` |
 |---|---|---|---|
 | Scope | function | block | block |

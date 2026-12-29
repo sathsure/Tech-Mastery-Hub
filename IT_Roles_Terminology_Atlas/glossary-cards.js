@@ -86,7 +86,7 @@
 
   /** The meaning with the term's own name blanked out, for the quiz. */
   function hidden(t) {
-    const names = [t.t, ...t.t.split(/\s*\/\s*|\s*\(|\)/), t.f || ""].map((n) => n.trim()).filter((n) => n.length > 1).sort((a, b) => b.length - a.length);
+    const names = [t.t, ...t.t.split(/[\/()]/), t.f || ""].map((n) => n.trim()).filter((n) => n.length > 1).sort((a, b) => b.length - a.length);
     let text = esc(t.d);
     for (const n of names) text = text.replace(new RegExp(`\\b${esc(n).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "gi"), "<span class=\"gc-blank\">_____</span>");
     return text;

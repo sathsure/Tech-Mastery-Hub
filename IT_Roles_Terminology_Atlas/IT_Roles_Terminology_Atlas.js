@@ -76,7 +76,7 @@
   const FAM_ICON = { ai: "sparkles", dev: "code", data: "database", ops: "cloud", qa: "check", sec: "shield", design: "pen", arch: "building", support: "headset", biz: "chart" };
   const famIcon = (id) => icon(FAM_ICON[id] || "briefcase");
   const TAB_ICON = { overview: "home", mypath: "compass", ladder: "stairs", roles: "briefcase", roletest: "target", glossary: "book", stack: "layers", salary: "rupee", pay: "wallet", abroad: "globe", lifecycle: "flow" };
-  document.querySelectorAll(".tabs button").forEach((b) => b.insertAdjacentHTML("afterbegin", icon(TAB_ICON[b.dataset.tab])));
+  document.querySelectorAll(".tabs button[data-tab]").forEach((b) => b.insertAdjacentHTML("afterbegin", icon(TAB_ICON[b.dataset.tab])));
   const QUICK_ICON = { roles: "briefcase", salary: "rupee", abroad: "globe", mypath: "compass", roletest: "target" };
   document.querySelectorAll(".quick-card").forEach((b) => b.insertAdjacentHTML("afterbegin", `<span class="q-ic">${icon(QUICK_ICON[b.dataset.tab] || "sparkles")}</span>`));
 
@@ -169,28 +169,57 @@
 
   /* ---------- Tabs & routing (#tab or #tab/item) ---------- */
   const onShow = {}; // per-tab hooks, e.g. lazy-load live feeds
+  const menu = $("#sectionMenu");
+  const mobile = matchMedia("(max-width:900px)");
+  const payGroup = $("#paySections");
+  const closeMenu = () => menu.setAttribute("aria-expanded","false");
+  menu.onclick = () => menu.setAttribute("aria-expanded",String(menu.getAttribute("aria-expanded")!=="true"));
+  document.addEventListener("keydown",e=>{
+    if(e.key==="Escape" && menu.getAttribute("aria-expanded")==="true"){ closeMenu(); menu.focus(); }
+  });
+  document.addEventListener("click",e=>{if(!e.target.closest(".tabs"))closeMenu();});
+  mobile.addEventListener("change",()=>{closeMenu();payGroup.open=mobile.matches || !!payGroup.querySelector(".active");});
+  $("#roleSearch").onsubmit = e => {
+    e.preventDefault();
+    roleState.family = "all";
+    roleState.ids = null;
+    roleState.q = $("#overviewFilter").value.trim();
+    $("#roleFilter").value = roleState.q;
+    renderRoleChips();
+    renderRoles();
+    showTab("roles");
+    $("#roleFilter").focus();
+  };
+  function reportActionError(error) {
+    console.warn(error);
+    toast("Could not complete the action");
+  }
   function showTab(id, { hash = id, scroll = true } = {}) {
     if (!document.getElementById(id) || !document.getElementById(id).classList.contains("panel")) id = hash = "overview";
+    if (id==="roletest" && !window.atlasPractice) {id=hash="overview";}
+    closeMenu();
+    if (mobile.matches || ["pay","salary","abroad"].includes(id)) payGroup.open=true;
     const current = document.querySelector(".panel.active");
     const swap = () => document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === id));
-    // The animated switch shows the new panel a moment later; callers wait for `shown` before scrolling in it.
-    const shown = current && current.id !== id ? Promise.resolve(transition(swap)?.updateCallbackDone).catch(() => {}) : (swap(), Promise.resolve());
-    document.querySelectorAll(".tabs button").forEach((b) => {
+    if (current && current.id !== id) {
+      Promise.resolve(transition(swap)?.updateCallbackDone).catch(swap);
+    } else swap();
+    document.querySelectorAll(".tabs button[data-tab]").forEach((b) => {
       const on = b.dataset.tab === (id === "compare" ? "roles" : id);
       b.classList.toggle("active", on);
-      if (on) b.scrollIntoView({ block: "nearest", inline: "nearest" });
+      if(on) menu.querySelector("span").textContent=b.textContent.trim();
+      if (on && !mobile.matches) b.scrollIntoView({ block: "nearest", inline: "nearest" });
     });
     if (location.hash.slice(1) !== hash) window.atlasNav.go(hash);
     if (scroll) scrollTo({ top: 0 });
     onShow[id]?.();
-    return shown;
   }
   document.addEventListener("click", (e) => {
     const t = e.target.closest("[data-tab]");
     if (t) { e.preventDefault(); showTab(t.dataset.tab); }
   });
   function route() {
-    const [tab, item] = decodeURIComponent(location.hash.slice(1)).split("/");
+    const [tab, item, years] = decodeURIComponent(location.hash.slice(1)).split("/");
     if (tab === "roles" && item) {
       const i = A.roles.findIndex((r) => slug(r.name) === item);
       if (i >= 0) return openRole(i);
@@ -198,6 +227,7 @@
     if (tab === "compare" && item) {
       const list = item.split(",").filter((s) => roleBySlug(s) >= 0).slice(0, 3);
       if (list.length >= 2) {
+        if (years && Number.isFinite(+years) && +years>=0 && +years<=45) sal.exp=+years;
         compareList = list; saveCompare(); renderTray();
         return openCompare();
       }
@@ -303,8 +333,8 @@
   /* Skill matching: split items like "AWS/Azure/GCP" or "C# / .NET" into comparable parts. */
   const STOP = new Set(["varies", "basics", "etc", "and"]);
   const GENERIC = /\b(apis?|basics|framework|platform)\b/g; // so "REST APIs" matches "REST/GraphQL/gRPC APIs"
-  const parts = (s) => String(s).toLowerCase().split(/[/,()+|&]|\bor\b/)
-    .map((x) => x.replace(GENERIC, "").replace(/\s+/g, " ").trim()).filter((x) => x.length > 1 && !STOP.has(x));
+  const parts = (s) => String(s).toLowerCase().split(/[/,()|&]|\s+\+\s+|\bor\b/)
+    .map((x) => x.replace(GENERIC, "").replace(/\s+/g, " ").trim()).filter((x) => (x.length > 1 || x==="r" || x==="c") && !STOP.has(x));
   const roleItems = (r) => [...new Set([...r.languages, ...r.frameworks, ...r.tools, ...r.skills])];
   const rolePartSets = A.roles.map((r) => new Set(roleItems(r).flatMap(parts)));
   const covers = (set, item) => parts(item).some((p) => set.has(p));
@@ -545,7 +575,20 @@
     const b = bandFor(S.tracks[ti], exp), m = payMult();
     return [roundL(b.lpa[0] * m), roundL(b.lpa[1] * m)];
   }
-  const roleKey = (i) => { const ti = salaryTrackFor(A.roles[i].name); return ti >= 0 ? profileOf(ti).key : null; };
+  // Broad demand categories are separate from salary track coverage.
+  const demandGroups = [
+    [/data analyst|business intelligence|analytics engineer/i,"ds"],
+    [/front.end|ui developer/i,"fe"], [/back.end|backend/i,"be"],
+    [/platform engineer|site reliability|cloud engineer/i,"devops"],
+    [/security|penetration test/i,"sec"], [/machine learning|ai engineer/i,"ai"],
+    [/test engineer|quality assurance|automation tester/i,"qa"],
+    [/data engineer/i,"de"], [/android|ios developer/i,"mobile"]
+  ];
+  const roleKey = i => {
+    const name=A.roles[i].name;
+    const ti=salaryTrackFor(name);
+    return ti>=0 ? profileOf(ti).key : demandGroups.find(([pattern])=>pattern.test(name))?.[1] ?? null;
+  };
   const hotCountries = (key) => AB.countries.filter((k) => (k.demand[key] || 0) === 2).sort((a, b) => a.rank - b.rank).slice(0, 3);
   const countriesHtml = (key) => {
     const hot = hotCountries(key);
@@ -596,7 +639,7 @@
     const lines = [];
     if (me.size) lines.push(matchHtml(m, ti));
     if (ti >= 0 && personal) lines.push(`<p><b>Pay at ${sal.exp} yrs</b> (${esc(S.cities[sal.city].n.split(" (")[0])}, ${esc(S.companies[sal.company].n)}): <b>${range(salaryAt(ti, sal.exp))}</b> typical</p>`);
-    if (key) lines.push(`<div class="fy-countries"><b>In demand abroad:</b> <span class="pills">${countriesHtml(key)}</span></div>`);
+    if (key) lines.push(`<div class="fy-countries"><b>${ti>=0?"In demand abroad":"Related field demand abroad"}</b> <span class="pills">${countriesHtml(key)}</span></div>`);
     const head = personal || me.size
       ? `<h3>For you</h3>`
       : `<h3>Personal fit <a class="btn-link fy-cta" href="welcome.html">Add your profile →</a></h3>`;
@@ -691,7 +734,7 @@
   const roundL = (n) => (n < 10 ? Math.round(n * 2) / 2 : Math.round(n));
   const clamp = (n, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, n));
   const bandFor = (track, exp) => track.rows.find((r) => inYears(r.y, exp)) ||
-    (exp < parseFloat(track.rows[0].y) ? track.rows[0] : track.rows[track.rows.length - 1]);
+    (exp < Number.parseFloat(track.rows[0].y) ? track.rows[0] : track.rows[track.rows.length - 1]);
   const profileOf = (ti) => S.profiles.find((p) => p.track === S.tracks[ti].track);
   const info = (name) => SK.get(name.toLowerCase());
   const fits = (sk, key) => !!sk && (sk.t === "*" || sk.t.split(" ").includes(key));
@@ -1024,12 +1067,12 @@
       groups[c].push(s);
     });
     const text = Object.entries(groups).map(([c, l]) => `${c}: ${l.join(", ")}`).join("\n");
-    copyText(text, "Copied — paste into your resume");
+    copyText(text, "Copied — paste into your resume").catch(reportActionError);
   });
   [["#salTrack", "track"], ["#salCity", "city"], ["#salCompany", "company"], ["#salMode", "mode"]].forEach(([sel, k]) =>
     $(sel).addEventListener("change", (e) => { sal[k] = +e.target.value; renderSalary(); }));
   $("#myExp").addEventListener("input", (e) => {
-    const v = parseFloat(e.target.value);
+    const v = Number.parseFloat(e.target.value);
     if (Number.isFinite(v) && v >= 0 && v <= 45) { sal.exp = v; renderSalary(); }
   });
   $("#tierBody").innerHTML = S.tiers.map((t) => `<tr><td>${esc(t.tier)}</td><td>${esc(t.eg)}</td><td>${esc(t.mult)}</td></tr>`).join("");
@@ -1132,7 +1175,7 @@
   }
   $("#abroadRole").addEventListener("change", (e) => { ab.role = e.target.value; renderCountries(); });
   $("#abroadSort").addEventListener("change", (e) => { ab.sort = e.target.value; renderCountries(); });
-  $("#abroadExp").addEventListener("input", (e) => { const v = parseFloat(e.target.value); if (Number.isFinite(v) && v >= 0) { ab.exp = v; renderCountries(); } });
+  $("#abroadExp").addEventListener("input", (e) => { const v = Number.parseFloat(e.target.value); if (Number.isFinite(v) && v >= 0) { ab.exp = v; renderCountries(); } });
   renderCountries();
 
   const ago = (t) => {
@@ -1281,7 +1324,7 @@
   }
   setInterval(() => {
     if (!$("#abroad").classList.contains("active")) return;
-    if (feed.fetched && Date.now() - feed.fetched > 30 * 60 * 1000 && !$("#feedRefresh").disabled) loadFeed(true);
+    if (feed.fetched && Date.now() - feed.fetched > 30 * 60 * 1000 && !$("#feedRefresh").disabled) loadFeed(true).catch(reportActionError);
     else stampUpdated();
   }, 30000);
   function renderFeed() {
@@ -1302,16 +1345,16 @@
     const b = e.target.closest("[data-feed]");
     if (!b || b.dataset.feed === feed.cur) return;
     document.querySelectorAll(".live-tabs button").forEach((x) => x.classList.toggle("active", x === b));
-    feed.cur = b.dataset.feed; $("#feedFilter").value = ""; loadFeed();
+    feed.cur = b.dataset.feed; $("#feedFilter").value = ""; loadFeed().catch(reportActionError);
   });
-  $("#feedRefresh").addEventListener("click", () => loadFeed(true));
+  $("#feedRefresh").addEventListener("click", () => loadFeed(true).catch(reportActionError));
   $("#feedFilter").addEventListener("input", () => { feed.limit = 25; renderFeed(); });
   $("#feedList").addEventListener("click", (e) => { if (e.target.closest("[data-feed-more]")) { feed.limit += 25; renderFeed(); } });
   onShow.abroad = () => {
     if (!personal) return;
     renderCountries(); // picks up role/experience changes made in the Salary tab
-    if (!feed.loaded) { feed.loaded = true; loadFeed(); }
-    else if (Date.now() - feed.fetched > 30 * 60 * 1000) loadFeed(true);
+    if (!feed.loaded) { feed.loaded = true; loadFeed().catch(reportActionError); }
+    else if (Date.now() - feed.fetched > 30 * 60 * 1000) loadFeed(true).catch(reportActionError);
   };
 
   /* ---------- Lifecycle ---------- */
@@ -1650,7 +1693,7 @@
     if (document.documentElement.classList.contains("embedded")) {
       try { return `${parent.location.origin}${parent.location.pathname}#atlas/${hash}`; } catch { /* not same-origin */ }
     }
-    return `${location.href.split("#")[0].replace(/[?&]embed=1/, "")}#${hash}`;
+    return `${location.href.split("#")[0].replace(/[?&]embed=1\b/, "")}#${hash}`;
   };
   function renderTray() {
     tray.hidden = !compareList.length;
@@ -1685,7 +1728,7 @@
       views.cmp = { el };
     }
     renderCompare(ids);
-    showTab("compare", { hash: `compare/${compareList.join(",")}` });
+    showTab("compare", { hash: `compare/${compareList.join(",")}/${sal.exp}` });
   }
   function renderCompare(ids) {
     const me = mySkillSet();
@@ -1707,7 +1750,7 @@
           ${rowHtml("Also called", (i) => esc(A.roleNames[r(i).name]?.aka.join(", ") || "—"))}
           ${me.size ? rowHtml("Your match", (i) => { const m = matchRole(i, me); return `<b>${m.pct}%</b> <small class="muted">${m.steps} to learn</small>`; }) : ""}
           ${rowHtml(`Pay at ${sal.exp} yrs`, (i) => { const ti = salaryTrackFor(r(i).name); return ti >= 0 ? range(salaryAt(ti, sal.exp)) : `<span class="muted">No data</span>`; })}
-          ${rowHtml("In demand abroad", (i) => { const k = roleKey(i); return k ? `<div class="pills">${countriesHtml(k)}</div>` : `<span class="muted">No data</span>`; })}
+          ${rowHtml("In demand abroad", (i) => { const k = roleKey(i); return k ? `${salaryTrackFor(A.roles[i].name)<0?"<small>Related field estimate</small>":""}<div class="pills">${countriesHtml(k)}</div>` : `<span class="muted">No data</span>`; })}
           ${rowHtml("Languages", (i) => cell(r(i).languages))}
           ${rowHtml("Frameworks", (i) => cell(r(i).frameworks))}
           ${rowHtml("Tools", (i) => cell(r(i).tools))}
@@ -1812,16 +1855,16 @@
       case "cmp": if (toggleCompare(i)) refreshPersonal(); break;
       case "cmp-open": openCompare(); break;
       case "cmp-clear": { const onPage = location.hash.startsWith("#compare"); compareList = []; saveCompare(); closeView("cmp"); refreshPersonal(); if (onPage) showTab("roles"); break; }
-      case "cmp-saved": compareList = saved.roles.filter((s) => roleBySlug(s) >= 0).slice(0, 3); saveCompare(); renderTray(); openCompare(b); break;
-      case "cmp-pair": compareList = [plan.from, plan.to].map((k) => slug(A.roles[k].name)); saveCompare(); renderTray(); openCompare(b); break;
-      case "cmp-link": copyText(linkTo(`compare/${compareList.join(",")}`), "Link copied — anyone can open this comparison"); break;
+      case "cmp-saved": compareList = saved.roles.filter((s) => roleBySlug(s) >= 0).slice(0, 3); saveCompare(); renderTray(); openCompare(); break;
+      case "cmp-pair": compareList = [plan.from, plan.to].map((k) => slug(A.roles[k].name)); saveCompare(); renderTray(); openCompare(); break;
+      case "cmp-link": copyText(linkTo(`compare/${compareList.join(",")}/${sal.exp}`), "Link copied — anyone can open this comparison").catch(reportActionError); break;
       case "stack-tab": {
         const box = b.closest(".inline-view");
         box.querySelectorAll("[data-act=stack-tab]").forEach((t) => { const on = t === b; t.classList.toggle("active", on); t.setAttribute("aria-selected", on); });
         box.querySelectorAll(".stack-pane").forEach((pane) => { pane.hidden = pane.dataset.k !== b.dataset.k; });
         break;
       }
-      case "copy-role": copyText(linkTo(`roles/${slug(A.roles[i].name)}`), "Link copied — share this role"); break;
+      case "copy-role": copyText(linkTo(`roles/${slug(A.roles[i].name)}`), "Link copied — share this role").catch(reportActionError); break;
       case "open-role": openRole(i, b); break;
       case "close-view": closeView(b.dataset.kind); if (b.dataset.kind === "cmp") showTab("roles"); break;
       case "used-by": showRolesUsing(b); break; // just the roles that use this term, in the Roles tab
@@ -1829,7 +1872,7 @@
       case "go-salary": goTrack(i); break;
       case "plan-to": planTo(i); break;
       case "fit-more": mp.fitAll = !mp.fitAll; renderMyPath(); break;
-      case "copy-plan": copyText(planText(), "Plan copied — paste it into your notes"); break;
+      case "copy-plan": copyText(planText(), "Plan copied — paste it into your notes").catch(reportActionError); break;
       case "print": printFrom(b); break;
     }
   });
@@ -1959,7 +2002,7 @@
     const row = e.target.closest("tr[id^=term-]");
     if (!row || e.target.closest("button")) return;
     const g = A.glossary[+row.id.slice(5)];
-    copyText(`${g.t}${g.f ? ` (${g.f})` : ""}: ${g.d}`, `Copied “${g.t}”`);
+    copyText(`${g.t}${g.f ? ` (${g.f})` : ""}: ${g.d}`, `Copied “${g.t}”`).catch(reportActionError);
   });
   $("#stackGrid").addEventListener("click", (e) => {
     const li = e.target.closest("li");

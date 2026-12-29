@@ -3,6 +3,9 @@
 > The classic "X vs Y" questions, side by side.
 
 ## Unit vs integration vs end-to-end
+
+Test total calculation with a unit test. Verify the repository against a real database in an integration test. Submit a cart through a browser for an end-to-end test.
+
 | | Unit | Integration | E2E |
 |---|---|---|---|
 | Scope | one class | several real parts | whole app |

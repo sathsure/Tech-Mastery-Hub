@@ -4,6 +4,7 @@
 
 ### 1. Still saying FID
 - ❌ "The Core Web Vitals are LCP, FID and CLS."
+- **Why** A page can respond quickly to the first click and still freeze during later interactions.
 - ✅ **INP** replaced FID in March 2024.
 
 ### 2. Lighthouse 100 = fast for users

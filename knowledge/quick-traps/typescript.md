@@ -4,6 +4,7 @@
 
 ### 1. `any` hides bugs
 - ❌ `let data: any = fetchData(); data.nmae;` compiles fine.
+- **Why** A price arriving as text can pass through `any` and fail only when the page calls `toFixed()`.
 - ✅ Use `unknown` and check the value first, or give it a real type.
 
 ### 2. Types don't exist at runtime

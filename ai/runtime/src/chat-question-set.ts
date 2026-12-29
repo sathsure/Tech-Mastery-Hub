@@ -150,8 +150,8 @@ interface Detected {
 
 function detect(message: string): Detected {
   const text = message.toLowerCase();
-  const years = /(\d{1,2})\s*\+?\s*(?:plus\s*)?(?:years?|yrs?)/.exec(text);
-  const hours = /(\d+(?:\.\d+)?)\s*(?:hours?|hrs?)\b/.exec(text);
+  const years = /(\d{1,2})(?:\s*\+)?\s*(?:plus\s*)?(?:years?|yrs?)/.exec(text);
+  const hours = /\b(\d{1,3}(?:\.\d{1,3})?)\s*(?:hours?|hrs?)\b/.exec(text);
   const minutes = /(\d{2,3})\s*(?:minutes?|mins?)\b/.exec(text);
   const named = COMPANIES.find(([pattern]) => pattern.test(message));
   const company = named ? named[0].exec(message)?.[0] ?? null : null;
@@ -200,7 +200,7 @@ const difficultyFor = (years: number) => (years >= 10 ? "Expert" : years >= 5 ? 
 function durationFor(found: Detected): string | null {
   if (found.rounds) return "2 rounds × 60 minutes";
   if (found.minutes === null) return null;
-  return DURATIONS.filter(item => !item.rounds).reduce((best, item) => (Math.abs(item.minutes! - found.minutes!) < Math.abs(best.minutes! - found.minutes!) ? item : best)).label;
+  return DURATIONS.filter(item => !item.rounds).reduce((best, item) => (Math.abs(item.minutes! - found.minutes!) < Math.abs(best.minutes! - found.minutes!) ? item : best), DURATIONS[0]).label;
 }
 
 /** Categories that fit the seniority and role; the interviewer can change them. */

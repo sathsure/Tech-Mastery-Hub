@@ -11,7 +11,7 @@ const BANK_FILE = resolve(REPOSITORY_ROOT, "IT_Roles_Terminology_Atlas/role-test
 
 const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(?:^-)|(?:-$)/g, "");
 /** "Forward Deployed Engineer (FDE)" and "Forward Deployed Engineer" match. */
-const key = (name: string) => slug(name.replace(/\s*\([^)]*\)\s*$/, ""));
+const key = (name: string) => slug(name.replace(/\([^()]*\)\s*$/, ""));
 
 let tested: Map<string, string> | null = null;
 

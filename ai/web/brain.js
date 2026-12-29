@@ -457,6 +457,7 @@ export function mountBrain(root, push) {
     motion();
     let compact;
     const draw = () => {
+      if (!map.isConnected) return;
       const narrow = map.clientWidth < 540;
       if (narrow === compact) return;
       compact = narrow;

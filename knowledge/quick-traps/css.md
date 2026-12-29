@@ -4,6 +4,7 @@
 
 ### 1. Width plus padding overflows
 - ❌ `width: 100%; padding: 20px;` → wider than the parent.
+- **Why** A 300px content box with 20px padding on both sides occupies 340px before borders.
 - ✅ `box-sizing: border-box` puts padding inside the width.
 
 ### 2. Margins collapse

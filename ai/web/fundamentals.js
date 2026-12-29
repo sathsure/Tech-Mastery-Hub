@@ -22,18 +22,25 @@ export async function offerAnimation(body, source) {
 
 export function fundamentalsPage() {
   return `<article class="fundamentals coach">
-    <header><h2>Inside an application</h2>
-      <p>Follow a request to the database and back. Select any step to inspect it.</p>
+    <header><h2>Fundamentals</h2>
+      <p>Explore the building blocks behind everyday software, grouped by technology from core ideas to deeper details.</p>
       <button class="plain-link" data-page="seminars">${icon("play")} Watch the narrated series</button></header>
     <div class="fn-request"></div>
-    <div class="fn-browse"><h3>Explore the internals</h3>
+    <div class="fn-browse"><h3>Browse by technology</h3>
       <label class="catalog-search">${icon("search")}<input type="search" aria-label="Search fundamentals" placeholder="Find a concept or question"></label>
     </div>
     <div class="fn-list" aria-live="polite">Loading topics…</div>
   </article>`;
 }
 
-const symbols = ["globe","leaf","branch","gauge","layers","database","coffee","history"];
+const symbols = ["globe","leaf","coffee","database","layers"];
+const sections = {
+  localhost:"Browser and Angular", servers:"Web servers",
+  "boot-start":"Startup and dependency injection", mvc:"Requests and transactions",
+  jvm:"Build and run", collections:"Collections, maps and streams", memory:"Memory management",
+  concurrency:"Threads and concurrency", tuning:"Performance", defaults:"Interfaces and inheritance",
+  "sql-order":"Queries", btree:"Indexes and storage", docker:"Containers", git:"Version control"
+};
 const normalize = s => s.toLowerCase().replaceAll("-", " ").replace(/\s+/g," ").trim();
 let cache;
 export async function mountFundamentals(thread,scrollTop) {
@@ -59,9 +66,9 @@ export async function mountFundamentals(thread,scrollTop) {
   const items = new Map(cache.map(n=>[n.id,n]));
   list.innerHTML = categories.map((category,i)=>{
     const group = cache.filter(n=>n.category===category);
-    return `<details class="fn-category"><summary>${icon(symbols[i])}<span>${esc(category)}</span>
-      <small>${group.length}</small>${icon("chevron")}</summary>
-      ${group.map(n=>`<details class="fn-note" data-id="${n.id}"><summary>${esc(n.question)} ${icon("chevron")}</summary>
+    return `<details class="fn-category" data-category="${esc(category)}"><summary>${icon(symbols[i])}<span>${esc(category)}</span>
+      <small>${group.length} topics</small>${icon("chevron")}</summary>
+      ${group.map(n=>`${sections[n.id]?"<h4>"+sections[n.id]+"</h4>":""}<details class="fn-note" data-id="${n.id}"><summary>${esc(n.question)} ${icon("chevron")}</summary>
         <div class="md"></div></details>`).join("")}</details>`;
   }).join("")+'<p class="fn-empty" role="status" hidden>No matches. Try a shorter term, such as “threads” or “index”.</p>';
   const groups = [...list.querySelectorAll(".fn-category")];
@@ -78,6 +85,14 @@ export async function mountFundamentals(thread,scrollTop) {
     const note=items.get(el.dataset.id);
     renderMarkdown(body,note.answer);
     illustrateNote(body,note.id);
+    if(["btree","pages","query-plan"].includes(note.id)){
+      const video=document.createElement("a");
+      video.href="https://youtu.be/aZjYr87r1b8";
+      video.target="_blank";
+      video.rel="noopener noreferrer";
+      video.textContent="Watch Abdul Bari explain B-trees, B+ trees and indexing";
+      body.append(video);
+    }
   }
   const matches = new Map(cache.map(n=>[n.id,normalize([n.question,n.category,...n.aliases].join(" "))]));
   function filter() {
@@ -95,7 +110,7 @@ export async function mountFundamentals(thread,scrollTop) {
       const matches=group.querySelectorAll(".fn-note:not([hidden])").length;
       group.hidden=!matches;
       group.open=!!matches && (!!q || !!group.querySelector(".fn-note[open]"));
-      group.querySelector("small").textContent=matches;
+      group.querySelector("small").textContent=matches+(matches===1?" topic":" topics");
     }
     list.querySelector(".fn-empty").hidden=count>0;
   }

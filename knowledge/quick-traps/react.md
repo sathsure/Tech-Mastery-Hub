@@ -4,6 +4,7 @@
 
 ### 1. State isn't updated right away
 - ❌ `setCount(count + 1); console.log(count);` → still the old value.
+- **Why** An event handler reads the state snapshot for its render. Scheduling the next render does not replace that snapshot.
 - ✅ The new value shows in the next render. Use `useEffect` or compute it yourself.
 
 ### 2. Multiple updates from the old value

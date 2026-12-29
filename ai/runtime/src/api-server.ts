@@ -333,7 +333,8 @@ function checkMock(mock: unknown): Checked<ChatRequest["mock"]> {
 /** Validates a /chat body: the request, or why it is invalid. */
 export function validateChatRequest(value: unknown): Checked<ChatRequest> {
   if (!value || typeof value !== "object" || Array.isArray(value)) return invalid("Request body must be a JSON object.");
-  const { message, history, topic, plan, overview, mock, profile } = value as Record<string, unknown>;
+  const { message, history, topic, plan, overview, mock, profile, recentIds } = value as Record<string, unknown>;
+  if(recentIds !== undefined && (!Array.isArray(recentIds) || recentIds.length > 30 || recentIds.some(id=>typeof id!=="string" || id.length>250))) return invalid("Invalid recent question list.");
   if (profile !== undefined && typeof profile !== "boolean") return invalid("profile must be true or false.");
   if (!optionalString(overview, 100)) return invalid("overview must be a topic id of 100 characters or fewer.");
   if (typeof message !== "string" || !message.trim()) return invalid("message is required.");
@@ -354,6 +355,7 @@ export function validateChatRequest(value: unknown): Checked<ChatRequest> {
       topic: topic as string | undefined,
       plan: checkedPlan.value,
       overview: overview as string | undefined,
+      ...(Array.isArray(recentIds) ? { recentIds } : {}),
       ...(checkedMock.value ? { mock: checkedMock.value } : {}),
       ...(profile === true ? { profile: true } : {}),
     },

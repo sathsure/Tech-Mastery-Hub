@@ -13,7 +13,7 @@ import { getQuestionsByTopic, isContextQuestion, loadQuestionIndex } from "./que
 import { entityKey, loadVocabulary } from "./question-search.js";
 import { keyPoints } from "./chat-question-set.js";
 import { TOPIC_DESCRIPTIONS, topicLabel } from "./topic-labels.js";
-import { practiceEntries, selectPractice } from "./interview-skills.js";
+import { practiceEntries, selectPractice, provenance } from "./interview-skills.js";
 import type { InterviewPrompt } from "./interview-bank.js";
 import { answerGuide, coachingPoints, improveAnswer } from "./interview-coach.js";
 import { asInterview } from "./interview-prompts.js";
@@ -85,19 +85,20 @@ function questionBlock(entry: InterviewPrompt, state: MockState): string {
     : "Mock question · Tech Mastery Hub";
   const tip=entry.solution?"Write your solution and explain a test case. Code is reviewed as text and is never executed."
     : answerGuide(entry).approach;
-  return [`**Question ${state.index+1} of ${state.ids.length}**${entry.solution?" · Coding":""}`, "", origin, "", `> ${question}`, "", `_${tip}_`].join("\n");
+  return [`**Question ${state.index+1} of ${state.ids.length}**${entry.solution?" · Coding":""}`, "", origin+(entry.report?.interviewDate?" ("+entry.report.interviewDate+")":"")+" | "+provenance(entry).phase, "", `> ${question}`, "", `_${tip}_`].join("\n");
 }
 
 /** Starts an interview, or asks which topic when none was named. */
-export async function startMock(message: string, random: () => number = Math.random): Promise<{ markdown: string; state: MockState | null; followUps: string[] }> {
+export async function startMock(message: string, random: () => number = Math.random, recentIds:string[] = []): Promise<{ markdown: string; state: MockState | null; followUps: string[] }> {
   if (/^Mock interview \(/i.test(message)) {
     const { entries } = await loadQuestionIndex();
-    const session = selectPractice(message, entries.filter(askable), random);
+    const session = selectPractice(message, entries.filter(askable), random, recentIds);
     if (session) {
       const {picked, missing, minutes} = session;
       if (!picked.length) return {markdown:session.mode==="reported"?"No candidate reports match these settings. Try a different source.":"No matching questions. Try another company or include coding.", state:null, followUps:["Mock interview"]};
       const state=begin("resume",picked,minutes);
       const intro: string[] = [`**${session.company || "Skills interview"} · ${minutes} min**`];
+      if (session.planned < minutes-2) intro.push("About "+session.planned+" minutes of matching questions. This round may finish early.");
       if (missing.length) intro.push("No report available for " + missing.join(", ") + ".");
       intro.push(questionBlock(asInterview(picked[0]),state));
       return { markdown:intro.join("\n\n"), state, followUps:[SKIP,END] };
@@ -143,7 +144,7 @@ const stem = (word: string) => word.replace(/(ing|ed|es|s)$/, "").replace(/e$/, 
 
 function words(text: string): string[] {
   // Ignore sentence punctuation added by dictation while preserving names like .NET and Node.js.
-  const tokens = text.toLowerCase().replace(/[^a-z0-9+#.\s-]/g, " ").replace(/\.+(?=\s|$)/g, "").split(/[\s-]+/);
+  const tokens = text.toLowerCase().replace(/[^a-z0-9+#.\s-]/g, " ").replace(/(?<!\.)\.+(?=\s|$)/g, "").split(/[\s-]+/);
   return [...new Set(tokens.filter(word => word.length > 2 && !STOP.has(word)).map(stem))];
 }
 
@@ -167,7 +168,7 @@ export function gradeAnswer(answer: string, entry: InterviewPrompt): Grade {
   // The summary's main words count too, for answers that explain the idea without the list's exact points.
   const summaryWords = words(entry.summary);
   const summaryShare = summaryWords.length ? summaryWords.filter(word => said.has(word)).length / summaryWords.length : 0;
-  const share = Math.max(points.length ? covered.length / points.length : 0, summaryShare * 0.8);
+  const share = Math.max(points.length ? covered.length / points.length : 0, summaryShare * 0.45);
   let score: Grade["score"] = share >= 0.75 ? 4 : share >= 0.5 ? 3 : share >= 0.25 ? 2 : 1;
   // A one-liner can't be a complete interview answer.
   if (answer.trim().split(/\s+/).length < 12 && score > 2) score = 2;
@@ -255,9 +256,14 @@ export async function continueMock(message: string, state: MockState, model: Ans
       next.scores[state.index] = null;
       lines.push("**Skipped.** No score for this question.");
     } else {
-      const grade = await gradeWithModel(message, current, model, signal);
-      next.scores[state.index] = grade.score;
-      lines.push(`**Score: ${grade.score}/4** — ${grade.feedback ?? SCORE_TEXT[grade.score]}`, "");
+      const grade = current.solution ? null : await gradeWithModel(message, current, model, signal);
+      next.scores[state.index] = grade?.score ?? null;
+      if (grade) {
+        lines.push("**Score: "+grade.score+"/4** \u2014 "+(grade.feedback ?? SCORE_TEXT[grade.score]), "");
+        if (grade.by === "notes") lines.push("_Estimated key-point coverage. Check your reasoning against the example._", "");
+      } else {
+        lines.push("**Ungraded coding answer** \u2014 Code was not run. Compare your result with the example and trace an edge case.", "");
+      }
       const guide=answerGuide(current);
       lines.push(`<details class="reveal scored-answer"><summary>View answer · Question ${state.index + 1}</summary>`,
         "",`**${current.question}**`,"",guide.sample,"");
@@ -265,10 +271,10 @@ export async function continueMock(message: string, state: MockState, model: Ans
         lines.push('<ol class="review-flow">'+guide.steps.map(step=>"<li>"+step+"</li>").join("")+"</ol>","");
       }
       if (current.solution) lines.push("```"+current.solution+"\n```","");
-      if (grade.covered.length) lines.push(`- **You covered** — ${grade.covered[0]}`);
-      lines.push(`- **Try this** — ${improveAnswer(current, grade, message)}`);
+      if (grade?.covered.length) lines.push(`- **You covered** — ${grade.covered[0]}`);
+      if(grade) lines.push(`- **Try this** — ${improveAnswer(current, grade, message)}`);
       lines.push("", "</details>");
-      lines.push("", grade.by === "claude" ? "_Graded by Claude against the model answer in your notes._" : "_Graded by matching the key points in your notes._");
+      if(grade) lines.push("", grade.by === "claude" ? "_Graded by Claude against the model answer in your notes._" : "_Graded by matching the key points in your notes._");
     }
     next.index = state.index + 1;
   }
@@ -293,7 +299,7 @@ function summary(questions: InterviewPrompt[], state: MockState): string[] {
   const verdict = !scored.length ? "No answers scored." : average >= 3.25 ? "Strong coverage of the sample answers." : average >= 2.5 ? "Review the weaker answers below." : "Review the key points and try explaining them again.";
   const rows = questions.slice(0,state.scores.length).map((entry, i) => {
     const score = state.scores[i];
-    return `| ${i + 1} | ${entry.question.replace(/\|/g, "\\|")} | ${score == null ? (i < state.index ? "skipped" : "—") : `${score}/4`} |`;
+    return `| ${i + 1} | ${entry.question.replace(/\|/g, "\\|")} | ${score == null ? (i < state.index ? (entry.solution ? "ungraded / skipped" : "skipped") : "—") : `${score}/4`} |`;
   });
   const review = state.scores.flatMap((score,i)=>score && score<=2?[i+1]:[]);
   return [

@@ -325,6 +325,26 @@ await check("answer suggestions use the active question and include a specific e
   assert.equal(answer.done!.mock!.index,1);
 });
 
+await check("short technical terms open the intended lesson in the selected subject", async () => {
+  for (const [message,topic,heading] of [
+    ["List","java","List, Set and Map"],["GET","rest-api","HTTP methods and idempotency"],
+    ["while","java","While loops"],["let","javascript","Values, types and variable scope"]
+  ]) {
+    const result=await collect({message, topic},null);
+    assert.ok(result.answer.includes(heading),message+" opened "+result.answer.slice(0,90));
+  }
+});
+
+await check("company questions stay within selected skills until learners opt in", async () => {
+  const {selectPractice}=await import("./interview-skills.js");
+  const command="Mock interview (mixed, 90 min, coding, TCS): Java";
+  const strict=selectPractice(command,[],()=>0)!;
+  assert.ok(strict.picked.length && strict.picked.every(q=>q.skills?.includes("Java")));
+  const broader=selectPractice(command+", Other company topics",[],()=>0)!;
+  assert.ok(broader.picked.some(q=>!q.skills?.includes("Java")));
+  assert.equal(validateChatRequest({message:command,recentIds:Array(31).fill("test")}).ok,false);
+});
+
 await check("timed rounds shuffle, include more than five skills, and stay within the company", async () => {
   const {selectPractice,companyQuestions,practiceEntries}=await import("./interview-skills.js");
   const {startMock,continueMock}=await import("./chat-mock.js");
@@ -356,7 +376,8 @@ await check("timed rounds shuffle, include more than five skills, and stay withi
   const i=state.ids.findIndex(id=>practiceEntries.find(q=>q.id===id)?.solution);
   assert.ok(i>=0);
   const turn=await continueMock("I will use a loop.",{...state,index:i});
-  assert.match(turn.markdown,/Score: [1-4]\/4[\s\S]+View answer[\s\S]+review-flow[\s\S]+```(python|sql|java)/);
+  assert.equal(turn.state.scores[i],null);
+  assert.match(turn.markdown,/Ungraded[\s\S]+View answer[\s\S]+review-flow[\s\S]+```(python|sql|java)/);
   assert.equal(turn.state.endsAt,state.endsAt);
   const expired=await continueMock("This draft is too late.",{...state,endsAt:Date.now()-1});
   assert.equal(expired.state.index,state.ids.length);

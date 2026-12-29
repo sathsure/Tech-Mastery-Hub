@@ -4,6 +4,7 @@
 
 ### 1. `list.pop(0)` in BFS
 - ❌ `queue = []; queue.pop(0)` → O(n) each time.
+- **Why** Removing the first item shifts every remaining list entry. Repeating this on a wide search frontier adds unnecessary work.
 - ✅ `deque.popleft()` is O(1).
 
 ### 2. Binary search bounds

@@ -17,6 +17,7 @@ export function guideTopic(page, catalog) {
 const cache = new Map();
 const groupNames = {core:"Core concepts", dependencies:"Dependencies", terms:"Key terms", compare:"Comparisons",
   tricky:"Common mistakes", code:"Code examples", changes:"Before and after", interview:"Interview practice", tools:"Tool directory"};
+const sectionIcons = {core:"layers",dependencies:"plug",terms:"book",compare:"swap",tricky:"alert",code:"braces",changes:"history",tools:"boxes"};
 const shortNames = {core:"Concepts",dependencies:"Dependencies",terms:"Terms",compare:"Compare",tricky:"Pitfalls",code:"Code",changes:"Changes",interview:"Interview",tools:"Tools"};
 
 function dependencies(id) {
@@ -35,8 +36,8 @@ export function guidePage(topic) {
       ${id === "map" ? "" : `<div class="guide-meta"><button data-page="library">${icon("back")} All topics</button>
         <button class="read-all" disabled>${icon("book")} Expand all</button>
         <label>${icon("search")}<input type="search" placeholder="${search}" aria-label="${search}" disabled></label></div>`}
-      <h2>${id === "map" ? "What happens when you tap Buy?" : esc(label)}</h2>
-      <p>${esc(info?.intro || intro || label)}</p>
+      <h2>${id === "map" ? "How apps connect" : esc(label)}</h2>
+      <p>${id==="map" ? "Follow one request. Select a step to see what it passes on." : esc(info?.intro || intro || label)}</p>
       ${directory ? "" : guideFlow(id)}
     </header>
     <div class="guide-body" aria-live="polite">Getting your guide…</div>
@@ -90,6 +91,56 @@ function toolCategory({name,group}) {
   })[category] || category;
 }
 
+// Keep the same Markdown in chat and guides. Move the rendered nodes so that
+// highlighting, clipboard handlers and accessible tables survive the layout change.
+function formatChange(target) {
+  const labels = [...target.querySelectorAll(":scope > p > strong:first-child")];
+  const find = name => labels.find(el=>el.textContent===name)?.parentElement;
+  const before=find("Before"), after=find("After");
+  if (!before || !after) return;
+  const pair=document.createElement("div");
+  pair.className="change-pair";
+  before.before(pair);
+  for (const heading of [before,after]) {
+    const code=heading.nextElementSibling;
+    const card=document.createElement("div");
+    card.append(heading);
+    if (code?.matches(".code-block,pre")) card.append(code);
+    pair.append(card);
+  }
+  for (const label of labels) {
+    if (!pair.contains(label)) label.parentElement.classList.add("change-detail");
+  }
+}
+
+function formatMistake(target) {
+  for (const item of target.querySelectorAll(":scope > ul > li")) {
+    const first=item.firstChild;
+    const text=item.textContent.trimStart();
+    const label=text.startsWith("\u274c")?"Common mistake":text.startsWith("\u2705")?"Better approach":"";
+    if (label && first.nodeType===Node.TEXT_NODE) {
+      first.nodeValue=first.nodeValue.replace(/^\s*[\u274c\u2705]\s*/,"");
+      const tag=document.createElement("strong");
+      tag.textContent=label;
+      item.prepend(tag);
+    } else if (item.firstElementChild?.textContent!=="Why") continue;
+    item.className="mistake-step";
+    item.parentElement.classList.add("mistake-steps");
+  }
+}
+
+function formatComparison(target) {
+  for(const table of target.querySelectorAll("table")){
+    const first=table.querySelector("thead th");
+    if (first && !first.textContent.trim()) first.textContent="Feature";
+    for (const th of table.querySelectorAll("thead th")) th.scope="col";
+    for (const cell of table.querySelectorAll("td")) {
+      if (cell.textContent.trim()==="\u2705") cell.textContent="Yes";
+      if (cell.textContent.trim()==="\u274c") cell.textContent="No";
+    }
+  }
+}
+
 function buildGuide(root, topic, material, filterFlow) {
   const {id, label} = topic;
   const info = connections[id];
@@ -98,7 +149,7 @@ function buildGuide(root, topic, material, filterFlow) {
   const panels = [];
   const panel = (key, body) => {
     const title = id === "map" ? "Inside this request" : groupNames[key];
-    if (body) panels.push([key,`<section class="guide-section" data-section="${key}" tabindex="-1">${id === "tools" ? "" : `<h3>${title}</h3>`}${body}</section>`]);
+    if (body) panels.push([key,`<section class="guide-section" data-section="${key}" tabindex="-1">${id === "tools" ? "" : `<h3><span class="guide-symbol">${icon(sectionIcons[key])}</span>${title}</h3>`}${body}</section>`]);
   };
   // A topic can occur in the reference, comparison and practice sources.
   // Give each heading one home, keeping any code sample and interview attribution.
@@ -106,7 +157,7 @@ function buildGuide(root, topic, material, filterFlow) {
   function notes(entries = []) {
     const items = [];
     for (const row of entries) {
-      const key = row.name.toLowerCase().replace(/[?.!]+$/,"").replace(/\s+/g," ").trim();
+      const key = row.name.toLowerCase().replace(/[?.!]{1,16}$/,"").replace(/\s+/g," ").trim();
       const existing = byHeading.get(key);
       if (existing) {
         if (row.report) existing.report ??= row.report;
@@ -124,13 +175,12 @@ function buildGuide(root, topic, material, filterFlow) {
       <span>Show ${items.length-4} more</span><span>Show fewer</span> ${icon("chevron")}</button>` : "";
     return `<div class="guide-notes">${items.join("")}${more}</div>`;
   }
-  const para = text => text ? `<p>${esc(text)}</p>` : "";
-  const featured = pair => pair ? `<div class="guide-insight"><strong>${esc(pair[0])}</strong>${para(pair[1])}</div>` : "";
+  const supportingNote = pair => pair ? [{name:pair[0],text:pair[1]}] : [];
   panel("core", notes(blocks(material.sheet).map(row=>({...row,concept:true}))));
   if (info?.dependencies || ecosystem[id]) panel(info ? "dependencies" : "terms",`<dl class="dependency-list">${dependencies(id).map(([name,use])=>
     `<div><dt>${esc(name)}</dt><dd>${esc(use)}</dd></div>`).join("")}</dl>`);
-  panel("compare",featured(info?.mix) + notes(blocks(material.vs)));
-  panel("tricky",featured(info?.trap) + notes(blocks(material.traps)));
+  panel("compare",notes([...blocks(material.vs), ...supportingNote(id==="java" ? null : info?.mix)]));
+  panel("tricky",notes([...blocks(material.traps), ...supportingNote(id==="java" ? null : info?.trap)]));
   if (material.tools) {
     const groups = new Map();
     for (const tool of material.tools) {
@@ -144,17 +194,10 @@ function buildGuide(root, topic, material, filterFlow) {
   }
   panel("changes",notes(material.changes));
   panel("code", notes(blocks(material.snippets)));
-  const self = selfChecks(id);
-  const practice = notes([...(material.practice || []), ...practiceQuestions(id, material.oneliners)]);
-  if (practice || self) panel("interview",`<div class="guide-actions">
-    <button class="coach-btn primary" data-ask="Quiz me on ${esc(label)}">${icon("mic")} Mock interview</button>
-    ${id === "database/sql" ? '<a href="/sql/">Practice SQL queries</a>' : ""}
-    </div>${self ? `<details class="quick-checks"><summary>Check your understanding ${icon("chevron")}</summary>${self}</details>` : ""}
-    ${practice}`);
   const body = root.querySelector(".guide-body");
   body.removeAttribute("aria-live");
   const navigation = singleSection ? "" : `<nav aria-label="In this guide" class="guide-jumps">
-    ${panels.map(([key])=>`<button data-jump="${key}">${shortNames[key]}</button>`).join("")}
+    ${panels.map(([key])=>`<button data-jump="${key}">${icon(sectionIcons[key])}${shortNames[key]}</button>`).join("")}
     <button data-jump="top" aria-label="Top of guide">${icon("up")}</button>
     </nav>`;
   body.innerHTML = `${navigation}<p role="status" class="guide-results" hidden></p>${panels.map(([,markup])=>markup).join("")}`;
@@ -193,6 +236,10 @@ function buildGuide(root, topic, material, filterFlow) {
       const target = node.querySelector(".md");
       if (!node.open || target.childElementCount) return;
       renderMarkdown(target, row.text.trim());
+      const section=node.closest(".guide-section").dataset.section;
+      if (section==="changes") formatChange(target);
+      if (section==="tricky") formatMistake(target);
+      if (section==="compare") formatComparison(target);
       if (row.concept) illustrateConcept(target,row.name);
       if (row.tool) {
         const example=exampleFigure(row.name);
@@ -241,7 +288,7 @@ function buildGuide(root, topic, material, filterFlow) {
       const category = node.closest(".tool-group")?.querySelector("summary").textContent || "";
       node.hidden = !!term && !(category+" "+name+" "+text+" "+extra).toLowerCase().includes(term);
     }
-    for (const item of root.querySelectorAll(".dependency-list div,.guide-insight,.guide-section > p,.guide-section > pre,.checkpoint")) {
+    for (const item of root.querySelectorAll(".dependency-list div,.guide-section > p,.guide-section > pre,.checkpoint")) {
       item.hidden = !!term && !item.textContent.toLowerCase().includes(term);
     }
     for (const el of root.querySelectorAll(".tool-group,.quick-checks,.guide-notes,.dependency-list")) {
@@ -278,10 +325,18 @@ function buildGuide(root, topic, material, filterFlow) {
   const jumps = root.querySelector(".guide-jumps");
   if (!jumps) return;
   const sections = [...root.querySelectorAll(".guide-section")];
+  let lastScroll = thread.scrollTop;
+  let endTarget;
   function markSection() {
     if (!root.isConnected) return thread.removeEventListener("scroll",markSection);
     const bottom = jumps.getBoundingClientRect().bottom + 34;
-    const current = sections.filter(section=>!section.hidden && section.getBoundingClientRect().top <= bottom).at(-1);
+    const visible = sections.filter(section=>!section.hidden);
+    const atEnd = thread.scrollHeight-thread.scrollTop-thread.clientHeight < 2;
+    const reading = visible.filter(section=>section.getBoundingClientRect().top <= bottom).at(-1);
+    const current = atEnd ? endTarget ?? visible.at(-1) : reading ?? visible[0];
+    if (atEnd) endTarget = current;
+    else if (thread.scrollTop < lastScroll) endTarget = undefined;
+    lastScroll = thread.scrollTop;
     for (const link of jumps.querySelectorAll("button")) {
       if (link.dataset.jump === current?.dataset.section) link.setAttribute("aria-current","location");
       else link.removeAttribute("aria-current");
@@ -295,9 +350,11 @@ function buildGuide(root, topic, material, filterFlow) {
     const key = button.dataset.jump;
     const section = key === "top" ? root : root.querySelector(`[data-section="${key}"]`);
     const offset = key === "top" ? 0 : thread.scrollTop + section.getBoundingClientRect().top - thread.getBoundingClientRect().top - root.querySelector(".guide-jumps").offsetHeight;
+    endTarget = offset >= thread.scrollHeight-thread.clientHeight-1 ? section : undefined;
     const jumpFar = Math.abs(offset-thread.scrollTop) > thread.clientHeight*3;
     thread.scrollTo({top:offset,behavior:jumpFar || matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
     section.focus({preventScroll:true});
+    markSection();
   });
 }
 
@@ -306,6 +363,10 @@ export async function mountGuide(thread, catalog, scrollTop) {
   if (!root) return;
   const topic = guideTopic(guideId(root.dataset.guide), catalog);
   const filterFlow = topic.id === "tools" ? () => false : bindFlow(root);
+  if (topic.id === "map") {
+    root.querySelector(".guide-body").remove();
+    return;
+  }
   try {
     const material = cache.get(topic.id) || await fetchGuide(topic.id);
     cache.set(topic.id,material);
@@ -329,4 +390,61 @@ export function checkAnswer(button) {
   const correct = Number(button.dataset.choice) === item.correct;
   panel.classList.toggle("correct", correct);
   panel.querySelector("[role=status]").textContent = (correct ? "Exactly. " : "Try again. ") + item.reason;
+}
+
+export function practiceLibrary(catalog) {
+  const options = catalog.topics.filter(t=>t.guide && !["tools","map"].includes(t.id));
+  return '<details class="disclose rows" id="practice-library"><summary>Topic quizzes and sample answers '+icon("chevron")+'</summary>'+
+    '<label class="guide-search">Choose a topic <select id="practice-topic"><option value="">Select a subject</option>'+
+    options.map(t=>'<option value="'+esc(t.id)+'">'+esc(t.label)+'</option>').join("")+'</select></label>'+
+    '<section class="guide-section" id="practice-notes"></section></details>'+
+    '<nav class="topic-guides" aria-label="Practice activities">'+
+    '<button data-ask="Mock interview">'+icon("message")+' Topic interview '+icon("chevron")+'</button>'+
+    '<button data-action="workshop">'+icon("puzzle")+' Practice exercises '+icon("chevron")+'</button>'+
+    '<a href="/sql/">'+icon("database")+' SQL practice '+icon("chevron")+'</a>'+
+    '<a href="/atlas/IT_Roles_Terminology_Atlas.html?practice=1#roletest">'+icon("briefcase")+' Role readiness '+icon("chevron")+'</a></nav>';
+}
+
+export function mountPractice(thread) {
+  const select = thread.querySelector("#practice-topic");
+  if (!select) return;
+  const panel = thread.querySelector("#practice-notes");
+  select.onchange = async () => {
+    const id = select.value;
+    panel.dataset.guide = id;
+    panel.textContent = id ? "Loading practice..." : "";
+    if (!id) return;
+    try {
+      const material = cache.get(id) || await fetchGuide(id);
+      if (id !== select.value) return;
+      cache.set(id,material);
+      const label = select.selectedOptions[0].textContent;
+      panel.innerHTML = '<button class="coach-btn primary" data-ask="Quiz me on '+esc(label)+'">Start a topic interview</button>'+selfChecks(id);
+      const seen = new Set();
+      for (const row of [...(material.practice || []), ...practiceQuestions(id,material.oneliners)]) {
+        if (seen.has(row.name)) continue;
+        seen.add(row.name);
+        const note = document.createElement("details");
+        note.className = "disclose";
+        note.innerHTML = '<summary>'+esc(row.name)+icon("chevron")+'</summary><div class="md"></div>';
+        note.addEventListener("toggle",()=>{
+          if(!note.open || note.dataset.loaded) return;
+          renderMarkdown(note.querySelector(".md"),row.text);
+          if(row.report && /^https:\/\//.test(row.report.url)){
+            const source = document.createElement("a");
+            source.href = row.report.url;
+            source.textContent = row.report.company+" candidate report";
+            source.className = "guide-source";
+            source.target = "_blank";
+            source.rel = "noopener noreferrer";
+            note.append(source);
+          }
+          note.dataset.loaded = "true";
+        });
+        panel.append(note);
+      }
+    } catch {
+      if (select.value === id) panel.textContent = "Practice unavailable. Select a topic to retry.";
+    }
+  };
 }

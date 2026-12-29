@@ -1,22 +1,19 @@
 import { films as source } from "./seminar-data.js";
 import { present, sourceAt } from "./presentations.js";
-import { captionCues, termCues } from "./seminar-captions.js";
 import { folders, notes } from "./chapter-notes.js";
 import { workbook, bindWorkbook } from "./chapter-workbook.js";
 import { terms } from "./chapter-terms.js";
 import { timings } from "./seminar-timings.js";
 import { escapeHtml as esc, icon } from "./render.js";
 import { mountPlayer } from "./video-player.js";
-const catalog=source.map(present).map(film=>({
-  ...film,concepts:termCues(film,timings[film.id])
-}));
+const catalog=source.map(present);
 const films=folders.flatMap(([, ,ids])=>ids.map(id=>catalog.find(film=>film.id===id)));
 export function chapterResults(query){
   if(query.length<3)return "";
   const matches=films.map(film=>{
     const {id,title,question}=film;
     const glossary=film.origin.map(i=>termAt(film,i)).join(" ");
-    const parts=[title,question,film.concepts.map(c=>c.term).join(" "),glossary,notes[id].packages,notes[id].idea,film.scenes.map(s=>s[0]).join(" ")];
+    const parts=[title,question,glossary,notes[id].packages,notes[id].idea,film.scenes.map(s=>s[0]).join(" ")];
     return {id,title,rank:parts.findIndex(text=>text.toLowerCase().includes(query))};
   }).filter(f=>f.rank>=0).sort((a,b)=>a.rank-b.rank).slice(0,3);
   if(!matches.length)return "";
@@ -24,19 +21,59 @@ export function chapterResults(query){
     `<button data-page="seminars" data-course="${id}">${esc(title)}${icon("play")}</button>`).join("")}</div></section>`;
 }
 
-const talks = [
-  ["Philip Roberts · JSConf EU","What the heck is the event loop anyway?","Watch a callback wait for the call stack to clear. Then trace the response to a click.","https://youtu.be/8aGhZQkoFbQ?si=9SEw-Wh1NuiD_2dI"],
-  ["Nate Barbettini · Okta","OAuth 2.0 and OpenID Connect (in plain English)","Listen for the difference between login and delegated access. The implicit flow in this older talk is dated. Use the code flow with PKCE in the sign-in seminar.","https://www.youtube.com/watch?v=996OiexHze0"],
-  ["Gaurav Sen","What is load balancing?","Follow one request as the balancer chooses a server. What changes when one server is slow?","https://www.youtube.com/watch?v=K0Ta65OqQkY"],
-  ["Andy Pavlo · Carnegie Mellon University","B+Trees: The Best Data Structure in the World","Follow a key from root to leaf, then look for the moment a page splits.","https://www.youtube.com/watch?v=u7ii_Lvm9rM"],
-  ["Computerphile","How CPU Memory & Caches Work","Look for the cost of fetching the next piece of data when the CPU cannot find it nearby.","https://www.youtube.com/watch?v=SAk-6gVkio0"],
-  ["Chris Richardson","Data Consistency in Microservice Using Sagas","Compare commands with events. Who knows which step to undo when an order fails?","https://www.youtube.com/watch?v=txlSrGVCK18"]
+const paths = [
+  ["Inside the browser", [
+    ["8aGhZQkoFbQ","Philip Roberts / JSConf EU","How the event loop works","See why a click waits until the current JavaScript finishes.",1612,"loop"],
+    ["SmE4OwHztCc","Ryan Seddon / JSConf EU","How a browser renders a website","Follow HTML and CSS from the first request to pixels on screen.",1774,"window"]
+  ], "globe", "iris"],
+  ["DNS, TCP and TLS", [
+    ["mpQZVYPuDGU","PowerCert Animated Videos","How DNS finds a server","Follow a lookup from the resolver to the root, domain and authoritative servers. Which one has the address?",364,"network"],
+    ["JFch3ctY6nE","Practical Networking","TCP in 12 ideas","Trace sequence numbers and acknowledgments to see how a receiver puts data in order.",2645,"exchange"],
+    ["86cQJ0MMses","Computerphile","How the TLS handshake works","See how the browser checks the server's identity and agrees on keys for a private conversation.",1019,"loop"]
+  ], "network", "blue"],
+  ["Java and memory", [
+    ["450maTzSIvA","Guru99","Stack, heap and object references","Follow a variable and the object it points to. What happens to each when a method returns?",134,"layers"],
+    ["SAk-6gVkio0","Computerphile","How CPU caches work","See why fetching nearby data can be faster than looking up scattered values in memory.",2093,"chip"],
+    ["JLFjY6Ixct8","Douglas Hawkins / Devoxx","Inside the JVM","Follow Java bytecode into the virtual machine and see how frequently used code becomes machine instructions.",2890,"window"]
+  ], "coffee", "amber"],
+  ["Processes and concurrency", [
+    ["IKG1P4rgm54","CodeVault","Processes and threads","Watch two workers change a variable in a C program. See when they share memory and when each gets a separate copy.",630,"network"],
+    ["mTGdtC9f4EU","Jakob Jenkov","Java concurrency and multithreading","Follow work across Java threads. Compare taking turns on one CPU core with running in parallel on multiple cores.",872,"exchange"]
+  ], "branch", "mint"],
+  ["Spring Boot and sign-in", [
+    ["jDchAEHIht0","Brian Clozel and Stéphane Nicoll / Spring","How Spring Boot chooses its configuration","Trace how dependencies and existing beans affect startup. Follow the decisions in this older workshop. Setup details have changed.",5437,"layers"],
+    ["996OiexHze0","Nate Barbettini / Okta","OAuth 2.0 and OpenID Connect","Separate signing in from granting access. For implementation, see the course chapter on authorization code with PKCE. The implicit flow shown here is dated.",3737,"loop"]
+  ], "leaf", "green"],
+  ["Database internals", [
+    ["aZjYr87r1b8","Abdul Bari","How B-trees and B+ trees speed up indexing","Start with records on disk. See why one index page holds many keys and how that reduces the number of pages a lookup reads.",2381,"network"],
+    ["pomxJOFVcQs","Hussein Nasser","ACID transactions by example","Follow two transactions that touch the same data. See how partial writes and competing updates can produce surprising results.",2563,"layers"]
+  ], "database", "blue"],
+  ["Distributed systems", [
+    ["K0Ta65OqQkY","Gaurav Sen","How load balancing works","Follow one request as the balancer chooses a server. What changes when one server is slow?",830,"network"],
+    ["txlSrGVCK18","Chris Richardson / InfoQ","How sagas keep services consistent","Compare commands with events. Who knows which step to undo when an order fails?",2963,"exchange"]
+  ], "layers", "iris"]
 ];
 const time = seconds=>Math.floor(seconds/60)+":"+String(Math.floor(seconds%60)).padStart(2,"0");
 const duration = id=>Math.round(timings[id].frames/timings[id].fps);
-const external = (url,label)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ${icon("external")}</a>`;
-const references = ()=>`<div class="sv-watch"><p>Six talks to go deeper. Each opens on YouTube.</p>
-  ${talks.map(([by,title,why,url])=>`<article><small>${esc(by)}</small><h3>${external(url,title)}</h3><p>${esc(why)}</p></article>`).join("")}</div>`;
+const drawings={
+  loop:'<path d="M46 50a24 24 0 1 1 44-18M90 20v13H77M86 51a24 24 0 0 1-34 6"/><path d="M56 31h18m-18 9h12m-12 9h18"/><circle cx="87" cy="50" r="4" fill="white"/>',
+  window:'<rect x="35" y="16" width="64" height="46" rx="6"/><path d="M35 28h64M43 22h1m6 0h1m7 0h1M46 37h16v16H46zM70 38h17M70 45h11M70 52h15"/>',
+  layers:'<path d="M66 12l33 16-33 16-33-16zM33 39l33 16 33-16M33 50l33 16 33-16"/>',
+  network:'<path d="M66 29v10H37v12m29-12h29v12m-29-12v12"/><rect x="52" y="13" width="28" height="16" rx="4"/>'+[37,66,95].map(x=>'<circle cx="'+x+'" cy="57" r="7"/>').join(""),
+  exchange:'<path d="M34 15v48m64-48v48M44 23h44l-6-6m6 6-6 6M88 40H44l6-6m-6 6 6 6M44 57h44l-6-6m6 6-6 6"/>',
+  chip:'<rect x="44" y="17" width="44" height="44" rx="7"/><rect x="55" y="28" width="22" height="22" rx="3"/><path d="M54 10v7m12-7v7m12-7v7M54 61v7m12-7v7m12-7v7M37 27h7m-7 12h7m-7 12h7M88 27h7m-7 12h7m-7 12h7"/>'
+};
+const references=()=>`<div class="sv-watch">
+  ${paths.map(([name,videos,symbol,tone],index)=>`<details class="ref-${tone}" ${index===0?"open":""}>
+    <summary><span class="ref-symbol">${icon(symbol)}</span><span>${esc(name)}</span>
+      <small>${videos.length} videos</small>${icon("chevron")}</summary>
+    <div class="ref-items">${videos.map(([id,by,title,why,seconds,art])=>`
+      <a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener noreferrer" aria-label="${esc(title)} by ${esc(by)}, ${time(seconds)}, opens on YouTube">
+        <span class="ref-art" aria-hidden="true"><svg viewBox="0 0 132 78" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${drawings[art]}</svg><span>${time(seconds)}</span></span>
+        <span class="ref-copy"><strong>${esc(title)}</strong><small>${esc(by)}</small><span>${esc(why)}</span></span>
+        <span class="ref-open">${icon("external")}</span>
+      </a>`).join("")}</div>
+  </details>`).join("")}</div>`;
 
 function outline(){
   return `<aside class="sv-outline">
@@ -52,7 +89,8 @@ function outline(){
 export function seminarsPage(){
   const ref=new URLSearchParams(location.search).get("tab")==="references";
   return `<article class="coach seminars">
-    <header><h2>${ref?"Recommended talks":"Inside a checkout"}</h2>
+    <header><div><h2>${ref?"Video library":"Course chapters"}</h2>
+      ${ref?`<p>${paths.length} topics &middot; ${paths.flatMap(([,items])=>items).length} handpicked videos on YouTube</p>`:`<p>Follow an order from the first click to a confirmed receipt. Videos wait for you to press play.</p>`}</div>
       <nav aria-label="Video collection">
         <button data-series="videos" aria-pressed="${!ref}">${icon("play")} Chapters</button>
         <button data-series="references" aria-pressed="${ref}">${icon("book")} References</button>
@@ -71,100 +109,10 @@ function termAt(film,index){
   return terms[source]?.[scene];
 }
 
-function chapterButtons(film,transcript){
-  const {fps,cues}=timings[film.id];
-  return film.scenes.map((scene,i)=>{
-    const description=transcript?scene.at(-1):termAt(film,i);
-    return `<button data-chapter="${i}">
-      <time>${time(cues[i][0]/fps)}</time><span>${esc(scene[0])}${description?`<span>${esc(description)}</span>`:""}</span>
-    </button>`;
-  }).join("");
-}
-
-const predictions={
-  rest:["No, REST can return XML","Yes, XML needs SOAP"],
-  "angular-http":["It sends right away","It waits for a subscription"],
-  mvc:["Validation can stop it","The controller must run first"],
-  jakarta:["All javax imports moved","Some stay in Java SE"],
-  checkout:["Yes, save always commits","No, the transaction can roll back"],
-  identity:["Still one factor","Two different factors"],
-  tokens:["A signature hides everything","The claims can be readable"],
-  scale:["One copy is enough","40 requests per second queue up"],
-  threads:["Return it after use","Keep it permanently"],
-  sql:["It may already be in RAM","It always reads disk"],
-  memory:["The row is removed","The row persists"],
-  payment:["Delivery can repeat","It arrives exactly once"],
-  sagas:["The outcome is unknown","The bank declined it"],
-  choices:["Docker Engine is required","Another runtime can work"]
-};
-const firstCorrect=new Set(["rest","mvc","identity","threads","sql","payment","sagas"]);
 const soapStart=film=>film.origin[film.sources.findIndex(([id,index])=>id==="soap"&&index===0)];
-function explore(film,src,next){
-  const spot=film.scenes.findIndex(s=>s[1]==="fact");
-  const points=[[0,"Welcome"],[1,"Main lesson"],[spot,"Did you know?"],[film.scenes.length-3,"Benefits and trade-offs"],[film.scenes.length-2,"Key takeaways"],[film.scenes.length-1,"Verdict"]];
-  if(film.id==="checkout"){
-    for(const [index,name] of [[1,"Angular cart"],[2,"POST /orders"],[3,"Request JSON"],[4,"DNS lookup"],[5,"TLS connection"],[6,"Routing"],[7,"Controller"],[8,"Service"],[9,"Repository"],[10,"Rollback"],[11,"Commit"],[12,"Response"],[13,"Receipt"]]){
-      points.push([film.origin[index],name]);
-    }
-    points.sort((a,b)=>a[0]-b[0]);
-  }
-  if(film.id==="rest"){
-    points.push([film.origin[2],"HTTP request"],[film.origin[3],"JSON body"],[film.origin[8],"Plain XML"],[soapStart(film),"SOAP and WSDL"],[film.origin.at(-1),"Which to choose?"]);
-    points.sort((a,b)=>a[0]-b[0]);
-  }
-  return `<div class="sv-explore sv-controls">
-    <select aria-label="Jump to part of the video"><option value="">Jump to…</option>
-      ${points.map(([i,name])=>`<option value="${i}">${name}</option>`).join("")}
-      <optgroup label="Replay a term">
-        ${film.concepts.map(({term,replay})=>`<option value="cue-${replay}">${esc(term)}</option>`).join("")}
-      </optgroup>
-    </select>
-    <button class="sv-predict" aria-expanded="false">${icon("sparkles")} Quick check</button>
-    <a href="${src}" download title="Download MP4" aria-label="Download MP4">${icon("download")}</a>
-    ${next?`<button class="sv-next" title="${esc(next.title)}">Next ${icon("arrow")}</button>`:""}
-    </div>
-    <section hidden class="sv-challenge">
-      <h4>${esc(film.scenes[spot][2])}</h4>
-      <div>${predictions[film.id].map((v,i)=>`<button data-answer="${i}">${esc(v)}</button>`).join("")}</div>
-      <p role="status"></p>
-      <button class="plain-link" data-chapter="${spot}">${icon("play")} Watch the explanation</button>
-      <button class="plain-link sv-return">Resume</button>
-    </section>`;
-}
-function bindExplore(stage,film,video,seek){
-  const button=stage.querySelector(".sv-predict"), challenge=stage.querySelector(".sv-challenge");
-  const fact=film.scenes.find(s=>s[1]==="fact");
-  const hide=()=>{challenge.hidden=true;button.setAttribute("aria-expanded","false");};
-  button.onclick=()=>{
-    if(!challenge.hidden){hide();return;}
-    video.pause();
-    button.setAttribute("aria-expanded","true");
-    challenge.hidden=false;
-    challenge.scrollIntoView({block:"nearest"});
-  };
-  video.addEventListener("play",hide);
-  stage.querySelector(".sv-return").onclick=()=>{
-    hide();video.scrollIntoView({block:"nearest"});video.play().catch(()=>{});
-  };
-  stage.querySelector("select").onchange=e=>{
-    const key=e.target.value;
-    if(key.startsWith("cue-"))seek(Number(key.slice(4)));
-    else if(key!=="")seek(timings[film.id].cues[Number(key)][0]);
-    e.target.value="";
-  };
-  for(const option of challenge.querySelectorAll("[data-answer]")){
-    option.onclick=()=>{
-      const success=(option.dataset.answer==="0")===firstCorrect.has(film.id);
-      for(const other of challenge.querySelectorAll("[data-answer]"))other.setAttribute("aria-pressed",String(other===option));
-      const response=challenge.querySelector("p");
-      response.textContent=(success?"Correct. ":"Take another look. ")+film.beats[film.scenes.indexOf(fact)][1][0].text;
-      response.scrollIntoView({block:"nearest"});
-    };
-  }
-}
 let continueSeries=false;
 function showFilm(root,index) {
-  const film=films[index], {id,title,question,links}=film;
+  const film=films[index], {id,title,question}=film;
   const stage=root.querySelector(".sv-stage");
   const src="/app/seminars/"+id+".mp4";
   const next=films[index+1];
@@ -177,62 +125,20 @@ function showFilm(root,index) {
   stage.querySelector("video")?.pause();
   stage.innerHTML=`<div class="sv-heading"><small>${esc(folder)} <span> / </span> Chapter ${index+1} of ${films.length}</small><h3>${esc(title)}</h3><p>${esc(question)}</p></div>
     <video controls playsinline preload="metadata" width="1280" height="720" aria-label="${esc(title)}" src="${src}"></video>
-    ${explore(film,src,next)}
-    <div class="sv-meta"><span>Tap a highlighted term to replay it</span> ${next?`<label><input type="checkbox" ${continueSeries?"checked":""}> Play next automatically</label>`:""}</div>
-    <details><summary>Key terms with timestamps ${icon("chevron")}</summary>${chapterButtons(film,false)}</details>
+    ${next?`<div class="sv-meta"><label><input type="checkbox" ${continueSeries?"checked":""}> Play next automatically</label></div>`:""}
     ${workbook(id)}
-    <details><summary>Transcript ${icon("chevron")}</summary>${chapterButtons(film,true)}</details>
-    <details><summary>Technical sources ${icon("chevron")}</summary>${links.map(([name,url])=>external(url,name)).join("")}</details>
-    ${next?`<button class="sv-continue"><span>Next chapter</span>${esc(next.title)} ${icon("arrow")}</button>`:""}`;
+    `;
   bindWorkbook(stage);
   const video=stage.querySelector("video");
   const params=new URLSearchParams(location.search);
-  const start=params.get("film")==="soap" ? cues[soapStart(film)][0]/fps : Number(params.get("t"));
+  const part = Number(params.get("part"));
+  const start=id==="checkout" && part && film.origin[part] != null ? cues[film.origin[part]][0]/fps : params.get("film")==="soap" ? cues[soapStart(film)][0]/fps : Number(params.get("t"));
   if(Number.isFinite(start) && start>0 && start<timings[id].frames/fps){
     video.currentTime=start;
   }
-  mountPlayer(video,{cues:[...captionCues(film,timings[id])]});
-  // Match the in-film name tag, including in the fullscreen player.
-  const replay=document.createElement("button");
-  replay.type="button";
-  replay.className="sv-replay-term";
-  replay.hidden=true;
-  replay.innerHTML="<span></span>"+icon("refresh");
-  video.after(replay);
-  let highlighted;
-  const mark=()=>{
-    const frame=video.currentTime*fps+.01;
-    const current=cues.findLastIndex(row=>row[0]<=frame);
-    const term=film.concepts.find(c=>frame>=c.start&&frame<c.end);
-    if(term!==highlighted){
-      highlighted=term;
-      replay.hidden=!term;
-      if(term){
-        replay.querySelector("span").textContent=term.term;
-        replay.title="Replay "+term.term;
-        replay.setAttribute("aria-label",replay.title);
-      }
-    }
-    for(const b of stage.querySelectorAll("details [data-chapter]"))b.setAttribute("aria-current",String(Number(b.dataset.chapter)===current));
-  };
-  video.ontimeupdate=mark;
-  video.addEventListener("seeked",mark);
-  mark();
-  const seek=frame=>{
-    video.currentTime=frame/fps;
-    video.scrollIntoView({block:"nearest"});
-    video.play().catch(()=>{});
-  };
-  replay.onclick=()=>{if(highlighted)seek(highlighted.replay);};
-  bindExplore(stage,film,video,seek);
-  stage.onclick=e=>{
-    const b=e.target.closest("[data-chapter]");
-    if(b)seek(cues[Number(b.dataset.chapter)][0]);
-  };
+  mountPlayer(video,{download:src,autoplay:false,narrated:true});
   if(next){
     const advance=()=>select(root,index+1);
-    stage.querySelector(".sv-next").onclick=advance;
-    stage.querySelector(".sv-continue").onclick=advance;
     stage.querySelector(".sv-meta input").onchange=e=>{continueSeries=e.target.checked;};
     video.onended=()=>{if(continueSeries && root.isConnected && video.isConnected)advance();};
   }

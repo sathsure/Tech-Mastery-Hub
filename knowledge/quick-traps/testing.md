@@ -4,6 +4,7 @@
 
 ### 1. 100% coverage = bug-free
 - ❌ "All lines are covered, so it's tested."
+- **Why** A test can run the discount code without checking the amount. Coverage counts the executed line even when the discount is wrong.
 - ✅ A test can run a line without checking its result. Check assertions; try mutation testing.
 
 ### 2. Mocking everything

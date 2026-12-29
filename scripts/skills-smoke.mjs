@@ -58,7 +58,7 @@ try {
   await page.fill("#profile-input","Jenkins, Redis");
   assert.equal(await stored(),null);
   await page.getByRole("button",{name:"Submit",exact:true}).click();
-  assert.deepEqual(JSON.parse(await stored()).sort(),["Java","Spring Boot","Angular","SQL","JUnit","Git","Helm","Jenkins","Redis"].sort());
+  assert.deepEqual(JSON.parse(await stored()).sort((a,b)=>a.localeCompare(b)),["Java","Spring Boot","Angular","SQL","JUnit","Git","Helm","Jenkins","Redis"].sort((a,b)=>a.localeCompare(b)));
   assert.equal(await page.locator("#profile-result .skill-dot:visible").count(),5);
   for(const [level,hex] of Object.entries(colors)){
     const dot=page.locator("#profile-result [data-level="+level+"]");
@@ -103,7 +103,7 @@ try {
   for (const key of providers.keys()) {
     await open("tool="+key);
     const cards=await page.locator(".tb-catalog button").evaluateAll(nodes=>nodes.map(n=>n.dataset.tool));
-    assert.deepEqual(cards.sort(),servicesFor(key).sort());
+    assert.deepEqual(cards.sort((a,b)=>a.localeCompare(b)),servicesFor(key).sort((a,b)=>a.localeCompare(b)));
     assert.ok(cards.every(id=>services.get(id).provider===key));
     await fits();
   }
@@ -135,7 +135,7 @@ try {
   await page.fill("#profile-input","Helm");
   await page.getByRole("button",{name:"Submit",exact:true}).click();
   assert.equal(await page.locator("#profile-result .skill-dot:visible").count(),5);
-  assert.deepEqual(JSON.parse(await stored()).sort(),["Angular","Java","Spring Boot","Helm","Jenkins"].sort());
+  assert.deepEqual(JSON.parse(await stored()).sort((a,b)=>a.localeCompare(b)),["Angular","Java","Spring Boot","Helm","Jenkins"].sort((a,b)=>a.localeCompare(b)));
   await fits();
   await click("#profile-result a:has([data-level=recommended])");
   await wait(".tb-directory [data-tool=docker] [data-level=recommended]");

@@ -3,6 +3,9 @@
 > The classic "X vs Y" questions, side by side.
 
 ## List vs tuple vs set vs dict
+
+A list keeps all scan events. A set gives unique barcodes. A dictionary maps each barcode to its price. A tuple holds a fixed pair of coordinates.
+
 | | Ordered | Mutable | Duplicates | Lookup |
 |---|---|---|---|---|
 | `list` | ✅ | ✅ | ✅ | O(n) search |

@@ -4,6 +4,7 @@
 
 ### 1. Front-end validation is security
 - ❌ "The form doesn't allow it, so we're safe."
+- **Why** The same endpoint can receive a request from a different client that never ran your form checks.
 - ✅ Attackers call the API directly. Validate on the server.
 
 ### 2. HTTPS stops all attacks

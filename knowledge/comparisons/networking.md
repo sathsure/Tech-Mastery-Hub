@@ -3,6 +3,9 @@
 > The classic "X vs Y" questions, side by side.
 
 ## TCP vs UDP
+
+An ordered file transfer fits TCP. A live voice app can use UDP to skip late audio instead of delaying the next syllable.
+
 | | TCP | UDP |
 |---|---|---|
 | Connection | ✅ handshake | ❌ |

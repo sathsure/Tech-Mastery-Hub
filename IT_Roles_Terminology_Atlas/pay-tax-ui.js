@@ -174,9 +174,9 @@
     { name: "Offer B", ctc: 2000000, variablePct: 20, joining: 150000, stock: 0, vestYears: 4, metro: true, pfMode: "basic" },
     { name: "Offer C", ctc: 1700000, variablePct: 0, joining: 0, stock: 800000, vestYears: 4, metro: false, pfMode: "ceiling" },
   ];
-  const offers = (saved.offers || OFFER_DEFAULTS).map((o, i) => ({ ...OFFER_DEFAULTS[i], ...o }));
+  const offers = (Array.isArray(saved.offers) ? saved.offers : OFFER_DEFAULTS).map((o, i) => ({ ...OFFER_DEFAULTS[i], ...o }));
   let offerCount = saved.offerCount || 2;
-  let currentCtc = saved.currentCtc || 0;
+  let currentCtc = Number(saved.currentCtc) || 0;
   const OFFER_FIELDS = [
     { id: "name", label: "Name", text: true },
     { id: "ctc", label: "CTC (₹/yr)", step: 10000 },
@@ -193,7 +193,7 @@
       const hint = f.hint ? ` title="${esc(f.hint)}"` : "";
       if (f.text) return `<label>${f.label}<input data-o="${i}" data-k="name" type="text" maxlength="30" value="${esc(o.name)}"></label>`;
       if (f.options) { const cur = typeof o[f.id] === "boolean" ? (o[f.id] ? "1" : "0") : o[f.id]; return `<label${hint}>${f.label}<select data-o="${i}" data-k="${f.id}">${f.options.map(([v, t]) => `<option value="${v}"${v === cur ? " selected" : ""}>${t}</option>`).join("")}</select></label>`; }
-      return `<label${hint}>${f.label}<input data-o="${i}" data-k="${f.id}" type="number" min="0" step="${f.step}" value="${o[f.id]}"></label>`;
+      return `<label${hint}>${f.label}<input data-o="${i}" data-k="${f.id}" type="number" min="0" step="${f.step}" value="${esc(o[f.id])}"></label>`;
     }).join("")}</div></div>`).join("");
     $("#pt-offers").innerHTML = `
       <p class="pt-note">Each offer uses your rent, investments, payout % and professional tax from the <button type="button" class="btn-link" data-pt="calc">calculator</button>, and the better tax regime for that offer.</p>
@@ -253,7 +253,7 @@
 
   // ---------- 3. Income tax by country ----------
   let countryIndex = Math.min(saved.country || 0, A.taxes.countries.length - 1);
-  let worldExp = saved.worldExp ?? 5;
+  let worldExp = Number.isFinite(saved.worldExp) ? saved.worldExp : 5;
   const typicalPay = (c) => {
     const p = A.abroad.pay[c.c];
     if (!p) return null;
@@ -307,7 +307,7 @@
     if (c.calc === "india") estimator = `<p><button type="button" class="btn" data-pt="calc">Work out your Indian take-home →</button></p>`;
     else if (c.calc) {
       const pay = typicalPay(c);
-      const gross = saved.worldGross?.[c.c] ?? Math.round(pay ? pay.gross : 50000);
+      const gross = Number.isFinite(saved.worldGross?.[c.c]) ? saved.worldGross[c.c] : Math.round(pay ? pay.gross : 50000);
       const ruling = c.calc === "netherlands" ? `<label class="pt-check"><input id="ptRuling" type="checkbox"${saved.ruling ? " checked" : ""}> I qualify for the 30% ruling</label>` : "";
       estimator = `<div class="pt-estimator"><label class="inline-select">Yearly gross salary (${esc(c.cur)}) <input id="ptAbroadGross" type="number" min="0" step="1000" value="${gross}"></label>${ruling}<div id="ptAbroadOut" aria-live="polite"></div></div>`;
     } else estimator = `<p class="pt-note"><b>No estimate here:</b> tax credits and deductions change the result too much for a simple estimate — use the official calculator linked below.</p>`;

@@ -7,9 +7,11 @@
 ## Spring vs Spring Boot
 | | Spring | Spring Boot |
 |---|---|---|
-| Setup | manual configuration | auto-configuration |
-| Server | deploy to external | embedded Tomcat |
-| Dependencies | pick each | starters |
+| Setup | You register and connect beans | Adds defaults based on dependencies and existing beans |
+| Server | You choose how to host the app | A servlet web starter usually includes Tomcat |
+| Dependencies | Choose libraries individually | Starters group common libraries |
+
+**Example** Both can serve `GET /orders/42`. Boot configures the usual web components around your Spring controller.
 
 ## Constructor vs setter vs field injection
 | | Constructor | Setter | Field |

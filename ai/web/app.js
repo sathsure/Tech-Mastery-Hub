@@ -312,14 +312,9 @@ function autosize() {
 
 /** Openings worth completing while typing. */
 const STARTERS = [
-  "Prepare interview questions for ",
-  "Prepare a question set to interview a ",
   "Explain ",
   "What is the difference between ",
   "Roadmap to become a ",
-  "Interview prep: ",
-  "Quiz me on ",
-  "Mock interview on ",
   "Where do I start?",
 ];
 
@@ -337,7 +332,7 @@ function pickSuggestion(typed) {
   if (!typed.trim()) return "";
   if (typed.trim().length < 2) return "";
   const lower = typed.toLowerCase();
-  const candidates = [...latestFollowUps(), ...suggest.hits, ...STARTERS];
+  const candidates = [...latestFollowUps(), ...suggest.hits, ...STARTERS].filter(text=>!isPracticeCommand(text));
   return candidates.find(text => text.length > typed.length && text.toLowerCase().startsWith(lower)) ?? "";
 }
 
@@ -469,6 +464,7 @@ function restoreSections() {
 
 function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
+  document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#0b0e1a" : "#ffffff";
   document.querySelector(".theme-icon use")?.setAttribute("href", theme === "dark" ? "#i-sun" : "#i-moon");
 }
 
@@ -528,7 +524,10 @@ function showAtlas(section) {
     atlasFrame = document.createElement("iframe");
     atlasFrame.className = "atlas-frame";
     atlasFrame.title = "Career Atlas";
-    atlasFrame.src = `${ATLAS_PAGE}?embed=1#${section}`;
+    const atlasTarget = new URL(ATLAS_PAGE, location.origin);
+    atlasTarget.searchParams.set("embed","1");
+    atlasTarget.hash = section;
+    atlasFrame.src = atlasTarget.href;
     atlasView.append(atlasFrame);
   } else {
     try {
@@ -608,6 +607,16 @@ document.addEventListener("click", event => {
   const target = event.target.closest("[data-atlas]");
   if (!target || event.ctrlKey || event.metaKey || event.shiftKey) return;
   event.preventDefault();
+  if (target.dataset.atlas?.startsWith("roletest")) {
+    openPage("interview");
+    const link = thread.querySelector('a[href*="practice=1"]');
+    if (link) {
+      link.hash = target.dataset.atlas;
+      link.scrollIntoView({block:"center"});
+      link.focus();
+    }
+    return;
+  }
   openAtlas(target.dataset.atlas || "overview");
 });
 
@@ -698,7 +707,7 @@ function assistantHead(message) {
   const mode = message.done?.answerMode ?? meta.answerMode;
   const model = mode === "claude" && message.done ? `<span class="mode">${escapeHtml(prettyModel(message.done.model ?? state.catalog?.model))}</span>` : "";
   // Read the local source without losing the thread. GitHub is available in the viewer.
-  const top = meta.evidence[0];
+  const top = Array.from((message.content || "").matchAll(/\[(\d{1,2})\]/g), m => meta.evidence[Number(m[1])-1]).find(Boolean) ?? meta.evidence[0];
   const sources = top ? `<button type="button" class="src-btn" data-entry-open="${escapeHtml(top.id)}">${icon("book")}Read source</button>` : "";
   const mock = message.done?.mock;
   const step = mock ? `<progress aria-label="Interview questions answered" value="${mock.index}" max="${mock.ids.length}"></progress>` : "";
@@ -734,7 +743,7 @@ const isSetSetup = message => message?.done?.view === "setup";
 const checklistKind = message => (isSetSetup(message) ? "set" : isPrepPicker(message) ? "prep" : false);
 
 /** Text of the plan bar for `picked` selected items. */
-function planBarText(picked, prep = false) {
+function planBarText(picked, prep) {
   if (prep === "set") return `${picked ? `${picked} selected.` : "Select the options for your interview."} The tutor will build a timed question set with expected answers.`;
   if (prep) {
     const lead = picked ? `${picked} selected.` : "Select the stacks your interview will cover.";
@@ -744,7 +753,7 @@ function planBarText(picked, prep = false) {
   return `${lead} The tutor will put them in the right order.`;
 }
 
-function planBarHtml(index, picked, prep = false) {
+function planBarHtml(index, picked, prep) {
   const disabled = picked ? "" : "disabled";
   const label = prep === "set" ? "Build question set" : prep ? "Build my interview prep" : "Build my learning plan";
   return `<div class="plan-bar"><span>${planBarText(picked, prep)}</span><button type="button" class="btn btn-primary" data-plan="${index}" ${disabled}>${icon("list")}<span>${label}</span></button></div>`;
@@ -756,7 +765,7 @@ function renderAnswerBody(element, message, final, index) {
   const evidence = message.meta?.evidence ?? [];
   const { tasks } = renderMarkdown(body, message.content, {
     evidenceCount: evidence.length,
-    sourceUrl: n => sourceUrl(evidence[n - 1]),
+    entryId: n => evidence[n - 1]?.id,
     final,
     checks: message.checks ?? {},
     open: message.open ?? {},
@@ -818,7 +827,7 @@ function renderFollowUps(element, message, final) {
       <button type="button" data-action="search-notes">Search notes</button></div>`;
     return;
   }
-  const chips = final && message.done ? message.done.followUps.slice(0, 3) : [];
+  const chips = final && message.done ? message.done.followUps.filter(item=>message.done.view === "mock" || !isPracticeCommand(item)).slice(0, 3) : [];
   const buttons = chips.map(text => `<button type="button" class="followup" data-ask="${escapeHtml(text)}"><span>${escapeHtml(text)}</span>${icon("arrow")}</button>`);
   element.querySelector(".followups").innerHTML = chips.length
     ? `<span class="followups-label">${message.done?.view === "mock" ? "Interview options" : "Related questions"}</span><div class="followup-list">${buttons.join("")}</div>`
@@ -944,14 +953,30 @@ function renderPaletteResults(hits, result) {
   $("#palette-meta").innerHTML = result?.corrections.length ? `Showing results for “${escapeHtml(result.corrections.map(c => c.to).join(" "))}”` : "";
   const emptyState = result ? `<li class="palette-empty">Nothing matched. Press Enter to ask the tutor anyway.</li>` : "";
   $("#palette-results").innerHTML = hits.length
-    ? hits.map((hit, i) => `<li class="palette-item ${i === 0 ? "active" : ""}" data-i="${i}" role="option"><span class="kind ${KIND_CLASS[hit.kind] ?? ""}">${KIND_LABELS[hit.kind] ?? escapeHtml(hit.kind)}</span><span class="palette-q">${escapeHtml(hit.question)}</span><span class="palette-topic">${escapeHtml(hit.topics.map(topicLabel).join(", "))}</span><button type="button" class="icon-btn" data-entry-open="${escapeHtml(hit.id)}" aria-label="Read source">${icon("eye")}</button></li>`).join("")
+    ? hits.map((hit, i) => `<li class="palette-item ${i === 0 ? "active" : ""}" data-i="${i}" id="result-${i}" aria-selected="${i === 0}" role="option"><span class="kind ${KIND_CLASS[hit.kind] ?? ""}">${KIND_LABELS[hit.kind] ?? escapeHtml(hit.kind)}</span><span class="palette-q">${escapeHtml(hit.question)}</span><span class="palette-topic">${escapeHtml(hit.topics.map(topicLabel).join(", "))}</span></li>`).join("")
     : emptyState;
+  syncSearchSelection();
+}
+
+function syncSearchSelection() {
+  const field = $("#palette-input");
+  const hit = paletteHits[paletteActive];
+  field.setAttribute("aria-expanded",String(!!hit));
+  if(hit) field.setAttribute("aria-activedescendant","result-"+paletteActive);
+  else field.removeAttribute("aria-activedescendant");
+  $("#result-source").hidden = !hit;
+  if (hit) $("#result-source").dataset.entryOpen = hit.id;
 }
 
 function movePalette(delta) {
   if (!paletteHits.length) return;
   paletteActive = (paletteActive + delta + paletteHits.length) % paletteHits.length;
-  for (const item of document.querySelectorAll(".palette-item")) item.classList.toggle("active", Number(item.dataset.i) === paletteActive);
+  for (const item of document.querySelectorAll(".palette-item")) {
+    const selected = Number(item.dataset.i) === paletteActive;
+    item.classList.toggle("active", selected);
+    item.setAttribute("aria-selected",String(selected));
+  }
+  syncSearchSelection();
   document.querySelector(".palette-item.active")?.scrollIntoView({ block: "nearest" });
 }
 
@@ -959,7 +984,7 @@ function movePalette(delta) {
 
 function slashMatches() {
   const match = /^\/([\w-]*)$/.exec(input.value);
-  return match ? COMMANDS.filter(command => command.name.startsWith(match[1].toLowerCase())) : [];
+  return match ? COMMANDS.filter(command => !["quiz","interview","quick-traps","one-liners","revise"].includes(command.name) && command.name.startsWith(match[1].toLowerCase())) : [];
 }
 
 let slashActive = 0;
@@ -979,6 +1004,7 @@ function completeSlash(name) {
 }
 
 /** "/quiz java" → "Quiz me on java". Plain text passes through. */
+const isPracticeCommand = text => /^(?:quiz me|mock interview|interview me|revise|revision|flash ?cards?|prepare me for .* interview|prepare interview questions|prepare a question set)\b|(?:one-liners|quick traps|flash ?cards?|revision)$/i.test(text.trim());
 function expandCommand(text) {
   const trimmed = text.trim();
   if (!trimmed.startsWith("/")) return trimmed;
@@ -1072,6 +1098,20 @@ async function send(rawText, { replaceFrom, plan, overview, mock, fromComposer =
       input.value = "";
       return openPage("interview");
     }
+    if (state.page !== "interview" && !conversation.messages.at(-1)?.done?.view?.startsWith("mock") && isPracticeCommand(text)) {
+      input.value = "";
+      openPage("interview");
+      const select = $("#practice-topic");
+      const skill = text.replace(/^quiz me on |^revise |^mock interview on /i,"").trim().toLowerCase();
+      const choice = select && [...select.options].find(o=>o.textContent.toLowerCase()===skill);
+      if (choice) {
+        $("#practice-library").open = true;
+        select.value = choice.value;
+        select.dispatchEvent(new Event("change"));
+        select.scrollIntoView({block:"center"});
+      }
+      return;
+    }
     const page = Object.keys(coachPages).find(name => coachPages[name].toLowerCase() === text.toLowerCase());
     if (page) {
       input.value = "";
@@ -1083,6 +1123,7 @@ async function send(rawText, { replaceFrom, plan, overview, mock, fromComposer =
     input.value = "";
     dismissMatches();
     renderSuggestion();
+    if(state.page!=="interview") return openPage("interview");
     return launchWorkshop(activity);
   }
   const keepTyping = document.activeElement === input;
@@ -1132,6 +1173,13 @@ async function send(rawText, { replaceFrom, plan, overview, mock, fromComposer =
 
   try {
     const request = { message: text, history: turns, topic: conversation.topic, plan, overview, ...(mock ? { mock } : {}) };
+
+    if (!mock && /^Mock interview \(/i.test(text)) {
+      try {
+        const ids = JSON.parse(sessionStorage.getItem("interviewRecent") || "[]");
+        if (Array.isArray(ids)) request.recentIds = ids.slice(0,30);
+      } catch { /* Storage is optional. */ }
+    }
     await streamChat(request, event => {
       const next = applyEvent(assistant, event);
       if (next === undefined) return;
@@ -1146,7 +1194,17 @@ async function send(rawText, { replaceFrom, plan, overview, mock, fromComposer =
     setStreaming(false);
     if (!assistant.done && !assistant.error) assistant.error = "The answer ended unexpectedly.";
     paint(true);
-    saveConversation(conversation);
+    if (!discardedChats.has(conversation)) {
+      saveConversation(conversation);
+      const round = assistant.done?.mock;
+      if (round?.ids[round.index]) {
+        try {
+          const previous = JSON.parse(sessionStorage.getItem("interviewRecent") || "[]");
+          const seen = new Set([round.ids[round.index], ...previous]);
+          sessionStorage.setItem("interviewRecent",JSON.stringify([...seen].slice(0,30)));
+        } catch { /* Storage is optional. */ }
+      }
+    }
     renderRecent();
     // Only if the reader is still on this chat (Back may have taken them to another one).
     if (state.conversation === conversation) replaceScreen(conversation.id);
@@ -1174,7 +1232,7 @@ function updateClock(mock) {
     // Leave unfinished text in the editor. Never submit a draft or a recording on timeout.
     if(!left && !state.controller && !state.page && !voice.busy && activeMock(state.conversation.messages)===mock) {
       clearInterval(countdown);
-      send("End the mock interview",{timeout:true});
+      send("End the mock interview",{timeout:true}).catch(actionFailed);
     }
   };
   countdown=setInterval(tick,1000);
@@ -1302,10 +1360,10 @@ function launchWorkshop(id) {
   dismissMatches();
   openWorkshop(id, question => {
     if (topicFilter.value && !activeMock(state.conversation.messages)) {
-      toast("Choose All topics to ask the workshop question.");
+      toast("Choose All topics in the topic filter to ask this question.");
       return;
     }
-    askFromNavigation(question);
+    askFromNavigation(question).catch(actionFailed);
   });
 }
 
@@ -1360,7 +1418,9 @@ function confirmDelete(id, button) {
   setTimeout(() => button.classList.remove("armed"), 3000);
 }
 
+const discardedChats = new WeakSet();
 function deleteChat(id) {
+  if (id === state.conversation.id) discardedChats.add(state.conversation);
   deleteConversation(id);
   if (id === state.conversation.id) loadConversation(null);
   renderRecent();
@@ -1369,7 +1429,7 @@ function deleteChat(id) {
 function retryAnswer(value) {
   const at = Number(value);
   const question = state.conversation.messages[at - 1];
-  if (question?.content) send(question.content, { replaceFrom: at - 1, plan: question.plan, overview: question.overview, mock: question.mock });
+  if (question?.content) send(question.content, { replaceFrom: at - 1, plan: question.plan, overview: question.overview, mock: question.mock }).catch(actionFailed);
 }
 
 /** Buttons identified by a data attribute, checked in this order: [dataset key, handler(value, button)]. */
@@ -1382,7 +1442,7 @@ const DATA_HANDLERS = [
       closeOverlays();
       closeSidebar();
       const ask = target.closest("#sidebar,.ask-link,.prompts,.path-section,.path-header,.path-prereqs,.topic-choices") ? askFromNavigation : send;
-      ask(value, { overview: target.dataset.overview });
+      ask(value, { overview: target.dataset.overview }).catch(actionFailed);
     },
   ],
   ["plan", value => submitPlan(Number(value))],
@@ -1399,7 +1459,7 @@ const DATA_HANDLERS = [
   ["copyPath", value => copyText(value, "Path copied")],
   ["copyQuestion", (_, target) => {
     const question = target.closest(".round-prompt, #company-preview li")?.querySelector("blockquote, .company-question");
-    if (question) copyText(question.textContent.trim(), "Question copied");
+    if (question) copyText(question.textContent.trim(), "Question copied").catch(actionFailed);
   }],
   ["copy", (_, target) => copyText(target.closest(".code-block")?.querySelector("pre")?.innerText ?? "", "Code copied")],
   ["copyAnswer", value => copyText(markdownToText(answerWithExamples(state.conversation.messages[Number(value)])), "Answer copied")],
@@ -1438,7 +1498,7 @@ function submitPlan(index) {
   const list = `${names.slice(0, 6).join(", ")}${names.length > 6 ? ` and ${names.length - 6} more` : ""}`;
   const text = kind === "set" ? `Build the interview question set: ${list}` : kind ? `Build my interview prep: ${list}` : `Build my learning plan: ${list}`;
   const plan = { title: title.slice(0, 200), items: items.slice(0, 60).map(item => ({ ...item, label: item.label.slice(0, 200) })), ...(kind === "set" ? { kind: "question-set" } : kind ? { kind: "interview" } : {}) };
-  send(text, { plan });
+  send(text, { plan }).catch(actionFailed);
 }
 
 // Overview sections remember whether they are open, so Back and reloads show them as you left them.
@@ -1490,7 +1550,7 @@ $("#composer").addEventListener("submit", event => {
   event.preventDefault();
   if (state.controller) return state.controller.abort();
   if (voice.busy || sendButton.disabled) return;
-  send(input.value, { fromComposer:true });
+  send(input.value, { fromComposer:true }).catch(actionFailed);
 });
 
 input.addEventListener("input", () => {
@@ -1646,7 +1706,7 @@ $("#palette-results").addEventListener("click", event => {
   const text = hit?.question ?? (event.target.closest(".palette-empty") ? $("#palette-input").value.trim() : "");
   if (!text) return;
   closeOverlays();
-  askFromNavigation(text);
+  askFromNavigation(text).catch(actionFailed);
 });
 // The row under the mouse is the one Enter would open.
 $("#palette-results").addEventListener("mousemove", event => {
@@ -1667,7 +1727,7 @@ $("#palette-input").addEventListener("keydown", event => {
     const text = hit?.question ?? event.target.value.trim();
     if (!text) return;
     closeOverlays();
-    askFromNavigation(text);
+    askFromNavigation(text).catch(actionFailed);
   }
 });
 
@@ -1745,11 +1805,15 @@ async function start() {
   if (section !== null) {
     history.replaceState({ ...(history.state ?? { tmh: nav.at }), atlas: section || "overview" }, "", atlasUrl(section || "overview"));
     showAtlas(section || "overview");
-  } else if (params.get("q")) send(params.get("q"));
+  } else if (params.get("q")) send(params.get("q")).catch(actionFailed);
   else if (page === "ask") input.focus();
 }
 
-start();
+function actionFailed(error) {
+  console.error("Hub action failed",error);
+  toast("Could not complete that action. Try again.");
+}
+start().catch(actionFailed);
 
 // ---------- Interview scoring sheet ----------
 
@@ -1776,7 +1840,7 @@ document.addEventListener("click", event => {
     saveConversation(state.conversation);
     refreshScoring(body, message, n);
   } else if (target.dataset.scoreCopy !== undefined) {
-    copyText(scorecardText(body, message), "Scorecard copied");
+    copyText(scorecardText(body, message), "Scorecard copied").catch(actionFailed);
   } else if (target.dataset.scorePrint !== undefined) {
     document.body.classList.add("print-one");
     view.classList.add("print-target");

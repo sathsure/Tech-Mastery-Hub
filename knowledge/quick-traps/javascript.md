@@ -4,6 +4,7 @@
 
 ### 1. `==` changes types
 - ❌ `0 == "0"` → `true`, `null == undefined` → `true`
+- **Why** A form field gives you the string `"0"`. Loose equality converts it before comparing it with the number `0`.
 - ✅ Use `===`, which checks type and value.
 
 ### 2. `typeof null`

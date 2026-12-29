@@ -4,6 +4,7 @@
 
 ### 1. Drawing boxes first
 - ❌ Starting with "We'll use Kafka and Cassandra."
+- **Why** A checkout with ten orders a day and one with ten thousand orders a second need different capacity plans.
 - ✅ Ask about requirements and scale first; choose tools to fit them.
 
 ### 2. No numbers

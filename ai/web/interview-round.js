@@ -12,6 +12,7 @@ export function roundControls(){
     </fieldset>
   </div>
   <label class="round-coding"><input type="checkbox" id="include-coding" checked> Include coding when available</label>
+  <label class="round-coding" hidden id="broaden-row"><input type="checkbox" id="broaden"> Include other company topics</label>
   <div id="company-preview"></div>`;
 }
 
@@ -72,6 +73,8 @@ export function setupRound(panel,bank,selected,refresh) {
   };
   panel.querySelector(".round-duration").onchange=refresh;
   coding.onchange=refresh;
+  const broaden=panel.querySelector("#broaden");
+  broaden.onchange=refresh;
   let lastCompany="";
   return mode=>{
     const value=search.value.trim().toLowerCase();
@@ -84,8 +87,10 @@ export function setupRound(panel,bank,selected,refresh) {
     }
     const minutes=Number(panel.querySelector("[name=minutes]:checked").value);
     const matches=q=>q.skills.some(s=>selected.has(s));
+    panel.querySelector("#broaden-row").hidden = !company || !selected.size;
+    if(company!==lastCompany || !selected.size) broaden.checked=false;
     const filtered=bank.filter(q=>(!company || q.company===company) &&
-      (coding.checked || !q.coding) && (mode==="mixed" || (q.origin==="Candidate report")===(mode==="reported")));
+      (!company || !selected.size || broaden.checked || matches(q)) && (coding.checked || !q.coding) && (mode==="mixed" || (q.origin==="Candidate report")===(mode==="reported")));
     const questions=filtered.sort((a,b)=>Number(matches(b))-Number(matches(a)));
     const expanded=lastCompany!==company || preview.querySelector("details")?.open;
     lastCompany=company;
@@ -93,17 +98,17 @@ export function setupRound(panel,bank,selected,refresh) {
       const guide=questions[0].guide;
       preview.innerHTML=`<details ${expanded?"open":""}>
         <summary>${icon("chevron")} ${esc(company)} · ${questions.length} practice question${questions.length===1?"":"s"}</summary>
-        <p>${selected.size?"Your skills come first. Other company topics can fill the round. ":""}The order reflects study priorities. ${guide?`<a href="${esc(guide)}" target="_blank" rel="noopener noreferrer">Official hiring guide ${icon("external")}</a>`:""}</p>
+        <p>${selected.size?(broaden.checked?"Other company topics included. ":"Only your selected skills. "):""}The interview follows the available rounds. ${guide?`<a href="${esc(guide)}" target="_blank" rel="noopener noreferrer">Official hiring guide ${icon("external")}</a>`:""}</p>
         <ol>${questions.map(q=>`<li><span class="company-question">${esc(q.question)}</span>
           <button type="button" data-copy-question title="Copy question" aria-label="Copy question">${icon("copy")}</button>
-          <small>${q.coding?"Coding · ":""}<a href="${esc(q.url)}" target="_blank" rel="noopener noreferrer">${esc(q.origin)} ${icon("external")}</a></small></li>`).join("")}</ol></details>`;
+          <small>${q.phase?esc(q.phase)+" / "+(q.checked?"Source checked "+esc(q.checked)+" / ":"")+(q.origin==="Candidate report"?esc(q.date)+" / ":""):q.coding?"Coding · ":""}<a href="${esc(q.url)}" target="_blank" rel="noopener noreferrer">${esc(q.origin)} ${icon("external")}</a></small></li>`).join("")}</ol></details>`;
     } else preview.replaceChildren();
     const problem=value&&!company?"Choose a company from the list or clear the search.":
       !company&&!selected.size?"Choose skills or search for a company.":
       company&&!questions.length?"No questions match these filters. Change the source or include coding.":
       !company&&mode==="reported"&&!questions.some(matches)?"No reports for these skills. Try a mixed round.":"";
-    const command=`Mock interview (${mode}, ${minutes} min, ${coding.checked?"coding":"discussion"}${company?", "+company:""}): ${[...selected].join(", ")||"Company topics"}`;
-    const note=`${minutes} minutes. Questions shuffle each round and may finish early if the pool runs out. Open each answer after scoring.`;
+    const command=`Mock interview (${mode}, ${minutes} min, ${coding.checked?"coding":"discussion"}${company?", "+company:""}): ${[...selected,...(company && broaden.checked?["Other company topics"]:[])].join(", ")||"Company topics"}`;
+    const note=`${minutes} minutes. Available rounds progress from experience to coding, technical discussion and design. Questions rotate. Coding answers are for self-review.`;
     return {problem,command,note};
   };
 }

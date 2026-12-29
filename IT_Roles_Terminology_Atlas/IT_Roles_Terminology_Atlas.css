@@ -473,7 +473,7 @@ body.has-tray footer { padding-bottom: 90px; }
 .country-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 10px; align-items: start; }
 .country { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--muted); border-radius: 12px; box-shadow: var(--shadow); }
 .country.o4 { border-left-color: var(--o4); } .country.o3 { border-left-color: var(--o3); } .country.o2 { border-left-color: var(--o2); } .country.o1 { border-left-color: var(--o1); }
-.country > summary { display: flex; flex-wrap: wrap; row-gap: 6px; align-items: center; gap: 12px; padding: 12px 14px; cursor: pointer; list-style: none; }
+.country > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 12px 14px; cursor: pointer; list-style: none; }
 .country > summary::-webkit-details-marker { display: none; }
 .country[open] > summary { border-bottom: 1px solid var(--border); }
 .flag { font-size: 1.6rem; line-height: 1; }
@@ -1188,3 +1188,32 @@ footer { border-top: 1px solid var(--border); margin-top: 40px; padding: 18px 0 
   .family,.quick-card { transition:transform .18s,border-color .18s,box-shadow .18s }
   .family:hover,.quick-card:hover { transform:translateY(-2px) }
 }
+
+#roleSearch { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px; max-width:620px }
+#roleSearch input { flex:1 1 235px; min-width:0; background:var(--surface); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:12px 14px }
+#roleSearch .btn { background:#c5fcf0; color:#113832; min-height:44px; padding-inline:18px }
+#overview .panel-head > div { width:100% }
+#overview .quick-card { margin-top:18px; width:100% }
+#paySections { border-top:1px solid var(--border); margin-top:14px; padding-top:8px }
+#paySections summary { cursor:pointer; font-size:.85rem; font-weight:600; color:var(--text-2); padding:10px }
+#sectionMenu { display:none }
+.hint-tip { background:none; border:none; padding:0; color:inherit }
+.hint-tip:focus-visible { outline:2px solid var(--accent) }
+.practice .topbar, .practice .rail, .practice footer, .practice #cmpTray { display:none }
+.practice .layout { display:block; max-width:1080px; margin:auto }
+@media(max-width:900px) {
+  .tabs.rail { display:block; mask-image:none; overflow:visible; padding:6px 12px }
+  #sectionMenu { display:flex; width:100%; justify-content:space-between; font-weight:650; min-height:40px }
+  #sectionMenu span { color:var(--accent) }
+  #sectionMenu[aria-expanded=false] + #sectionLinks { display:none }
+  #sectionLinks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; position:absolute; inset:100% 0 auto; padding:12px; background:var(--surface); box-shadow:var(--shadow-lg); max-height:65dvh; overflow:auto }
+  #sectionLinks button { width:100%; white-space:normal; min-height:44px; padding:8px }
+  #paySections { grid-column:1/-1; margin:0 }
+  #paySections summary { display:none }
+  #paySections[open] { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media(max-width:500px) {
+  #roleSearch .btn { width:100%; justify-content:center }
+}
+
+html.practice .tabs.rail { display:none }

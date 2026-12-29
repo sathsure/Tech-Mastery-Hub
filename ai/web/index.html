@@ -4,8 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0b0e1a" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#ffffff" />
   <meta name="description" content="Ask about interview topics, concepts, IT roles and learning roadmaps. Answers link to the notes they come from." />
   <title>Tech-Mastery-Hub · Tutor</title>
   <link rel="icon" href="/app/icon.svg" type="image/svg+xml" />
@@ -205,7 +204,7 @@
         <div class="modal-meta" id="viewer-meta"></div>
         <button class="icon-btn" type="button" data-action="close-overlay" aria-label="Close"><svg class="icon"><use href="#i-x"></use></svg></button>
       </header>
-      <h2 id="viewer-title"></h2>
+      <h2 id="viewer-title">Source</h2>
       <div class="modal-body md" id="viewer-body"></div>
       <footer class="modal-foot" id="viewer-foot"></footer>
     </div>
@@ -213,9 +212,10 @@
 
   <div class="overlay" id="palette" hidden>
     <div class="palette" role="dialog" aria-modal="true" aria-label="Search notes">
-      <div class="palette-input"><svg class="icon"><use href="#i-search"></use></svg><input id="palette-input" placeholder="Search notes" aria-label="Search notes" /><button type="button" class="icon-btn" data-action="close-overlay" aria-label="Close search" title="Close search (Esc)"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+      <div class="palette-input"><svg class="icon"><use href="#i-search"></use></svg><input id="palette-input" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="palette-results" placeholder="Search notes" aria-label="Search notes" /><button type="button" class="icon-btn" data-action="close-overlay" aria-label="Close search" title="Close search (Esc)"><svg class="icon"><use href="#i-x"></use></svg></button></div>
       <div class="palette-meta" id="palette-meta"></div>
-      <ul class="palette-results" id="palette-results" role="listbox"></ul>
+      <ul class="palette-results" id="palette-results" role="listbox" aria-label="Matching notes"></ul>
+      <button type="button" class="ghost-btn" id="result-source" hidden>Read selected source</button>
       <footer class="palette-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>Enter</kbd> ask</span><span><kbd>Ctrl</kbd>+<kbd>Enter</kbd> open source</span></footer>
     </div>
   </div>

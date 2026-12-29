@@ -4,6 +4,7 @@
 
 ### 1. Pipelines that double data on rerun
 - ❌ `INSERT INTO sales SELECT ...` — rerun after a failure → duplicates.
+- **Why** A retry after writing 50 of 100 orders can produce 150 rows if the job appends the whole batch again.
 - ✅ Make loads idempotent: `MERGE`/upsert, or overwrite the day's partition.
 
 ### 2. `collect()` on big data

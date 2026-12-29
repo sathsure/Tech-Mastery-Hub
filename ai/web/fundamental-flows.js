@@ -46,7 +46,7 @@ function player(host, title, frames, content, draw) {
     if (!box.isConnected) return pause();
     if (document.hidden || !box.getClientRects().length) return show(index);
     if (index===frames.length-1) return show(index);
-    timer = setTimeout(()=>{ index++; tick(); },Math.max(2800,frames[index][1].length*47));
+    timer = setTimeout(()=>{ index++; tick(); },Math.max(2000,Math.min(2800,frames[index][1].length*28)));
     paint();
   }
   let manual=false;
@@ -74,19 +74,19 @@ function player(host, title, frames, content, draw) {
 }
 
 const trip = [
-  ["Click","Angular calls the click handler. Subscribing to HttpClient starts a request for order 42.",0,"GET /api/orders/42"],
-  ["Network","The browser sends the HTTP request. Here a proxy forwards the API path to port 8080.",1,"HTTP → :8080"],
-  ["Servlet","Tomcat assigns work to a request thread. Security filters run before Spring MVC dispatches.",2,"GET • request thread"],
+  ["Click","Angular handles the click. Subscribing to its API client sends a request for order 42.",0,"GET /api/orders/42"],
+  ["API request","The browser sends the request over HTTP. A proxy forwards it to the application server.",1,"API → :8080"],
+  ["Web server","A Java web server, such as Tomcat or Jetty, accepts the request. Security filters run first.",2,"GET • request thread"],
   ["Handler","Spring finds the controller. The service checks access and asks the repository for the order.",3,"findById(42)"],
   ["Query","Hibernate can use JDBC to borrow a connection and bind the ID to a query parameter.",4,"WHERE id = ?  •  42"],
   ["Database","The database chooses a plan, finds a row and returns the selected columns.",5,"42   |   PAID   |   40"],
   ["Mapping","The driver exposes the row. Hibernate maps it to a Java object. The connection can go back to the pool.",4,"Order(42, PAID, 40)"],
   ["Response","The service returns the result. Spring converts the response object to JSON.",3,'{"id":42,"total":40}'],
-  ["Send","The servlet finishes and Tomcat sends the response through the proxy.",2,"200 OK"],
+  ["Send","The servlet finishes and the web server sends the response through the proxy.",2,"200 OK"],
   ["Callback","The browser receives the response. Angular passes the parsed result to the subscriber.",1,"next(order)"],
   ["Paint","The component updates a signal. Angular refreshes the view and the browser paints the total.",0,"Order #42  ·  $40"]
 ];
-const stations = [["hexagon","Angular"],["globe","HTTP"],["server","Tomcat"],["leaf","Spring"],["plug","JDBC"],["database","SQL"]];
+const stations = [["hexagon","Angular"],["globe","API"],["server","Web server"],["leaf","Spring"],["plug","JDBC"],["database","SQL"]];
 
 export function requestAnimation(host) {
   const nodes = stations.map(([symbol,name],i)=>`<button data-frame="${i}" type="button">
@@ -107,6 +107,7 @@ export function requestAnimation(host) {
 
 // A deliberately small B+ tree. Each leaf has room for three keys.
 function tree(host) {
+  /** @type {number | "split"} */
   let query = 42;
   const groups = [[8,12,19],[36,42,50],[66,78,90]];
   function scenario() {
@@ -143,10 +144,10 @@ function tree(host) {
 }
 
 const experiments = {
-  servers:["A static file and a Java request",["Browser","Apache httpd","Tomcat"],[
+  servers:["A static file and a Java request",["Browser","Web server","Java web server"],[
     ["Static file","The browser requests a file available to the web server.","GET /app.js","Read file","Idle"],
-    ["Deliver","HTTP Server can send that file back directly.","app.js","200 OK","Idle"],
-    ["API route","A separate request for order 42 is forwarded to Java.","GET /api/…","Proxy →","Servlet"],
+    ["Deliver","The web server can send that file back directly.","app.js","200 OK","Idle"],
+    ["API route","A web server forwards the request for order 42 to a Java web server, such as Tomcat or Jetty.","GET /api/…","Proxy →","Servlet"],
     ["Return","The application response comes back through the proxy.","Order 42","← JSON","200 OK"]
   ]],
   main:["Launch Hello red blue",["Launcher","args","Output"],[
@@ -268,7 +269,7 @@ export function illustrateNote(body,id) {
       }));
     return;
   }
-  sequence(host,list);
+  host.remove();
 }
 
 function sequence(host,list) {

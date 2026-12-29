@@ -33,7 +33,7 @@ const examples: Record<string, string> = {
 };
 
 function sentence(text: string) {
-  const clean = text.trim().replace(/[;:,]+$/, "");
+  const clean = text.trim().replace(/[;:,]{1,12}$/, "");
   return /[.!?]$/.test(clean) ? clean : clean + ".";
 }
 
@@ -125,7 +125,7 @@ export function improveAnswer(entry: InterviewPrompt, grade: { missed:string[]; 
   const {example} = answerGuide(entry);
   if (grade.missed.length) {
     const missed = grade.missed[0];
-    if (missed.split(/\s+/).length < 5) return "Explain how “" + missed.replace(/[.:]+$/, "") + "” works in a real example.";
+    if (missed.split(/\s+/).length < 5) return "Explain how “" + missed.replace(/[.:]{1,12}$/, "") + "” works in a real example.";
     return "Add this point in your own words. " + sentence(missed);
   }
   if (entry.id.startsWith("experience/")) return "Finish with a result you personally verified. Use a real measurement if you have one.";

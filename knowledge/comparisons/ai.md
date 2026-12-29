@@ -3,12 +3,16 @@
 > The classic "X vs Y" questions, side by side.
 
 ## RAG vs fine-tuning vs prompting
+
+A refund policy changes every month. Retrieve the current policy for each answer. Use a prompt for the reply format and consider tuning only if examples and instructions still fall short.
+
 | | Prompting | RAG | Fine-tuning |
 |---|---|---|---|
-| Adds knowledge | ❌ | ✅ (fresh, your docs) | weakly |
-| Changes style/format | some | ❌ | ✅ |
-| Cost to update | none | re-index docs | retrain |
-| Cites sources | ❌ | ✅ | ❌ |
+| Best use | Instructions and examples | Updatable facts | Consistent behavior |
+| What changes | Request text | Documents retrieved | Model weights |
+| Example | Ask for a short answer | Find a refund policy | Learn a house style |
+
+Retrieval makes citations possible. Check that the source actually supports the answer.
 
 ## Vector vs keyword vs hybrid search
 | | Vector | Keyword (BM25) | Hybrid |

@@ -33,12 +33,10 @@ try {
   await page.fill("#topic-query","docker");
   await wait('#topic-results [data-ask="Docker"]');
   await open("map");
-  await wait("[data-section=core] summary");
-  assert.equal(await page.locator(".guide-section").count(),1);
-  assert.equal(await page.locator(".guide-jumps, [data-section=tools], .guide-actions, .guide-related").count(),0);
-  await expand("How does the confirmation");
-  await wait(".guide-notes [open] code");
-  assert.match(await page.innerText(".guide-notes [open]"),/201 Created/);
+  await wait(".map-film");
+  assert.equal(await page.locator(".guide-section").count(),0);
+  await click("[data-frame='2']");
+  assert.match(await page.getAttribute(".map-film","href"),/part=8/);
   await open("library");
   await click(".topic-guides [data-page=tools]");
   await wait("[data-section=tools]");
@@ -72,9 +70,7 @@ try {
     await page.waitForFunction(()=>document.querySelector(".read-all").innerText.includes("Collapse"));
     await click(".read-all");
     await page.waitForFunction(()=>!document.querySelector("[data-note][open]"));
-    await click(".quick-checks summary");
-    await click('[data-example="0"] [data-choice="0"]');
-    await wait('[data-example="0"] p:not(:empty)');
+    assert.equal(await page.locator(".quick-checks,[data-choice]").count(),0);
     await click("[data-jump=compare]");
     await page.locator("[data-section=compare] summary").first().click();
     await wait("[data-section=compare] [open] .md > *");
@@ -96,7 +92,11 @@ try {
   await page.waitForFunction(()=>document.querySelector("#memory img")?.naturalWidth>0);
   await click("[data-animation]");
   assert.ok(await page.locator("#memory").isHidden());
-  await open("library");
+  await open("interview");
+  await click("#practice-library summary");
+  await page.selectOption("#practice-topic","java");
+  await click('[data-example="0"] [data-choice="0"]');
+  await wait('[data-example="0"] p:not(:empty)');
   await click(".topic-guides [data-action=workshop]");
   assert.equal(await page.locator("[data-lab=build]").count(),0);
   await click(".lab-list [data-lab=trace]");
@@ -167,7 +167,7 @@ try {
   await click(".new-chat");
   await wait(".prompts");
   assert.match(await page.innerText(".prompts"),/Explain Java/);
-  await click('.prompts [data-ask="Practice my skills"]');
+  await open("interview");
   await wait("#resume-panel");
   assert.equal(await page.locator("[data-skill][aria-pressed=true]").count(),6);
   await click("#clear-skills");
@@ -188,9 +188,9 @@ try {
   await page.emulateMedia({ reducedMotion:"reduce" });
   await page.setViewportSize({width:390,height:844});
   await click(".menu-toggle");
-  await click("#hub-nav [data-page=library]");
-  await click(".topic-guides a");
-  assert.equal(await page.getAttribute("header a:first-child", "href"), "/?view=library");
+  await open("interview");
+  await click(".topic-guides a[href='/sql/']");
+  assert.equal(await page.getAttribute("header a:first-child", "href"), "/?view=interview");
   assert.equal(await page.locator("main > section:visible").count(),24);
   assert.equal(await page.locator("#next,#prev,progress").count(),0);
   for (let i=1;i<=24;i++) {
@@ -202,7 +202,7 @@ try {
   await click("a[href*=Quiz]");
   await wait(".interview-answer");
   await page.goto(base+"?view=film");
-  await wait("[data-guide=map] [data-section=core]");
+  await wait("[data-guide=map] .map-film");
   assert.equal(await page.locator("video").count(),0);
   for (const width of [320,375,390,420,640,768,821,1024,1366,1440]) {
     await page.setViewportSize({width,height:800});

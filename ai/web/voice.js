@@ -77,6 +77,7 @@ export function setupVoice(composer, input, resize) {
     input.readOnly = !!active;
     const noTranscript = session?.retry && !session.words && input.value === session.before;
     send.disabled = enabled && (!!active || excess > 0 || !!session && !input.value.trim() || !!noTranscript);
+    const focus = document.activeElement;
     mic.hidden = session?.phase === "processing" || !enabled || !supported || !!session && !active;
     mic.disabled = session?.phase === "finishing" || session?.phase === "processing";
     mic.querySelector("use").setAttribute("href", active ? "#i-stop" : "#i-mic");
@@ -86,6 +87,9 @@ export function setupVoice(composer, input, resize) {
     strip.hidden = !session;
     timer.hidden = !active || session?.phase === "processing";
     retry.hidden = !session?.retry || !!active || input.value !== session.reviewed;
+    if ((focus === mic && (mic.hidden || mic.disabled)) || (focus === retry && retry.hidden)) {
+      (active ? discard : input).focus();
+    } else if (focus === discard && session?.phase === "review") input.focus();
     discard.textContent = active ? "Cancel" : "Discard";
     status.hidden = !enabled;
     status.classList.toggle("voice-idle", !feedback && !session && excess <= 0);
@@ -97,6 +101,20 @@ export function setupVoice(composer, input, resize) {
     input.value = text;
     resize();
     input.scrollTop = input.scrollHeight;
+  }
+
+  function recover(note, error) {
+    if (session !== note) return;
+    console.warn("Voice input failed", error);
+    const draft = input.value;
+    cancel();
+    setText(draft);
+    feedback = "Voice input stopped. Review the draft or try again.";
+    update();
+    input.focus();
+  }
+  function complete(note, error) {
+    finish(note, error).catch(failure => recover(note, failure));
   }
 
   function cancel() {
@@ -170,7 +188,7 @@ export function setupVoice(composer, input, resize) {
       return;
     }
     note.phase = "review";
-    feedback = error ? error + " Review the partial transcript." :
+    feedback = error || note.incomplete ? (error || "Recording ended early.") + " Review the partial transcript before sending." :
       note.blob ? "Listen or edit before sending. Audio lasts only in this chat view." :
       "Review the transcript before sending. Audio playback is unavailable.";
     update();
@@ -187,15 +205,15 @@ export function setupVoice(composer, input, resize) {
     timer.querySelector("span").textContent = "Stopped";
     update();
     stopRecording(note);
-    if (!note.engine || note.incomplete) return finish(note);
+    if (!note.engine || note.incomplete) return complete(note);
     // Keep late final words, but never wait indefinitely for the browser's service.
     note.timeout = setTimeout(() => {
       note.incomplete = true;
       note.engine.abort();
-      finish(note);
+      complete(note);
     }, 3500);
     try { note.engine.stop(); }
-    catch { note.incomplete = true; finish(note); }
+    catch { note.incomplete = true; complete(note); }
   }
 
   function listening(note) {
@@ -218,7 +236,7 @@ export function setupVoice(composer, input, resize) {
   function recognitionEnded(note, error = "") {
     if (session !== note || note.ended) return;
     if (error || note.phase !== "finishing") note.incomplete = true;
-    if (!note.recording || note.phase === "finishing") return finish(note, error);
+    if (!note.recording || note.phase === "finishing") return complete(note, error);
     feedback = "Keep speaking. Select Stop to transcribe the recording on this device.";
     update();
   }
@@ -264,7 +282,8 @@ export function setupVoice(composer, input, resize) {
   }
 
   retry.addEventListener("click", () => {
-    if (session?.retry && session.phase === "review") localTranscript(session);
+    const note=session;
+    if (note?.retry && note.phase === "review") localTranscript(note).catch(error=>recover(note,error));
   });
   mic.addEventListener("click", () => session ? stop() : start());
   discard.addEventListener("click", () => { cancel(); input.focus(); });

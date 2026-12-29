@@ -54,10 +54,12 @@ export function guideFlow(id) {
         <button type="button" aria-label="Next step">${icon("arrow")}</button>
       </div>
     </div>
+    ${id==="map"?`<a class="plain-link map-film" href="?view=seminars&amp;film=checkout&amp;part=1">Watch this step in the course</a>`:""}
     <details class="flow-tip">
       <summary>${icon("sparkles")}${esc(tip[0])}${film ? `<span class="flow-film-label">${icon("play")}12s video</span>`:""}${icon("chevron")}</summary>
       ${decision ? fork(decision) : ""}
       <p>${esc(tip[1])}</p>
+      ${id==="spring"?`<button class="subject" data-page="sql">See how SQL transactions work</button>`:""}
       ${id === "under-the-hood" ? `<div><button class="subject" data-animation>Play animation</button>
         <div id="memory" hidden></div></div>
         <p class="fine-print">M17 · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Animation_of_the_Naive_Mark_and_Sweep_Garbage_Collector_Algorithm.gif" target="_blank" rel="noopener">Wikimedia Commons</a></p>` : ""}
@@ -118,6 +120,11 @@ export function bindFlow(root) {
     flow.querySelector(".flow-index").textContent = (i+1)+" / "+frames.length;
     const line = flow.querySelector(".flow-line");
     line.textContent = frames[i][3];
+    const chapter = flow.querySelector(".map-film");
+    if(chapter) {
+      chapter.href = "?view=seminars&film=checkout&part="+[1,6,8,11,13][i];
+      chapter.textContent = i===4 ? "Watch the receipt flow" : "Watch this step in the course";
+    }
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
       line.animate([{opacity:.3,transform:"translateY(3px)"},{opacity:1,transform:"translateY(0)"}],{duration:200});
       if (i===from+1) {
@@ -183,6 +190,11 @@ export function bindFlow(root) {
     else start();
   };
   let beforeSearch;
+  if(root.dataset.guide==='map') {
+    const step = history.state?.mapStep;
+    if(Number.isInteger(step) && step>=0 && step<=last) select(step);
+    flow.querySelector('.map-film').addEventListener('click',()=>history.replaceState({...history.state,mapStep:index},''));
+  }
   return function filterFlow(query) {
     if (!query) {
       flow.hidden = false;

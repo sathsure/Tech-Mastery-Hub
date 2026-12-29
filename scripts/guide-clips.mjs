@@ -307,7 +307,7 @@ try {
       const reader=new FileReader();
       return await new Promise((resolve,reject)=>{
         reader.onload=()=>resolve(reader.result.split(",")[1]);
-        reader.onerror=()=>reject(reader.error);
+        reader.onerror=()=>reject(reader.error || new Error('Could not read video clip'));
         reader.readAsDataURL(new Blob(parts));
       });
     },{clip,font});

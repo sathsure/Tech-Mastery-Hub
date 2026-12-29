@@ -3,6 +3,9 @@
 > The classic "X vs Y" questions, side by side.
 
 ## LCP vs INP vs CLS
+
+A late hero image affects LCP. A slow response to tapping Buy affects INP. A banner that pushes Buy down affects CLS.
+
 | | Measures | Good | Main fixes |
 |---|---|---|---|
 | LCP | main content shown | ≤ 2.5 s | faster server, preload hero image |

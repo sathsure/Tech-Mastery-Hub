@@ -16,7 +16,7 @@ self.addEventListener("fetch", (e) => {
   e.respondWith(caches.open(CACHE).then(async (c) => {
     try {
       const r = await fetch(req, { cache: "no-cache" });
-      if (r.ok) c.put(req, r.clone());
+      if (r.ok) await c.put(req, r.clone()).catch(() => {});
       return r;
     } catch {
       // Offline: the exact address first, then the same file without ?embed=1.

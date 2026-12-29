@@ -4,6 +4,7 @@
 
 ### 1. `latest` tag in production
 - ❌ `image: myapp:latest` → you can't tell what's running or roll back cleanly.
+- **Why** Two servers can pull the same tag an hour apart and receive different image contents.
 - ✅ Tag with the version or git commit (`myapp:3f9a2c1`).
 
 ### 2. Continuous Delivery vs Deployment

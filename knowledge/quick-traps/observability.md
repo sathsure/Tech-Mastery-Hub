@@ -4,6 +4,7 @@
 
 ### 1. Averages hide pain
 - ❌ "Average latency is 120 ms, all good."
+- **Why** If 99 requests take 10 ms and one takes 10 seconds, the average is about 110 ms. One customer still waited 10 seconds.
 - ✅ 5% of users may wait 4 seconds. Watch p95/p99.
 
 ### 2. 100% as the target

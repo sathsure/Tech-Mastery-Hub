@@ -5,6 +5,9 @@
 > The classic "X vs Y" questions, side by side.
 
 ## Constructor vs `ngOnInit`
+
+A parent passes order 42 to a child. Inject the order service in the constructor and read the initial order ID in `ngOnInit`. Respond to later ID changes separately.
+
 | | Constructor | `ngOnInit` |
 |---|---|---|
 | Runs | when the class is created | after inputs are set |

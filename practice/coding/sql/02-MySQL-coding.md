@@ -80,6 +80,8 @@ Example: 5 employees, 2 without a salary → `COUNT(*) = 5`, `COUNT(salary) = 3`
 
 **Level:** 🟡 Intermediate
 
+Return exactly one row named `second_highest` with the second distinct non-NULL salary. If fewer than two distinct salaries exist, return one row containing NULL.
+
 ### 📝 Answer
 
 ```sql
@@ -89,11 +91,16 @@ FROM employee
 WHERE salary < (SELECT MAX(salary) FROM employee);
 
 -- 2. LIMIT / OFFSET — DISTINCT is required
-SELECT DISTINCT salary
-FROM employee
-ORDER BY salary DESC
-LIMIT 1 OFFSET 1;
+SELECT (
+    SELECT DISTINCT salary
+    FROM employee
+    WHERE salary IS NOT NULL
+    ORDER BY salary DESC
+    LIMIT 1 OFFSET 1
+) AS second_highest;
 ```
+
+The scalar subquery turns an empty result into NULL. Check both queries with `[100, 100, 80]` → `80`, `[100, 100]` → `NULL`, `[100, NULL]` → `NULL`, and an empty table → `NULL`.
 
 > ⚠️ **Trap:** without `DISTINCT`, if two people share the top salary, query 2 returns the **top salary again**.
 

@@ -4,6 +4,7 @@
 
 ### 1. Update the cache instead of deleting
 - ❌ Update DB → set the new value in cache. Two writers race → cache keeps the older value.
+- **Why** Two overlapping price updates can reach the cache out of order and leave yesterday’s price on screen.
 - ✅ Update DB → **delete** the key; the next read loads fresh data.
 
 ### 2. No TTL

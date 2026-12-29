@@ -3,6 +3,9 @@
 > The classic "X vs Y" questions, side by side.
 
 ## Authentication vs authorization
+
+Signing in identifies the shopper. Checking whether the shopper owns order 42 decides if they may read it.
+
 | | Authentication | Authorization |
 |---|---|---|
 | Question | who are you? | what can you do? |

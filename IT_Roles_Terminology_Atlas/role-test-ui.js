@@ -7,7 +7,7 @@
   const BANK = window.ROLE_TEST;
   const E = window.RoleTestEngine;
   const root = document.getElementById("rtRoot");
-  if (!A || !BANK || !E || !root) return;
+  if (!window.atlasPractice || !A || !BANK || !E || !root) return;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const load = (k, f) => { try { return JSON.parse(localStorage.getItem(k)) ?? f; } catch { return f; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* results last for this visit */ } };
@@ -107,7 +107,7 @@
       <div class="rt-roles">${cards}</div>
       <section class="rt-soon">
         <div class="rt-soon-head"><span class="rt-soon-badge">Coming soon</span><h3>More roles</h3></div>
-        <p>Tests for these roles will be updated in the future, as their question banks are written. Their study paths are already in the <a href="#roles" data-tab="roles">Roles</a> tab.</p>
+        <p>Tests for these roles will be updated in the future, as their question banks are written. Their study paths are already in the <a href="/#atlas/roles">Roles</a> tab.</p>
         <div class="rt-soon-list">${soon.map((n) => `<span>${esc(n)}</span>`).join("")}</div>
       </section>`;
   }

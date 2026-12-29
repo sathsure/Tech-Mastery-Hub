@@ -32,7 +32,6 @@ export function marketPage() {
   return `<header class="coach-intro"><h2>Explore careers</h2><p>Compare roles and see which skills appear in job listings.</p></header>
     <section class="rows">
     <button class="link-row" data-atlas="roles">${icon("briefcase")} Compare roles ${icon("chevron")}</button>
-    <button class="link-row" data-atlas="roletest">${icon("target")} Check my skills ${icon("chevron")}</button>
     <details class="disclose"><summary>${icon("trend")} Hiring trends in India ${icon("chevron")}</summary>
     <article class="learn-panel">
       <small>October 2026 vs October 2025 · India</small>
@@ -55,8 +54,8 @@ export function marketPage() {
       <div id="skill-counts" aria-live="polite"></div>
     </article></details>
     <details class="disclose"><summary>${icon("message")} What each role does ${icon("chevron")}</summary>
-    <div class="support-grid">${decisions.map(([area,tools,title,description,unit])=>`<article class="learn-panel"><small>${area} · ${tools}</small><h3>${title}</h3><p>${description}</p>
-      <button class="subject" ${unit ? 'data-workshop="'+unit+'"' : 'data-ask="RAG"'}>Practice ${area} ${icon("arrow")}</button></article>`).join("")}</div>
+    <div class="support-grid">${decisions.map(([area,tools,title,description])=>`<article class="learn-panel"><small>${area} · ${tools}</small><h3>${title}</h3><p>${description}</p>
+      </article>`).join("")}</div>
     </details></section>`;
 }
 
@@ -72,7 +71,7 @@ export function bindMarket(thread) {
       field.focus();
       return;
     }
-    const jobs=field.value.split(/^\s*---\s*$/m).map(s=>s.trim()).filter(Boolean);
+    const jobs=field.value.split(/^[ \t]*---[ \t]*$/m).map(s=>s.trim()).filter(Boolean);
     if (!jobs.length || jobs.length>5) {
       out.textContent="Enter between one and five job descriptions.";
       return;

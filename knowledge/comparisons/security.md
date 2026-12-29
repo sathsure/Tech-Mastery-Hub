@@ -3,6 +3,9 @@
 > The classic "X vs Y" questions, side by side.
 
 ## Hashing vs encryption vs encoding
+
+Encoding lets binary data travel as text. Encryption protects a private message. A file hash helps compare the file against a trusted digest.
+
 | | Reversible | Needs a key | Use for |
 |---|---|---|---|
 | Hashing | ❌ | ❌ | passwords, integrity |

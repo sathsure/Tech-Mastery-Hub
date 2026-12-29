@@ -31,6 +31,8 @@
 
 <div class="layout">
 <nav class="tabs rail" aria-label="Sections">
+  <button id="sectionMenu" type="button" aria-expanded="false" aria-controls="sectionLinks">All sections <span></span></button>
+  <div id="sectionLinks">
   <p class="rail-label">Explore</p>
   <button data-tab="overview" class="active">Overview</button>
   <button data-tab="roles">Roles</button>
@@ -40,11 +42,12 @@
   <button data-tab="glossary">Glossary</button>
   <p class="rail-label">Your career</p>
   <button data-tab="mypath">My path</button>
-  <button data-tab="roletest">Readiness test</button>
-  <p class="rail-label">Pay &amp; moves</p>
+  <details id="paySections"><summary>Pay &amp; relocation</summary>
   <button data-tab="pay">Take-home &amp; tax</button>
   <button data-tab="salary">Salary (India)</button>
   <button data-tab="abroad">Work abroad</button>
+  </details>
+  </div>
 </nav>
 
 <main>
@@ -54,27 +57,20 @@
       <div>
         <p class="eyebrow">Career Atlas</p>
         <h1 class="h1">Find your place in tech</h1>
-        <p class="career-intro">Start with the work you enjoy. Compare roles, follow a team through a release, then test your skills.</p>
+        <p class="career-intro">Compare the work, tools and skills behind each role.</p>
+        <form id="roleSearch">
+          <input id="overviewFilter" type="search" aria-label="Search roles or skills" placeholder="Try Data Analyst or C++">
+          <button class="btn">Explore roles →</button>
+        </form>
         <p id="heroCounts" class="lead">Roles, career levels, terms, tools and salaries, explained simply.</p>
       </div>
-    </div>
-    <div class="career-route">
-      <button class="btn-link" data-tab="roles">Explore roles</button><span aria-hidden="true">→</span>
-      <button class="btn-link" data-tab="lifecycle">Meet the team</button><span aria-hidden="true">→</span>
-      <button class="btn-link" data-tab="stack">See their tools</button>
-    </div>
-    <h2 class="h3">Plan your next step</h2>
-    <div class="quick">
-      <button class="quick-card" data-tab="mypath"><b>Find my fit</b><span id="quickPath">Match your skills to roles</span></button>
-      <button class="quick-card" data-tab="salary"><b>Compare pay</b><span>Indicative ranges for India</span></button>
-      <button class="quick-card" data-tab="roletest"><b>Readiness test</b><span>Score yourself for a role</span></button>
-      <button class="quick-card" data-tab="abroad"><b>Work abroad</b><span>Compare destinations and work routes</span></button>
     </div>
     <div class="section-head">
       <h2 class="h3">Role families</h2>
       <button class="btn-link" type="button" data-quick-ai>AI-era terms →</button>
     </div>
     <div id="familyCards" class="family-grid"></div>
+    <button class="quick-card" data-tab="mypath"><b>My path</b><span id="quickPath"></span></button>
   </section>
 
   <!-- My path -->
@@ -127,7 +123,7 @@
     </div>
     <div class="subview" data-sub="titles" data-label="Titles by company">
       <p id="levelNote" class="count"></p>
-      <div class="table-wrap"><table id="levelMatrix" class="gloss level-matrix"></table></div>
+      <div class="table-wrap"><table id="levelMatrix" class="gloss level-matrix"><thead><tr><th scope="col">Level</th><th scope="col">Title</th></tr></thead></table></div>
       <ul id="ladderNotes" class="notes"></ul>
     </div>
   </section>
@@ -166,7 +162,7 @@
   </section>
 
   <!-- Role readiness test -->
-  <section id="roletest" class="panel"><div id="rtRoot" class="rt"></div></section>
+  <section id="roletest" class="panel"><a class="btn-link" href="/?view=interview">← Interview Preparations</a><div id="rtRoot" class="rt"></div></section>
 
   <!-- Glossary -->
   <section id="glossary" class="panel">
@@ -211,7 +207,7 @@
         <h2 class="h2">Salary in India</h2>
         <p class="lead">Use these estimates as a starting point. Check recent offers for the same role, city and experience level. <a href="#pay" data-tab="pay">Calculate take-home pay →</a></p>
       </div>
-      <p class="guide-note est-note"><span class="hint-tip" tabindex="0" aria-describedby="salaryNote"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><span class="tip-box" role="tooltip" id="salaryNote"></span></span>Estimates only</p>
+      <p class="guide-note est-note"><button type="button" class="hint-tip" aria-label="About salary estimates" aria-describedby="salaryNote"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><span class="tip-box" role="tooltip" id="salaryNote"></span></button>Estimates only</p>
     </div>
 
     <div class="subview" data-sub="estimate" data-label="Estimate">
@@ -292,7 +288,7 @@
         <h2 class="h2">Take-home &amp; tax</h2>
         <p class="lead">CTC to monthly in-hand, offer comparison, and tax abroad.</p>
       </div>
-      <p class="guide-note est-note"><span class="hint-tip info" tabindex="0" aria-describedby="payTaxNote"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span class="tip-box" role="tooltip" id="payTaxNote"></span></span>Rules used</p>
+      <p class="guide-note est-note"><button type="button" class="hint-tip info" aria-label="About tax rules" aria-describedby="payTaxNote"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span class="tip-box" role="tooltip" id="payTaxNote"></span></button>Rules used</p>
     </div>
     <div id="ptTabs" class="seg" role="tablist" aria-label="Pay and tax tools"></div>
     <div id="pt-calc" class="pt-view"></div>

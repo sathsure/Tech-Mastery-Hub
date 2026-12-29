@@ -4,6 +4,7 @@
 
 ### 1. Calling the API in the constructor
 - ❌ `constructor() { this.http.get(...) }` — inputs aren't set yet; hard to test.
+- **Why** Angular constructs the component before assigning its initial inputs. A request built in the constructor can use a missing ID.
 - ✅ Inject in the constructor, load data in `ngOnInit`.
 
 ### 2. Forgetting to unsubscribe
@@ -11,11 +12,11 @@
 - ✅ Use the `async` pipe, `takeUntilDestroyed()`, or unsubscribe in `ngOnDestroy`. (HTTP calls complete on their own.)
 
 ### 3. OnPush and mutation
-- ❌ `this.items.push(x)` with OnPush — the screen doesn't update.
+- ❌ `this.items.push(x)` with OnPush — a child receiving the same array reference may still show the old list.
 - ✅ Create a new array: `this.items = [...this.items, x]` (or use a signal).
 
 ### 4. Methods in templates
-- ❌ `{{ getTotal() }}` — runs on every change detection.
+- ❌ `{{ getTotal() }}` — can run each time Angular checks this view.
 - ✅ Use a pure pipe, a `computed()` signal, or a pre-calculated field.
 
 ### 5. Nested subscribes
