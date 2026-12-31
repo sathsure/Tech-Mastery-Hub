@@ -131,7 +131,8 @@ try {
   }
   await page.click('[data-series="references"]');
   const links=await page.locator(".sv-watch a").evaluateAll(els=>els.map(a=>new URL(a.href).searchParams.get("v")));
-  assert.equal(links.length,16);
+  assert.equal(links.length,17);
+  assert.ok(links.includes("dZh68SpsgoI"));
   assert.equal(new Set(links).size,links.length);
   for(const id of ["UzHl2VzyZS4","u7ii_Lvm9rM","ZkL10eoG1PY"])assert.ok(!links.includes(id));
   for(const id of ["mTGdtC9f4EU","jDchAEHIht0","pomxJOFVcQs","SmE4OwHztCc"])assert.ok(links.includes(id));
@@ -177,7 +178,7 @@ try {
   await page.click(".fn-request .fn-run");
   await page.waitForSelector(".fn-category[data-category='Web & APIs']");
   const categories=await page.locator(".fn-category").evaluateAll(nodes=>nodes.map(node=>node.dataset.category));
-  assert.deepEqual(categories,["Web & APIs","Spring Boot","Java","SQL & Databases","Developer tools"]);
+  assert.deepEqual(categories,["Web & APIs","Spring Boot","Java","SQL & Databases","Developer tools","JavaScript & the DOM","Networks, APIs & security","Backend & system design","AI & language models"]);
   assert.equal(await page.getByText("Collections and streams",{exact:true}).count(),0);
   assert.equal(await page.getByText("Why Java works this way",{exact:true}).count(),0);
   const web=page.locator('.fn-category[data-category="Web & APIs"]');

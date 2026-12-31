@@ -13,6 +13,11 @@ try {
   const click = selector => page.locator(selector).click();
   const wait = selector => page.waitForSelector(selector);
   const open = async name => {
+    if(["library","map"].includes(name)){
+      await page.click("#hub-nav [data-page=brain]");
+      await page.click(".brain-shelf [data-page="+name+"]");
+      return;
+    }
     const link=page.locator("#hub-nav [data-page="+name+"]");
     await link.waitFor({state:"attached"});
     if(!await link.isVisible())await link.locator("..").locator("summary").click();
@@ -23,12 +28,11 @@ try {
   page.on("request",r => { if (r.postData()) bodies.push(r.postData()); });
   await page.goto(base);
   await wait("#composer-home #input");
-  await click("[data-fresh]");
-  assert.match(await page.innerText(".prompts"), /DNS/);
+  assert.equal(await page.locator(".prompts,.beginner-route").count(),0);
   await open("library");
   await wait("#topic-query");
   const catalog = await page.evaluate(async()=>(await (await fetch("/catalog")).json()).data);
-  const buttons = await page.locator(".catalog-grid button").evaluateAll(nodes=>nodes.map(n=>n.dataset.overview));
+  const buttons = await page.locator(".catalog-grid button").evaluateAll(nodes=>nodes.map(n=>n.dataset.book));
   assert.deepEqual(buttons.sort(),catalog.topics.map(t=>t.id).sort());
   await page.fill("#topic-query","docker");
   await wait('#topic-results [data-ask="Docker"]');
@@ -56,9 +60,9 @@ try {
   await wait("[data-section=tools]");
   console.log("Passed focused request flow, tool directory, source and Back.");
 
-  await click('[data-section="shortcuts"] summary');
+
   for (const name of ["java","spring","angular"]) {
-    await click("#topic-list [data-page=" + name + "]");
+    await page.goto(base+"?view="+name);
     await wait(".guide-notes");
     await wait("[data-section=dependencies]");
     await wait("[data-section=changes]");
@@ -86,24 +90,17 @@ try {
   }
   await open("library");
   await expand("Architecture & fundamentals");
-  await click(".catalog-grid [data-page=under-the-hood]");
+  await click(".catalog-grid [data-book=under-the-hood]");
+  await click(".nb-bar [data-page=under-the-hood]");
   await click(".flow-tip summary");
   await page.locator("[data-animation]").scrollIntoViewIfNeeded();
   await page.waitForFunction(()=>document.querySelector("#memory img")?.naturalWidth>0);
   await click("[data-animation]");
   assert.ok(await page.locator("#memory").isHidden());
   await open("interview");
-  await click("#practice-library summary");
-  await page.selectOption("#practice-topic","java");
-  await click('[data-example="0"] [data-choice="0"]');
-  await wait('[data-example="0"] p:not(:empty)');
-  await click(".topic-guides [data-action=workshop]");
-  assert.equal(await page.locator("[data-lab=build]").count(),0);
-  await click(".lab-list [data-lab=trace]");
-  await click("[data-lab=pick-1]");
-  assert.match(await page.innerText("#lab-progress"), /1 of 6/);
-  await click("[data-lab=close]");
-  console.log("Passed Java, Spring Boot, Angular, animation and practice exercises.");
+  await wait("#resume-panel");
+  assert.equal(await page.locator("#practice-library,.topic-guides").count(),0);
+  console.log("Passed topic guides, animations and interview setup.");
 
   await page.click(".new-chat");
   await page.fill("#input","Java");
@@ -143,7 +140,6 @@ try {
   await wait(".interview-answer progress");
   const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem("tmh.skills.v1")));
   for(const name of ["Java","Angular","Spring Boot","SQL","JavaScript","AWS","Helm"]) assert.ok(saved.includes(name),name);
-  await wait("#topic-list [data-page=java] .skill-dot[data-level=known]");
   await wait('.interview-answer a[href*="geeksforgeeks.org/interview-experiences/"]');
   assert.ok(!bodies.some(body=>body.includes(secret)));
   assert.ok(!await page.evaluate(s=>JSON.stringify(localStorage).includes(s) || JSON.stringify(sessionStorage).includes(s),secret));
@@ -165,31 +161,21 @@ try {
   assert.match(await page.getAttribute("#input","placeholder"), /1 of \d+/);
 
   await click(".new-chat");
-  await wait(".prompts");
-  assert.match(await page.innerText(".prompts"),/Explain Java/);
+  await wait("#composer-home");
   await open("interview");
   await wait("#resume-panel");
   assert.equal(await page.locator("[data-skill][aria-pressed=true]").count(),6);
   await click("#clear-skills");
   assert.equal(await page.locator("[data-skill][aria-pressed=true]").count(),0);
 
-  await open("market");
-  await expand("Compare job descriptions");
-  await page.fill("#jobs","Java Java and SQL\n---\nJava and JavaScript");
-  await click("[data-jobs=count]");
-  const counts = await page.innerText("#skill-counts");
-  assert.match(counts,/Java · 2\/2/);
-  assert.match(counts,/JavaScript · 1\/2/);
-  await click("[data-atlas=roles]");
+  await click("#hub-nav [data-atlas=overview]");
   await page.frameLocator("#atlas-view iframe").locator("#backToChat").click();
-  await wait("#shell:not([inert]) #jobs");
-  console.log("Passed chat overview, mock interview, search, jobs and Atlas.");
-
+  await wait("#shell:not([inert]) #resume-panel");
   await page.emulateMedia({ reducedMotion:"reduce" });
   await page.setViewportSize({width:390,height:844});
   await click(".menu-toggle");
   await open("interview");
-  await click(".topic-guides a[href='/sql/']");
+  await page.goto(base+"sql/");
   assert.equal(await page.getAttribute("header a:first-child", "href"), "/?view=interview");
   assert.equal(await page.locator("main > section:visible").count(),24);
   assert.equal(await page.locator("#next,#prev,progress").count(),0);
@@ -206,9 +192,9 @@ try {
   assert.equal(await page.locator("video").count(),0);
   for (const width of [320,375,390,420,640,768,821,1024,1366,1440]) {
     await page.setViewportSize({width,height:800});
-    for (const view of ["home","spring","map","tools","library","interview","market"]) {
+    for (const view of ["home","spring","map","tools","library","interview","brain"]) {
       await page.goto(base+"?view="+view);
-      await wait(view==="home" ? "#composer-home" : ".coach");
+      await wait(view==="home" ? "#composer-home" : view==="brain" ? ".tech-brain" : ".coach");
       assert.ok(await page.evaluate(()=>["#thread",".topbar-inner"].every(selector=>{
         const el=document.querySelector(selector);
         return el.scrollWidth<=el.clientWidth+1;

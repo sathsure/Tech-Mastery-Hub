@@ -5,7 +5,7 @@ import { guides, conceptPrompt, guideAnswer } from "../ai/runtime/dist/guide-lib
 import { runChat } from "../ai/runtime/dist/chat-service.js";
 
 const { chromium } = createRequire(import.meta.url)("playwright-core");
-const base="http://127.0.0.1:8787/";
+const base=process.env.TUTOR_URL || "http://127.0.0.1:8787/";
 let total=0;
 for (const [id,guide] of guides) {
   const names = new Set();
@@ -74,11 +74,14 @@ try {
   await page.reload();
   await page.waitForSelector(core+" [open] .code-block");
   assert.equal(await page.locator("[data-section=interview]").count(),0);
-  await page.goto(base+"?view=interview");
-  await page.click("#practice-library summary");
-  await page.selectOption("#practice-topic","spring");
-  await page.locator("#practice-notes details summary").first().click();
-  assert.match(await page.getAttribute(".guide-source","href"),/^https:\/\//);
+  await page.goto(base+"?view=library&book=spring&edition=2");
+  await page.waitForSelector(".nb-index");
+  const cited=await page.evaluate(async()=>{
+    const payload=await (await fetch("/guide?topic=spring")).json();
+    return payload.data.practice.find(p=>p.report);
+  });
+  await page.locator(".nb-index button").filter({hasText:cited.name}).first().click();
+  assert.equal(await page.locator(".nb-paper .guide-source").getAttribute("href"),cited.report.url);
   await page.setViewportSize({width:360,height:820});
   let rendered=0;
   for (const [id,guide] of guides) {

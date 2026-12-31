@@ -63,6 +63,15 @@ body { font-weight:500 }
 .nav-item[aria-current=page] .icon { color:inherit }
 .nav-item .atlas-external { margin-left:auto; width:13px }
 .side-foot { display:grid; gap:10px; padding:12px 16px; background:var(--bg) }
+.learning-plans { display:grid; gap:14px; max-width:var(--content); }
+.learning-plan-card { border:1px solid var(--border); border-radius:14px; background:var(--bg-subtle); padding:18px; }
+.learning-plan-card > header { display:flex; align-items:center; justify-content:space-between; gap:18px; }
+.learning-plan-card h3 { margin:0; color:var(--text); font-size:17px; }
+.learning-plan-card p { margin:6px 0 0; color:var(--muted); font-size:13px; }
+.learning-plan-card progress { width:min(180px,35%); accent-color:var(--accent); }
+.learning-plan-card ul { display:grid; gap:8px; margin:16px 0 0; padding:0; list-style:none; }
+.learning-plan-card label { display:flex; align-items:flex-start; gap:10px; color:var(--text-2); }
+.learning-plan-card input { margin-top:3px; accent-color:var(--accent); }
 
 /* Show the chat composer only where the user can send a message. */
 .shell { grid-template-columns:minmax(0,1fr) }
@@ -114,6 +123,8 @@ body:not([data-view=chat]) [data-action=export] { display:none }
 .coach .primary:active { transform:none }
 .coach .plain-link { color:var(--accent); font-size:14px; font-weight:700; padding:8px 0 }
 .coach .plain-link:hover { color:var(--accent-hover) }
+.msg-head .src-list { display:inline-flex; align-items:center; gap:4px; margin-left:auto }
+.msg-head .src-list .src-btn { min-width:28px; justify-content:center; margin-left:0; padding-inline:7px }
 
 /* Shared topic icons */
 .tile { display:inline-grid; place-items:center; width:42px; height:42px; flex-shrink:0; border-radius:13px }

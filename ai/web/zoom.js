@@ -18,6 +18,8 @@ let natural = { width: 1, height: 1 };
 let scale = 1;
 let fit = 1;
 let drag = null;
+const pointers = new Map();
+let pinch = null;
 
 export function isZoomOpen() {
   return !box.hidden;
@@ -93,6 +95,9 @@ export function closeZoom() {
   box.hidden = true;
   content.replaceChildren();
   document.body.classList.remove("has-zoom");
+  pointers.clear();
+  pinch = null;
+  drag = null;
 }
 
 box.addEventListener("click", event => {
@@ -125,13 +130,43 @@ stage.addEventListener("dblclick", event => {
 });
 
 stage.addEventListener("pointerdown", event => {
-  if (!event.isPrimary) return;
   if (event.button !== 0 || event.target.closest("[data-zoom]")) return;
+  pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+  stage.setPointerCapture?.(event.pointerId);
+  if (pointers.size >= 2) {
+    const [a, b] = [...pointers.values()];
+    const rect = stage.getBoundingClientRect();
+    pinch = {
+      distance: Math.hypot(a.x-b.x, a.y-b.y),
+      scale,
+      moved: true,
+      x: (a.x+b.x)/2 - rect.left,
+      y: (a.y+b.y)/2 - rect.top
+    };
+    drag = { moved: true };
+    stage.classList.add("dragging");
+    return;
+  }
+  if (!event.isPrimary) return;
   drag = { x: event.clientX, y: event.clientY, left: stage.scrollLeft, top: stage.scrollTop, moved: false, id: event.pointerId };
   stage.classList.add("dragging");
 });
 
 stage.addEventListener("pointermove", event => {
+  if (pointers.has(event.pointerId)) pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+  if (pointers.size >= 2 && pinch) {
+    event.preventDefault();
+    const [a, b] = [...pointers.values()];
+    const rect = stage.getBoundingClientRect();
+    const distance = Math.hypot(a.x-b.x, a.y-b.y);
+    if (pinch.distance > 0) {
+      apply(pinch.scale * distance/pinch.distance, {
+        x: (a.x+b.x)/2 - rect.left,
+        y: (a.y+b.y)/2 - rect.top
+      });
+    }
+    return;
+  }
   if (!drag || drag.id !== event.pointerId) return;
   const dx = event.clientX - drag.x;
   const dy = event.clientY - drag.y;
@@ -143,7 +178,9 @@ stage.addEventListener("pointermove", event => {
   stage.scrollTop = drag.top - dy;
 });
 
-function endDrag() {
+function endDrag(event) {
+  if (event) pointers.delete(event.pointerId);
+  if (pointers.size < 2) pinch = null;
   stage.classList.remove("dragging");
   // Let the click handler see `moved` first, then clear it.
   setTimeout(() => (drag = null), 0);

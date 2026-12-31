@@ -13,6 +13,7 @@
     { min: 0, name: "Beginner", tone: "beginner", text: "Start with the core topics below, one at a time, and retake the test as you go." },
   ];
   const levelOf = (pct) => LEVELS.find((l) => pct >= l.min);
+  const readinessAvailable = (bank, roleName) => !!bank?.roles?.some((role) => role.name === roleName);
 
   function shuffle(list, random) {
     const a = [...list];
@@ -80,7 +81,7 @@
     return { pct, level: levelOf(pct), correct, total: items.length, confidentCorrect, misconceptions, topics: list, studyNext: weakest.slice(0, 3) };
   }
 
-  const api = { buildTest, scoreTest, roleTopics, levelOf, LEVELS };
+  const api = { buildTest, scoreTest, roleTopics, levelOf, readinessAvailable, LEVELS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.RoleTestEngine = api;
 })(typeof window !== "undefined" ? window : globalThis);

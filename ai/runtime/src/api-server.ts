@@ -320,11 +320,22 @@ function checkMock(mock: unknown): Checked<ChatRequest["mock"]> {
     Number.isInteger(input.index) && (input.index as number) >= 0 && (input.index as number) <= ids.length &&
     Array.isArray(scores) && scores.length <= ids.length && scores.every(score => score === null || (Number.isInteger(score) && score >= 1 && score <= 4));
   if (!valid) return invalid("mock must have a topic, 1-30 question ids, an index and scores of 1-4 or null.");
+  const evidence: Array<{flags:number;gap?:number;feedback?:string;model?:boolean}|null> = [];
+  if (input!.evidence!==undefined){
+    if(!Array.isArray(input!.evidence)||input!.evidence.length>ids.length)return invalid("Invalid answer review.");
+    for(const item of input!.evidence){
+      if(item==null){evidence.push(null);continue;}
+      if(!Number.isInteger(item.flags)||item.flags<0||item.flags>15||
+        (item.gap!==undefined&&(!Number.isInteger(item.gap)||item.gap<0||item.gap>20)))return invalid("Invalid review cues.");
+      if(item.feedback!==undefined && (typeof item.feedback!=="string"||item.feedback.length>500))return invalid("Invalid review feedback.");
+      evidence.push({flags:item.flags,feedback:item.feedback,model:item.model===true,...(item.gap===undefined?{}:{gap:item.gap})});
+    }
+  }
   const scenarioFrom = input!.scenarioFrom;
   if (scenarioFrom !== undefined && (typeof scenarioFrom !== "number" || !Number.isInteger(scenarioFrom) ||
     scenarioFrom < 0 || scenarioFrom > (input!.index as number))) return invalid("Invalid scenario position.");
   return { ok: true, value: {
-    topic: input!.topic as string, ids: ids as string[], index: input!.index as number, scores: scores as Array<number | null>,
+    evidence, topic: input!.topic as string, ids: ids as string[], index: input!.index as number, scores: scores as Array<number | null>,
     ...(scenarioFrom !== undefined ? {scenarioFrom} : {}),
     ...(timed ? {minutes:minutes as number,endsAt:endsAt as number} : {})
   } };

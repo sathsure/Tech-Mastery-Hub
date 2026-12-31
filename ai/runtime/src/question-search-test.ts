@@ -137,6 +137,13 @@ await check("tree search prunes branches but returns exactly the exhaustive resu
   assert.ok(narrowed.strategy.branchesVisited < narrowed.strategy.branchesTotal / 4, "topic narrowing should search a small part of the tree");
 });
 
+await check("top-k pruning preserves exhaustive results", () => {
+  const fast = searchQuestions("what is a promise", { limit: 1 });
+  const exhaustive = searchQuestions("what is a promise", { limit: 1, exhaustive: true });
+  assert.deepEqual(fast.hits.map(hit => [hit.id, hit.score]), exhaustive.hits.map(hit => [hit.id, hit.score]));
+  assert.ok(fast.strategy.branchesVisited < exhaustive.strategy.branchesVisited, "top-k pruning should skip branches");
+});
+
 await check("topic filter restricts results", () => {
   const result = searchQuestions("lifecycle", { topic: "react" });
   assert.ok(result.hits.length > 0 && result.hits.every(hit => hit.topics.includes("react")));

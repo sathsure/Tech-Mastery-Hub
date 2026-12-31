@@ -759,12 +759,10 @@ interface TreeOutcome {
 function searchTree(engineRef: Engine, branches: Branch[], parsed: ParsedQuery, keep: number, allowed: (doc: Doc) => boolean, exhaustive = false): TreeOutcome {
   const ordered = branches.map(branch => ({ branch, bound: upperBound(branch, parsed) })).filter(item => item.bound > 0).sort((a, b) => b.bound - a.bound);
   const best = new Map<string, Scored>();
+  const topScores: number[] = [];
   let visited = 0;
   let entriesScored = 0;
-  const threshold = () => {
-    if (best.size < keep) return 0;
-    return [...best.values()].map(item => item.score).sort((a, b) => b - a)[keep - 1];
-  };
+  const threshold = () => topScores.length < keep ? 0 : topScores[keep - 1];
   for (const { branch, bound } of ordered) {
     if (!exhaustive && bound <= threshold()) break; // Every remaining branch has an even lower bound.
     visited++;
@@ -773,7 +771,15 @@ function searchTree(engineRef: Engine, branches: Branch[], parsed: ParsedQuery, 
       if (!allowed(doc) || best.has(doc.entry.id)) continue;
       entriesScored++;
       const scored = scoreDoc(engineRef, doc, parsed);
-      if (scored) best.set(doc.entry.id, scored);
+      if (scored) {
+        best.set(doc.entry.id, scored);
+        let insertAt = 0;
+        while (insertAt < topScores.length && topScores[insertAt] >= scored.score) insertAt++;
+        if (insertAt < keep) {
+          topScores.splice(insertAt, 0, scored.score);
+          if (topScores.length > keep) topScores.pop();
+        }
+      }
     }
   }
   return { scored: [...best.values()], visited, pruned: branches.length - visited, entriesScored };
@@ -967,8 +973,9 @@ function topicOverview(ctx: SearchContext): SearchResult {
  */
 function startHere(ctx: SearchContext): SearchResult | null {
   const { engineRef } = ctx;
-  const startPage = engineRef.docs.find(doc => doc.entry.source.path === START_HERE)?.entry.answer ?? "";
-  const trackOrder = [...startPage.matchAll(/\]\(\.\.\/topics\/([a-z0-9-]+)\.md\)/g)].map(match => `roadmap/topics/${match[1]}.md`);
+  const trackOrder = [...new Set(engineRef.docs
+    .filter(doc => doc.entry.source.path === START_HERE)
+    .flatMap(doc => [...doc.entry.answer.matchAll(/\]\(\.\.\/topics\/([a-z0-9-]+)\.md\)/g)].map(match => `roadmap/topics/${match[1]}.md`)))];
   const order = (doc: Doc) => {
     const path = doc.entry.source.path;
     if (path === START_HERE) return -2;
@@ -976,8 +983,11 @@ function startHere(ctx: SearchContext): SearchResult | null {
     const at = trackOrder.indexOf(path);
     return at < 0 ? trackOrder.length : at;
   };
-  const isOverviewRoadmap = (doc: Doc) =>
-    doc.entry.kind === "roadmap" && (doc.entry.source.path === ROLES_INDEX || !doc.entry.source.path.startsWith("roadmap/roles/"));
+  const isOverviewRoadmap = (doc: Doc) => {
+    const path = doc.entry.source.path;
+    return (path === START_HERE && doc.entry.question === "Where to start") ||
+      (doc.entry.kind === "roadmap" && (path === ROLES_INDEX || !path.startsWith("roadmap/roles/")));
+  };
   const docs = engineRef.docs
     .filter(doc => ctx.kindAllowed(doc) && isOverviewRoadmap(doc))
     .sort((a, b) => order(a) - order(b))

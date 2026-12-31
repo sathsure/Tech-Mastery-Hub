@@ -15,7 +15,7 @@ const decisions = [
 ];
 
 // Match known words only, never send the pasted descriptions to a model or the server.
-const skills = [
+export const JOB_SKILL_MATCHERS = [
   ["Java",/\bjava(?:\s*\d+)?\b/i],["Spring Boot",/\bspring\s*boot\b/i],
   ["Angular",/\bangular\b/i],["React",/\breact(?:\.js|js)?\b/i],
   ["JavaScript",/\b(?:javascript|js)\b/i],["TypeScript",/\btypescript\b/i],
@@ -25,8 +25,29 @@ const skills = [
   ["Kafka",/\bkafka\b/i],["Redis",/\bredis\b/i],["Jenkins",/\bjenkins\b/i],
   ["Terraform",/\bterraform\b/i],["JUnit",/\bjunit\d*\b/i],
   ["Playwright",/\bplaywright\b/i],["RAG",/\b(rag|retrieval.augmented generation)\b/i],
-  ["LangChain",/\blangchain\b/i],["Git",/\bgit\b/i],["CI/CD",/\bci[ /-]cd\b/i]
+  ["LangChain",/\blangchain\b/i],["Git",/\bgit\b/i],["CI/CD",/\bci[ /-]cd\b/i],
+  ["C++",/\bC\+\+\b/i],
+  ["C#",/\bC#\b/i],
+  ["C",/\bC\b(?!\s*[+#])/i],
+  ["Go",/\b(?:go|golang)\b/i],
+  ["Jira",/\bjira\b/i],
+  ["Postman",/\bpostman\b/i],
+  ["Confluence",/\bconfluence\b/i],
+  ["Databricks",/\bdatabricks\b/i],
+  ["Figma",/\bfigma\b/i],
+  ["Azure",/\bazure\b/i],
+  ["Excel",/\b(?:excel|microsoft excel)\b/i],
+  ["Power BI",/\b(?:power\s*bi|powerbi)\b/i],
+  ["Ansible",/\bansible\b/i],
+  ["Argo CD",/\b(?:argo\s*cd|argocd)\b/i],
+  ["Snowflake",/\bsnowflake\b/i]
 ];
+
+export function countTrackedJobSkills(jobs) {
+  return JOB_SKILL_MATCHERS.map(([name, re]) => [name, jobs.filter(job => re.test(job)).length])
+    .filter(([, count]) => count)
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+}
 
 export function marketPage() {
   return `<header class="coach-intro"><h2>Explore careers</h2><p>Compare roles and see which skills appear in job listings.</p></header>
@@ -37,6 +58,7 @@ export function marketPage() {
       <small>October 2026 vs October 2025 · India</small>
       <h3>Hiring grew at different rates</h3>
       <div class="signals">${hiring.map(([label,n])=>`<div><span>${label}</span><meter min="0" max="32" value="${n}" aria-label="${label} growth in percent"></meter><b>+${n}%</b></div>`).join("")}</div>
+      <p><strong>Data status:</strong> this is one dated Naukri JobSpeak snapshot, not live demand. Counts for a city, role, or experience level are not shown.</p>
       <p>Growth rates can hide small job counts. These categories overlap. The festival calendar also affected hiring.</p>
       <details><summary>How should I use these numbers?</summary>
         <p>Compare jobs in your city at your experience level. If four mention SQL and one mentions AI, practice SQL first.</p>
@@ -50,7 +72,7 @@ export function marketPage() {
       <textarea id="jobs" maxlength="50000" rows="5" placeholder="Java, Spring Boot and SQL&#10;---&#10;Java, Kafka and AWS"></textarea>
       <div class="coach-actions"><button class="coach-btn primary" data-jobs="count">Find common skills ${icon("search")}</button>
       <button class="coach-btn secondary" data-jobs="clear">Clear</button></div>
-      <p class="fine-print">Processed here in your browser. Text is discarded when you leave this section. Matches ${skills.length} skill groups by keyword, including optional requirements.</p>
+      <p class="fine-print">Processed here in your browser. Text is discarded when you leave this section. This is a local keyword comparison across ${JOB_SKILL_MATCHERS.length} tracked skill groups, not a hiring-demand estimate or proof of employer requirements.</p>
       <div id="skill-counts" aria-live="polite"></div>
     </article></details>
     <details class="disclose"><summary>${icon("message")} What each role does ${icon("chevron")}</summary>
@@ -76,8 +98,7 @@ export function bindMarket(thread) {
       out.textContent="Enter between one and five job descriptions.";
       return;
     }
-    const results=skills.map(([name,re])=>[name,jobs.filter(job=>re.test(job)).length])
-      .filter(([,n])=>n).sort((a,b)=>b[1]-a[1]);
+    const results=countTrackedJobSkills(jobs);
     out.innerHTML=results.length ? `<h3>Mentions across ${jobs.length} ${jobs.length===1?"listing":"listings"}</h3>
       <div class="topic-strip">${results.map(([name,n])=>`<button class="subject" data-ask="${esc(name)}">${esc(name)} · ${n}/${jobs.length}</button>`).join("")}</div>
       <p>Each skill counts once per listing. Pick one to study. Check whether it’s required before prioritizing it.</p>` :

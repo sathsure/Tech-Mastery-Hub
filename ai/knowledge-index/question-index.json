@@ -1,17 +1,17 @@
 {
   "schema_version": "1.0.0",
   "repository": "Tech-Mastery-Hub",
-  "generated_at": "2026-12-28T10:20:24.115Z",
-  "source_fingerprint": "d40947e39ff6bd57813080cb8e50c9acec04b87fb4f0a5931f7cde99a725bfc0",
+  "generated_at": "2026-12-29T10:14:21.870Z",
+  "source_fingerprint": "943fb307db8099c3a7d6577fb09846f2611cb6319865bf177c964113188bcb6e",
   "stats": {
     "files": 204,
-    "entries": 2840,
+    "entries": 2904,
     "questions": 1707,
     "followUps": 448,
-    "notes": 123,
+    "notes": 191,
     "roles": 74,
     "terms": 378,
-    "roadmaps": 110,
+    "roadmaps": 106,
     "codeBlocks": 1664,
     "visuals": 132,
     "missingVisuals": 0
@@ -1814,10 +1814,10 @@
       "path": "roadmap/topics/ai.md",
       "questions": 0,
       "followUps": 0,
-      "notes": 0,
+      "notes": 12,
       "roles": 0,
       "terms": 0,
-      "roadmaps": 1,
+      "roadmaps": 0,
       "withoutAnswer": 0,
       "missingVisuals": 0
     },
@@ -1891,10 +1891,10 @@
       "path": "roadmap/topics/database-sql.md",
       "questions": 0,
       "followUps": 0,
-      "notes": 0,
+      "notes": 37,
       "roles": 0,
       "terms": 0,
-      "roadmaps": 1,
+      "roadmaps": 0,
       "withoutAnswer": 0,
       "missingVisuals": 0
     },
@@ -2089,10 +2089,10 @@
       "path": "roadmap/topics/README.md",
       "questions": 0,
       "followUps": 0,
-      "notes": 0,
+      "notes": 12,
       "roles": 0,
       "terms": 0,
-      "roadmaps": 1,
+      "roadmaps": 0,
       "withoutAnswer": 0,
       "missingVisuals": 0
     },
@@ -2100,10 +2100,10 @@
       "path": "roadmap/topics/rest-api.md",
       "questions": 0,
       "followUps": 0,
-      "notes": 0,
+      "notes": 7,
       "roles": 0,
       "terms": 0,
-      "roadmaps": 1,
+      "roadmaps": 0,
       "withoutAnswer": 0,
       "missingVisuals": 0
     },
@@ -92561,50 +92561,383 @@
       "contentHash": "9bbb3f59579ea4db"
     },
     {
-      "id": "roadmap/topics/ai.md#roadmap",
-      "kind": "roadmap",
+      "id": "roadmap/topics/ai.md#prerequisites",
+      "kind": "note",
       "parentId": null,
-      "question": "AI & LLMs study path",
+      "question": "Prerequisites",
       "prompt": null,
-      "answer": "## Prerequisites\n\n- [REST API](../topics/rest-api.md)\n- Overview: [AI & LLMs concepts](../../knowledge/concepts/ai/README.md)\n\n## 1. AI Fundamentals\n\n1. [What is AI?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n2. [What is the difference between AI, Machine Learning and Deep Learning?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n3. [What is Generative AI?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n4. [What is an LLM (Large Language Model)?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n5. [What is NLP?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n6. [What is a neural network?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n7. [What is the difference between supervised and unsupervised learning?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n\n## 2. LLMs and Generative AI\n\n1. [What is ChatGPT (or Claude) based on internally?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n2. [How does an LLM work at a high level?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n3. [What is a token?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n4. [What is a context window?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n5. [What is temperature?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n6. [What is hallucination?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n7. [What is prompt engineering?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n8. [What is fine-tuning?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n\n## 3. RAG, Embeddings and Vector Databases\n\n1. [What is RAG (Retrieval-Augmented Generation)?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n2. [Why do we need RAG?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n3. [What are embeddings?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n4. [What is a vector database?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n5. [What is semantic search?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n6. [What is the difference between RAG and fine-tuning?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n7. [What is chunking?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n\n## 4. AI Agents and MCP\n\n1. [What is an AI agent?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n2. [What is the difference between an LLM and an AI agent?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n3. [What is tool calling (function calling)?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n4. [What is MCP (Model Context Protocol)?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n5. [What is a multi-agent architecture?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n6. [What is an agentic workflow?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n\n## 5. AI Integration in Spring Boot\n\n1. [How would you integrate an LLM API (OpenAI, Claude…) into Spring Boot?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n2. [How would you build an AI chatbot with Spring Boot and Angular?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n3. [How would you implement RAG using company documents in Spring Boot?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n4. [How would you secure sensitive data sent to an external LLM?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n5. [How would you handle LLM API rate limits and token costs?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n6. [How would you implement streaming AI responses?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n7. [How would you reduce hallucinations?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n8. [How would you evaluate the accuracy of AI-generated answers?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n9. [How would you implement AI response caching?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n10. [How would you design fallbacks if the LLM provider is unavailable?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n\n## 6. Scenario-Based Questions\n\n1. [Your company has 10,000 PDF documents. Employees want answers based only on those documents. How would you design it?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n2. [An LLM API takes 20 seconds to respond. How would you improve the user experience?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n3. [The AI gives incorrect answers about financial information. How would you minimise this?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n4. [How would you prevent prompt injection attacks?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n5. [How would you build a secure enterprise AI chatbot?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n\n## 7. Model Customisation & Deployment (Advanced)\n\n1. [What are LoRA and quantization?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n   - [Should you fine-tune to teach the model company facts?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n2. [Open-weight models vs API (hosted) models — how do you choose?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n   - [Is \"open-weight\" the same as \"open source\"?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n\n## 8. AI & MACHINE LEARNING\n\n1. [What are the main AWS AI & Machine Learning services (SageMaker, Bedrock, Rekognition, Comprehend)?](../../interview/architecture/02-aws-cloud.md)\n2. [AWS AI & Machine Learning: which service fits each scenario?](../../interview/architecture/02-aws-cloud.md)\n\n## 9. The full journey of one question (AI & LLMs, any language)\n\n1. [What happens, step by step, when you send a message to an AI chatbot like ChatGPT or Claude?](../../interview/under-the-hood/14-How-AI-Chatbots-Work.md)\n2. [How does an LLM break text into tokens and turn them into numbers?](../../interview/under-the-hood/14-How-AI-Chatbots-Work.md)\n3. [How does an LLM pick the right next word and build a sentence?](../../interview/under-the-hood/14-How-AI-Chatbots-Work.md)\n4. [Where does an AI chatbot get its knowledge, and how does it fetch new data?](../../interview/under-the-hood/14-How-AI-Chatbots-Work.md)\n5. [Why do AI models run on GPUs instead of normal CPUs?](../../interview/under-the-hood/14-How-AI-Chatbots-Work.md)\n\n## Diagrams\n\n- [AWS_AI_ML](../../knowledge/visual-notes/aws-ai-ml.png)\n- [AWS_Architecture](../../knowledge/visual-notes/aws-architecture.png)\n- [Word vectors: man and woman are separated by the same direction as king and queen](../../knowledge/visual-notes/under-the-hood/word-vectors.jpg)\n\n## Related roles\n\n[AI / LLM Engineer](../roles/ai-llm-engineer.md) · [AI Agent Engineer](../roles/ai-agent-engineer.md) · [AI Evaluation Engineer](../roles/ai-evaluation-engineer.md) · [AI Infrastructure / LLMOps Engineer](../roles/ai-infrastructure-llmops-engineer.md) · [AI Red Teamer / AI Safety Engineer](../roles/ai-red-teamer-ai-safety-engineer.md) · [AI Solutions Architect](../roles/ai-solutions-architect.md) · [AI Trainer / Data Annotation Specialist](../roles/ai-trainer-data-annotation-specialist.md) · [Context / Prompt Engineer](../roles/context-prompt-engineer.md) · [Conversational AI Designer](../roles/conversational-ai-designer.md) · [Data Scientist](../roles/data-scientist.md) · [Forward Deployed Engineer](../roles/forward-deployed-engineer.md) · [Machine Learning Engineer](../roles/machine-learning-engineer.md) · [Physical AI / Robotics Engineer](../roles/physical-ai-robotics-engineer.md) · [Responsible AI / AI Governance Lead](../roles/responsible-ai-ai-governance-lead.md)",
-      "summary": "",
+      "answer": "- None for AI fundamentals, LLMs, RAG, or agent concepts.\n- Overview: [AI & LLMs concepts](../../knowledge/concepts/ai/README.md)\n\nFor section 5 only, the examples use Spring Boot and REST APIs; see [Spring Boot](spring.md) and [REST API](rest-api.md) when you reach that integration section.",
+      "summary": "None for AI fundamentals, LLMs, RAG, or agent concepts. Overview: AI & LLMs concepts",
       "codeBlocks": [],
       "visuals": [],
       "contentType": "roadmap",
-      "domain": "roadmap",
+      "domain": "topics",
       "topics": [
         "ai"
       ],
       "section": [
-        "Roadmaps",
-        "Topics"
+        "AI & LLMs study path"
       ],
       "difficulty": null,
       "keywords": [
-        "ai & llms study path",
-        "ai & llms roadmap",
-        "ai & llms learning path",
-        "learn ai & llms",
-        "ai",
-        "llms",
-        "study",
-        "path"
-      ],
-      "names": [
-        "AI & LLMs study path",
-        "AI & LLMs roadmap",
-        "AI & LLMs learning path",
-        "learn AI & LLMs"
-      ],
-      "relatedTopics": [
-        "rest-api"
+        "prerequisites",
+        "ai"
       ],
       "source": {
         "path": "roadmap/topics/ai.md",
-        "startLine": 2,
+        "startLine": 3,
+        "endLine": 8
+      },
+      "contentHash": "88f1d89874f70ede"
+    },
+    {
+      "id": "roadmap/topics/ai.md#ai-fundamentals",
+      "kind": "note",
+      "parentId": null,
+      "question": "AI Fundamentals",
+      "prompt": null,
+      "answer": "1. [What is AI?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n2. [What is the difference between AI, Machine Learning and Deep Learning?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n3. [What is Generative AI?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n4. [What is an LLM (Large Language Model)?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n5. [What is NLP?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n6. [What is a neural network?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n7. [What is the difference between supervised and unsupervised learning?](../../interview/ai/01-AI-LLM-RAG-Agents.md)",
+      "summary": "What is AI? What is the difference between AI, Machine Learning and Deep Learning? What is Generative AI? What is an LLM (Large Language Model)? What is NLP? What is a neural network? What is the difference between supervised and unsupervised learning?",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "ai"
+      ],
+      "section": [
+        "AI & LLMs study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "ai",
+        "fundamentals"
+      ],
+      "source": {
+        "path": "roadmap/topics/ai.md",
+        "startLine": 10,
+        "endLine": 18
+      },
+      "contentHash": "3a4da16522dab05c"
+    },
+    {
+      "id": "roadmap/topics/ai.md#llms-and-generative-ai",
+      "kind": "note",
+      "parentId": null,
+      "question": "LLMs and Generative AI",
+      "prompt": null,
+      "answer": "1. [What is ChatGPT (or Claude) based on internally?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n2. [How does an LLM work at a high level?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n3. [What is a token?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n4. [What is a context window?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n5. [What is temperature?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n6. [What is hallucination?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n7. [What is prompt engineering?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n8. [What is fine-tuning?](../../interview/ai/01-AI-LLM-RAG-Agents.md)",
+      "summary": "What is ChatGPT (or Claude) based on internally? How does an LLM work at a high level? What is a token? What is a context window? What is temperature? What is hallucination? What is prompt engineering? What is fine-tuning?",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "ai"
+      ],
+      "section": [
+        "AI & LLMs study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "llms",
+        "generative",
+        "ai"
+      ],
+      "source": {
+        "path": "roadmap/topics/ai.md",
+        "startLine": 20,
+        "endLine": 29
+      },
+      "contentHash": "28fe999385650b96"
+    },
+    {
+      "id": "roadmap/topics/ai.md#rag-embeddings-and-vector-databases",
+      "kind": "note",
+      "parentId": null,
+      "question": "RAG, Embeddings and Vector Databases",
+      "prompt": null,
+      "answer": "1. [What is RAG (Retrieval-Augmented Generation)?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n2. [Why do we need RAG?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n3. [What are embeddings?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n4. [What is a vector database?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n5. [What is semantic search?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n6. [What is the difference between RAG and fine-tuning?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n7. [What is chunking?](../../interview/ai/01-AI-LLM-RAG-Agents.md)",
+      "summary": "What is RAG (Retrieval-Augmented Generation)? Why do we need RAG? What are embeddings? What is a vector database? What is semantic search? What is the difference between RAG and fine-tuning? What is chunking?",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "ai"
+      ],
+      "section": [
+        "AI & LLMs study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "rag",
+        "embeddings",
+        "vector",
+        "databases",
+        "ai"
+      ],
+      "source": {
+        "path": "roadmap/topics/ai.md",
+        "startLine": 31,
+        "endLine": 39
+      },
+      "contentHash": "fb412fc5aa2dcd90"
+    },
+    {
+      "id": "roadmap/topics/ai.md#ai-agents-and-mcp",
+      "kind": "note",
+      "parentId": null,
+      "question": "AI Agents and MCP",
+      "prompt": null,
+      "answer": "1. [What is an AI agent?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n2. [What is the difference between an LLM and an AI agent?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n3. [What is tool calling (function calling)?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n4. [What is MCP (Model Context Protocol)?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n5. [What is a multi-agent architecture?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n6. [What is an agentic workflow?](../../interview/ai/01-AI-LLM-RAG-Agents.md)",
+      "summary": "What is an AI agent? What is the difference between an LLM and an AI agent? What is tool calling (function calling)? What is MCP (Model Context Protocol)? What is a multi-agent architecture? What is an agentic workflow?",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "ai"
+      ],
+      "section": [
+        "AI & LLMs study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "ai",
+        "agents",
+        "mcp"
+      ],
+      "source": {
+        "path": "roadmap/topics/ai.md",
+        "startLine": 41,
+        "endLine": 48
+      },
+      "contentHash": "17047268a760aaeb"
+    },
+    {
+      "id": "roadmap/topics/ai.md#ai-integration-in-spring-boot",
+      "kind": "note",
+      "parentId": null,
+      "question": "AI Integration in Spring Boot",
+      "prompt": null,
+      "answer": "1. [How would you integrate an LLM API (OpenAI, Claude…) into Spring Boot?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n2. [How would you build an AI chatbot with Spring Boot and Angular?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n3. [How would you implement RAG using company documents in Spring Boot?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n4. [How would you secure sensitive data sent to an external LLM?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n5. [How would you handle LLM API rate limits and token costs?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n6. [How would you implement streaming AI responses?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n7. [How would you reduce hallucinations?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n8. [How would you evaluate the accuracy of AI-generated answers?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n9. [How would you implement AI response caching?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n10. [How would you design fallbacks if the LLM provider is unavailable?](../../interview/ai/01-AI-LLM-RAG-Agents.md)",
+      "summary": "How would you integrate an LLM API (OpenAI, Claude…) into Spring Boot? How would you build an AI chatbot with Spring Boot and Angular? How would you implement RAG using company documents in Spring Boot? How would you secure sensitive data sent to an external LLM? How would you handle LLM API rate limits and token…",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "ai",
+        "spring"
+      ],
+      "section": [
+        "AI & LLMs study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "ai",
+        "integration",
+        "spring",
+        "boot"
+      ],
+      "source": {
+        "path": "roadmap/topics/ai.md",
+        "startLine": 50,
+        "endLine": 61
+      },
+      "contentHash": "d387a3462935b719"
+    },
+    {
+      "id": "roadmap/topics/ai.md#scenario-based-questions",
+      "kind": "note",
+      "parentId": null,
+      "question": "Scenario-Based Questions",
+      "prompt": null,
+      "answer": "1. [Your company has 10,000 PDF documents. Employees want answers based only on those documents. How would you design it?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n2. [An LLM API takes 20 seconds to respond. How would you improve the user experience?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n3. [The AI gives incorrect answers about financial information. How would you minimise this?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n4. [How would you prevent prompt injection attacks?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n5. [How would you build a secure enterprise AI chatbot?](../../interview/ai/01-AI-LLM-RAG-Agents.md)",
+      "summary": "Your company has 10,000 PDF documents. Employees want answers based only on those documents. How would you design it? An LLM API takes 20 seconds to respond. How would you improve the user experience? The AI gives incorrect answers about financial information. How would you minimise this? How would you prevent prompt…",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "ai"
+      ],
+      "section": [
+        "AI & LLMs study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "scenario-based",
+        "questions",
+        "ai"
+      ],
+      "source": {
+        "path": "roadmap/topics/ai.md",
+        "startLine": 63,
+        "endLine": 69
+      },
+      "contentHash": "e987bdf422c7c19c"
+    },
+    {
+      "id": "roadmap/topics/ai.md#model-customisation-deployment-advanced",
+      "kind": "note",
+      "parentId": null,
+      "question": "Model Customisation & Deployment (Advanced)",
+      "prompt": null,
+      "answer": "1. [What are LoRA and quantization?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n   - [Should you fine-tune to teach the model company facts?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n2. [Open-weight models vs API (hosted) models — how do you choose?](../../interview/ai/01-AI-LLM-RAG-Agents.md)\n   - [Is \"open-weight\" the same as \"open source\"?](../../interview/ai/01-AI-LLM-RAG-Agents.md)",
+      "summary": "What are LoRA and quantization? Should you fine-tune to teach the model company facts? Open-weight models vs API (hosted) models — how do you choose? Is \"open-weight\" the same as \"open source\"?",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "ai"
+      ],
+      "section": [
+        "AI & LLMs study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "model",
+        "customisation",
+        "deployment",
+        "advanced",
+        "ai"
+      ],
+      "source": {
+        "path": "roadmap/topics/ai.md",
+        "startLine": 71,
+        "endLine": 76
+      },
+      "contentHash": "b891bb3089753f58"
+    },
+    {
+      "id": "roadmap/topics/ai.md#ai-machine-learning",
+      "kind": "note",
+      "parentId": null,
+      "question": "AI & MACHINE LEARNING",
+      "prompt": null,
+      "answer": "1. [What are the main AWS AI & Machine Learning services (SageMaker, Bedrock, Rekognition, Comprehend)?](../../interview/architecture/02-aws-cloud.md)\n2. [AWS AI & Machine Learning: which service fits each scenario?](../../interview/architecture/02-aws-cloud.md)",
+      "summary": "What are the main AWS AI & Machine Learning services (SageMaker, Bedrock, Rekognition, Comprehend)? AWS AI & Machine Learning: which service fits each scenario?",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "ai"
+      ],
+      "section": [
+        "AI & LLMs study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "ai",
+        "machine",
+        "learning"
+      ],
+      "source": {
+        "path": "roadmap/topics/ai.md",
+        "startLine": 78,
+        "endLine": 81
+      },
+      "contentHash": "b55d03383914a581"
+    },
+    {
+      "id": "roadmap/topics/ai.md#the-full-journey-of-one-question-ai-llms-any-language",
+      "kind": "note",
+      "parentId": null,
+      "question": "The full journey of one question (AI & LLMs, any language)",
+      "prompt": null,
+      "answer": "1. [What happens, step by step, when you send a message to an AI chatbot like ChatGPT or Claude?](../../interview/under-the-hood/14-How-AI-Chatbots-Work.md)\n2. [How does an LLM break text into tokens and turn them into numbers?](../../interview/under-the-hood/14-How-AI-Chatbots-Work.md)\n3. [How does an LLM pick the right next word and build a sentence?](../../interview/under-the-hood/14-How-AI-Chatbots-Work.md)\n4. [Where does an AI chatbot get its knowledge, and how does it fetch new data?](../../interview/under-the-hood/14-How-AI-Chatbots-Work.md)\n5. [Why do AI models run on GPUs instead of normal CPUs?](../../interview/under-the-hood/14-How-AI-Chatbots-Work.md)",
+      "summary": "What happens, step by step, when you send a message to an AI chatbot like ChatGPT or Claude? How does an LLM break text into tokens and turn them into numbers? How does an LLM pick the right next word and build a sentence? Where does an AI chatbot get its knowledge, and how does it fetch new data? Why do AI models run…",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "ai"
+      ],
+      "section": [
+        "AI & LLMs study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "full",
+        "journey",
+        "one",
+        "question",
+        "ai",
+        "llms",
+        "language"
+      ],
+      "source": {
+        "path": "roadmap/topics/ai.md",
+        "startLine": 83,
+        "endLine": 89
+      },
+      "contentHash": "459520bf769d2092"
+    },
+    {
+      "id": "roadmap/topics/ai.md#diagrams",
+      "kind": "note",
+      "parentId": null,
+      "question": "Diagrams",
+      "prompt": null,
+      "answer": "- [AWS_AI_ML](../../knowledge/visual-notes/aws-ai-ml.png)\n- [AWS_Architecture](../../knowledge/visual-notes/aws-architecture.png)\n- [Word vectors: man and woman are separated by the same direction as king and queen](../../knowledge/visual-notes/under-the-hood/word-vectors.jpg)",
+      "summary": "AWS_AI_ML AWS_Architecture Word vectors: man and woman are separated by the same direction as king and queen",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "ai"
+      ],
+      "section": [
+        "AI & LLMs study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "diagrams",
+        "ai"
+      ],
+      "source": {
+        "path": "roadmap/topics/ai.md",
+        "startLine": 91,
+        "endLine": 95
+      },
+      "contentHash": "27f281e76cfb7315"
+    },
+    {
+      "id": "roadmap/topics/ai.md#related-roles",
+      "kind": "note",
+      "parentId": null,
+      "question": "Related roles",
+      "prompt": null,
+      "answer": "[AI / LLM Engineer](../roles/ai-llm-engineer.md) · [AI Agent Engineer](../roles/ai-agent-engineer.md) · [AI Evaluation Engineer](../roles/ai-evaluation-engineer.md) · [AI Infrastructure / LLMOps Engineer](../roles/ai-infrastructure-llmops-engineer.md) · [AI Red Teamer / AI Safety Engineer](../roles/ai-red-teamer-ai-safety-engineer.md) · [AI Solutions Architect](../roles/ai-solutions-architect.md) · [AI Trainer / Data Annotation Specialist](../roles/ai-trainer-data-annotation-specialist.md) · [Context / Prompt Engineer](../roles/context-prompt-engineer.md) · [Conversational AI Designer](../roles/conversational-ai-designer.md) · [Data Scientist](../roles/data-scientist.md) · [Forward Deployed Engineer](../roles/forward-deployed-engineer.md) · [Machine Learning Engineer](../roles/machine-learning-engineer.md) · [Physical AI / Robotics Engineer](../roles/physical-ai-robotics-engineer.md) · [Responsible AI / AI Governance Lead](../roles/responsible-ai-ai-governance-lead.md)",
+      "summary": "AI / LLM Engineer · AI Agent Engineer · AI Evaluation Engineer · AI Infrastructure / LLMOps Engineer · AI Red Teamer / AI Safety Engineer · AI Solutions Architect · AI Trainer / Data Annotation Specialist · Context / Prompt Engineer · Conversational AI Designer · Data Scientist · Forward Deployed Engineer · Machine…",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "ai"
+      ],
+      "section": [
+        "AI & LLMs study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "related",
+        "roles",
+        "ai"
+      ],
+      "source": {
+        "path": "roadmap/topics/ai.md",
+        "startLine": 97,
         "endLine": 99
       },
-      "contentHash": "2d01075354912b41"
+      "contentHash": "aefcc8c0e8d8efbc"
     },
     {
       "id": "roadmap/topics/angular.md#roadmap",
@@ -92878,47 +93211,1227 @@
       "contentHash": "312620a5cf9c6b4c"
     },
     {
-      "id": "roadmap/topics/database-sql.md#roadmap",
-      "kind": "roadmap",
+      "id": "roadmap/topics/database-sql.md#prerequisites",
+      "kind": "note",
       "parentId": null,
-      "question": "SQL study path",
+      "question": "Prerequisites",
       "prompt": null,
-      "answer": "## Prerequisites\n\n- None. This is a starting point.\n- Overview: [SQL concepts](../../knowledge/concepts/database/sql/README.md)\n\n## 1. Concurrent Users & Data Consistency (Spring Boot & SQL)\n\n1. [Two users update the same record at the same time. How would you handle this?](../../interview/backend/java/08-Architecture.md)\n2. [How do you ensure thread safety in a Spring Boot application?](../../interview/backend/java/08-Architecture.md)\n\n## 2. Database Design & Access (Spring Boot + SQL / MySQL)\n\n1. [Our database tables are growing very fast and queries are getting slow. What would you check first?](../../interview/backend/java/08-Architecture.md)\n2. [A single API call is hitting the database multiple times. How would you optimize this?](../../interview/backend/java/08-Architecture.md)\n3. [The same data is being read again and again from MySQL. How would you reduce DB load?](../../interview/backend/java/08-Architecture.md)\n\n## 3. JPA / Hibernate Performance (Spring Boot & SQL)\n\n1. [Our API is slow even though the database is fast. What could be the issue?](../../interview/backend/java/08-Architecture.md)\n2. [How do you decide between `Lazy` and `Eager` fetching?](../../interview/backend/java/08-Architecture.md)\n3. [Large result sets are causing memory issues. How would you handle this?](../../interview/backend/java/08-Architecture.md)\n\n## 4. Transactions & Data Consistency (Spring Boot & SQL)\n\n1. [Multiple DB operations must succeed or fail together. How would you handle this?](../../interview/backend/java/08-Architecture.md)\n2. [When would you use pessimistic locking?](../../interview/backend/java/08-Architecture.md)\n\n## 5. Concurrent Users & Scalability (Spring Boot & SQL)\n\n1. [Under high traffic, DB connections are getting exhausted. How would you fix this?](../../interview/backend/java/08-Architecture.md)\n2. [How do you make sure multiple users don’t affect each other’s data?](../../interview/backend/java/08-Architecture.md)\n\n## 6. Query Design & DTO Usage (Spring Boot & SQL)\n\n1. [Entities are large but APIs need only a few fields. What would you do?](../../interview/backend/java/08-Architecture.md)\n2. [Why should controllers not return JPA entities directly?](../../interview/backend/java/08-Architecture.md)\n\n## 7. Production Issues & Debugging (SQL & Observability)\n\n1. [Queries work fine locally but are slow in production. How would you debug this?](../../interview/backend/java/08-Architecture.md)\n2. [After a release, database CPU usage increased suddenly. What would you check?](../../interview/backend/java/08-Architecture.md)\n\n## 8. Data Safety & Integrity (SQL)\n\n1. [How do you prevent invalid data from being saved in MySQL?](../../interview/backend/java/08-Architecture.md)\n2. [How do you handle soft deletes instead of hard deletes?](../../interview/backend/java/08-Architecture.md)\n\n## 9. MySQL\n\n1. [What is an RDBMS?](../../interview/backend/java/08-MySQL.md)\n   - [How is RDBMS different from DBMS?](../../interview/backend/java/08-MySQL.md)\n   - [Can RDBMS scale?](../../interview/backend/java/08-MySQL.md)\n2. [Primary Key vs Unique Key vs Foreign Key?](../../interview/backend/java/08-MySQL.md)\n   - [Can a foreign key be NULL?](../../interview/backend/java/08-MySQL.md)\n   - [What Is a Composite Primary Key?](../../interview/backend/java/08-MySQL.md)\n3. [What is Normalization?](../../interview/backend/java/08-MySQL.md)\n4. [What is Index?](../../interview/backend/java/08-MySQL.md)\n   - [How Many Indexes Can Be Used in a Query?](../../interview/backend/java/08-MySQL.md)\n5. [Which performs better, `JOIN` or `SUBQUERY`?](../../interview/backend/java/08-MySQL.md)\n6. [What is a View?](../../interview/backend/java/08-MySQL.md)\n7. [What is a Stored Procedure?](../../interview/backend/java/08-MySQL.md)\n   - [Stored Procedure vs Function?](../../interview/backend/java/08-MySQL.md)\n   - [Cursor in Stored Procedure](../../interview/backend/java/08-MySQL.md)\n   - [What is `REPLACE` in a Stored Procedure?](../../interview/backend/java/08-MySQL.md)\n   - [What is `DISTINCT`?](../../interview/backend/java/08-MySQL.md)\n   - [`WHERE` vs `HAVING`](../../interview/backend/java/08-MySQL.md)\n   - [Order of SQL execution (VERY COMMON)](../../interview/backend/java/08-MySQL.md)\n   - [`DELETE` vs `TRUNCATE`](../../interview/backend/java/08-MySQL.md)\n   - [`BETWEEN` is inclusive](../../interview/backend/java/08-MySQL.md)\n   - [`LIKE` performance issue with `Index`](../../interview/backend/java/08-MySQL.md)\n   - [`UNION` vs `UNION ALL`](../../interview/backend/java/08-MySQL.md)\n   - [`COALESCE` vs `NVL`](../../interview/backend/java/08-MySQL.md)\n   - [Difference between `CHAR` and `VARCHAR`](../../interview/backend/java/08-MySQL.md)\n8. [I see there is a performance issue with the DB. How will you identify the issue? Is there any log you can check?](../../interview/backend/java/08-MySQL.md)\n9. [EXPLAIN / ANALYZE Query](../../interview/backend/java/08-MySQL.md)\n10. [JOIN Types (INNER, LEFT, RIGHT)](../../interview/backend/java/08-MySQL.md)\n11. [Database Sharing](../../interview/backend/java/08-MySQL.md)\n12. [Database Replication](../../interview/backend/java/08-MySQL.md)\n   - [How they stay synced?](../../interview/backend/java/08-MySQL.md)\n   - [How to check Sync Status](../../interview/backend/java/08-MySQL.md)\n13. [Production Bug / SQL Issue – Root Cause Analysis](../../interview/backend/java/08-MySQL.md)\n14. [What happens internally when a transaction fails midway in a Spring Boot application?](../../interview/backend/java/08-MySQL.md)\n15. [How do you handle if multiple users / threads access same DB data at the same time?](../../interview/backend/java/08-MySQL.md)\n\n## 10. Tree Types\n\n1. [What is a Binary Search Tree (BST), and what is its limitation?](../../interview/database/01-B-Tree-and-B-Plus-Tree.md)\n2. [What is an M-way search tree?](../../interview/database/01-B-Tree-and-B-Plus-Tree.md)\n3. [Why must all leaf nodes be at the same level?](../../interview/database/01-B-Tree-and-B-Plus-Tree.md)\n4. [Where does a search start in a B-Tree or B+ Tree?](../../interview/database/01-B-Tree-and-B-Plus-Tree.md)\n5. [Why are B+ Tree leaves (leaf nodes) linked?](../../interview/database/01-B-Tree-and-B-Plus-Tree.md)\n6. [What is the difference between multilevel indexing and a B+ Tree?](../../interview/database/01-B-Tree-and-B-Plus-Tree.md)\n\n## 11. B-Tree vs B+ Tree\n\n1. [Which index structure do SQL databases use?](../../interview/database/01-B-Tree-and-B-Plus-Tree.md)\n\n## 12. Insertion\n\n1. [How does insertion work in a B-Tree? (Order 6 example)](../../interview/database/01-B-Tree-and-B-Plus-Tree.md)\n2. [How does insertion work in a B+ Tree? (Order 6 example)](../../interview/database/01-B-Tree-and-B-Plus-Tree.md)\n\n## 13. Deletion\n\n1. [How does deletion work in a B-Tree?](../../interview/database/01-B-Tree-and-B-Plus-Tree.md)\n2. [How does deletion work in a B+ Tree?](../../interview/database/01-B-Tree-and-B-Plus-Tree.md)\n3. [How does B-Tree deletion differ from B+ Tree deletion?](../../interview/database/01-B-Tree-and-B-Plus-Tree.md)\n\n## 14. Quick Revision\n\n1. [What are the most important B-Tree and B+ Tree interview questions?](../../interview/database/01-B-Tree-and-B-Plus-Tree.md)\n\n## 15. Indexes\n\n1. [How does an index work?](../../interview/database/02-SQL-Indexing-and-Query-Execution.md)\n2. [Is an index a separate table?](../../interview/database/02-SQL-Indexing-and-Query-Execution.md)\n3. [Where is an index stored?](../../interview/database/02-SQL-Indexing-and-Query-Execution.md)\n4. [Why might MySQL do a full table scan even though there is an index on employee_id?](../../interview/database/02-SQL-Indexing-and-Query-Execution.md)\n5. [How does an index improve a JOIN on customer_id?](../../interview/database/02-SQL-Indexing-and-Query-Execution.md)\n6. [Why not index every column?](../../interview/database/02-SQL-Indexing-and-Query-Execution.md)\n\n## 16. Query Execution Order\n\n1. [What is the logical query execution order in SQL?](../../interview/database/02-SQL-Indexing-and-Query-Execution.md)\n2. [Where do indexes fit when a SQL query runs?](../../interview/database/02-SQL-Indexing-and-Query-Execution.md)\n\n## 17. WHERE, HAVING and GROUP BY\n\n1. [What is the difference between the WHERE and HAVING clauses?](../../interview/database/02-SQL-Indexing-and-Query-Execution.md)\n2. [Does HAVING require the aggregate column in SELECT?](../../interview/database/02-SQL-Indexing-and-Query-Execution.md)\n3. [What happens if you add a non-aggregated column (name) to SELECT without adding it to GROUP BY?](../../interview/database/02-SQL-Indexing-and-Query-Execution.md)\n4. [What happens if you add name to GROUP BY as well?](../../interview/database/02-SQL-Indexing-and-Query-Execution.md)\n5. [Can you use HAVING without GROUP BY?](../../interview/database/02-SQL-Indexing-and-Query-Execution.md)\n\n## 18. Quick Revision\n\n1. [What are the key SQL indexing and GROUP BY interview answers?](../../interview/database/02-SQL-Indexing-and-Query-Execution.md)\n\n## 19. Joins\n\n1. [What are the types of SQL joins? Explain with an example.](../../interview/database/03-SQL-Interview-Queries.md)\n   - [Why did my LEFT JOIN behave like an INNER JOIN?](../../interview/database/03-SQL-Interview-Queries.md)\n2. [Find customers who have never placed an order.](../../interview/database/03-SQL-Interview-Queries.md)\n3. [Find employees who earn more than their manager.](../../interview/database/03-SQL-Interview-Queries.md)\n\n## 20. Window Functions\n\n1. [What are window functions, and how do they differ from GROUP BY?](../../interview/database/03-SQL-Interview-Queries.md)\n2. [ROW_NUMBER vs RANK vs DENSE_RANK?](../../interview/database/03-SQL-Interview-Queries.md)\n3. [Find the Nth highest salary (e.g. the 3rd).](../../interview/database/03-SQL-Interview-Queries.md)\n4. [Find the highest-paid employee in each department.](../../interview/database/03-SQL-Interview-Queries.md)\n5. [How do you calculate a running total?](../../interview/database/03-SQL-Interview-Queries.md)\n6. [What do LAG and LEAD do?](../../interview/database/03-SQL-Interview-Queries.md)\n\n## 21. Duplicates & Data Cleanup\n\n1. [Find duplicate rows.](../../interview/database/03-SQL-Interview-Queries.md)\n2. [Delete duplicate rows but keep one.](../../interview/database/03-SQL-Interview-Queries.md)\n3. [DELETE vs TRUNCATE vs DROP?](../../interview/database/03-SQL-Interview-Queries.md)\n\n## 22. Aggregation Tricks\n\n1. [What is the difference between COUNT(*), COUNT(column) and COUNT(DISTINCT column)?](../../interview/database/03-SQL-Interview-Queries.md)\n2. [How do you turn rows into columns (pivot)?](../../interview/database/03-SQL-Interview-Queries.md)\n3. [UNION vs UNION ALL?](../../interview/database/03-SQL-Interview-Queries.md)\n\n## 23. CTEs & Recursion\n\n1. [What is a CTE (WITH clause)?](../../interview/database/03-SQL-Interview-Queries.md)\n2. [How do you query a hierarchy (org chart) with a recursive CTE?](../../interview/database/03-SQL-Interview-Queries.md)\n\n## 24. Transactions & Isolation\n\n1. [What are transaction isolation levels and which problems do they prevent?](../../interview/database/03-SQL-Interview-Queries.md)\n2. [What is a deadlock in a database?](../../interview/database/03-SQL-Interview-Queries.md)\n\n## 25. Performance\n\n1. [OFFSET pagination vs keyset (cursor) pagination?](../../interview/database/03-SQL-Interview-Queries.md)\n2. [Tricky: Why does `WHERE YEAR(order_date) = 2026` ignore the index on order_date?](../../interview/database/03-SQL-Interview-Queries.md)\n3. [Tricky: What does `SELECT NULL = NULL` return?](../../interview/database/03-SQL-Interview-Queries.md)\n4. [Tricky: Can you use a column alias in WHERE?](../../interview/database/03-SQL-Interview-Queries.md)\n\n## 26. Indexes & Transactions Deep Dive (Intermediate)\n\n1. [What is ACID? Explain each property with an example.](../../interview/database/03-SQL-Interview-Queries.md)\n   - [ACID vs BASE?](../../interview/database/03-SQL-Interview-Queries.md)\n2. [Clustered vs non-clustered index — what's the difference?](../../interview/database/03-SQL-Interview-Queries.md)\n   - [Why is a random UUID a poor InnoDB primary key?](../../interview/database/03-SQL-Interview-Queries.md)\n3. [How do composite indexes work? What is the leftmost prefix rule?](../../interview/database/03-SQL-Interview-Queries.md)\n   - [One composite index or several single-column indexes?](../../interview/database/03-SQL-Interview-Queries.md)\n4. [What is a covering index?](../../interview/database/03-SQL-Interview-Queries.md)\n   - [Why does `SELECT *` hurt?](../../interview/database/03-SQL-Interview-Queries.md)\n5. [What is MVCC (Multi-Version Concurrency Control)?](../../interview/database/03-SQL-Interview-Queries.md)\n   - [Can a long-running transaction cause problems?](../../interview/database/03-SQL-Interview-Queries.md)\n6. [CTE vs subquery — what's the difference?](../../interview/database/03-SQL-Interview-Queries.md)\n   - [Is a CTE always computed once?](../../interview/database/03-SQL-Interview-Queries.md)\n7. [Normalization vs denormalization — when do you use each?](../../interview/database/03-SQL-Interview-Queries.md)\n   - [Isn't storing the shipping address on the order denormalization?](../../interview/database/03-SQL-Interview-Queries.md)\n\n## 27. Where data lives: RAM, disk and many servers (the big picture)\n\n1. [What is the difference between data structures, a database and a data warehouse?](../../interview/under-the-hood/02-Memory-and-Data.md)\n2. [What is the difference between CPU cache, RAM and disk?](../../interview/under-the-hood/02-Memory-and-Data.md)\n\n## 28. Stack and heap: memory inside a running program (all languages)\n\n1. [What are stack and heap memory?](../../interview/under-the-hood/02-Memory-and-Data.md)\n2. [How does the JVM manage memory when you create an object?](../../interview/under-the-hood/02-Memory-and-Data.md)\n3. [How does garbage collection work?](../../interview/under-the-hood/02-Memory-and-Data.md)\n4. [What is virtual memory?](../../interview/under-the-hood/02-Memory-and-Data.md)\n\n## 29. Inside a SQL database: storage, indexes and transactions (MySQL, PostgreSQL, Oracle…)\n\n1. [How does a database store data on disk?](../../interview/under-the-hood/05-Inside-a-Database.md)\n2. [How does a database index work?](../../interview/under-the-hood/05-Inside-a-Database.md)\n3. [How do transactions keep data safe (ACID)?](../../interview/under-the-hood/05-Inside-a-Database.md)\n4. [How does a database let many users read and write at the same time?](../../interview/under-the-hood/05-Inside-a-Database.md)\n5. [What is the difference between replication and sharding?](../../interview/under-the-hood/05-Inside-a-Database.md)\n\n## 30. Entity management and the persistence context (Java / JPA / Hibernate)\n\n1. [What happens internally when an EntityManager is created?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n2. [What is the persistence context, and why was it introduced?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n3. [How does Hibernate manage entity objects in memory?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n4. [What are the transient, managed, detached and removed entity states?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n5. [How does Hibernate identify whether an entity has changed?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n6. [How does dirty checking work internally?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n7. [What happens when `save()` is called in Spring Data JPA?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n8. [What is the difference between `persist()` and `merge()`?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n9. [How does the first-level cache work?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n10. [How does the second-level cache work?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n11. [What is the query cache?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n12. [How does Hibernate manage entity identity?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n13. [What is the identity map pattern?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n14. [What happens when the same entity is fetched multiple times in one persistence context?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n15. [How does the persistence context synchronize with the database?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n\n## 31. SQL generation and query execution (Java / JPA / Hibernate)\n\n1. [How does Hibernate generate SQL from entity operations?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n2. [What happens internally when `find()` is called?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n3. [How does JPQL get converted into SQL?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n4. [How does Hibernate execute native SQL queries?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n5. [How does Spring Data JPA generate repository implementations?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n6. [How does `findByEmployeeName()` become an SQL query?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n7. [What is the difference between JPQL and the Criteria API internally?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n8. [How does Hibernate batch INSERT and UPDATE statements?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n9. [How does JDBC batching improve performance?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n10. [What is the purpose of Hibernate flush modes?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n11. [When does Hibernate automatically flush?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n12. [How does Hibernate handle database-generated IDs?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n13. [How do the IDENTITY, SEQUENCE and TABLE generation strategies work?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n14. [Why can IDENTITY generation affect INSERT batching?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n15. [How does Hibernate handle optimistic locking using `@Version`?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n\n## 32. Relationships and fetching strategies (Java / JPA / Hibernate)\n\n1. [How does Hibernate manage one-to-one relationships internally?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n2. [How does one-to-many mapping work internally?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n3. [How does many-to-many mapping work internally?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n4. [How does Hibernate manage foreign-key relationships?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n5. [What happens when CascadeType.ALL is used?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n6. [How does orphanRemoval work internally?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n7. [What is lazy loading, and how does Hibernate implement it?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n8. [How does Hibernate create proxy objects for lazy relationships?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n9. [What happens when a lazy relationship is accessed outside a session?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n10. [What is the N+1 query problem?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n11. [Why does N+1 happen even when relationships are correctly mapped?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n12. [How does JOIN FETCH solve the N+1 problem?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n13. [How does EntityGraph work internally?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n14. [What happens when EAGER fetching is used excessively?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n15. [How do batch fetching and subselect fetching work?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n\n## 33. Transactions and concurrency (Java / JPA / Hibernate)\n\n1. [How does JPA transaction management work internally?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n2. [How does the EntityManager participate in Spring transactions?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n3. [How does Hibernate synchronize the persistence context with database transactions?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n4. [How does optimistic locking work internally?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n5. [How does pessimistic locking work internally?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n6. [What happens when two users update the same entity simultaneously?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n7. [How does `@Version` prevent lost updates?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n8. [What is the difference between database locking and application-level locking?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n9. [How do transaction isolation levels affect JPA operations?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n10. [What causes LazyInitializationException?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n11. [What happens when an EntityManager is closed?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n12. [How does Open Session in View work?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n13. [How does Hibernate handle bulk UPDATE and DELETE queries?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n14. [Why can bulk JPQL operations cause stale entities in the persistence context?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n15. [How do you prevent database connection leaks in JPA applications?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n\n## Practice\n\n1. [Write a country-wise order analytics query (orders, highest/lowest/average amount, unique customers, orders between 1000 and 5000)](../../practice/coding/sql/02-MySQL-coding.md)\n2. [What is the output of `WHERE salary = NULL`?](../../practice/coding/sql/02-MySQL-coding.md)\n3. [What is the difference between COUNT(*) and COUNT(column)?](../../practice/coding/sql/02-MySQL-coding.md)\n4. [How do you find the second highest salary?](../../practice/coding/sql/02-MySQL-coding.md)\n5. [How do you find duplicate records?](../../practice/coding/sql/02-MySQL-coding.md)\n6. [EXISTS vs IN — what's the difference?](../../practice/coding/sql/02-MySQL-coding.md)\n\n## Diagrams\n\n- [A data warehouse collects data from many operational systems and serves reports and analysis](../../knowledge/visual-notes/under-the-hood/data-warehouse-overview.jpg)\n- [Memory hierarchy: registers and cache at the top are fastest and smallest; disks at the bottom are slowest and largest](../../knowledge/visual-notes/under-the-hood/memory-hierarchy.svg)\n- [The call stack: each method call gets a frame with its local variables and return address](../../knowledge/visual-notes/under-the-hood/call-stack.svg)\n- [Mark and sweep: reachable objects are marked, the rest are swept away](../../knowledge/visual-notes/under-the-hood/mark-and-sweep-gc.gif)\n- [Virtual memory: each process's addresses map to pages in physical RAM or on disk](../../knowledge/visual-notes/under-the-hood/virtual-memory.svg)\n- [B+ tree index: the database walks from the root to the right leaf instead of scanning the table](../../knowledge/visual-notes/under-the-hood/b-plus-tree.png)\n\n## Related roles\n\n[AI Evaluation Engineer](../roles/ai-evaluation-engineer.md) · [AI Infrastructure / LLMOps Engineer](../roles/ai-infrastructure-llmops-engineer.md) · [AI Product Manager](../roles/ai-product-manager.md) · [AI Solutions Architect](../roles/ai-solutions-architect.md) · [Analytics Engineer](../roles/analytics-engineer.md) · [Backend Developer](../roles/backend-developer.md) · [BI Developer](../roles/bi-developer.md) · [Business Analyst](../roles/business-analyst.md) · [Customer Success Engineer](../roles/customer-success-engineer.md) · [Data Analyst](../roles/data-analyst.md) · [Data Architect](../roles/data-architect.md) · [Data Engineer](../roles/data-engineer.md) · [Data Scientist](../roles/data-scientist.md) · [Database Administrator](../roles/database-administrator.md) · [Enterprise Architect](../roles/enterprise-architect.md) · [FinOps Engineer / Analyst](../roles/finops-engineer-analyst.md) · [Forward Deployed Engineer](../roles/forward-deployed-engineer.md) · [Full Stack Developer](../roles/full-stack-developer.md) · [Mainframe Developer](../roles/mainframe-developer.md) · [Manual QA / Test Engineer](../roles/manual-qa-test-engineer.md) · [MLOps Engineer](../roles/mlops-engineer.md) · [Product Manager](../roles/product-manager.md) · [Production / Application Support](../roles/production-application-support.md) · [Solution Architect](../roles/solution-architect.md) · [Solutions / Sales Engineer](../roles/solutions-sales-engineer.md) · [Tech Lead](../roles/tech-lead.md)",
-      "summary": "",
+      "answer": "- None. This is a starting point.\n- Overview: [SQL concepts](../../knowledge/concepts/database/sql/README.md)\n\nThe path starts with relational database and SQL material. Spring Boot/JPA application scenarios are grouped after those foundations.",
+      "summary": "None. This is a starting point. Overview: SQL concepts",
       "codeBlocks": [],
       "visuals": [],
       "contentType": "roadmap",
-      "domain": "roadmap",
+      "domain": "topics",
       "topics": [
         "database/sql"
       ],
       "section": [
-        "Roadmaps",
-        "Topics"
+        "SQL study path"
       ],
       "difficulty": null,
       "keywords": [
-        "sql study path",
-        "sql roadmap",
-        "sql learning path",
-        "learn sql",
-        "sql",
-        "study",
-        "path",
+        "prerequisites",
         "database/sql"
-      ],
-      "names": [
-        "SQL study path",
-        "SQL roadmap",
-        "SQL learning path",
-        "learn SQL"
       ],
       "source": {
         "path": "roadmap/topics/database-sql.md",
-        "startLine": 2,
+        "startLine": 3,
+        "endLine": 8
+      },
+      "contentHash": "d42fc2627eb5f7e6"
+    },
+    {
+      "id": "roadmap/topics/database-sql.md#mysql",
+      "kind": "note",
+      "parentId": null,
+      "question": "MySQL",
+      "prompt": null,
+      "answer": "1. [What is an RDBMS?](../../interview/backend/java/08-MySQL.md)\n   - [How is RDBMS different from DBMS?](../../interview/backend/java/08-MySQL.md)\n   - [Can RDBMS scale?](../../interview/backend/java/08-MySQL.md)\n2. [Primary Key vs Unique Key vs Foreign Key?](../../interview/backend/java/08-MySQL.md)\n   - [Can a foreign key be NULL?](../../interview/backend/java/08-MySQL.md)\n   - [What Is a Composite Primary Key?](../../interview/backend/java/08-MySQL.md)\n3. [What is Normalization?](../../interview/backend/java/08-MySQL.md)\n4. [What is Index?](../../interview/backend/java/08-MySQL.md)\n   - [How Many Indexes Can Be Used in a Query?](../../interview/backend/java/08-MySQL.md)\n5. [Which performs better, `JOIN` or `SUBQUERY`?](../../interview/backend/java/08-MySQL.md)\n6. [What is a View?](../../interview/backend/java/08-MySQL.md)\n7. [What is a Stored Procedure?](../../interview/backend/java/08-MySQL.md)\n   - [Stored Procedure vs Function?](../../interview/backend/java/08-MySQL.md)\n   - [Cursor in Stored Procedure](../../interview/backend/java/08-MySQL.md)\n   - [What is `REPLACE` in a Stored Procedure?](../../interview/backend/java/08-MySQL.md)\n   - [What is `DISTINCT`?](../../interview/backend/java/08-MySQL.md)\n   - [`WHERE` vs `HAVING`](../../interview/backend/java/08-MySQL.md)\n   - [Order of SQL execution (VERY COMMON)](../../interview/backend/java/08-MySQL.md)\n   - [`DELETE` vs `TRUNCATE`](../../interview/backend/java/08-MySQL.md)\n   - [`BETWEEN` is inclusive](../../interview/backend/java/08-MySQL.md)\n   - [`LIKE` performance issue with `Index`](../../interview/backend/java/08-MySQL.md)\n   - [`UNION` vs `UNION ALL`](../../interview/backend/java/08-MySQL.md)\n   - [`COALESCE` vs `NVL`](../../interview/backend/java/08-MySQL.md)\n   - [Difference between `CHAR` and `VARCHAR`](../../interview/backend/java/08-MySQL.md)\n8. [I see there is a performance issue with the DB. How will you identify the issue? Is there any log you can check?](../../interview/backend/java/08-MySQL.md)\n9. [EXPLAIN / ANALYZE Query](../../interview/backend/java/08-MySQL.md)\n10. [JOIN Types (INNER, LEFT, RIGHT)](../../interview/backend/java/08-MySQL.md)\n11. [Database Sharing](../../interview/backend/java/08-MySQL.md)\n12. [Database Replication](../../interview/backend/java/08-MySQL.md)\n   - [How they stay synced?](../../interview/backend/java/08-MySQL.md)\n   - [How to check Sync Status](../../interview/backend/java/08-MySQL.md)\n13. [Production Bug / SQL Issue – Root Cause Analysis](../../interview/backend/java/08-MySQL.md)\n14. [What happens internally when a transaction fails midway in a Spring Boot application?](../../interview/backend/java/08-MySQL.md)\n15. [How do you handle if multiple users / threads access same DB data at the same time?](../../interview/backend/java/08-MySQL.md)",
+      "summary": "What is an RDBMS? How is RDBMS different from DBMS? Can RDBMS scale? Primary Key vs Unique Key vs Foreign Key? Can a foreign key be NULL? What Is a Composite Primary Key? What is Normalization? What is Index? How Many Indexes Can Be Used in a Query? Which performs better, JOIN or SUBQUERY? What is a View? What is a…",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "database/sql"
+      ],
+      "section": [
+        "SQL study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "mysql",
+        "database/sql"
+      ],
+      "source": {
+        "path": "roadmap/topics/database-sql.md",
+        "startLine": 10,
+        "endLine": 45
+      },
+      "contentHash": "793daf1769f4476f"
+    },
+    {
+      "id": "roadmap/topics/database-sql.md#tree-types",
+      "kind": "note",
+      "parentId": null,
+      "question": "Tree Types",
+      "prompt": null,
+      "answer": "1. [What is a Binary Search Tree (BST), and what is its limitation?](../../interview/database/01-B-Tree-and-B-Plus-Tree.md)\n2. [What is an M-way search tree?](../../interview/database/01-B-Tree-and-B-Plus-Tree.md)\n3. [Why must all leaf nodes be at the same level?](../../interview/database/01-B-Tree-and-B-Plus-Tree.md)\n4. [Where does a search start in a B-Tree or B+ Tree?](../../interview/database/01-B-Tree-and-B-Plus-Tree.md)\n5. [Why are B+ Tree leaves (leaf nodes) linked?](../../interview/database/01-B-Tree-and-B-Plus-Tree.md)\n6. [What is the difference between multilevel indexing and a B+ Tree?](../../interview/database/01-B-Tree-and-B-Plus-Tree.md)",
+      "summary": "What is a Binary Search Tree (BST), and what is its limitation? What is an M-way search tree? Why must all leaf nodes be at the same level? Where does a search start in a B-Tree or B+ Tree? Why are B+ Tree leaves (leaf nodes) linked? What is the difference between multilevel indexing and a B+ Tree?",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "database/sql"
+      ],
+      "section": [
+        "SQL study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "tree",
+        "types",
+        "database/sql"
+      ],
+      "source": {
+        "path": "roadmap/topics/database-sql.md",
+        "startLine": 47,
+        "endLine": 54
+      },
+      "contentHash": "5171fd6f937add78"
+    },
+    {
+      "id": "roadmap/topics/database-sql.md#b-tree-vs-b-tree",
+      "kind": "note",
+      "parentId": null,
+      "question": "B-Tree vs B+ Tree",
+      "prompt": null,
+      "answer": "1. [Which index structure do SQL databases use?](../../interview/database/01-B-Tree-and-B-Plus-Tree.md)",
+      "summary": "Which index structure do SQL databases use?",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "database/sql"
+      ],
+      "section": [
+        "SQL study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "b-tree",
+        "b+",
+        "tree",
+        "database/sql"
+      ],
+      "source": {
+        "path": "roadmap/topics/database-sql.md",
+        "startLine": 56,
+        "endLine": 58
+      },
+      "contentHash": "f50e107578cf81f3"
+    },
+    {
+      "id": "roadmap/topics/database-sql.md#insertion",
+      "kind": "note",
+      "parentId": null,
+      "question": "Insertion",
+      "prompt": null,
+      "answer": "1. [How does insertion work in a B-Tree? (Order 6 example)](../../interview/database/01-B-Tree-and-B-Plus-Tree.md)\n2. [How does insertion work in a B+ Tree? (Order 6 example)](../../interview/database/01-B-Tree-and-B-Plus-Tree.md)",
+      "summary": "How does insertion work in a B-Tree? (Order 6 example) How does insertion work in a B+ Tree? (Order 6 example)",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "database/sql"
+      ],
+      "section": [
+        "SQL study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "insertion",
+        "database/sql"
+      ],
+      "source": {
+        "path": "roadmap/topics/database-sql.md",
+        "startLine": 60,
+        "endLine": 63
+      },
+      "contentHash": "d1f8e33f9e8ff083"
+    },
+    {
+      "id": "roadmap/topics/database-sql.md#deletion",
+      "kind": "note",
+      "parentId": null,
+      "question": "Deletion",
+      "prompt": null,
+      "answer": "1. [How does deletion work in a B-Tree?](../../interview/database/01-B-Tree-and-B-Plus-Tree.md)\n2. [How does deletion work in a B+ Tree?](../../interview/database/01-B-Tree-and-B-Plus-Tree.md)\n3. [How does B-Tree deletion differ from B+ Tree deletion?](../../interview/database/01-B-Tree-and-B-Plus-Tree.md)",
+      "summary": "How does deletion work in a B-Tree? How does deletion work in a B+ Tree? How does B-Tree deletion differ from B+ Tree deletion?",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "database/sql"
+      ],
+      "section": [
+        "SQL study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "deletion",
+        "database/sql"
+      ],
+      "source": {
+        "path": "roadmap/topics/database-sql.md",
+        "startLine": 65,
+        "endLine": 69
+      },
+      "contentHash": "17f26946ce16bb70"
+    },
+    {
+      "id": "roadmap/topics/database-sql.md#quick-revision",
+      "kind": "note",
+      "parentId": null,
+      "question": "Quick Revision",
+      "prompt": null,
+      "answer": "1. [What are the most important B-Tree and B+ Tree interview questions?](../../interview/database/01-B-Tree-and-B-Plus-Tree.md)",
+      "summary": "What are the most important B-Tree and B+ Tree interview questions?",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "database/sql"
+      ],
+      "section": [
+        "SQL study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "quick",
+        "revision",
+        "database/sql"
+      ],
+      "source": {
+        "path": "roadmap/topics/database-sql.md",
+        "startLine": 71,
+        "endLine": 73
+      },
+      "contentHash": "0165f22e1ad2c915"
+    },
+    {
+      "id": "roadmap/topics/database-sql.md#indexes",
+      "kind": "note",
+      "parentId": null,
+      "question": "Indexes",
+      "prompt": null,
+      "answer": "1. [How does an index work?](../../interview/database/02-SQL-Indexing-and-Query-Execution.md)\n2. [Is an index a separate table?](../../interview/database/02-SQL-Indexing-and-Query-Execution.md)\n3. [Where is an index stored?](../../interview/database/02-SQL-Indexing-and-Query-Execution.md)\n4. [Why might MySQL do a full table scan even though there is an index on employee_id?](../../interview/database/02-SQL-Indexing-and-Query-Execution.md)\n5. [How does an index improve a JOIN on customer_id?](../../interview/database/02-SQL-Indexing-and-Query-Execution.md)\n6. [Why not index every column?](../../interview/database/02-SQL-Indexing-and-Query-Execution.md)",
+      "summary": "How does an index work? Is an index a separate table? Where is an index stored? Why might MySQL do a full table scan even though there is an index on employee_id? How does an index improve a JOIN on customer_id? Why not index every column?",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "database/sql"
+      ],
+      "section": [
+        "SQL study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "indexes",
+        "database/sql"
+      ],
+      "source": {
+        "path": "roadmap/topics/database-sql.md",
+        "startLine": 75,
+        "endLine": 82
+      },
+      "contentHash": "e69862d960a256c8"
+    },
+    {
+      "id": "roadmap/topics/database-sql.md#query-execution-order",
+      "kind": "note",
+      "parentId": null,
+      "question": "Query Execution Order",
+      "prompt": null,
+      "answer": "1. [What is the logical query execution order in SQL?](../../interview/database/02-SQL-Indexing-and-Query-Execution.md)\n2. [Where do indexes fit when a SQL query runs?](../../interview/database/02-SQL-Indexing-and-Query-Execution.md)",
+      "summary": "What is the logical query execution order in SQL? Where do indexes fit when a SQL query runs?",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "database/sql"
+      ],
+      "section": [
+        "SQL study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "query",
+        "execution",
+        "order",
+        "database/sql"
+      ],
+      "source": {
+        "path": "roadmap/topics/database-sql.md",
+        "startLine": 84,
+        "endLine": 87
+      },
+      "contentHash": "b516da7f3d1aeb3d"
+    },
+    {
+      "id": "roadmap/topics/database-sql.md#where-having-and-group-by",
+      "kind": "note",
+      "parentId": null,
+      "question": "WHERE, HAVING and GROUP BY",
+      "prompt": null,
+      "answer": "1. [What is the difference between the WHERE and HAVING clauses?](../../interview/database/02-SQL-Indexing-and-Query-Execution.md)\n2. [Does HAVING require the aggregate column in SELECT?](../../interview/database/02-SQL-Indexing-and-Query-Execution.md)\n3. [What happens if you add a non-aggregated column (name) to SELECT without adding it to GROUP BY?](../../interview/database/02-SQL-Indexing-and-Query-Execution.md)\n4. [What happens if you add name to GROUP BY as well?](../../interview/database/02-SQL-Indexing-and-Query-Execution.md)\n5. [Can you use HAVING without GROUP BY?](../../interview/database/02-SQL-Indexing-and-Query-Execution.md)",
+      "summary": "What is the difference between the WHERE and HAVING clauses? Does HAVING require the aggregate column in SELECT? What happens if you add a non-aggregated column (name) to SELECT without adding it to GROUP BY? What happens if you add name to GROUP BY as well? Can you use HAVING without GROUP BY?",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "database/sql"
+      ],
+      "section": [
+        "SQL study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "having",
+        "group",
+        "database/sql"
+      ],
+      "source": {
+        "path": "roadmap/topics/database-sql.md",
+        "startLine": 89,
+        "endLine": 95
+      },
+      "contentHash": "00e02e5459824497"
+    },
+    {
+      "id": "roadmap/topics/database-sql.md#quick-revision-2",
+      "kind": "note",
+      "parentId": null,
+      "question": "Quick Revision",
+      "prompt": null,
+      "answer": "1. [What are the key SQL indexing and GROUP BY interview answers?](../../interview/database/02-SQL-Indexing-and-Query-Execution.md)",
+      "summary": "What are the key SQL indexing and GROUP BY interview answers?",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "database/sql"
+      ],
+      "section": [
+        "SQL study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "quick",
+        "revision",
+        "database/sql"
+      ],
+      "source": {
+        "path": "roadmap/topics/database-sql.md",
+        "startLine": 97,
+        "endLine": 99
+      },
+      "contentHash": "1570380b520e53db"
+    },
+    {
+      "id": "roadmap/topics/database-sql.md#joins",
+      "kind": "note",
+      "parentId": null,
+      "question": "Joins",
+      "prompt": null,
+      "answer": "1. [What are the types of SQL joins? Explain with an example.](../../interview/database/03-SQL-Interview-Queries.md)\n   - [Why did my LEFT JOIN behave like an INNER JOIN?](../../interview/database/03-SQL-Interview-Queries.md)\n2. [Find customers who have never placed an order.](../../interview/database/03-SQL-Interview-Queries.md)\n3. [Find employees who earn more than their manager.](../../interview/database/03-SQL-Interview-Queries.md)",
+      "summary": "What are the types of SQL joins? Explain with an example. Why did my LEFT JOIN behave like an INNER JOIN? Find customers who have never placed an order. Find employees who earn more than their manager.",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "database/sql"
+      ],
+      "section": [
+        "SQL study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "joins",
+        "database/sql"
+      ],
+      "source": {
+        "path": "roadmap/topics/database-sql.md",
+        "startLine": 101,
+        "endLine": 106
+      },
+      "contentHash": "c420b08f99e70e49"
+    },
+    {
+      "id": "roadmap/topics/database-sql.md#window-functions",
+      "kind": "note",
+      "parentId": null,
+      "question": "Window Functions",
+      "prompt": null,
+      "answer": "1. [What are window functions, and how do they differ from GROUP BY?](../../interview/database/03-SQL-Interview-Queries.md)\n2. [ROW_NUMBER vs RANK vs DENSE_RANK?](../../interview/database/03-SQL-Interview-Queries.md)\n3. [Find the Nth highest salary (e.g. the 3rd).](../../interview/database/03-SQL-Interview-Queries.md)\n4. [Find the highest-paid employee in each department.](../../interview/database/03-SQL-Interview-Queries.md)\n5. [How do you calculate a running total?](../../interview/database/03-SQL-Interview-Queries.md)\n6. [What do LAG and LEAD do?](../../interview/database/03-SQL-Interview-Queries.md)",
+      "summary": "What are window functions, and how do they differ from GROUP BY? ROW_NUMBER vs RANK vs DENSE_RANK? Find the Nth highest salary (e.g. the 3rd). Find the highest-paid employee in each department. How do you calculate a running total? What do LAG and LEAD do?",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "database/sql"
+      ],
+      "section": [
+        "SQL study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "window",
+        "functions",
+        "database/sql"
+      ],
+      "source": {
+        "path": "roadmap/topics/database-sql.md",
+        "startLine": 108,
+        "endLine": 115
+      },
+      "contentHash": "a455b15edb560d6d"
+    },
+    {
+      "id": "roadmap/topics/database-sql.md#duplicates-data-cleanup",
+      "kind": "note",
+      "parentId": null,
+      "question": "Duplicates & Data Cleanup",
+      "prompt": null,
+      "answer": "1. [Find duplicate rows.](../../interview/database/03-SQL-Interview-Queries.md)\n2. [Delete duplicate rows but keep one.](../../interview/database/03-SQL-Interview-Queries.md)\n3. [DELETE vs TRUNCATE vs DROP?](../../interview/database/03-SQL-Interview-Queries.md)",
+      "summary": "Find duplicate rows. Delete duplicate rows but keep one. DELETE vs TRUNCATE vs DROP?",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "database/sql"
+      ],
+      "section": [
+        "SQL study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "duplicates",
+        "data",
+        "cleanup",
+        "database/sql"
+      ],
+      "source": {
+        "path": "roadmap/topics/database-sql.md",
+        "startLine": 117,
+        "endLine": 121
+      },
+      "contentHash": "dd31af606f25e691"
+    },
+    {
+      "id": "roadmap/topics/database-sql.md#aggregation-tricks",
+      "kind": "note",
+      "parentId": null,
+      "question": "Aggregation Tricks",
+      "prompt": null,
+      "answer": "1. [What is the difference between COUNT(*), COUNT(column) and COUNT(DISTINCT column)?](../../interview/database/03-SQL-Interview-Queries.md)\n2. [How do you turn rows into columns (pivot)?](../../interview/database/03-SQL-Interview-Queries.md)\n3. [UNION vs UNION ALL?](../../interview/database/03-SQL-Interview-Queries.md)",
+      "summary": "What is the difference between COUNT(*), COUNT(column) and COUNT(DISTINCT column)? How do you turn rows into columns (pivot)? UNION vs UNION ALL?",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "database/sql"
+      ],
+      "section": [
+        "SQL study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "aggregation",
+        "tricks",
+        "database/sql"
+      ],
+      "source": {
+        "path": "roadmap/topics/database-sql.md",
+        "startLine": 123,
+        "endLine": 127
+      },
+      "contentHash": "50d60cfcf89f0579"
+    },
+    {
+      "id": "roadmap/topics/database-sql.md#ctes-recursion",
+      "kind": "note",
+      "parentId": null,
+      "question": "CTEs & Recursion",
+      "prompt": null,
+      "answer": "1. [What is a CTE (WITH clause)?](../../interview/database/03-SQL-Interview-Queries.md)\n2. [How do you query a hierarchy (org chart) with a recursive CTE?](../../interview/database/03-SQL-Interview-Queries.md)",
+      "summary": "What is a CTE (WITH clause)? How do you query a hierarchy (org chart) with a recursive CTE?",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "database/sql"
+      ],
+      "section": [
+        "SQL study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "ctes",
+        "recursion",
+        "database/sql"
+      ],
+      "source": {
+        "path": "roadmap/topics/database-sql.md",
+        "startLine": 129,
+        "endLine": 132
+      },
+      "contentHash": "4223a7daaf64f7f4"
+    },
+    {
+      "id": "roadmap/topics/database-sql.md#transactions-isolation",
+      "kind": "note",
+      "parentId": null,
+      "question": "Transactions & Isolation",
+      "prompt": null,
+      "answer": "1. [What are transaction isolation levels and which problems do they prevent?](../../interview/database/03-SQL-Interview-Queries.md)\n2. [What is a deadlock in a database?](../../interview/database/03-SQL-Interview-Queries.md)",
+      "summary": "What are transaction isolation levels and which problems do they prevent? What is a deadlock in a database?",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "database/sql"
+      ],
+      "section": [
+        "SQL study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "transactions",
+        "isolation",
+        "database/sql"
+      ],
+      "source": {
+        "path": "roadmap/topics/database-sql.md",
+        "startLine": 134,
+        "endLine": 137
+      },
+      "contentHash": "18a991ba2f75dbc0"
+    },
+    {
+      "id": "roadmap/topics/database-sql.md#performance",
+      "kind": "note",
+      "parentId": null,
+      "question": "Performance",
+      "prompt": null,
+      "answer": "1. [OFFSET pagination vs keyset (cursor) pagination?](../../interview/database/03-SQL-Interview-Queries.md)\n2. [Tricky: Why does `WHERE YEAR(order_date) = 2026` ignore the index on order_date?](../../interview/database/03-SQL-Interview-Queries.md)\n3. [Tricky: What does `SELECT NULL = NULL` return?](../../interview/database/03-SQL-Interview-Queries.md)\n4. [Tricky: Can you use a column alias in WHERE?](../../interview/database/03-SQL-Interview-Queries.md)",
+      "summary": "OFFSET pagination vs keyset (cursor) pagination? Tricky: Why does WHERE YEAR(order_date) = 2026 ignore the index on order_date? Tricky: What does SELECT NULL = NULL return? Tricky: Can you use a column alias in WHERE?",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "database/sql"
+      ],
+      "section": [
+        "SQL study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "performance",
+        "database/sql"
+      ],
+      "source": {
+        "path": "roadmap/topics/database-sql.md",
+        "startLine": 139,
+        "endLine": 144
+      },
+      "contentHash": "ac3270b13445482c"
+    },
+    {
+      "id": "roadmap/topics/database-sql.md#indexes-transactions-deep-dive-intermediate",
+      "kind": "note",
+      "parentId": null,
+      "question": "Indexes & Transactions Deep Dive (Intermediate)",
+      "prompt": null,
+      "answer": "1. [What is ACID? Explain each property with an example.](../../interview/database/03-SQL-Interview-Queries.md)\n   - [ACID vs BASE?](../../interview/database/03-SQL-Interview-Queries.md)\n2. [Clustered vs non-clustered index — what's the difference?](../../interview/database/03-SQL-Interview-Queries.md)\n   - [Why is a random UUID a poor InnoDB primary key?](../../interview/database/03-SQL-Interview-Queries.md)\n3. [How do composite indexes work? What is the leftmost prefix rule?](../../interview/database/03-SQL-Interview-Queries.md)\n   - [One composite index or several single-column indexes?](../../interview/database/03-SQL-Interview-Queries.md)\n4. [What is a covering index?](../../interview/database/03-SQL-Interview-Queries.md)\n   - [Why does `SELECT *` hurt?](../../interview/database/03-SQL-Interview-Queries.md)\n5. [What is MVCC (Multi-Version Concurrency Control)?](../../interview/database/03-SQL-Interview-Queries.md)\n   - [Can a long-running transaction cause problems?](../../interview/database/03-SQL-Interview-Queries.md)\n6. [CTE vs subquery — what's the difference?](../../interview/database/03-SQL-Interview-Queries.md)\n   - [Is a CTE always computed once?](../../interview/database/03-SQL-Interview-Queries.md)\n7. [Normalization vs denormalization — when do you use each?](../../interview/database/03-SQL-Interview-Queries.md)\n   - [Isn't storing the shipping address on the order denormalization?](../../interview/database/03-SQL-Interview-Queries.md)",
+      "summary": "What is ACID? Explain each property with an example. ACID vs BASE? Clustered vs non-clustered index — what's the difference? Why is a random UUID a poor InnoDB primary key? How do composite indexes work? What is the leftmost prefix rule? One composite index or several single-column indexes? What is a covering index?…",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "database/sql"
+      ],
+      "section": [
+        "SQL study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "indexes",
+        "transactions",
+        "deep",
+        "dive",
+        "intermediate",
+        "database/sql"
+      ],
+      "source": {
+        "path": "roadmap/topics/database-sql.md",
+        "startLine": 146,
+        "endLine": 161
+      },
+      "contentHash": "779bdae19043d978"
+    },
+    {
+      "id": "roadmap/topics/database-sql.md#where-data-lives-ram-disk-and-many-servers-the-big-picture",
+      "kind": "note",
+      "parentId": null,
+      "question": "Where data lives: RAM, disk and many servers (the big picture)",
+      "prompt": null,
+      "answer": "1. [What is the difference between data structures, a database and a data warehouse?](../../interview/under-the-hood/02-Memory-and-Data.md)\n2. [What is the difference between CPU cache, RAM and disk?](../../interview/under-the-hood/02-Memory-and-Data.md)",
+      "summary": "What is the difference between data structures, a database and a data warehouse? What is the difference between CPU cache, RAM and disk?",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "database/sql"
+      ],
+      "section": [
+        "SQL study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "data",
+        "lives",
+        "ram",
+        "disk",
+        "many",
+        "servers",
+        "big",
+        "picture",
+        "database/sql"
+      ],
+      "source": {
+        "path": "roadmap/topics/database-sql.md",
+        "startLine": 163,
+        "endLine": 166
+      },
+      "contentHash": "b6a8fdaa162fe070"
+    },
+    {
+      "id": "roadmap/topics/database-sql.md#stack-and-heap-memory-inside-a-running-program-all-languages",
+      "kind": "note",
+      "parentId": null,
+      "question": "Stack and heap: memory inside a running program (all languages)",
+      "prompt": null,
+      "answer": "1. [What are stack and heap memory?](../../interview/under-the-hood/02-Memory-and-Data.md)\n2. [How does the JVM manage memory when you create an object?](../../interview/under-the-hood/02-Memory-and-Data.md)\n3. [How does garbage collection work?](../../interview/under-the-hood/02-Memory-and-Data.md)\n4. [What is virtual memory?](../../interview/under-the-hood/02-Memory-and-Data.md)",
+      "summary": "What are stack and heap memory? How does the JVM manage memory when you create an object? How does garbage collection work? What is virtual memory?",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "database/sql"
+      ],
+      "section": [
+        "SQL study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "stack",
+        "heap",
+        "memory",
+        "inside",
+        "running",
+        "program",
+        "all",
+        "languages",
+        "database/sql"
+      ],
+      "source": {
+        "path": "roadmap/topics/database-sql.md",
+        "startLine": 168,
+        "endLine": 173
+      },
+      "contentHash": "1ab0974a1777de14"
+    },
+    {
+      "id": "roadmap/topics/database-sql.md#inside-a-sql-database-storage-indexes-and-transactions-mysql",
+      "kind": "note",
+      "parentId": null,
+      "question": "Inside a SQL database: storage, indexes and transactions (MySQL, PostgreSQL, Oracle…)",
+      "prompt": null,
+      "answer": "1. [How does a database store data on disk?](../../interview/under-the-hood/05-Inside-a-Database.md)\n2. [How does a database index work?](../../interview/under-the-hood/05-Inside-a-Database.md)\n3. [How do transactions keep data safe (ACID)?](../../interview/under-the-hood/05-Inside-a-Database.md)\n4. [How does a database let many users read and write at the same time?](../../interview/under-the-hood/05-Inside-a-Database.md)\n5. [What is the difference between replication and sharding?](../../interview/under-the-hood/05-Inside-a-Database.md)",
+      "summary": "How does a database store data on disk? How does a database index work? How do transactions keep data safe (ACID)? How does a database let many users read and write at the same time? What is the difference between replication and sharding?",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "database/sql"
+      ],
+      "section": [
+        "SQL study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "inside",
+        "sql",
+        "database",
+        "storage",
+        "indexes",
+        "transactions",
+        "mysql",
+        "postgresql",
+        "oracle",
+        "database/sql"
+      ],
+      "source": {
+        "path": "roadmap/topics/database-sql.md",
+        "startLine": 175,
+        "endLine": 181
+      },
+      "contentHash": "653cd9c173d78a66"
+    },
+    {
+      "id": "roadmap/topics/database-sql.md#entity-management-and-the-persistence-context-java-jpa-hibernate",
+      "kind": "note",
+      "parentId": null,
+      "question": "Entity management and the persistence context (Java / JPA / Hibernate)",
+      "prompt": null,
+      "answer": "1. [What happens internally when an EntityManager is created?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n2. [What is the persistence context, and why was it introduced?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n3. [How does Hibernate manage entity objects in memory?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n4. [What are the transient, managed, detached and removed entity states?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n5. [How does Hibernate identify whether an entity has changed?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n6. [How does dirty checking work internally?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n7. [What happens when `save()` is called in Spring Data JPA?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n8. [What is the difference between `persist()` and `merge()`?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n9. [How does the first-level cache work?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n10. [How does the second-level cache work?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n11. [What is the query cache?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n12. [How does Hibernate manage entity identity?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n13. [What is the identity map pattern?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n14. [What happens when the same entity is fetched multiple times in one persistence context?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n15. [How does the persistence context synchronize with the database?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)",
+      "summary": "What happens internally when an EntityManager is created? What is the persistence context, and why was it introduced? How does Hibernate manage entity objects in memory? What are the transient, managed, detached and removed entity states? How does Hibernate identify whether an entity has changed? How does dirty…",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "database/sql",
+        "java"
+      ],
+      "section": [
+        "SQL study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "entity",
+        "management",
+        "persistence",
+        "context",
+        "java",
+        "jpa",
+        "hibernate",
+        "database/sql"
+      ],
+      "source": {
+        "path": "roadmap/topics/database-sql.md",
+        "startLine": 183,
+        "endLine": 199
+      },
+      "contentHash": "1fa7f81a99fa5f8e"
+    },
+    {
+      "id": "roadmap/topics/database-sql.md#sql-generation-and-query-execution-java-jpa-hibernate",
+      "kind": "note",
+      "parentId": null,
+      "question": "SQL generation and query execution (Java / JPA / Hibernate)",
+      "prompt": null,
+      "answer": "1. [How does Hibernate generate SQL from entity operations?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n2. [What happens internally when `find()` is called?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n3. [How does JPQL get converted into SQL?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n4. [How does Hibernate execute native SQL queries?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n5. [How does Spring Data JPA generate repository implementations?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n6. [How does `findByEmployeeName()` become an SQL query?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n7. [What is the difference between JPQL and the Criteria API internally?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n8. [How does Hibernate batch INSERT and UPDATE statements?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n9. [How does JDBC batching improve performance?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n10. [What is the purpose of Hibernate flush modes?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n11. [When does Hibernate automatically flush?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n12. [How does Hibernate handle database-generated IDs?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n13. [How do the IDENTITY, SEQUENCE and TABLE generation strategies work?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n14. [Why can IDENTITY generation affect INSERT batching?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n15. [How does Hibernate handle optimistic locking using `@Version`?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)",
+      "summary": "How does Hibernate generate SQL from entity operations? What happens internally when find() is called? How does JPQL get converted into SQL? How does Hibernate execute native SQL queries? How does Spring Data JPA generate repository implementations? How does findByEmployeeName() become an SQL query? What is the…",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "database/sql",
+        "java"
+      ],
+      "section": [
+        "SQL study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "sql",
+        "generation",
+        "query",
+        "execution",
+        "java",
+        "jpa",
+        "hibernate",
+        "database/sql"
+      ],
+      "source": {
+        "path": "roadmap/topics/database-sql.md",
+        "startLine": 201,
+        "endLine": 217
+      },
+      "contentHash": "fb311b66aff99f06"
+    },
+    {
+      "id": "roadmap/topics/database-sql.md#relationships-and-fetching-strategies-java-jpa-hibernate",
+      "kind": "note",
+      "parentId": null,
+      "question": "Relationships and fetching strategies (Java / JPA / Hibernate)",
+      "prompt": null,
+      "answer": "1. [How does Hibernate manage one-to-one relationships internally?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n2. [How does one-to-many mapping work internally?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n3. [How does many-to-many mapping work internally?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n4. [How does Hibernate manage foreign-key relationships?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n5. [What happens when CascadeType.ALL is used?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n6. [How does orphanRemoval work internally?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n7. [What is lazy loading, and how does Hibernate implement it?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n8. [How does Hibernate create proxy objects for lazy relationships?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n9. [What happens when a lazy relationship is accessed outside a session?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n10. [What is the N+1 query problem?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n11. [Why does N+1 happen even when relationships are correctly mapped?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n12. [How does JOIN FETCH solve the N+1 problem?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n13. [How does EntityGraph work internally?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n14. [What happens when EAGER fetching is used excessively?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n15. [How do batch fetching and subselect fetching work?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)",
+      "summary": "How does Hibernate manage one-to-one relationships internally? How does one-to-many mapping work internally? How does many-to-many mapping work internally? How does Hibernate manage foreign-key relationships? What happens when CascadeType.ALL is used? How does orphanRemoval work internally? What is lazy loading, and…",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "database/sql",
+        "java"
+      ],
+      "section": [
+        "SQL study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "relationships",
+        "fetching",
+        "strategies",
+        "java",
+        "jpa",
+        "hibernate",
+        "database/sql"
+      ],
+      "source": {
+        "path": "roadmap/topics/database-sql.md",
+        "startLine": 219,
+        "endLine": 235
+      },
+      "contentHash": "8da8391f94b7c018"
+    },
+    {
+      "id": "roadmap/topics/database-sql.md#transactions-and-concurrency-java-jpa-hibernate",
+      "kind": "note",
+      "parentId": null,
+      "question": "Transactions and concurrency (Java / JPA / Hibernate)",
+      "prompt": null,
+      "answer": "1. [How does JPA transaction management work internally?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n2. [How does the EntityManager participate in Spring transactions?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n3. [How does Hibernate synchronize the persistence context with database transactions?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n4. [How does optimistic locking work internally?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n5. [How does pessimistic locking work internally?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n6. [What happens when two users update the same entity simultaneously?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n7. [How does `@Version` prevent lost updates?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n8. [What is the difference between database locking and application-level locking?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n9. [How do transaction isolation levels affect JPA operations?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n10. [What causes LazyInitializationException?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n11. [What happens when an EntityManager is closed?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n12. [How does Open Session in View work?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n13. [How does Hibernate handle bulk UPDATE and DELETE queries?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n14. [Why can bulk JPQL operations cause stale entities in the persistence context?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)\n15. [How do you prevent database connection leaks in JPA applications?](../../interview/under-the-hood/20-Inside-JPA-and-Hibernate.md)",
+      "summary": "How does JPA transaction management work internally? How does the EntityManager participate in Spring transactions? How does Hibernate synchronize the persistence context with database transactions? How does optimistic locking work internally? How does pessimistic locking work internally? What happens when two users…",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "database/sql",
+        "java"
+      ],
+      "section": [
+        "SQL study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "transactions",
+        "concurrency",
+        "java",
+        "jpa",
+        "hibernate",
+        "database/sql"
+      ],
+      "source": {
+        "path": "roadmap/topics/database-sql.md",
+        "startLine": 237,
+        "endLine": 253
+      },
+      "contentHash": "918b55630d068c04"
+    },
+    {
+      "id": "roadmap/topics/database-sql.md#concurrent-users-data-consistency-spring-boot-sql",
+      "kind": "note",
+      "parentId": null,
+      "question": "Concurrent Users & Data Consistency (Spring Boot & SQL)",
+      "prompt": null,
+      "answer": "1. [Two users update the same record at the same time. How would you handle this?](../../interview/backend/java/08-Architecture.md)\n2. [How do you ensure thread safety in a Spring Boot application?](../../interview/backend/java/08-Architecture.md)",
+      "summary": "Two users update the same record at the same time. How would you handle this? How do you ensure thread safety in a Spring Boot application?",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "database/sql",
+        "spring"
+      ],
+      "section": [
+        "SQL study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "concurrent",
+        "users",
+        "data",
+        "consistency",
+        "spring",
+        "boot",
+        "sql",
+        "database/sql"
+      ],
+      "source": {
+        "path": "roadmap/topics/database-sql.md",
+        "startLine": 255,
+        "endLine": 258
+      },
+      "contentHash": "4360f1dd78d52c9d"
+    },
+    {
+      "id": "roadmap/topics/database-sql.md#database-design-access-spring-boot-sql-mysql",
+      "kind": "note",
+      "parentId": null,
+      "question": "Database Design & Access (Spring Boot + SQL / MySQL)",
+      "prompt": null,
+      "answer": "1. [Our database tables are growing very fast and queries are getting slow. What would you check first?](../../interview/backend/java/08-Architecture.md)\n2. [A single API call is hitting the database multiple times. How would you optimize this?](../../interview/backend/java/08-Architecture.md)\n3. [The same data is being read again and again from MySQL. How would you reduce DB load?](../../interview/backend/java/08-Architecture.md)",
+      "summary": "Our database tables are growing very fast and queries are getting slow. What would you check first? A single API call is hitting the database multiple times. How would you optimize this? The same data is being read again and again from MySQL. How would you reduce DB load?",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "database/sql",
+        "spring"
+      ],
+      "section": [
+        "SQL study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "database",
+        "design",
+        "access",
+        "spring",
+        "boot",
+        "sql",
+        "mysql",
+        "database/sql"
+      ],
+      "source": {
+        "path": "roadmap/topics/database-sql.md",
+        "startLine": 260,
+        "endLine": 264
+      },
+      "contentHash": "07b0ba793a8f521e"
+    },
+    {
+      "id": "roadmap/topics/database-sql.md#jpa-hibernate-performance-spring-boot-sql",
+      "kind": "note",
+      "parentId": null,
+      "question": "JPA / Hibernate Performance (Spring Boot & SQL)",
+      "prompt": null,
+      "answer": "1. [Our API is slow even though the database is fast. What could be the issue?](../../interview/backend/java/08-Architecture.md)\n2. [How do you decide between `Lazy` and `Eager` fetching?](../../interview/backend/java/08-Architecture.md)\n3. [Large result sets are causing memory issues. How would you handle this?](../../interview/backend/java/08-Architecture.md)",
+      "summary": "Our API is slow even though the database is fast. What could be the issue? How do you decide between Lazy and Eager fetching? Large result sets are causing memory issues. How would you handle this?",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "database/sql",
+        "spring"
+      ],
+      "section": [
+        "SQL study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "jpa",
+        "hibernate",
+        "performance",
+        "spring",
+        "boot",
+        "sql",
+        "database/sql"
+      ],
+      "source": {
+        "path": "roadmap/topics/database-sql.md",
+        "startLine": 266,
+        "endLine": 270
+      },
+      "contentHash": "b7e3db395c9410ed"
+    },
+    {
+      "id": "roadmap/topics/database-sql.md#transactions-data-consistency-spring-boot-sql",
+      "kind": "note",
+      "parentId": null,
+      "question": "Transactions & Data Consistency (Spring Boot & SQL)",
+      "prompt": null,
+      "answer": "1. [Multiple DB operations must succeed or fail together. How would you handle this?](../../interview/backend/java/08-Architecture.md)\n2. [When would you use pessimistic locking?](../../interview/backend/java/08-Architecture.md)",
+      "summary": "Multiple DB operations must succeed or fail together. How would you handle this? When would you use pessimistic locking?",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "database/sql",
+        "spring"
+      ],
+      "section": [
+        "SQL study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "transactions",
+        "data",
+        "consistency",
+        "spring",
+        "boot",
+        "sql",
+        "database/sql"
+      ],
+      "source": {
+        "path": "roadmap/topics/database-sql.md",
+        "startLine": 272,
+        "endLine": 275
+      },
+      "contentHash": "f4979e98dfda826f"
+    },
+    {
+      "id": "roadmap/topics/database-sql.md#concurrent-users-scalability-spring-boot-sql",
+      "kind": "note",
+      "parentId": null,
+      "question": "Concurrent Users & Scalability (Spring Boot & SQL)",
+      "prompt": null,
+      "answer": "1. [Under high traffic, DB connections are getting exhausted. How would you fix this?](../../interview/backend/java/08-Architecture.md)\n2. [How do you make sure multiple users don’t affect each other’s data?](../../interview/backend/java/08-Architecture.md)",
+      "summary": "Under high traffic, DB connections are getting exhausted. How would you fix this? How do you make sure multiple users don’t affect each other’s data?",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "database/sql",
+        "spring"
+      ],
+      "section": [
+        "SQL study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "concurrent",
+        "users",
+        "scalability",
+        "spring",
+        "boot",
+        "sql",
+        "database/sql"
+      ],
+      "source": {
+        "path": "roadmap/topics/database-sql.md",
+        "startLine": 277,
+        "endLine": 280
+      },
+      "contentHash": "577bb5af4686cfe4"
+    },
+    {
+      "id": "roadmap/topics/database-sql.md#query-design-dto-usage-spring-boot-sql",
+      "kind": "note",
+      "parentId": null,
+      "question": "Query Design & DTO Usage (Spring Boot & SQL)",
+      "prompt": null,
+      "answer": "1. [Entities are large but APIs need only a few fields. What would you do?](../../interview/backend/java/08-Architecture.md)\n2. [Why should controllers not return JPA entities directly?](../../interview/backend/java/08-Architecture.md)",
+      "summary": "Entities are large but APIs need only a few fields. What would you do? Why should controllers not return JPA entities directly?",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "database/sql",
+        "spring"
+      ],
+      "section": [
+        "SQL study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "query",
+        "design",
+        "dto",
+        "usage",
+        "spring",
+        "boot",
+        "sql",
+        "database/sql"
+      ],
+      "source": {
+        "path": "roadmap/topics/database-sql.md",
+        "startLine": 282,
+        "endLine": 285
+      },
+      "contentHash": "676a5dff4d5e058d"
+    },
+    {
+      "id": "roadmap/topics/database-sql.md#production-issues-debugging-sql-observability",
+      "kind": "note",
+      "parentId": null,
+      "question": "Production Issues & Debugging (SQL & Observability)",
+      "prompt": null,
+      "answer": "1. [Queries work fine locally but are slow in production. How would you debug this?](../../interview/backend/java/08-Architecture.md)\n2. [After a release, database CPU usage increased suddenly. What would you check?](../../interview/backend/java/08-Architecture.md)",
+      "summary": "Queries work fine locally but are slow in production. How would you debug this? After a release, database CPU usage increased suddenly. What would you check?",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "database/sql",
+        "observability"
+      ],
+      "section": [
+        "SQL study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "production",
+        "issues",
+        "debugging",
+        "sql",
+        "observability",
+        "database/sql"
+      ],
+      "source": {
+        "path": "roadmap/topics/database-sql.md",
+        "startLine": 287,
+        "endLine": 290
+      },
+      "contentHash": "0a5154b05ea53e4a"
+    },
+    {
+      "id": "roadmap/topics/database-sql.md#data-safety-integrity-sql",
+      "kind": "note",
+      "parentId": null,
+      "question": "Data Safety & Integrity (SQL)",
+      "prompt": null,
+      "answer": "1. [How do you prevent invalid data from being saved in MySQL?](../../interview/backend/java/08-Architecture.md)\n2. [How do you handle soft deletes instead of hard deletes?](../../interview/backend/java/08-Architecture.md)",
+      "summary": "How do you prevent invalid data from being saved in MySQL? How do you handle soft deletes instead of hard deletes?",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "database/sql"
+      ],
+      "section": [
+        "SQL study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "data",
+        "safety",
+        "integrity",
+        "sql",
+        "database/sql"
+      ],
+      "source": {
+        "path": "roadmap/topics/database-sql.md",
+        "startLine": 292,
+        "endLine": 295
+      },
+      "contentHash": "ad64077114ea8a70"
+    },
+    {
+      "id": "roadmap/topics/database-sql.md#practice",
+      "kind": "note",
+      "parentId": null,
+      "question": "Practice",
+      "prompt": null,
+      "answer": "1. [Write a country-wise order analytics query (orders, highest/lowest/average amount, unique customers, orders between 1000 and 5000)](../../practice/coding/sql/02-MySQL-coding.md)\n2. [What is the output of `WHERE salary = NULL`?](../../practice/coding/sql/02-MySQL-coding.md)\n3. [What is the difference between COUNT(*) and COUNT(column)?](../../practice/coding/sql/02-MySQL-coding.md)\n4. [How do you find the second highest salary?](../../practice/coding/sql/02-MySQL-coding.md)\n5. [How do you find duplicate records?](../../practice/coding/sql/02-MySQL-coding.md)\n6. [EXISTS vs IN — what's the difference?](../../practice/coding/sql/02-MySQL-coding.md)",
+      "summary": "Write a country-wise order analytics query (orders, highest/lowest/average amount, unique customers, orders between 1000 and 5000) What is the output of WHERE salary = NULL? What is the difference between COUNT(*) and COUNT(column)? How do you find the second highest salary? How do you find duplicate records? EXISTS…",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "database/sql"
+      ],
+      "section": [
+        "SQL study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "practice",
+        "database/sql"
+      ],
+      "source": {
+        "path": "roadmap/topics/database-sql.md",
+        "startLine": 297,
+        "endLine": 304
+      },
+      "contentHash": "5b0a9e1af5eaf17d"
+    },
+    {
+      "id": "roadmap/topics/database-sql.md#diagrams",
+      "kind": "note",
+      "parentId": null,
+      "question": "Diagrams",
+      "prompt": null,
+      "answer": "- [A data warehouse collects data from many operational systems and serves reports and analysis](../../knowledge/visual-notes/under-the-hood/data-warehouse-overview.jpg)\n- [Memory hierarchy: registers and cache at the top are fastest and smallest; disks at the bottom are slowest and largest](../../knowledge/visual-notes/under-the-hood/memory-hierarchy.svg)\n- [The call stack: each method call gets a frame with its local variables and return address](../../knowledge/visual-notes/under-the-hood/call-stack.svg)\n- [Mark and sweep: reachable objects are marked, the rest are swept away](../../knowledge/visual-notes/under-the-hood/mark-and-sweep-gc.gif)\n- [Virtual memory: each process's addresses map to pages in physical RAM or on disk](../../knowledge/visual-notes/under-the-hood/virtual-memory.svg)\n- [B+ tree index: the database walks from the root to the right leaf instead of scanning the table](../../knowledge/visual-notes/under-the-hood/b-plus-tree.png)",
+      "summary": "A data warehouse collects data from many operational systems and serves reports and analysis Memory hierarchy: registers and cache at the top are fastest and smallest; disks at the bottom are slowest and largest The call stack: each method call gets a frame with its local variables and return address Mark and sweep:…",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "database/sql"
+      ],
+      "section": [
+        "SQL study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "diagrams",
+        "database/sql"
+      ],
+      "source": {
+        "path": "roadmap/topics/database-sql.md",
+        "startLine": 306,
+        "endLine": 313
+      },
+      "contentHash": "c66ed356aa2bd0c9"
+    },
+    {
+      "id": "roadmap/topics/database-sql.md#related-roles",
+      "kind": "note",
+      "parentId": null,
+      "question": "Related roles",
+      "prompt": null,
+      "answer": "[AI Evaluation Engineer](../roles/ai-evaluation-engineer.md) · [AI Infrastructure / LLMOps Engineer](../roles/ai-infrastructure-llmops-engineer.md) · [AI Product Manager](../roles/ai-product-manager.md) · [AI Solutions Architect](../roles/ai-solutions-architect.md) · [Analytics Engineer](../roles/analytics-engineer.md) · [Backend Developer](../roles/backend-developer.md) · [BI Developer](../roles/bi-developer.md) · [Business Analyst](../roles/business-analyst.md) · [Customer Success Engineer](../roles/customer-success-engineer.md) · [Data Analyst](../roles/data-analyst.md) · [Data Architect](../roles/data-architect.md) · [Data Engineer](../roles/data-engineer.md) · [Data Scientist](../roles/data-scientist.md) · [Database Administrator](../roles/database-administrator.md) · [Enterprise Architect](../roles/enterprise-architect.md) · [FinOps Engineer / Analyst](../roles/finops-engineer-analyst.md) · [Forward Deployed Engineer](../roles/forward-deployed-engineer.md) · [Full Stack Developer](../roles/full-stack-developer.md) · [Mainframe Developer](../roles/mainframe-developer.md) · [Manual QA / Test Engineer](../roles/manual-qa-test-engineer.md) · [MLOps Engineer](../roles/mlops-engineer.md) · [Product Manager](../roles/product-manager.md) · [Production / Application Support](../roles/production-application-support.md) · [Solution Architect](../roles/solution-architect.md) · [Solutions / Sales Engineer](../roles/solutions-sales-engineer.md) · [Tech Lead](../roles/tech-lead.md)",
+      "summary": "AI Evaluation Engineer · AI Infrastructure / LLMOps Engineer · AI Product Manager · AI Solutions Architect · Analytics Engineer · Backend Developer · BI Developer · Business Analyst · Customer Success Engineer · Data Analyst · Data Architect · Data Engineer · Data Scientist · Database Administrator · Enterprise…",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "database/sql"
+      ],
+      "section": [
+        "SQL study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "related",
+        "roles",
+        "database/sql"
+      ],
+      "source": {
+        "path": "roadmap/topics/database-sql.md",
+        "startLine": 315,
         "endLine": 317
       },
-      "contentHash": "267b4cebad333280"
+      "contentHash": "3505e25a4d4bee06"
     },
     {
       "id": "roadmap/topics/design-patterns.md#roadmap",
@@ -93673,130 +95186,583 @@
       "contentHash": "6512f960baf3d5a0"
     },
     {
-      "id": "roadmap/topics/README.md#roadmap",
-      "kind": "roadmap",
+      "id": "roadmap/topics/README.md#where-to-start",
+      "kind": "note",
       "parentId": null,
       "question": "Where to start",
       "prompt": null,
-      "answer": "Pick a track and follow the study paths in order.\n\n## Frontend\n\nBuild user interfaces for the browser.\n\n1. [ ] [HTML](../topics/html.md)\n2. [ ] [CSS](../topics/css.md)\n3. [ ] [JavaScript](../topics/javascript.md)\n4. [ ] [TypeScript](../topics/typescript.md)\n5. [ ] [Web Vitals](../topics/web-vitals.md)\n6. [ ] [React](../topics/react.md)\n7. [ ] [Angular](../topics/angular.md)\n8. [ ] [RxJS](../topics/rxjs.md)\n\n## Backend with Java\n\nBuild services with Java and Spring.\n\n1. [ ] [Java](../topics/java.md)\n2. [ ] [SQL](../topics/database-sql.md)\n3. [ ] [REST API](../topics/rest-api.md)\n4. [ ] [Spring Boot](../topics/spring.md)\n5. [ ] [Spring Security](../topics/spring-security.md)\n6. [ ] [Microservices](../topics/microservices.md)\n7. [ ] [Spring Cloud](../topics/spring-cloud.md)\n\n## Backend and data with Python\n\nBuild APIs, scripts and data tools in Python.\n\n1. [ ] [Python](../topics/python.md)\n2. [ ] [REST API](../topics/rest-api.md)\n3. [ ] [SQL](../topics/database-sql.md)\n4. [ ] [Data Engineering](../topics/data-engineering.md)\n\n## Backend with Node.js\n\nBuild services with JavaScript on the server.\n\n1. [ ] [JavaScript](../topics/javascript.md)\n2. [ ] [Node.js](../topics/nodejs.md)\n3. [ ] [REST API](../topics/rest-api.md)\n4. [ ] [SQL](../topics/database-sql.md)\n5. [ ] [Web Architecture](../topics/web-architecture.md)\n\n## DevOps and cloud\n\nShip, run and scale applications.\n\n1. [ ] [Linux & Shell](../topics/linux.md)\n2. [ ] [Git](../topics/git.md)\n3. [ ] [DevOps](../topics/devops.md)\n4. [ ] [Terraform & IaC](../topics/terraform.md)\n5. [ ] [AWS](../topics/aws.md)\n6. [ ] [Observability & SRE](../topics/observability.md)\n7. [ ] [Microservices](../topics/microservices.md)\n8. [ ] [Kafka & RabbitMQ](../topics/messaging.md)\n\n## System design\n\nDesign systems that scale and stay up.\n\n1. [ ] [Networking & HTTP](../topics/networking.md)\n2. [ ] [SQL](../topics/database-sql.md)\n3. [ ] [REST API](../topics/rest-api.md)\n4. [ ] [System Design](../topics/system-design.md)\n5. [ ] [Caching & Redis](../topics/caching.md)\n6. [ ] [Microservices](../topics/microservices.md)\n7. [ ] [Kafka & RabbitMQ](../topics/messaging.md)\n\n## Coding interviews and AI\n\nCrack coding rounds and build with AI.\n\n1. [ ] [DSA (Python)](../topics/dsa.md)\n2. [ ] [Design Patterns](../topics/design-patterns.md)\n3. [ ] [Testing](../topics/testing.md)\n4. [ ] [AI & LLMs](../topics/ai.md)\n\n## Under the hood\n\nUnderstand how code really runs: compilers, runtimes, CPU and memory.\n\n1. [ ] [Under the Hood](../topics/under-the-hood.md)\n\n## Security\n\nBuild applications that resist common attacks.\n\n1. [ ] [REST API](../topics/rest-api.md)\n2. [ ] [Security (OWASP)](../topics/security.md)\n\n## Data engineering\n\nMove and shape data for analytics.\n\n1. [ ] [SQL](../topics/database-sql.md)\n2. [ ] [Data Engineering](../topics/data-engineering.md)\n\n## Interview day\n\nPrepare for the non-technical rounds and the job switch.\n\n1. [ ] [Behavioral & HR](../topics/behavioral.md)\n2. [ ] [Agile & Scrum](../topics/agile.md)\n3. [ ] [Job Search & Resume](../topics/job-search.md)\n4. [ ] [Salary & Payslips (India)](../topics/salary.md)\n\nLooking for a job role? See the [role roadmaps](../roles/README.md).",
-      "summary": "",
+      "answer": "Follow the core topics in order. Items marked **optional** depend on the stack or storage model you choose; framework alternatives are choices, not steps you must complete one after another.",
+      "summary": "Follow the core topics in order. Items marked optional depend on the stack or storage model you choose; framework alternatives are choices, not steps you must complete one after another.",
       "codeBlocks": [],
       "visuals": [],
       "contentType": "roadmap",
-      "domain": "roadmap",
-      "topics": [
-        "roadmaps"
-      ],
-      "section": [
-        "Roadmaps",
-        "Topics"
-      ],
+      "domain": "topics",
+      "topics": [],
+      "section": [],
       "difficulty": null,
       "keywords": [
-        "where to start",
-        "start here",
-        "learning tracks",
-        "learning track",
         "start",
-        "roadmaps"
-      ],
-      "names": [
-        "where to start",
-        "start here",
-        "learning tracks",
-        "learning track"
-      ],
-      "relatedTopics": [
-        "html",
-        "css",
-        "javascript",
-        "typescript",
-        "web-vitals",
-        "react",
-        "angular",
-        "rxjs",
-        "java",
-        "database/sql",
-        "rest-api",
-        "spring",
-        "spring-security",
-        "microservices",
-        "spring-cloud",
-        "python",
-        "data-engineering",
-        "nodejs",
-        "web-architecture",
-        "linux",
-        "git",
-        "devops",
-        "terraform",
-        "aws",
-        "observability",
-        "messaging",
-        "networking",
-        "system-design",
-        "caching",
-        "dsa",
-        "design-patterns",
-        "testing",
-        "ai",
-        "under-the-hood",
-        "security",
-        "behavioral",
-        "agile",
-        "job-search",
-        "salary"
+        "optional"
       ],
       "source": {
         "path": "roadmap/topics/README.md",
-        "startLine": 2,
-        "endLine": 113
+        "startLine": 1,
+        "endLine": 3
       },
-      "contentHash": "0ecb1bcf58a77b2c"
+      "contentHash": "cca6d9e9146eb167"
     },
     {
-      "id": "roadmap/topics/rest-api.md#roadmap",
-      "kind": "roadmap",
+      "id": "roadmap/topics/README.md#frontend",
+      "kind": "note",
       "parentId": null,
-      "question": "REST API study path",
+      "question": "Frontend",
       "prompt": null,
-      "answer": "## Prerequisites\n\n- None. This is a starting point.\n- Overview: [REST API concepts](../../knowledge/concepts/rest-api/README.md)\n\n## 1. Exception Handling\n\n1. [How do you design exception handling in large Java applications?](../../interview/backend/java/02-REST-Api.md)\n2. [Checked vs unchecked exceptions – what is your strategy?](../../interview/backend/java/02-REST-Api.md)\n   - [Why does `@Transactional` matter here?](../../interview/backend/java/02-REST-Api.md)\n3. [How do you implement global HTTP status handling in Spring Boot without setting the status code in each controller method?](../../interview/backend/java/02-REST-Api.md)\n\n## 2. HTTP & REST\n\n1. [Important HTTP Status Codes to Know](../../interview/backend/java/02-REST-Api.md)\n2. [If I replace GET with PUT, can I still fetch records?](../../interview/backend/java/02-REST-Api.md)\n3. [Can we get Request Body in GET?](../../interview/backend/java/02-REST-Api.md)\n4. [Without @Controller, can we receive API?](../../interview/backend/java/02-REST-Api.md)\n\n## 3. REST API Design\n\n1. [What makes an API RESTful?](../../interview/backend/java/02-REST-Api.md)\n2. [What is the difference between PUT, PATCH and POST? Which are idempotent?](../../interview/backend/java/02-REST-Api.md)\n3. [How do you name REST endpoints well?](../../interview/backend/java/02-REST-Api.md)\n4. [How do you paginate large lists?](../../interview/backend/java/02-REST-Api.md)\n5. [How do you version a REST API?](../../interview/backend/java/02-REST-Api.md)\n6. [What should an API error response look like?](../../interview/backend/java/02-REST-Api.md)\n7. [How do you cache REST responses?](../../interview/backend/java/02-REST-Api.md)\n8. [How do you secure a REST API?](../../interview/backend/java/02-REST-Api.md)\n9. [REST vs GraphQL vs gRPC — when would you use each?](../../interview/backend/java/02-REST-Api.md)\n\n## 4. REST API & Controller Design\n\n1. [Our REST API is getting hard to maintain as features grow. How would you structure controllers better?](../../interview/backend/java/08-Architecture.md)\n2. [Multiple controllers are returning different response formats. How would you standardize this?](../../interview/backend/java/08-Architecture.md)\n3. [One controller method is doing validation, business logic, and DB calls. How would you fix this?](../../interview/backend/java/08-Architecture.md)\n\n## 5. API Design & Communication (REST API)\n\n1. [Frontend needs frequent API changes, but backend releases are slower. How would you manage this?](../../interview/backend/java/08-Architecture.md)\n2. [Angular team requests more data “just in case.” How would you respond?](../../interview/backend/java/08-Architecture.md)\n\n## Related roles\n\n[AI / LLM Engineer](../roles/ai-llm-engineer.md) · [AI Agent Engineer](../roles/ai-agent-engineer.md) · [AI Evaluation Engineer](../roles/ai-evaluation-engineer.md) · [AI Infrastructure / LLMOps Engineer](../roles/ai-infrastructure-llmops-engineer.md) · [AI Red Teamer / AI Safety Engineer](../roles/ai-red-teamer-ai-safety-engineer.md) · [AI Solutions Architect](../roles/ai-solutions-architect.md) · [AI Trainer / Data Annotation Specialist](../roles/ai-trainer-data-annotation-specialist.md) · [Application Security / DevSecOps Engineer](../roles/application-security-devsecops-engineer.md) · [Automation Test Engineer](../roles/automation-test-engineer.md) · [Backend Developer](../roles/backend-developer.md) · [Context / Prompt Engineer](../roles/context-prompt-engineer.md) · [Conversational AI Designer](../roles/conversational-ai-designer.md) · [Data Scientist](../roles/data-scientist.md) · [Enterprise Architect](../roles/enterprise-architect.md) · [Forward Deployed Engineer](../roles/forward-deployed-engineer.md) · [Frontend Developer](../roles/frontend-developer.md) · [Full Stack Developer](../roles/full-stack-developer.md) · [GRC / Compliance Analyst](../roles/grc-compliance-analyst.md) · [IAM Engineer](../roles/iam-engineer.md) · [Machine Learning Engineer](../roles/machine-learning-engineer.md) · [Penetration Tester / Ethical Hacker](../roles/penetration-tester-ethical-hacker.md) · [Physical AI / Robotics Engineer](../roles/physical-ai-robotics-engineer.md) · [Responsible AI / AI Governance Lead](../roles/responsible-ai-ai-governance-lead.md) · [Security Analyst](../roles/security-analyst.md) · [Solution Architect](../roles/solution-architect.md) · [Tech Lead](../roles/tech-lead.md)",
-      "summary": "",
+      "answer": "Build user interfaces for the browser.\n\n1. [ ] [HTML](../topics/html.md)\n2. [ ] [CSS](../topics/css.md)\n3. [ ] [JavaScript](../topics/javascript.md)\n4. [ ] [TypeScript](../topics/typescript.md)\n5. [ ] [Web Vitals](../topics/web-vitals.md)\n6. Choose one frontend framework:\n   - [React](../topics/react.md) — JavaScript prerequisite.\n   - [Angular](../topics/angular.md) — TypeScript prerequisite.\n7. **Optional:** [RxJS](../topics/rxjs.md), especially for the Angular material in this repository. It is not a prerequisite for React.",
+      "summary": "Build user interfaces for the browser.",
       "codeBlocks": [],
       "visuals": [],
       "contentType": "roadmap",
-      "domain": "roadmap",
+      "domain": "topics",
+      "topics": [],
+      "section": [
+        "Where to start"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "frontend"
+      ],
+      "source": {
+        "path": "roadmap/topics/README.md",
+        "startLine": 5,
+        "endLine": 17
+      },
+      "contentHash": "bdcf9b8ad23267ca"
+    },
+    {
+      "id": "roadmap/topics/README.md#backend-with-java",
+      "kind": "note",
+      "parentId": null,
+      "question": "Backend with Java",
+      "prompt": null,
+      "answer": "Build services with Java and Spring.\n\n1. [ ] [Java](../topics/java.md)\n2. **Optional, for relational storage:** [SQL](../topics/database-sql.md) (the path includes MySQL and Java/JPA examples).\n3. [ ] [REST API](../topics/rest-api.md)\n4. [ ] [Spring Boot](../topics/spring.md)\n5. [ ] [Spring Security](../topics/spring-security.md)\n6. [ ] [Microservices](../topics/microservices.md)\n7. [ ] [Spring Cloud](../topics/spring-cloud.md)",
+      "summary": "Build services with Java and Spring.",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "java"
+      ],
+      "section": [
+        "Where to start"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "backend",
+        "java"
+      ],
+      "source": {
+        "path": "roadmap/topics/README.md",
+        "startLine": 19,
+        "endLine": 29
+      },
+      "contentHash": "364d56b0a1b4cb74"
+    },
+    {
+      "id": "roadmap/topics/README.md#backend-and-data-with-python",
+      "kind": "note",
+      "parentId": null,
+      "question": "Backend and data with Python",
+      "prompt": null,
+      "answer": "Build APIs, scripts and data tools in Python.\n\n1. [ ] [Python](../topics/python.md)\n2. [ ] [REST API](../topics/rest-api.md) — shared HTTP/API concepts with Java/Spring interview examples.\n3. **Optional, for relational storage:** [SQL](../topics/database-sql.md) (the path includes MySQL and Java/JPA examples).\n4. [ ] [Data Engineering](../topics/data-engineering.md)",
+      "summary": "Build APIs, scripts and data tools in Python.",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "python"
+      ],
+      "section": [
+        "Where to start"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "backend",
+        "data",
+        "python"
+      ],
+      "source": {
+        "path": "roadmap/topics/README.md",
+        "startLine": 31,
+        "endLine": 38
+      },
+      "contentHash": "5d9ae4d073413879"
+    },
+    {
+      "id": "roadmap/topics/README.md#backend-with-node-js",
+      "kind": "note",
+      "parentId": null,
+      "question": "Backend with Node.js",
+      "prompt": null,
+      "answer": "Build services with JavaScript on the server.\n\n1. [ ] [JavaScript](../topics/javascript.md)\n2. [ ] [Node.js](../topics/nodejs.md)\n3. [ ] [REST API](../topics/rest-api.md) — shared HTTP/API concepts with Java/Spring interview examples.\n4. **Optional, for relational storage:** [SQL](../topics/database-sql.md) (the path includes MySQL and Java/JPA examples).\n5. [ ] [Web Architecture](../topics/web-architecture.md)",
+      "summary": "Build services with JavaScript on the server.",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [],
+      "section": [
+        "Where to start"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "backend",
+        "node.js"
+      ],
+      "source": {
+        "path": "roadmap/topics/README.md",
+        "startLine": 40,
+        "endLine": 48
+      },
+      "contentHash": "2d2f0bcf1091d02e"
+    },
+    {
+      "id": "roadmap/topics/README.md#devops-and-cloud",
+      "kind": "note",
+      "parentId": null,
+      "question": "DevOps and cloud",
+      "prompt": null,
+      "answer": "Ship, run and scale applications.\n\n1. [ ] [Linux & Shell](../topics/linux.md)\n2. [ ] [Git](../topics/git.md)\n3. [ ] [DevOps](../topics/devops.md)\n4. [ ] [Terraform & IaC](../topics/terraform.md)\n5. [ ] [AWS](../topics/aws.md)\n6. [ ] [Observability & SRE](../topics/observability.md)\n7. [ ] [Microservices](../topics/microservices.md)\n8. [ ] [Kafka & RabbitMQ](../topics/messaging.md)",
+      "summary": "Ship, run and scale applications.",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "devops"
+      ],
+      "section": [
+        "Where to start"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "devops",
+        "cloud"
+      ],
+      "source": {
+        "path": "roadmap/topics/README.md",
+        "startLine": 50,
+        "endLine": 61
+      },
+      "contentHash": "82c26ddfef360aef"
+    },
+    {
+      "id": "roadmap/topics/README.md#system-design",
+      "kind": "note",
+      "parentId": null,
+      "question": "System design",
+      "prompt": null,
+      "answer": "Design systems that scale and stay up.\n\n1. [ ] [Networking & HTTP](../topics/networking.md)\n2. [ ] [SQL](../topics/database-sql.md)\n3. [ ] [REST API](../topics/rest-api.md)\n4. [ ] [System Design](../topics/system-design.md)\n5. [ ] [Caching & Redis](../topics/caching.md)\n6. [ ] [Microservices](../topics/microservices.md)\n7. [ ] [Kafka & RabbitMQ](../topics/messaging.md)",
+      "summary": "Design systems that scale and stay up.",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "system-design"
+      ],
+      "section": [
+        "Where to start"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "system",
+        "design",
+        "system-design"
+      ],
+      "source": {
+        "path": "roadmap/topics/README.md",
+        "startLine": 63,
+        "endLine": 73
+      },
+      "contentHash": "0db38318004c7d2e"
+    },
+    {
+      "id": "roadmap/topics/README.md#coding-interviews-and-ai",
+      "kind": "note",
+      "parentId": null,
+      "question": "Coding interviews and AI",
+      "prompt": null,
+      "answer": "Crack coding rounds and build with AI.\n\n1. [ ] [DSA (Python)](../topics/dsa.md)\n2. [ ] [Design Patterns](../topics/design-patterns.md)\n3. [ ] [Testing](../topics/testing.md)\n4. [ ] [AI & LLMs](../topics/ai.md)",
+      "summary": "Crack coding rounds and build with AI.",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "ai"
+      ],
+      "section": [
+        "Where to start"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "coding",
+        "interviews",
+        "ai"
+      ],
+      "source": {
+        "path": "roadmap/topics/README.md",
+        "startLine": 75,
+        "endLine": 82
+      },
+      "contentHash": "96d177cd4ea7cddc"
+    },
+    {
+      "id": "roadmap/topics/README.md#under-the-hood",
+      "kind": "note",
+      "parentId": null,
+      "question": "Under the hood",
+      "prompt": null,
+      "answer": "Understand how code really runs: compilers, runtimes, CPU and memory.\n\n1. [ ] [Under the Hood](../topics/under-the-hood.md)",
+      "summary": "Understand how code really runs: compilers, runtimes, CPU and memory.",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "under-the-hood"
+      ],
+      "section": [
+        "Where to start"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "under",
+        "hood",
+        "under-the-hood"
+      ],
+      "source": {
+        "path": "roadmap/topics/README.md",
+        "startLine": 84,
+        "endLine": 88
+      },
+      "contentHash": "23df794ee6862524"
+    },
+    {
+      "id": "roadmap/topics/README.md#security",
+      "kind": "note",
+      "parentId": null,
+      "question": "Security",
+      "prompt": null,
+      "answer": "Build applications that resist common attacks.\n\n1. [ ] [REST API](../topics/rest-api.md)\n2. [ ] [Security (OWASP)](../topics/security.md)",
+      "summary": "Build applications that resist common attacks.",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "security"
+      ],
+      "section": [
+        "Where to start"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "security"
+      ],
+      "source": {
+        "path": "roadmap/topics/README.md",
+        "startLine": 90,
+        "endLine": 95
+      },
+      "contentHash": "880b402d5ba349e6"
+    },
+    {
+      "id": "roadmap/topics/README.md#data-engineering",
+      "kind": "note",
+      "parentId": null,
+      "question": "Data engineering",
+      "prompt": null,
+      "answer": "Move and shape data for analytics.\n\n1. [ ] [SQL](../topics/database-sql.md)\n2. [ ] [Data Engineering](../topics/data-engineering.md)",
+      "summary": "Move and shape data for analytics.",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "data-engineering"
+      ],
+      "section": [
+        "Where to start"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "data",
+        "engineering",
+        "data-engineering"
+      ],
+      "source": {
+        "path": "roadmap/topics/README.md",
+        "startLine": 97,
+        "endLine": 102
+      },
+      "contentHash": "177dd4afd81648de"
+    },
+    {
+      "id": "roadmap/topics/README.md#interview-day",
+      "kind": "note",
+      "parentId": null,
+      "question": "Interview day",
+      "prompt": null,
+      "answer": "Prepare for the non-technical rounds and the job switch.\n\n1. [ ] [Behavioral & HR](../topics/behavioral.md)\n2. [ ] [Agile & Scrum](../topics/agile.md)\n3. [ ] [Job Search & Resume](../topics/job-search.md)\n4. [ ] [Salary & Payslips (India)](../topics/salary.md)\n\nLooking for a job role? See the [role roadmaps](../roles/README.md).",
+      "summary": "Prepare for the non-technical rounds and the job switch.",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [],
+      "section": [
+        "Where to start"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "interview",
+        "day"
+      ],
+      "source": {
+        "path": "roadmap/topics/README.md",
+        "startLine": 104,
+        "endLine": 113
+      },
+      "contentHash": "4f4d05691131b70d"
+    },
+    {
+      "id": "roadmap/topics/rest-api.md#prerequisites",
+      "kind": "note",
+      "parentId": null,
+      "question": "Prerequisites",
+      "prompt": null,
+      "answer": "- None. This is a starting point.\n- Overview: [REST API concepts](../../knowledge/concepts/rest-api/README.md)\n\nThis shared path covers HTTP and REST concepts, but its interview examples are primarily Java/Spring. Treat framework-specific controller and exception questions as examples, not as requirements for Python or Node.js. For HTTP background, see [Networking & HTTP](networking.md).",
+      "summary": "None. This is a starting point. Overview: REST API concepts",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
       "topics": [
         "rest-api"
       ],
       "section": [
-        "Roadmaps",
-        "Topics"
+        "REST API study path"
       ],
       "difficulty": null,
       "keywords": [
-        "rest api study path",
-        "rest api roadmap",
-        "rest api learning path",
-        "learn rest api",
-        "rest",
-        "api",
-        "study",
-        "path",
+        "prerequisites",
         "rest-api"
-      ],
-      "names": [
-        "REST API study path",
-        "REST API roadmap",
-        "REST API learning path",
-        "learn REST API"
       ],
       "source": {
         "path": "roadmap/topics/rest-api.md",
-        "startLine": 2,
+        "startLine": 3,
+        "endLine": 8
+      },
+      "contentHash": "4dbaa4fa0f847695"
+    },
+    {
+      "id": "roadmap/topics/rest-api.md#http-rest",
+      "kind": "note",
+      "parentId": null,
+      "question": "HTTP & REST",
+      "prompt": null,
+      "answer": "1. [Important HTTP Status Codes to Know](../../interview/backend/java/02-REST-Api.md)\n2. [If I replace GET with PUT, can I still fetch records?](../../interview/backend/java/02-REST-Api.md)\n3. [Can we get Request Body in GET?](../../interview/backend/java/02-REST-Api.md)",
+      "summary": "Important HTTP Status Codes to Know If I replace GET with PUT, can I still fetch records? Can we get Request Body in GET?",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "rest-api"
+      ],
+      "section": [
+        "REST API study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "http",
+        "rest",
+        "rest-api"
+      ],
+      "source": {
+        "path": "roadmap/topics/rest-api.md",
+        "startLine": 10,
+        "endLine": 14
+      },
+      "contentHash": "ff1f34a755490501"
+    },
+    {
+      "id": "roadmap/topics/rest-api.md#rest-api-design",
+      "kind": "note",
+      "parentId": null,
+      "question": "REST API Design",
+      "prompt": null,
+      "answer": "1. [What makes an API RESTful?](../../interview/backend/java/02-REST-Api.md)\n2. [What is the difference between PUT, PATCH and POST? Which are idempotent?](../../interview/backend/java/02-REST-Api.md)\n3. [How do you name REST endpoints well?](../../interview/backend/java/02-REST-Api.md)\n4. [How do you paginate large lists?](../../interview/backend/java/02-REST-Api.md)\n5. [How do you version a REST API?](../../interview/backend/java/02-REST-Api.md)\n6. [What should an API error response look like?](../../interview/backend/java/02-REST-Api.md)\n7. [How do you cache REST responses?](../../interview/backend/java/02-REST-Api.md)\n8. [How do you secure a REST API?](../../interview/backend/java/02-REST-Api.md)\n9. [REST vs GraphQL vs gRPC — when would you use each?](../../interview/backend/java/02-REST-Api.md)",
+      "summary": "What makes an API RESTful? What is the difference between PUT, PATCH and POST? Which are idempotent? How do you name REST endpoints well? How do you paginate large lists? How do you version a REST API? What should an API error response look like? How do you cache REST responses? How do you secure a REST API? REST vs…",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "rest-api"
+      ],
+      "section": [
+        "REST API study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "rest",
+        "api",
+        "design",
+        "rest-api"
+      ],
+      "source": {
+        "path": "roadmap/topics/rest-api.md",
+        "startLine": 16,
+        "endLine": 26
+      },
+      "contentHash": "98d875f2c9f00545"
+    },
+    {
+      "id": "roadmap/topics/rest-api.md#rest-api-controller-design",
+      "kind": "note",
+      "parentId": null,
+      "question": "REST API & Controller Design",
+      "prompt": null,
+      "answer": "1. [Our REST API is getting hard to maintain as features grow. How would you structure controllers better?](../../interview/backend/java/08-Architecture.md)\n2. [Multiple controllers are returning different response formats. How would you standardize this?](../../interview/backend/java/08-Architecture.md)\n3. [One controller method is doing validation, business logic, and DB calls. How would you fix this?](../../interview/backend/java/08-Architecture.md)",
+      "summary": "Our REST API is getting hard to maintain as features grow. How would you structure controllers better? Multiple controllers are returning different response formats. How would you standardize this? One controller method is doing validation, business logic, and DB calls. How would you fix this?",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "rest-api"
+      ],
+      "section": [
+        "REST API study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "rest",
+        "api",
+        "controller",
+        "design",
+        "rest-api"
+      ],
+      "source": {
+        "path": "roadmap/topics/rest-api.md",
+        "startLine": 28,
+        "endLine": 32
+      },
+      "contentHash": "dfe5b8bc5fe94218"
+    },
+    {
+      "id": "roadmap/topics/rest-api.md#api-design-communication-rest-api",
+      "kind": "note",
+      "parentId": null,
+      "question": "API Design & Communication (REST API)",
+      "prompt": null,
+      "answer": "1. [Frontend needs frequent API changes, but backend releases are slower. How would you manage this?](../../interview/backend/java/08-Architecture.md)\n2. [Angular team requests more data “just in case.” How would you respond?](../../interview/backend/java/08-Architecture.md)",
+      "summary": "Frontend needs frequent API changes, but backend releases are slower. How would you manage this? Angular team requests more data “just in case.” How would you respond?",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "rest-api"
+      ],
+      "section": [
+        "REST API study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "api",
+        "design",
+        "communication",
+        "rest",
+        "rest-api"
+      ],
+      "source": {
+        "path": "roadmap/topics/rest-api.md",
+        "startLine": 34,
+        "endLine": 37
+      },
+      "contentHash": "5aad525b6c395fbd"
+    },
+    {
+      "id": "roadmap/topics/rest-api.md#java-spring-exception-handling-framework-specific",
+      "kind": "note",
+      "parentId": null,
+      "question": "Java/Spring exception handling (framework-specific)",
+      "prompt": null,
+      "answer": "1. [How do you design exception handling in large Java applications?](../../interview/backend/java/02-REST-Api.md)\n2. [Checked vs unchecked exceptions – what is your strategy?](../../interview/backend/java/02-REST-Api.md)\n   - [Why does `@Transactional` matter here?](../../interview/backend/java/02-REST-Api.md)\n3. [How do you implement global HTTP status handling in Spring Boot without setting the status code in each controller method?](../../interview/backend/java/02-REST-Api.md)\n4. [Without @Controller, can we receive API?](../../interview/backend/java/02-REST-Api.md)",
+      "summary": "How do you design exception handling in large Java applications? Checked vs unchecked exceptions – what is your strategy? Why does @Transactional matter here? How do you implement global HTTP status handling in Spring Boot without setting the status code in each controller method? Without @Controller, can we receive…",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "java",
+        "rest-api",
+        "spring"
+      ],
+      "section": [
+        "REST API study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "java",
+        "spring",
+        "exception",
+        "handling",
+        "framework-specific",
+        "rest-api"
+      ],
+      "source": {
+        "path": "roadmap/topics/rest-api.md",
+        "startLine": 39,
+        "endLine": 45
+      },
+      "contentHash": "a8dc0c943df7ef5c"
+    },
+    {
+      "id": "roadmap/topics/rest-api.md#related-roles",
+      "kind": "note",
+      "parentId": null,
+      "question": "Related roles",
+      "prompt": null,
+      "answer": "[AI / LLM Engineer](../roles/ai-llm-engineer.md) · [AI Agent Engineer](../roles/ai-agent-engineer.md) · [AI Evaluation Engineer](../roles/ai-evaluation-engineer.md) · [AI Infrastructure / LLMOps Engineer](../roles/ai-infrastructure-llmops-engineer.md) · [AI Red Teamer / AI Safety Engineer](../roles/ai-red-teamer-ai-safety-engineer.md) · [AI Solutions Architect](../roles/ai-solutions-architect.md) · [AI Trainer / Data Annotation Specialist](../roles/ai-trainer-data-annotation-specialist.md) · [Application Security / DevSecOps Engineer](../roles/application-security-devsecops-engineer.md) · [Automation Test Engineer](../roles/automation-test-engineer.md) · [Backend Developer](../roles/backend-developer.md) · [Context / Prompt Engineer](../roles/context-prompt-engineer.md) · [Conversational AI Designer](../roles/conversational-ai-designer.md) · [Data Scientist](../roles/data-scientist.md) · [Enterprise Architect](../roles/enterprise-architect.md) · [Forward Deployed Engineer](../roles/forward-deployed-engineer.md) · [Frontend Developer](../roles/frontend-developer.md) · [Full Stack Developer](../roles/full-stack-developer.md) · [GRC / Compliance Analyst](../roles/grc-compliance-analyst.md) · [IAM Engineer](../roles/iam-engineer.md) · [Machine Learning Engineer](../roles/machine-learning-engineer.md) · [Penetration Tester / Ethical Hacker](../roles/penetration-tester-ethical-hacker.md) · [Physical AI / Robotics Engineer](../roles/physical-ai-robotics-engineer.md) · [Responsible AI / AI Governance Lead](../roles/responsible-ai-ai-governance-lead.md) · [Security Analyst](../roles/security-analyst.md) · [Solution Architect](../roles/solution-architect.md) · [Tech Lead](../roles/tech-lead.md)",
+      "summary": "AI / LLM Engineer · AI Agent Engineer · AI Evaluation Engineer · AI Infrastructure / LLMOps Engineer · AI Red Teamer / AI Safety Engineer · AI Solutions Architect · AI Trainer / Data Annotation Specialist · Application Security / DevSecOps Engineer · Automation Test Engineer · Backend Developer · Context / Prompt…",
+      "codeBlocks": [],
+      "visuals": [],
+      "contentType": "roadmap",
+      "domain": "topics",
+      "topics": [
+        "rest-api"
+      ],
+      "section": [
+        "REST API study path"
+      ],
+      "difficulty": null,
+      "keywords": [
+        "related",
+        "roles",
+        "rest-api"
+      ],
+      "source": {
+        "path": "roadmap/topics/rest-api.md",
+        "startLine": 47,
         "endLine": 49
       },
-      "contentHash": "a528cc0fd5512bef"
+      "contentHash": "9399fde500727597"
     },
     {
       "id": "roadmap/topics/rxjs.md#roadmap",

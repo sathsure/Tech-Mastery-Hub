@@ -638,7 +638,7 @@ export async function buildQuestionSet(plan: PlanRequest, avoid?: Set<string>): 
       const picks = chosen.get(slot) ?? [];
       lines.push(`#### ${slot.category.label} · ${slot.minutes} min`, "");
       if (!picks.length) {
-        lines.push(`_Your notes have no ${slot.category.label.toLowerCase()} questions for this stack and level yet — they will be added in a future update. Until then, use your own or widen the stack._`, "");
+        lines.push(`_No ${slot.category.label.toLowerCase()} questions match this selected stack and level. This set is not adding unrelated company or technical scope._`, "");
         continue;
       }
       // The first half of each section is must-ask; the rest can go if time runs short.

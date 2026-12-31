@@ -1,0 +1,47 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.931
+Welcome! Our robot makes receipts. A customer wants a paper copy and
+
+00:00:04.931 --> 00:00:08.933
+a digital copy. How do we give one robot both abilities?
+
+00:00:08.933 --> 00:00:13.333
+A class describes how to build a robot. Each object is a separate
+
+00:00:13.333 --> 00:00:17.600
+instance. Printing on the first robot leaves the second robot's
+
+00:00:17.600 --> 00:00:18.533
+counter alone.
+
+00:00:18.533 --> 00:00:22.955
+A receipt robot extends Machine. The parent can keep the serial
+
+00:00:22.955 --> 00:00:27.100
+number and power state. Java allows one direct parent class.
+
+00:00:27.100 --> 00:00:31.634
+An interface describes a capability. The robot can implement both
+
+00:00:31.634 --> 00:00:36.100
+Printable and Exportable. Now either kind of customer can use it.
+
+00:00:36.100 --> 00:00:38.767
+Did you know?
+
+00:00:38.767 --> 00:00:43.450
+If both unrelated interfaces supply the same default format method,
+
+00:00:43.450 --> 00:00:46.067
+the compiler needs an explicit choice.
+
+00:00:46.067 --> 00:00:50.412
+Our class overrides the method to choose a format. One chain of
+
+00:00:50.412 --> 00:00:54.689
+inherited state, many capabilities. That is the distinction to
+
+00:00:54.689 --> 00:00:55.300
+remember.
+

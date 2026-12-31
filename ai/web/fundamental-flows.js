@@ -15,9 +15,17 @@ function player(host, title, frames, content, draw) {
       <input type="range" min="0" value="0" aria-label="Animation step">
       <small></small><button type="button" aria-label="Next step">${icon("arrow")}</button></footer>`;
   host.append(box);
+  const options=document.createElement("div");
+  options.className="fn-rate";
+  options.innerHTML='<button type="button">Reset</button><select aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>';
+  box.append(options);
+  options.firstElementChild.onclick=()=>show(0);
+  const speed=options.lastElementChild;
+  speed.onchange=()=>{if(timer){pause();tick()}};
   const run = box.querySelector(".fn-run");
   const slider = box.querySelector("input");
   const [previous,next] = box.querySelectorAll("footer button");
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   let index = 0, timer;
   function paint() {
     const last = index === frames.length - 1;
@@ -44,12 +52,15 @@ function player(host, title, frames, content, draw) {
   }
   function tick() {
     if (!box.isConnected) return pause();
+    if (reduced.matches) return show(index);
     if (document.hidden || !box.getClientRects().length) return show(index);
     if (index===frames.length-1) return show(index);
-    timer = setTimeout(()=>{ index++; tick(); },Math.max(2000,Math.min(2800,frames[index][1].length*28)));
+    timer = setTimeout(()=>{ index++; tick(); },Math.max(2000,Math.min(2800,frames[index][1].length*28))/Number(speed.value));
     paint();
   }
   let manual=false;
+  const stopForReducedMotion=()=>{ if(reduced.matches && timer) show(index); };
+  reduced.addEventListener?.("change",stopForReducedMotion);
   box.addEventListener("fn-pause",()=>{ if (timer) show(index); });
   box.addEventListener("click",e=>{
     if(e.target.closest("button"))manual=!run.contains(e.target) || !!timer;
@@ -60,6 +71,14 @@ function player(host, title, frames, content, draw) {
   },()=>{ if(timer)show(index); });
   run.onclick = ()=>{
     if (timer) return show(index);
+    if (reduced.matches) {
+      manual=true;
+      if (index===frames.length-1) index=0;
+      else index++;
+      paint();
+      draw(box,index,frames[index]);
+      return;
+    }
     pauseOthers(box);
     if (index===frames.length-1) index=0;
     tick();
@@ -241,6 +260,26 @@ export function illustrateNote(body,id) {
   const host = document.createElement("div");
   body.querySelector("p")?.after(host);
   const list = body.querySelector(":scope > ol");
+  if (id==="tuning") {
+    const frames=[
+      ["Baseline","One sample checkout takes 800 ms. Where does the time go?",40,160,600],
+      ["Trace","The query alone takes 600 ms. The app also waits 160 ms for a connection. A bigger Java heap may have little effect.",40,160,600],
+      ["Inspect","The query plan shows a full scan for a single order number. Try an index on that column and repeat the same load.",40,160,600],
+      ["Measure again","In this example the indexed query takes 30 ms. Connections return sooner, so the pool wait drops too. Check p95 and errors across the full run.",40,10,30]
+    ];
+    const labels=["Java work","Pool wait","SQL query"];
+    const bars=labels.map(name=>`<label>${name}<meter min="0" max="800"></meter><span></span></label>`).join("");
+    return player(host,"Where did 800 ms go?",frames,
+      `<div class="fn-latency">${bars}<strong></strong></div>`,(box,index,frame)=>{
+        const chart=box.querySelector(".fn-latency");
+        chart.querySelectorAll("meter").forEach((meter,i)=>{
+          meter.value=frame[i+2];
+          meter.nextElementSibling.textContent=meter.value+" ms";
+          meter.parentElement.classList.toggle("fn-slow",index===1&&i===2);
+        });
+        chart.querySelector("strong").textContent="Sample request · "+(frame[2]+frame[3]+frame[4])+" ms";
+      });
+  }
   if (films[id]) {
     const [file,title] = films[id];
     film(host,...films[id]);

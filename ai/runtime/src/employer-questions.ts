@@ -8,6 +8,14 @@ export const employerGuides: Record<string,string> = {
   Atlassian:"https://www.atlassian.com/company/careers/resources/interviewing/engineering",
   "Jane Street":"https://blog.janestreet.com/what-a-jane-street-dev-interview-is-like/",
 };
+
+/** Human-readable provenance. A hiring guide never proves that an employer asked this exact prompt. */
+export function questionSourceLabel(q: InterviewPrompt): string {
+  if (q.report) return `Candidate report — not employer-published · [${q.report.company} interview report](${q.report.url}) · Paraphrased`;
+  if (q.official) return `${q.official.published ? "Employer-published example — not a candidate report" : "Guide-based practice — not an employer-published question"} · [${q.official.company}](${q.official.url})`;
+  return "Original practice — Tech Mastery Hub";
+}
+
 const accounts={
   prime:"tcs-interview-experience-for-tcs-prime-off-campus-2023-24",
   dev:"tcs-interview-experience-for-software-engineer-role",

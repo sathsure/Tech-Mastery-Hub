@@ -29,6 +29,9 @@ const topics: Record<string,string> = {
 };
 
 const curated=[...employerQuestions,...interviewBank];
+export function isExperienceQuestion(id:string) {
+  return id.startsWith("experience/") || ["practice/ai-ownership","round/ownership","round/project","round/delivery"].includes(id);
+}
 export function provenance(q:InterviewPrompt) {
   const source=q.official ?? q.report;
   return {
@@ -36,7 +39,7 @@ export function provenance(q:InterviewPrompt) {
       q.official?"Guide-based practice":"Original practice",
     checked:q.report?.checked ?? (q.official && ["Amazon","Microsoft"].includes(q.official.company) ? "2026-12-28" : undefined),
     date:q.report?q.report.interviewDate ?? "Interview date unknown":source?"Guide date unknown":"Undated",
-    phase:q.solution?"Coding and tests":q.id.startsWith("experience/") || ["round/ownership","round/project","round/delivery"].includes(q.id)
+    phase:q.solution?"Coding and tests":isExperienceQuestion(q.id)
       ?"Experience":q.skills?.includes("System Design")?"Design and trade-offs":"Technical discussion"
   };
 }
@@ -92,6 +95,7 @@ export function selectPractice(message:string, notes:QuestionEntry[], random:()=
     remaining-=cost;
     return true;
   }
+  if(!company && mode!=="reported" && skills.length) take(experience(skills[0]));
   const prioritize=(pool:InterviewPrompt[])=>fresh(pool).sort((a,b)=>Number(relevant(b))-Number(relevant(a)));
   if(company) {
     // Fill the chosen skills first, including discussion before unrelated coding.
@@ -107,7 +111,7 @@ export function selectPractice(message:string, notes:QuestionEntry[], random:()=
     const count=minutes>=90?3:minutes>=60?2:1;
     for(const task of prioritize(options.filter(q=>q.solution))) {
       take(task);
-      if(picked.length>=count) break;
+      if(picked.filter(q=>q.solution).length>=count) break;
     }
   }
   const discussion=options.filter(q=>!q.solution);

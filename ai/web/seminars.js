@@ -32,6 +32,7 @@ const paths = [
     ["86cQJ0MMses","Computerphile","How the TLS handshake works","See how the browser checks the server's identity and agrees on keys for a private conversation.",1019,"loop"]
   ], "network", "blue"],
   ["Java and memory", [
+    ["dZh68SpsgoI","Cloud X Berry","Object-oriented programming in pictures","Connect objects, classes and inheritance to the way a program models everyday things.",1093,"layers"],
     ["450maTzSIvA","Guru99","Stack, heap and object references","Follow a variable and the object it points to. What happens to each when a method returns?",134,"layers"],
     ["SAk-6gVkio0","Computerphile","How CPU caches work","See why fetching nearby data can be faster than looking up scattered values in memory.",2093,"chip"],
     ["JLFjY6Ixct8","Douglas Hawkins / Devoxx","Inside the JVM","Follow Java bytecode into the virtual machine and see how frequently used code becomes machine instructions.",2890,"window"]

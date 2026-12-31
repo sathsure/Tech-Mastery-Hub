@@ -1,5 +1,7 @@
 /* Checks the Role Readiness Test bank and scoring. Run: node IT_Roles_Terminology_Atlas/role-test.test.js */
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
 const bank = require("./role-test-data-5.js");
 const E = require("./role-test-engine.js");
 const A = require("./it-atlas-data.js");
@@ -68,6 +70,35 @@ check("levels: thresholds", () => {
   assert.equal(E.levelOf(70).name, "Interview-ready");
   assert.equal(E.levelOf(40).name, "Developing");
   assert.equal(E.levelOf(39).name, "Beginner");
+});
+
+check("career states: roadmap and readiness gaps are explicit and match Atlas roles", () => {
+  const missingRoadmaps = A.roadmapStatus?.unavailable || [];
+  const atlasNames = new Set(A.roles.map((r) => r.name));
+  for (const name of missingRoadmaps) assert.ok(atlasNames.has(name), `${name} is marked missing but is not an Atlas role`);
+  for (const role of bank.roles) assert.equal(E.readinessAvailable(bank, role.name), true, `${role.name} should have a readiness test`);
+  for (const role of A.roles) {
+    const expected = bank.roles.some((r) => r.name === role.name);
+    assert.equal(E.readinessAvailable(bank, role.name), expected, `${role.name}: readiness state`);
+  }
+});
+
+check("career sharing: role links keep experience and route parsing applies it", () => {
+  const atlasSource = fs.readFileSync(path.join(__dirname, "IT_Roles_Terminology_Atlas.js"), "utf8");
+  const atlasHtml = fs.readFileSync(path.join(__dirname, "IT_Roles_Terminology_Atlas.html"), "utf8");
+  assert.match(atlasSource, /roles\/\$\{slug\(A\.roles\[i\]\.name\)\}\/\$\{sal\.exp\}/);
+  assert.match(atlasSource, /if \(years && Number\.isFinite\(\+years\)/);
+  assert.match(atlasHtml, /data-tab="roletest">Role readiness test/);
+});
+
+check("job skill matching: C, C++ and C# stay distinct and gap skills are tracked", () => {
+  const marketSource = fs.readFileSync(path.join(__dirname, "..", "ai", "web", "market.js"), "utf8");
+  for (const skill of ["C++", "C#", "C", "Jira", "Postman", "Go", "Figma", "Azure", "Confluence", "Databricks", "Snowflake"]) {
+    assert.ok(marketSource.includes(`["${skill}"`), `${skill} is missing from tracked job skills`);
+  }
+  assert.ok(marketSource.includes('["C++",/\\bC\\+\\+\\b/i]'), "C++ must use an exact C++ token");
+  assert.ok(marketSource.includes('["C#",/\\bC#\\b/i]'), "C# must be a distinct skill");
+  assert.ok(marketSource.includes('["C",/\\bC\\b(?!\\s*[+#])/i]'), "C must not match C++ or C#");
 });
 
 console.log(results.join("\n"));

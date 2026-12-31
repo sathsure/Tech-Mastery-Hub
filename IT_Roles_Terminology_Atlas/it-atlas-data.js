@@ -1670,6 +1670,18 @@ const ATLAS = {
    * m = typical years of experience before people are hired into the role.
    * grow = a step up in the same track · lead = people leadership · pivot = a switch with good growth
    * narrower = a specialisation of this role (sideways: you'd drop part of what you do now). */
+  roadmapStatus: {
+    /* The repository has no matching study roadmap for these Atlas roles. */
+    unavailable: [
+      "CTO / CIO",
+      "Game Developer",
+      "IT Support / Help Desk (L1/L2)",
+      "Pre-Sales / Solutions Consultant",
+      "UX Researcher",
+      "XR (AR/VR) Developer"
+    ]
+  },
+
   careerMoves: {
     "Forward Deployed Engineer (FDE)": { m: 3, grow: ["AI Solutions Architect", "Tech Lead"], lead: ["Engineering Manager"], pivot: ["AI Product Manager", "Solutions / Sales Engineer"], narrower: [] },
     "AI Agent Engineer": { m: 2, grow: ["AI / LLM Engineer", "AI Solutions Architect"], lead: ["Engineering Manager"], pivot: ["Forward Deployed Engineer (FDE)", "AI Evaluation (Evals) Engineer"], narrower: ["Context / Prompt Engineer", "AI Automation Engineer"] },

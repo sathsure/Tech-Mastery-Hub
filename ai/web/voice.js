@@ -1,7 +1,7 @@
 // Voice notes belong to the current interview view. Only the reviewed text enters chat.
 import { transcribeClip } from "./transcribe.js";
 
-const privacy = "Your browser may process speech online. Only the transcript goes to the tutor.";
+const privacy = "Privacy: live dictation may use your browser’s online speech service. If local fallback is needed, a downloaded English model processes the recording on this device. Only the reviewed transcript is sent to the tutor.";
 const fallback = "Use your keyboard’s dictation button or type your answer.";
 const maxLength = 2000; // Matches the chat API's message limit.
 

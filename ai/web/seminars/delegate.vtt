@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.098
+Welcome! How would you handle clicks on a thousand product cards?
+
+00:00:04.098 --> 00:00:06.333
+Start with one listener on the grid.
+
+00:00:06.333 --> 00:00:10.560
+A shopper taps an icon inside a button. The click bubbles through
+
+00:00:10.560 --> 00:00:12.033
+the button to the grid.
+
+00:00:12.033 --> 00:00:16.119
+The target is the icon. Ask for its closest matching button. This
+
+00:00:16.119 --> 00:00:19.400
+also works when the shopper hits the button directly.
+
+00:00:19.400 --> 00:00:23.979
+What if the click lands between cards? Ignore it unless the button
+
+00:00:23.979 --> 00:00:26.167
+exists and belongs to this grid.
+
+00:00:26.167 --> 00:00:30.445
+Read the product code from the button. Send that code to the cart,
+
+00:00:30.445 --> 00:00:33.000
+even if the card was added a second ago.
+
+00:00:33.000 --> 00:00:37.086
+This is called event delegation. Let clicks bubble to a stable
+
+00:00:37.086 --> 00:00:38.967
+parent and handle them there.
+

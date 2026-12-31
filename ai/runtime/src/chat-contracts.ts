@@ -35,6 +35,7 @@ export interface MockState {
   scores: Array<number | null>;
   /** First position using the new scenarios. Older saved chats lack this field. */
   scenarioFrom?: number;
+  evidence?: Array<{flags:number;gap?:number;feedback?:string;model?:boolean}|null>;
   minutes?: number;
   endsAt?: number;
   coding?: boolean;

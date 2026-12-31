@@ -1,3 +1,4 @@
+import {spokenQuestions} from "./resume.js";
 import { fetchCatalog, fetchEntry, searchNotes, streamChat, suggestQuestions } from "./api.js";
 import { openWorkshop, workshopShortcut } from "./workshop.js";
 import { coachPages, renderCoach, navigation, bindCoach, restoreCoach } from "./coach.js";
@@ -21,6 +22,7 @@ let countdown;
 const composer = $("#composer");
 const sendButton = $("#send");
 const voice = setupVoice(composer, input, autosize);
+$("#voice").addEventListener("click",()=>window.speechSynthesis?.cancel(),true);
 const topicFilter = $("#topic-filter");
 
 const state = {
@@ -157,7 +159,7 @@ function pushScreen(id, page = null) {
 
 /** Update the current screen's chat without adding a history entry. */
 function replaceScreen(id) {
-  const url = ["brain","interview","fundamentals","seminars"].includes(state.page) && new URLSearchParams(location.search).get("view") === state.page
+  const url = ["brain","library","interview","fundamentals","seminars"].includes(state.page) && new URLSearchParams(location.search).get("view") === state.page
     ? location.search : screenUrl(id, state.page);
   history.replaceState({ ...history.state, tmh:nav.at, c:id, page:state.page }, "", url);
 }
@@ -588,6 +590,7 @@ function leaveAtlas() {
 addEventListener("message", event => {
   if (event.origin !== location.origin || !atlasFrame || event.source !== atlasFrame.contentWindow || event.data?.source !== "atlas") return;
   const { type } = event.data;
+  if (type === "brain") { location.assign("/?view=brain"); return; }
   if (type === "close") leaveAtlas();
   else if (type === "route" && !atlasView.hidden && typeof history.state?.atlas === "string") {
     const section = String(event.data.hash || "overview").slice(0, 200);
@@ -609,12 +612,6 @@ document.addEventListener("click", event => {
   event.preventDefault();
   if (target.dataset.atlas?.startsWith("roletest")) {
     openPage("interview");
-    const link = thread.querySelector('a[href*="practice=1"]');
-    if (link) {
-      link.hash = target.dataset.atlas;
-      link.scrollIntoView({block:"center"});
-      link.focus();
-    }
     return;
   }
   openAtlas(target.dataset.atlas || "overview");
@@ -622,6 +619,7 @@ document.addEventListener("click", event => {
 
 // ---------- Learning pages ----------
 function syncPage() {
+  window.speechSynthesis?.cancel();
   closeExtraActions();
   if (!state.page && composer.parentElement !== $("#chat")) $("#chat").append(composer);
   topicFilter.closest(".topic-filter").classList.toggle("active", Boolean(topicFilter.value));
@@ -629,7 +627,7 @@ function syncPage() {
   $("#chat-title").textContent = label;
   document.title = label + " · Tech Mastery Hub";
   document.body.dataset.view = state.page || "chat";
-  const active = state.page !== "map" && state.catalog && guideTopic(state.page, state.catalog) ? "library" : state.page;
+  const active = state.page !== "map" && state.catalog && guideTopic(state.page, state.catalog) ? "brain" : ["library","paths","tools","fundamentals","map"].includes(state.page) ? "brain" : state.page;
   for (const link of document.querySelectorAll("#topic-list [data-page]")) {
     if (link.dataset.page === state.page) link.setAttribute("aria-current","page");
     else link.removeAttribute("aria-current");
@@ -637,7 +635,7 @@ function syncPage() {
   for (const item of document.querySelectorAll("#hub-nav [data-page]")) {
     if (item.dataset.page === active) {
       item.setAttribute("aria-current", "page");
-      item.closest(".hub-group").open = true;
+      if(item.closest(".hub-group")) item.closest(".hub-group").open = true;
     }
     else item.removeAttribute("aria-current");
   }
@@ -645,17 +643,25 @@ function syncPage() {
   updateNavButtons();
 }
 
+function notebookLink(page,note){
+  if(page==="fundamentals")return "?view=library"+(note?"&note="+encodeURIComponent(note):"");
+  if(["paths","tools"].includes(page))return "?view=library";
+  const book=page==="map"?"web-architecture":guideTopic(page,state.catalog)?.id;
+  return book?"?view=library&book="+encodeURIComponent(book)+(page==="map"?"&journey=checkout":""):"";
+}
+
 function openPage(page, trigger) {
   if (!Object.hasOwn(coachPages, page)) return;
   closeSidebar();
   closeOverlays();
+  const legacy=notebookLink(page,trigger?.dataset.fundamental);
+  if(legacy)page="library";
   if (state.page !== page) pushScreen(null,page);
+  if(legacy)history.replaceState(history.state,"",legacy);
   if (page === "seminars" && trigger?.dataset.course) {
     history.replaceState(history.state, "", "?view=seminars&film="+encodeURIComponent(trigger.dataset.course));
   }
-  if (page === "fundamentals" && trigger?.dataset.fundamental) {
-    history.replaceState(history.state, "", "?view=fundamentals&topic="+encodeURIComponent(trigger.dataset.fundamental));
-  }
+
   if (page === "interview" && trigger?.classList.contains("tb-edit")) {
     history.replaceState({...history.state,editSkills:true}, "");
   }
@@ -707,8 +713,13 @@ function assistantHead(message) {
   const mode = message.done?.answerMode ?? meta.answerMode;
   const model = mode === "claude" && message.done ? `<span class="mode">${escapeHtml(prettyModel(message.done.model ?? state.catalog?.model))}</span>` : "";
   // Read the local source without losing the thread. GitHub is available in the viewer.
-  const top = Array.from((message.content || "").matchAll(/\[(\d{1,2})\]/g), m => meta.evidence[Number(m[1])-1]).find(Boolean) ?? meta.evidence[0];
-  const sources = top ? `<button type="button" class="src-btn" data-entry-open="${escapeHtml(top.id)}">${icon("book")}Read source</button>` : "";
+  const cited = [...new Set(Array.from((message.content || "").matchAll(/\[(\d{1,2})\]/g), match => Number(match[1])))]
+    .filter(number => number >= 1 && number <= meta.evidence.length);
+  const sourceNumbers = cited.length ? cited : meta.evidence.map((_, index) => index + 1);
+  const sources = sourceNumbers.length ? `<span class="src-list" aria-label="Answer sources">${sourceNumbers.map(number => {
+    const entry = meta.evidence[number - 1];
+    return `<button type="button" class="src-btn" data-entry-open="${escapeHtml(entry.id)}" aria-label="Open source ${number}: ${escapeHtml(entry.question)}">${number}</button>`;
+  }).join("")}</span>` : "";
   const mock = message.done?.mock;
   const step = mock ? `<progress aria-label="Interview questions answered" value="${mock.index}" max="${mock.ids.length}"></progress>` : "";
   const interviewing = mock || message.done?.view === "mock";
@@ -842,7 +853,7 @@ function updateAssistant(element, message, { final, status } = {}) {
     const subject = question.trim().toLowerCase().replace(/^explore /, "");
     const guide = state.catalog.topics.find(item => item.guide && item.label.toLowerCase() === subject);
     if (guide && message.done.view === "overview") {
-      element.querySelector(".guide-slot").innerHTML = `<button data-page="${guideId(guide.id)}">${icon("book")} Open the full ${escapeHtml(guide.label)} guide ${icon("arrow")}</button>`;
+      element.querySelector(".guide-slot").innerHTML = `<button data-page="${guideId(guide.id)}">${icon("book")} Open the ${escapeHtml(guide.label)} notebook ${icon("arrow")}</button>`;
     }
     element.querySelector(".decision-slot").innerHTML = decisionPanel(question, message.done.view);
   }
@@ -864,6 +875,7 @@ function renderThread({ scrollTop } = {}) {
   syncPage();
   if (!messages.length) {
     $("#chat").append(composer);
+    thread.onkeydown=null;
     thread.innerHTML = renderCoach(state.page, state.catalog);
     if (state.page === "brain") mountBrain(thread.querySelector(".tech-brain"), () => pushScreen(null,"brain"));
     $("#composer-home")?.append(composer);
@@ -1101,14 +1113,15 @@ async function send(rawText, { replaceFrom, plan, overview, mock, fromComposer =
     if (state.page !== "interview" && !conversation.messages.at(-1)?.done?.view?.startsWith("mock") && isPracticeCommand(text)) {
       input.value = "";
       openPage("interview");
-      const select = $("#practice-topic");
       const skill = text.replace(/^quiz me on |^revise |^mock interview on /i,"").trim().toLowerCase();
-      const choice = select && [...select.options].find(o=>o.textContent.toLowerCase()===skill);
-      if (choice) {
-        $("#practice-library").open = true;
-        select.value = choice.value;
-        select.dispatchEvent(new Event("change"));
-        select.scrollIntoView({block:"center"});
+      const choice=state.catalog.interviewSkills.find(row=>[row.name,...row.aliases].some(name=>name.toLowerCase()===skill));
+      if(choice){
+        const select=$("#skill-picker");
+        if(select){
+          $("#clear-skills").click();
+          select.value=choice.name;
+          select.dispatchEvent(new Event("change"));
+        }
       }
       return;
     }
@@ -1198,6 +1211,7 @@ async function send(rawText, { replaceFrom, plan, overview, mock, fromComposer =
       saveConversation(conversation);
       const round = assistant.done?.mock;
       if (round?.ids[round.index]) {
+        if(spokenQuestions && state.conversation===conversation && !document.hidden) view.querySelector(".speak-prompt")?.click();
         try {
           const previous = JSON.parse(sessionStorage.getItem("interviewRecent") || "[]");
           const seen = new Set([round.ids[round.index], ...previous]);
@@ -1259,6 +1273,14 @@ function updateComposerHint() {
   updateClock(mock);
   composer.classList.toggle("coding",!!mock?.coding);
   composer.classList.toggle("answering",Boolean(mock));
+  const note = composer.querySelector(".composer-note");
+  if (note) {
+    note.textContent = mock
+      ? "Interview active: your next message is scored as this answer. Choose End interview to stop."
+      : "Answers use the hub’s notes. Open a source to check the details.";
+    note.style.display = mock ? "block" : "";
+    note.setAttribute("aria-live","polite");
+  }
   voice.setEnabled(Boolean(mock) && !state.controller && !state.page);
   queueMicrotask(renderSuggestion);
   updatePlaceholder();
@@ -1360,7 +1382,7 @@ function launchWorkshop(id) {
   dismissMatches();
   openWorkshop(id, question => {
     if (topicFilter.value && !activeMock(state.conversation.messages)) {
-      toast("Choose All topics in the topic filter to ask this question.");
+      toast("Start a new chat to ask about another topic.");
       return;
     }
     askFromNavigation(question).catch(actionFailed);
@@ -1492,7 +1514,8 @@ function submitPlan(index) {
   const items = [...view.querySelectorAll("input[data-check]:checked")].map(box => ({ label: box.dataset.label || "Item", ...(box.dataset.topic ? { topic: box.dataset.topic } : {}) }));
   if (!items.length) return toast("Select at least one topic first", "error");
   // The roadmap's own title ("Roadmap: Forward Deployed Engineer"), else the answer's first heading.
-  const title = message.meta?.evidence[0]?.kind === "roadmap" ? message.meta.evidence[0].question : (view.querySelector(".md h1, .md h2, .md strong")?.textContent ?? "").trim();
+  const firstEvidence = message.meta?.evidence?.[0];
+  const title = firstEvidence?.kind === "roadmap" ? firstEvidence.question : (view.querySelector(".md h1, .md h2, .md strong")?.textContent ?? "").trim();
   const names = items.map(item => item.label);
   const kind = checklistKind(message);
   const list = `${names.slice(0, 6).join(", ")}${names.length > 6 ? ` and ${names.length - 6} more` : ""}`;
@@ -1690,7 +1713,7 @@ $("#palette-input").addEventListener("input", event => {
   if (!query) return renderPaletteResults([], null);
   paletteTimer = setTimeout(async () => {
     try {
-      const result = await searchNotes(query, 10);
+      const result = await searchNotes(query, 50);
       if ($("#palette-input").value.trim() === query) renderPaletteResults(result.hits, result);
     } catch (error) {
       toast(friendlyError(error.message), "error");
@@ -1791,7 +1814,9 @@ async function start() {
   loadNav();
   const view = params.get("view");
   // Older film, outline and ?step= links open the continuous guide.
-  const page = ["film","guided"].includes(view) ? "map" : Object.hasOwn(coachPages, view) ? view : "home";
+  let page = ["film","guided"].includes(view) ? "map" : Object.hasOwn(coachPages, view) ? view : "home";
+  const legacy=notebookLink(page,params.get("topic"));
+  if(legacy){page="library";history.replaceState(history.state,"",legacy)}
   loadConversation(params.get("c"), { animate: false, remember: false, page });
   // After a reload, return to where this screen was scrolled.
   const top = nav.scroll[nav.at];

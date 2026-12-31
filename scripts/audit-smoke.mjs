@@ -39,22 +39,19 @@ try {
   await page.keyboard.press("Escape");
 
   await page.goto(base+"?q="+encodeURIComponent("/quiz Java"));
-  await page.waitForSelector("#practice-notes [data-ask]");
-  assert.equal(await page.inputValue("#practice-topic"),"java");
-  assert.equal(await page.locator(".round-prompt").count(),0);
-  await page.click('a[href*="practice=1"]');
-  await page.waitForSelector("#rtRoot button");
-  assert.ok(await page.isHidden("#sectionMenu"));
+  await page.waitForSelector('#resume-panel [data-skill="Java"][aria-pressed=true]');
+  assert.equal(await page.locator("#practice-library,#practice-notes,.round-prompt").count(),0);
   await page.goto(base+"#atlas/overview");
   const atlas=page.frameLocator("#atlas-view iframe");
-  for(const id of ["roles","ladder","lifecycle","stack","glossary","mypath","pay","salary","abroad","overview"]){
+  for(const id of ["roles","ladder","lifecycle","glossary","mypath","pay","salary","abroad","overview"]){
     await atlas.locator("#sectionMenu").click();
     await atlas.locator("#sectionLinks [data-tab="+id+"]").click();
     await atlas.locator("#"+id+".active").waitFor();
     assert.ok(await atlas.locator("html").evaluate(el=>el.scrollWidth<=el.clientWidth+1),id);
   }
-  await atlas.locator("#overviewFilter").fill("C++");
-  await atlas.locator("#roleSearch button").click();
+  await atlas.locator("#sectionMenu").click();
+  await atlas.locator("#sectionLinks [data-tab=roles]").click();
+  await atlas.locator("#roleFilter").fill("C++");
   await atlas.locator("#roles.active").waitFor();
   assert.equal(await atlas.locator("#roleFilter").inputValue(),"C++");
   await page.goto(base+"#atlas/compare/game-developer,embedded-firmware-engineer/7");

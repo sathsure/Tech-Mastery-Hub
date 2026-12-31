@@ -26,11 +26,14 @@
   <link rel="stylesheet" href="/app/layout.css" />
   <link rel="stylesheet" href="/app/video-player.css" />
   <script type="module" src="/app/app.js"></script>
+<link rel="stylesheet" href="/app/notebooks.css">
+  <link rel="stylesheet" href="/app/reader.css" />
+  <link rel="stylesheet" href="/app/revision.css" />
 </head>
 <body data-view="home">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs><linearGradient id="g-brand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset=".55" stop-color="#7c3aed"/><stop offset="1" stop-color="#0ea5a4"/></linearGradient></defs>
-    <symbol id="i-logo" viewBox="0 0 32 32" stroke="none"><path fill="#5343e2" d="m16 15 16 8-16 8-16-8Z"/><path fill="#8b84ff" d="m16 8 16 8-16 8-16-8Z"/><path fill="#5143dc" d="m16 1 16 8-16 8L0 9Z"/><path fill="white" d="m16 5 8 4-8 4-8-4Z"/></symbol>
+    <symbol id="i-logo" viewBox="0 0 48 48" stroke="none"><rect width="48" height="48" rx="14" fill="#5744df"/><path d="M8 13Q16 12 22 17V37Q16 32 8 33Z" fill="white"/><path d="M26 17Q32 12 40 13V33Q32 32 26 37Z" fill="#b6f3ed"/><path d="m13 19 5 5-5 5m22-10-5 5 5 5" stroke="#5744df" fill="none" stroke-width="2.5" stroke-linejoin="round"/></symbol>
     <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H15v-6H9v6H3Z"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-pause" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9v6m5-6v6"/></symbol>
@@ -121,7 +124,7 @@
 
       <nav class="side-scroll" aria-label="Topics and history">
         <div id="hub-nav"></div>
-        <details class="side-section" data-section="shortcuts">
+        <details class="side-section" data-section="shortcuts" hidden>
           <summary><svg class="icon chevron"><use href="#i-chevron"></use></svg>Topic shortcuts</summary>
           <ul class="nav-list" id="topic-list"></ul>
         </details>
@@ -174,10 +177,9 @@
           </div>
           <div class="composer-bar">
             <div class="composer-tools">
-              <button type="button" data-page="interview" class="resume-shortcut"><svg class="icon"><use href="#i-clip"></use></svg>Use résumé</button>
               <button class="tool-btn suggest-use" id="suggest-use" type="button" data-action="use-suggestion" title="Use suggestion" aria-label="Use suggestion" hidden><svg class="icon"><use href="#i-arrow"></use></svg><span>Use suggestion</span></button>
               <button class="tool-btn" type="button" data-action="slash" title="Commands" aria-label="Commands"><span class="slash">/</span><span class="tool-label">Commands</span></button>
-              <label class="topic-filter" title="Limit answers to one topic">
+              <label hidden class="topic-filter" title="Limit answers to one topic">
                 <svg class="icon"><use href="#i-filter"></use></svg>
                 <select id="topic-filter" aria-label="Topic filter"><option value="">All topics</option></select>
               </label>

@@ -1,0 +1,47 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.786
+Welcome! Imagine a checkout button. The browser must read its HTML
+
+00:00:04.786 --> 00:00:08.000
+before our script can attach a click handler.
+
+00:00:08.000 --> 00:00:12.514
+An ordinary external script stops the parser. The browser waits for
+
+00:00:12.514 --> 00:00:15.967
+the file, runs it, then continues building the page.
+
+00:00:15.967 --> 00:00:20.419
+With async, reading continues during the download. Execution can
+
+00:00:20.419 --> 00:00:24.667
+still interrupt parsing. That works for independent analytics.
+
+00:00:24.667 --> 00:00:28.972
+What if the file arrives first? The button is still missing. Calling
+
+00:00:28.972 --> 00:00:32.467
+add event listener on a missing element throws an error.
+
+00:00:32.467 --> 00:00:36.827
+With defer, the browser downloads in parallel and waits until
+
+00:00:36.827 --> 00:00:39.500
+parsing ends. Now the button is ready.
+
+00:00:39.500 --> 00:00:44.051
+Defer also preserves the order of classic scripts. Put the helper
+
+00:00:44.051 --> 00:00:46.533
+first so the app can call it safely.
+
+00:00:46.533 --> 00:00:49.200
+Did you know?
+
+00:00:49.200 --> 00:00:53.837
+When both appear on an external classic script, async wins. Choose
+
+00:00:53.837 --> 00:00:55.567
+defer when order matters.
+

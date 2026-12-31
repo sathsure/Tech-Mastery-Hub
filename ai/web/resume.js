@@ -5,6 +5,7 @@ import { escapeHtml as esc, icon } from "./render.js";
 const MAX_FILE = 8 * 1024 * 1024;
 // Remember confirmed catalog names only, until this page is closed or reloaded.
 let confirmed = [];
+export let spokenQuestions=false;
 let sourceMode = "mixed";
 export const practiceSkills = () => [...confirmed];
 
@@ -69,8 +70,8 @@ export function detectSkills(text, skills, longestOnly=false) {
 }
 
 export function interviewPage(skills) {
-  return `<header class="coach-intro"><h2>Practice for your interview</h2>
-    <p>Choose your skills or a company. Review the round before you start.</p></header>
+  return `<header class="coach-intro"><h2>Mock interview</h2>
+    <p>Speak or type your answers. Get a private review when the round ends.</p></header>
     <section id="resume-panel">
       <div class="resume-entry">
         <input type="file" id="resume-file" accept=".pdf,.docx,.txt,.md" hidden>
@@ -83,7 +84,7 @@ export function interviewPage(skills) {
         <button class="subject" id="read-skills">Find my skills</button>
       </div>
       <div role="status" id="resume-message"></div>
-      <form class="profile-editor" aria-label="Tech Brain skills">
+      <details class="profile-fold"><summary>Review and save detected skills</summary><form class="profile-editor" aria-label="Tech Brain skills">
         <div class="profile-head">
           <button type="button" class="profile-toggle" id="edit-profile" aria-expanded="false" aria-controls="profile-fields">${icon("network")} My Tech Brain skills <span id="profile-count">0</span> ${icon("chevron")}</button>
         </div>
@@ -103,7 +104,7 @@ export function interviewPage(skills) {
           <button type="button" data-page="brain" id="profile-link" hidden>Open Tech Brain ${icon("arrow")}</button>
         </div>
         <nav id="profile-result" aria-label="Skills on your Tech Brain map" hidden></nav>
-      </form>
+      </form></details>
       <div class="skills-heading"><label for="skill-picker">Interview skills <span id="focus-count"></span></label>
         <button class="plain-link" id="clear-skills">Clear</button></div>
       <div id="resume-tags" class="topic-strip"></div>
@@ -115,14 +116,12 @@ export function interviewPage(skills) {
       ${[["mixed","Mix both"],["reported","Candidate reports"],["practice","Mock questions"]].map(([id,text],i)=>
         `<label><input type="radio" name="source" value="${id}" ${i===0?"checked":""}>${text}</label>`).join("")}</fieldset>
       ${roundControls()}
+      ${"speechSynthesis" in window?'<label class="round-coding"><input id="read-questions" type="checkbox" '+(spokenQuestions?"checked":"")+'> Read each question aloud</label>':""}
       <p class="fine-print" id="coverage" aria-live="polite"></p>
       <button class="coach-btn primary" id="begin-interview" disabled>Start interview ${icon("arrow")}</button>
       <p class="fine-print">Your résumé stays on this device. The tutor receives only your selections and answers.</p>
     </section>
-    <details class="disclose rows"><summary>${icon("layers")} More interview practice ${icon("chevron")}</summary>
-      <button class="link-row" data-ask="Interview prep" data-overview="interview-prep">Prepare for a role ${icon("chevron")}</button>
-      <button class="link-row" data-ask="Revise">Review flashcards ${icon("chevron")}</button>
-    </details>`;
+`;
 }
 
 export function setupInterview(root,skills,bank=[]) {
@@ -249,6 +248,7 @@ export function setupInterview(root,skills,bank=[]) {
     }
   };
   expandProfile(!!history.state?.editSkills);
+  if(history.state?.editSkills)find(".profile-fold").open=true;
   find("#reset-profile").onclick=()=>{
     draft.clear();
     imported=false;
@@ -265,6 +265,7 @@ export function setupInterview(root,skills,bank=[]) {
       profileStatus.scrollIntoView({block:"nearest"});
       return;
     }
+    spokenQuestions=!!find("#read-questions")?.checked;
     confirmed = [...selected];
     sourceMode = find("[name=source]:checked").value;
   });
@@ -293,7 +294,7 @@ export function setupInterview(root,skills,bank=[]) {
     const profileMatches=detectSkills(text,catalog,true);
     for (const name of profileMatches) draft.add(canonicalSkill(name));
     imported=profileMatches.length>0;
-    if(profileMatches.length) expandProfile(true);
+    if(profileMatches.length){find(".profile-fold").open=true;expandProfile(true);}
     selected.clear();
     tags = found.length ? found : defaults;
     found.forEach(name=>selected.add(name));

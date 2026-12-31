@@ -73,6 +73,34 @@
     min-height: 40px;
     flex-shrink: 0;
   }
+  .lightbox-tools button,
+  .score-btn,
+  .guide-jumps button,
+  .recent-del {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .cite {
+    position: relative;
+  }
+  .cite::after {
+    content: "";
+    position: absolute;
+    inset: -13px;
+  }
+  .guide-jumps {
+    flex-wrap: wrap;
+  }
+  .guide-jumps button {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .composer-tools {
+    max-width: 100%;
+  }
+  .topic-filter {
+    max-width: min(180px, 55vw);
+  }
   .guide-shortcuts button, .guide-jumps button, .guide-meta button, .welcome .prompt-head button,
   .tech-brain :is(.tb-motion, .tb-more, .tb-edit), .lesson-visual .flow-play,
   .round-heading button, .round-actions button, .path-tools button, .msg .src-btn, .viewer-follow .chip,
