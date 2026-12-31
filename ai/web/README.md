@@ -11,6 +11,14 @@
 - [Checkout](http://127.0.0.1:8787/?view=library&book=web-architecture&journey=checkout) follows the request and response inside Web Architecture. Search the notebook shelf for a tool, topic or workflow.
 - [Career Atlas](http://127.0.0.1:8787/#atlas/overview) provides profile import, role research and job search.
 
+## Reading a notebook
+
+Use **Contents** to filter by difficulty or find a chapter. The edge arrows, keyboard arrows and horizontal swipes turn pages. Type a number to jump. The paper keeps the same dimensions at a given viewport size. Scroll within it to finish a long example. Turning the page resets its scroll position. The reader respects reduced motion.
+
+In [Java](http://127.0.0.1:8787/?view=library&book=java&page=1), predict which method runs, then [try the food order](http://127.0.0.1:8787/?view=library&book=java&section=order). The simulator highlights the active statement and shows how the price changes. Select **Cheat sheet** to review the collection hierarchy, JVM execution, streams and interview traps. The numbered shortcut returns to your previous page.
+
+Use named links such as [Connecting the dots](http://127.0.0.1:8787/?view=library&book=spring&section=connect) and [Java revision](http://127.0.0.1:8787/?view=library&book=java&section=sheet). Older edition links are mapped to pages in the unified reader.
+
 ## Video seminars
 
 [Course chapters](http://127.0.0.1:8787/?view=seminars) follows one order through 14 narrated chapters in five folders. Begin with the trip from click to receipt. Continue through API design, identity and access, server internals and reliable checkout. Videos start paused; press play when ready. The first chapter also has a local practice cart: change the quantity, inspect the API payload and try commit or rollback without placing a real order. [Recommended talks](http://127.0.0.1:8787/?view=seminars&tab=references) links to six external presentations.
@@ -47,16 +55,15 @@ The diagram data in `visual-examples.js` uses the headings in the guides and `kn
 
 Guide examples live in `guide-stories.js`. With Chrome and `playwright-core`, run `node scripts/reader-smoke.mjs` against the local tutor to check playback, search, keyboard navigation and phone layouts. To regenerate the three MP4 files after editing the drawings, run `node scripts/guide-clips.mjs` from the repository root.
 
-## Tech brain
+## Tech Brain
 
-[Explore the visual map](http://127.0.0.1:8787/?view=brain) or [follow an order](http://127.0.0.1:8787/?view=brain&path=0) from the Buy button to a database row. Choose a branch, search for an abbreviation or select **All names** to see the whole directory. Each tool opens a short explanation, its main parts and its links to other tools.
+[Explore the visual map](http://127.0.0.1:8787/?view=brain) or [follow an order](http://127.0.0.1:8787/?view=brain&path=0) from the Buy button to a database row. Choose a branch or search for a name or abbreviation. Each tool opens a short explanation, its main parts and its links to other tools.
 
 - [JMS](http://127.0.0.1:8787/?view=brain&tool=jms) shows how an API, a library and a broker fit together. In **Send a receipt**, switch brokers to see which library the Java code needs.
-- [Docker and Kubernetes](http://127.0.0.1:8787/?view=brain&mode=compare&from=docker&to=k8s) shows two ways to get an image onto a worker. Switch between **Via registry** and **Preloaded** to follow each path.
-- [Cloud providers](http://127.0.0.1:8787/?view=brain&group=cloud) groups services by job. Compare providers to find services for the same task, then open a service to see how it connects to the rest of the stack.
+- [Docker and Kubernetes](http://127.0.0.1:8787/?view=brain&tool=docker) shows two ways to get an image onto a worker. Switch between **Via registry** and **Preloaded** to follow each path.
+- [Cloud providers](http://127.0.0.1:8787/?view=brain&group=cloud) groups services by job. Select a provider, then open a service to see how it connects to the rest of the stack.
 - **Add my skills** opens Interview prep. Review the matches under **My Tech Brain skills** and choose **Submit**. Select a color on the résumé screen or the map to see matching topics. Green marks saved skills, blue marks related skills, purple suggests next steps, orange shows alternatives, and gray means the map has no close match. These suggestions come from rules and connections and can miss relevant skills.
 - Read each arrow as a sentence. Purple marks definitions or parts, blue marks implementation or support, teal marks use or a connection, and amber marks history. Every relationship has a written label. When several names share an arrow, read the label once for each name.
-- **Compare** explains shared jobs and switching costs. A dashed panel separates alternatives or partial overlap from actual connections. A path can be explored in either direction. Its arrows keep their original meaning.
 - **Show dates** puts the earliest and most recent recorded milestones beside each topic that has them. Open **Milestones** to see the sources in chronological order. Dates can describe launches, specifications and later releases.
 - **Timeline** filters dated events by branch and sorts them in either direction. Select a source to check what happened in that year. Dates can describe standards, research, releases and changes in support. Some topics have no dated event.
 - **Poster** downloads a self-contained [SVG reference](http://127.0.0.1:8787/app/tech-brain.svg) with one example link per topic. Zoom in to read it. Hover over a row in a desktop browser to see the other links.
@@ -69,7 +76,7 @@ Provider services are listed in `cloud-catalog.js`. The profile rules live in `s
 
 Add extra names in **Other skills**, separated by commas. **Submit** saves the recognized names in this browser and shows the five color counts immediately. **Start interview** also saves the list. To clear the list, choose **Remove all skills** and then **Submit**.
 
-Choose **Use résumé** in the new chat box. Import a text-based PDF (first 15 pages), DOCX, TXT or Markdown file up to 8 MB. Alternatively, paste your technical skills. Scanned documents may need the paste option.
+Open [Interview Preparations](http://127.0.0.1:8787/?view=interview). Import a text-based PDF (first 15 pages), DOCX, TXT or Markdown file up to 8 MB. Alternatively, paste your technical skills. Scanned documents may need the paste option.
 
 The résumé form reads the file locally in your browser. The full document is not uploaded or saved; check the detected names and select only the interview skills you want to use. The tutor receives the selected names, company and round settings—not the raw document. Your answers follow normal chat handling, including browser history and any configured model. Keep personal information out of the chat.
 
@@ -81,7 +88,7 @@ Search for a company such as **TCS** to preview its numbered study list. Matchin
 
 Choose 30, 45, 60 or 90 minutes. Each round samples and shuffles eligible questions, budgeting about three minutes per discussion and ten per coding task. The timer applies to the whole round and keeps running when you leave the chat. A small question pool can finish early. You can speak, type, skip or finish early. In a coding question, Enter adds a line and Ctrl+Enter or Cmd+Enter sends the answer. Submitted code is reviewed as text and never executed.
 
-After each score, **View answer** opens the explanation and improvement tip. Worked examples include diagrams or reference code where available. Scores are practice feedback. Keyword matching can miss valid answers.
+Finish the round to see the review. **View answer** opens the explanation and improvement tip. Behavioral feedback covers what you described, including your actions and the outcome. Worked examples include diagrams or reference code where available. Scores are practice feedback. Keyword matching can miss valid answers.
 
 Manrope includes its [font license](Manrope-LICENSE.txt).
 
@@ -91,7 +98,7 @@ Tool explanations come from [the checkout guide](../../knowledge/comparisons/che
 
 1. Start a mock interview. Select the microphone (**Speak**) and allow access. You can type a few words first.
 2. Answer in English. Select **Stop** to review the transcript and play back the recording. If live dictation pauses, keep speaking. The browser can transcribe the clip locally after you stop.
-3. Correct any technical terms and press **Send** for feedback. **Cancel** during recording or **Discard** during review restores the text you had before speaking.
+3. Correct any technical terms and press **Send** to submit your answer. **Cancel** during recording or **Discard** during review restores the text you had before speaking.
 
 The coach scores the submitted text. Recordings stay in memory for the current chat view and disappear when you switch chats or refresh. Live dictation may send audio to your browser’s [speech recognition service](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition), depending on the browser. If the local fallback is needed, it downloads an English model and processes the recording on your device. The app sends only the reviewed transcript to the tutor. Use localhost or HTTPS in a supported browser. If the microphone button is unavailable, you can still use keyboard dictation or type.
 
@@ -99,7 +106,7 @@ If live dictation fails, the local fallback uses [Transformers.js](https://huggi
 
 ## Checkout workshop
 
-Choose **Topics → Practice exercises** or type `workshop` in chat. All six activities run in the browser.
+Type `workshop` in chat. All six activities run in the browser.
 
 | Type in chat | Practice |
 |---|---|
@@ -114,13 +121,13 @@ The dashboard saves progress locally. Your written explanation stays in memory o
 
 ## Run it
 
-This local setup uses a terminal: a text window for running project commands.
+Use Node.js 26.x and npm. Start in the repository root.
 
 ```bash
 cd ai/runtime
-npm install
+npm ci
 npm run build
-npm run setup-voice  # downloads and verifies the English model and browser runtime once
+npm run setup-voice  # optional, downloads and verifies the English model and browser runtime once
 npm run api          # then open http://127.0.0.1:8787
 ```
 
@@ -149,12 +156,11 @@ the visitor address comes from headers the proxy sets itself, never from a value
 
 - Streaming answers with a local source viewer and links to the repository.
 - Topic overviews show a topic's sections first; open one to see its questions (progressive disclosure)
-- Roadmap checklists are selectable: tick topics, then **Build my learning plan** for a prerequisite-ordered sequence
 - **Interview prep** for a role: tick its stacks, then get the key questions to practise for each
 - **Interviewer question sets**: "Prepare a question set to interview a Java developer with 10+ years" first shows a setup
   checklist (experience, role, stack, duration, categories, difficulty, company, focus) with what the request already said
   ticked; then a timed, prioritised set with expected answers, what to look for and follow-ups
-- **Mock interview** starts a 45-minute practice round from a topic command such as `/quiz java`. Use Interview prep to customize the duration, company, skills and question source. The coach scores each answer from 1 to 4 and summarizes the round.
+- **Mock interview** starts a 45-minute practice round from a topic command such as `/quiz java`. Use Interview prep to customize the duration, company, skills and question source. The final review shows 1–4 scores for gradable technical answers. Coding tasks use self-review.
 - **Live scoring sheet** on every question set: score each answer 1–4, add notes, see a running scorecard and
   recommendation, then copy or print it (scores are saved with the chat)
 - When the notes don't cover a question, the tutor says so and links to YouTube, Udemy and official docs
@@ -167,13 +173,11 @@ the visitor address comes from headers the proxy sets itself, never from a value
   `/diagram`, `/compare`, `/debug`, `/roadmap`, `/role`); topic filter
 - Chats are saved in this browser (localStorage); download any chat as Markdown
 - Links like `/?q=closures` ask a question directly
-- **The Atlas is served too**, at `/atlas/` (open http://127.0.0.1:8787/atlas). Role cards in the chat offer
-  **Take the readiness test** for the 15 roles that have one, and the test's "Study next" cards open the study path or
-  start a mock interview in the tutor. The Atlas page gets its own security policy so its live job feeds still load
+- [Career Atlas](http://127.0.0.1:8787/#atlas/overview) includes résumé-based profile setup, roles, job search and pay tools.
 
 ## Check the experience
 
-With the local tutor running in repository mode, run `node scripts/coach-smoke.mjs` from the project root. This optional browser check needs Chrome and a locally resolvable `playwright-core`. It uses a fresh browser profile and exercises guide navigation, search, comparisons, animations, sources, interviews, the job comparison, the Atlas, the workshop and all 24 SQL lessons.
+Run `node scripts/reader-smoke.mjs` and `node scripts/hub-notebooks-smoke.mjs` from the repository root with the local API running. See the [contribution guide](../../CONTRIBUTING.md#validate-changes) for prerequisites and expected results.
 
 Run `node scripts/voice-smoke.mjs` to check spoken interview answers with a simulated Chrome microphone and scripted transcripts. The test uses the browser's recorder without accessing a physical microphone or speech service. To verify actual local transcription, run `node scripts/transcription-smoke.mjs clip.wav expected-word` with a speech recording containing the expected word in its first ten seconds.
 
@@ -184,7 +188,7 @@ Run `node scripts/voice-smoke.mjs` to check spoken interview answers with a simu
 | `index.html` | Layout and icon set |
 | `voice.js`, `transcribe.js`, `transcribe-worker.js` | Mock answer dictation, recording, playback and microphone cleanup |
 | `styles.css` | Theme and responsive layout |
-| `app.js` | App logic: chat, sidebar, back navigation, learning plans, search, commands |
+| `app.js` | App logic: chat, sidebar, back navigation, search, commands |
 | `coach.js`, `coach.css`, `tutor.css` | Chat, navigation, topic catalog and guide links |
 | `resume.js` | Browser-only document reading and skill confirmation |
 | `interview-round.js`, `interview.css` | Company search, question preview, duration and coding controls |
