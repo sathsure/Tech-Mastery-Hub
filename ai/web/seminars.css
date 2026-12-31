@@ -10,10 +10,10 @@
 .seminars .icon { width:18px; height:18px; flex-shrink:0 }
 .seminars button:hover,.sv-controls a:hover { background:var(--bg-hover); color:var(--accent) }
 .seminars button[aria-pressed=true],.seminars button[aria-current=true] { background:var(--accent-subtle); color:var(--accent) }
-.sv-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(282px,32%); gap:28px; align-items:start }
-.sv-layout .sv-browse { display:none }
-.sv-outline { grid-column:2; grid-row:1; position:sticky; top:12px; max-height:calc(var(--app-h) - 115px); overflow:auto }
-.sv-stage { grid-column:1; grid-row:1 }
+.sv-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(282px,32%); grid-template-areas:"stage outline"; gap:28px; align-items:start }
+.sv-layout .sv-browse { display:none; grid-area:browse }
+.sv-outline { grid-area:outline; min-width:0; position:sticky; top:12px; max-height:calc(var(--app-h) - 115px); overflow:auto }
+.sv-stage { grid-area:stage; min-width:0 }
 .seminars .sv-outline summary { gap:9px; padding:0 5px; font-size:14px }
 .sv-outline summary span { flex:1 }
 .sv-outline summary .icon:first-child { color:var(--accent) }
@@ -23,43 +23,23 @@
 .seminars .sv-outline details { padding:0 }
 .sv-heading > small { color:var(--accent); display:block; margin-bottom:6px }
 .sv-heading > small span { color:var(--muted); margin:0 4px }
-.sv-stage { min-width:0 }
 .sv-heading { margin:0 0 18px }
 .sv-heading h3 { font-size:clamp(21px,2vw,26px); margin-bottom:6px }
 .sv-heading p,.sv-watch p { font-size:15px }
-.sv-explore { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; flex-wrap:wrap }
-.sv-explore select,.sv-explore button,.sv-challenge [data-answer] { font:inherit; font-weight:750; font-size:14px; min-height:42px; color:var(--accent); padding:8px 10px; border:1px solid var(--border); border-radius:11px; background:var(--bg); cursor:pointer }
-.sv-explore select { max-width:50%; font-family:inherit }
-.sv-challenge { border-radius:16px; background:var(--bg-subtle); border:1px solid var(--border); padding:16px; margin:6px 0 12px; scroll-margin:12px }
-.sv-challenge h4 { margin:0 0 12px; font-size:17px; line-height:1.5 }
-.sv-challenge div { display:flex; flex-wrap:wrap; gap:8px }
-.sv-challenge p:not(:empty) { font-size:15px; line-height:1.65; margin:12px 0 4px }
-.sv-challenge [aria-pressed=true] { border-color:var(--accent) }
-.sv-challenge .plain-link { margin:6px 16px 0 0 }
 .sv-controls { justify-content:start; margin:10px 0; gap:5px }
-.sv-controls :is(button,a) { border:1px solid var(--border); padding:8px 11px }
-.sv-controls .sv-next { margin-left:auto; color:var(--accent); border-color:transparent }
-.sv-explore.sv-controls { display:flex; align-items:center; flex-wrap:wrap; gap:8px }
-.sv-explore .sv-predict { margin-right:auto }
-.sv-explore .sv-next { margin-left:0 }
-.sv-explore select { min-width:0; width:150px }
-@media (max-width:520px) {
-  .sv-explore.sv-controls { display:grid; grid-template-columns:minmax(0,1fr) auto auto auto; gap:4px }
-  .sv-explore.sv-controls select { width:100%; max-width:none }
-  .sv-explore .sv-predict .icon { display:none }
-}
 .sv-meta,.seminars small { font-size:13px; font-weight:650; line-height:1.45; color:var(--muted); font-variant-numeric:tabular-nums }
 .sv-meta { margin-bottom:14px; flex-wrap:wrap; gap:0 10px }
 .sv-meta label { cursor:pointer; gap:7px; min-height:38px }
 .sv-meta input { margin:0; accent-color:var(--accent); width:17px; height:17px }
-.seminars aside { padding:16px 10px 10px; border-radius:18px; border:1px solid var(--border) }
+.seminars aside { padding:16px 10px 10px; border-radius:18px; border:1px solid var(--border); background:var(--bg) }
 .seminars aside h3 { margin:0 7px 12px; font-size:17px }
 .seminars ol { padding:0; list-style:none }
 .seminars li+li { margin-top:2px }
 .seminars li button,.seminars [data-chapter] {
-  display:grid; align-items:center; grid-template-columns:24px 1fr 36px; width:100%; text-align:left;
+  display:grid; align-items:center; grid-template-columns:24px minmax(0,1fr) 36px; width:100%; min-width:0; text-align:left;
   padding:13px 9px; border-radius:10px; font-size:14px; line-height:1.48; color:var(--text-2);
 }
+.seminars li button strong { min-width:0; overflow-wrap:anywhere }
 .seminars li button span { font-weight:750; color:var(--muted) }
 .seminars li button[aria-current=true] :is(span,small) { color:inherit }
 .seminars li small { text-align:right }
@@ -70,16 +50,60 @@
 .seminars [data-chapter] { grid-template-columns:48px 1fr; align-items:start; padding:11px; font-weight:750 }
 .seminars time { color:var(--accent); font-variant-numeric:tabular-nums }
 .seminars [data-chapter] span span { color:var(--text-2); font-weight:500; display:block; line-height:1.7; margin-top:5px }
-.sv-watch { max-width:780px }
-.sv-watch article { padding:22px 0; border-bottom:1px solid var(--border) }
-.sv-watch h3 { margin:6px 0 9px; font-size:19px }
-.seminars details a,.sv-watch a { color:var(--accent); text-decoration:none }
-.seminars details a { padding:11px 0; font-weight:700 }
-.sv-watch a:hover,.seminars details a:hover { text-decoration:underline }
+.sv-watch { container-type:inline-size; display:grid; gap:12px; max-width:980px; margin:auto }
+.sv-watch .ref-iris { --tone:#9281ff }
+.sv-watch .ref-blue { --tone:#529aff }
+.sv-watch .ref-amber { --tone:#e59a35 }
+.sv-watch .ref-mint { --tone:#2abab2 }
+.sv-watch .ref-green { --tone:#52b665 }
+.seminars .sv-watch details { border:1px solid var(--border); background:var(--bg); border-radius:18px; padding:0; min-width:0 }
+.seminars .sv-watch details[open] { border-color:color-mix(in srgb,var(--tone) 50%,var(--border)); background:linear-gradient(130deg,color-mix(in srgb,var(--tone) 7%,var(--bg)),var(--bg) 70%) }
+.sv-watch summary { padding:14px 20px; gap:14px; border-radius:17px; letter-spacing:-.02em }
+.sv-watch summary:hover { background:color-mix(in srgb,var(--tone) 6%,transparent) }
+.sv-watch summary small { margin-left:auto; font-size:13px; font-weight:550; color:var(--text-2); white-space:nowrap; letter-spacing:0 }
+.sv-watch summary>.icon { color:var(--muted); width:16px }
+.ref-symbol,.ref-open { display:grid; place-items:center; width:38px; height:38px; border-radius:12px; flex:none; color:color-mix(in srgb,var(--tone) 74%,var(--text)); background:color-mix(in srgb,var(--tone) 14%,transparent) }
+.seminars .sv-watch details[open] .ref-symbol .icon { transform:none }
+.ref-items { padding:0 12px 10px }
+.seminars .ref-items a { display:grid; grid-template-columns:148px 1fr auto; gap:20px; padding:16px 10px; color:var(--text); font-weight:400; text-decoration:none; border-radius:12px }
+.ref-items a+a { border-top:1px solid var(--border) }
+.seminars .ref-items a:is(:hover,:focus-visible) { background:color-mix(in srgb,var(--tone) 8%,transparent) }
+.ref-open { background:transparent; color:var(--text-2); border:1px solid var(--border); border-radius:50%; width:34px; height:34px }
+.ref-open .icon { width:16px }
+.ref-items a:hover .ref-open { background:var(--accent-subtle); color:var(--accent) }
+.ref-art { display:grid; place-items:center; overflow:hidden; position:relative; aspect-ratio:16/10; border-radius:12px; color:white; background:radial-gradient(#ffffff20 1px, transparent 1px) 0 0/12px 12px,linear-gradient(135deg,var(--tone),#20224c); box-shadow:inset 0 0 0 1px #ffffff21 }
+.ref-items a:nth-child(even) .ref-art { background:linear-gradient(130deg,#11629a,#34a99f) }
+.ref-art svg { width:93%; filter:drop-shadow(0 3px 3px #10204544) }
+.ref-art span { position:absolute; right:5px; bottom:5px; background:#0a1024df; border-radius:5px; font:650 12px/1.5 system-ui; padding:0 5px }
+.ref-copy { display:grid; gap:4px; line-height:1.45; min-width:0 }
+.ref-copy strong { font-size:17px; letter-spacing:-.02em }
+.ref-copy small { font-size:13px; color:var(--accent); font-weight:600 }
+.ref-copy>span { font-size:14px; color:var(--text-2); margin-top:3px }
+@media(prefers-reduced-motion:no-preference){
+  .ref-art svg,.ref-items a,.sv-watch summary>.icon { transition:transform .25s ease,background-color .2s }
+  .ref-items a:hover .ref-art svg { transform:scale(1.08) }
+}
+@container(max-width:620px){
+  .sv-watch summary { padding:12px; gap:9px; font-size:15px }
+  .sv-watch summary small { font-size:12px }
+  .seminars .ref-items a { grid-template-columns:90px 1fr; gap:12px; padding:14px 0; align-items:start }
+  .ref-items .ref-open { display:none }
+  .ref-copy strong { font-size:15px }
+  .ref-copy small { font-size:12px }
+  .ref-art { aspect-ratio:1.25 }
+  .ref-art svg { margin-top:-10px }
+}
+@container(max-width:410px){
+  .ref-items .ref-copy { display:contents }
+  .ref-copy strong,.ref-copy small { grid-column:2 }
+  .ref-copy strong { align-self:end }
+  .ref-art { grid-row:1/3; align-self:center }
+  .ref-copy>span { grid-column:1/-1 }
+  .seminars .ref-items a { row-gap:4px }
+  .ref-symbol { width:32px; height:32px }
+}
+
 .wb-book { margin-bottom:12px; overflow-wrap:anywhere }
-.sv-stage button.sv-continue { display:grid; grid-template-columns:1fr auto; gap:4px 12px; width:100%; margin-top:15px; text-align:left; padding:15px 17px; border-radius:13px; background:var(--accent-subtle); color:var(--accent); font-weight:800 }
-.sv-stage .sv-continue span { grid-column:1/-1; font-size:12px; font-weight:650; color:var(--text-2) }
-.sv-stage .sv-continue:hover { transform:translateY(-2px) }
 .wb-book .wb-idea { font-size:16px; line-height:1.75; margin:8px 0 20px }
 .wb-book .wb > div { padding:4px 0 16px }
 .wb-book .wb p { font-size:15px; line-height:1.75 }
@@ -124,25 +148,30 @@
   @keyframes chapter-enter { from { transform:translateY(6px); opacity:0 } }
 }
 @media(max-width:1150px){
-  .sv-layout { grid-template-columns:1fr; gap:18px }
+  .sv-layout { grid-template-columns:minmax(0,1fr); grid-template-areas:"browse" "outline" "stage"; gap:18px }
   .sv-layout .sv-browse { display:flex; justify-content:flex-start; font-weight:750; color:var(--accent); border:1px solid var(--border); padding:10px 14px; border-radius:12px; min-height:44px }
   .sv-browse .icon:last-child { margin-left:auto }
   .sv-browse[aria-expanded=true] .icon:last-child { transform:rotate(90deg) }
   .sv-browse[aria-expanded=false]+.sv-outline { display:none }
-  .sv-layout .sv-outline,.sv-stage { grid-column:auto; grid-row:auto; position:static; max-height:none; min-width:0 }
+  .sv-layout .sv-outline,.sv-stage { position:static; max-height:none; min-width:0 }
 }
 @media(max-width:650px){
   .wb-cases b { flex-basis:100% }
   .wb-sample pre { padding:12px }
   .wb-book .wb-sample pre code { white-space:pre-wrap; overflow-wrap:anywhere; font-size:13px }
   .sv-heading h3 { line-height:1.3; text-wrap:balance }
-  .sv-explore select,.sv-explore button { font-size:13px; padding-inline:8px }
   .seminars > header { margin-bottom:16px; gap:15px }
   .sv-layout aside ol { display:block }
   .sv-heading { margin-bottom:12px }
-  .sv-controls :is(button,a) { font-size:13px; min-width:38px; padding:6px 9px; gap:5px }
-  .sv-controls .sv-next .icon { display:none }
   .sv-meta { font-size:12px }
   .seminars nav { width:100% }
   .seminars nav button { flex:1 }
 }
+
+.seminars .wb-book {margin-top:18px;border:1px solid var(--border);border-radius:18px;background:var(--bg-subtle);padding:0 clamp(12px,3vw,24px)}
+.wb-book .wb summary {display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;cursor:pointer;font-weight:700}
+.wb-book .wb summary b {font-size:12px;text-transform:uppercase;letter-spacing:.09em;margin-bottom:4px}
+.wb-book .wb-cases button[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 14%, transparent)}
+.demo-flow{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;padding:18px 12px;background:var(--bg);border-radius:12px;margin:16px 0;text-align:center}
+.demo-flow strong{color:var(--accent)}
+@media(max-width:540px){.demo-flow{grid-template-columns:1fr;justify-items:center}.demo-flow svg{transform:rotate(90deg)}}

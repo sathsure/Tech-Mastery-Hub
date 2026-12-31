@@ -3,6 +3,9 @@
 > The classic "X vs Y" questions, side by side.
 
 ## Flexbox vs Grid
+
+Use Flexbox for a row of checkout buttons. Choose Grid for a product catalog where prices should line up in rows and columns.
+
 | | Flexbox | Grid |
 |---|---|---|
 | Direction | one (row or column) | two (rows and columns) |

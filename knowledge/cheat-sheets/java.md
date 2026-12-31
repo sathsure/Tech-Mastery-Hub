@@ -176,3 +176,17 @@ Each thread uses a stack to track method calls and local values. The heap holds 
 - A growing collection of referenced objects can exhaust the heap. Use a heap dump to see what retains them.
 
 > **Example** An application stores every search result in a static map. The collector cannot reclaim those entries while the map still references them. Bound the cache and expire old entries.
+
+## While loops
+
+A `while` loop checks a condition before each pass. If the condition starts false, the body runs zero times.
+
+```java
+int boxes = 2;
+while (boxes > 0) {
+    System.out.println("Pack one box");
+    boxes--;
+}
+```
+
+> **Example** With two boxes left, the loop prints twice. The counter goes from 2 to 1 to 0. Without the decrement, the condition would stay true forever.

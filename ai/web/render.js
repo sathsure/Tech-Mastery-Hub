@@ -235,19 +235,12 @@ export function withCardsAsText(markdown) {
   return String(markdown ?? "").replace(/```tmh-cards\n([\s\S]*?)(?:```|$)/g, (_, json) => cardsAsText(json));
 }
 
-/** A citation chip: a link to the source on GitHub when it exists, otherwise a marked-invalid button. */
-function citationChip(n, evidenceCount, sourceUrl) {
-  const valid = n >= 1 && n <= evidenceCount;
-  const url = valid ? sourceUrl?.(n) : null;
-  const chip = document.createElement(url ? "a" : "button");
-  if (url) {
-    chip.href = url;
-    chip.target = "_blank";
-    chip.rel = "noopener noreferrer";
-    chip.title = "Open the source on GitHub";
-  } else {
-    chip.type = "button";
-  }
+function citationChip(n, evidenceCount, entryId) {
+  const valid = n >= 1 && n <= evidenceCount && entryId?.(n);
+  const chip = document.createElement("button");
+  chip.type = "button";
+  if (valid) chip.dataset.entryOpen = valid;
+  else chip.disabled = true;
   chip.className = valid ? "cite" : "cite invalid";
   chip.dataset.n = String(n);
   chip.textContent = String(n);
@@ -266,13 +259,13 @@ function citationTextNodes(root) {
   return nodes;
 }
 
-function enhanceCitations(root, evidenceCount, sourceUrl) {
+function enhanceCitations(root, evidenceCount, entryId) {
   for (const node of citationTextNodes(root)) {
     const fragment = document.createDocumentFragment();
     let last = 0;
     const text = node.nodeValue ?? "";
     for (const match of text.matchAll(/\[(\d{1,2})\]/g)) {
-      fragment.append(text.slice(last, match.index), citationChip(Number(match[1]), evidenceCount, sourceUrl));
+      fragment.append(text.slice(last, match.index), citationChip(Number(match[1]), evidenceCount, entryId));
       last = (match.index ?? 0) + match[0].length;
     }
     fragment.append(text.slice(last));
@@ -406,19 +399,19 @@ function enhanceMisc(root) {
 
 /**
  * Render markdown into `target`.
- * options: evidenceCount (citations above it are marked invalid), sourceUrl(n) (link for citation n),
+ * options: evidenceCount (citations above it are marked invalid), entryId(n) (link for citation n),
  * final (draw diagrams), checks (saved checklist state), open (saved open overview sections).
  */
-export function renderMarkdown(target, markdown, { evidenceCount = 0, sourceUrl = null, final = true, checks = {}, open = {} } = {}) {
+export function renderMarkdown(target, markdown, { evidenceCount = 0, entryId = null, final = true, checks = {}, open = {} } = {}) {
   const html = DOMPurify.sanitize(marked.parse(markdown ?? ""), { FORBID_TAGS: ["style", "form", "iframe"], FORBID_ATTR: ["style"] });
   target.innerHTML = html;
   enhanceCode(target, { final });
-  enhanceCitations(target, evidenceCount, sourceUrl);
+  enhanceCitations(target, evidenceCount, entryId);
   const generated = enhanceGenerated(target);
   enhanceMisc(target);
   const tasks = enhanceChecklists(target, checks);
   enhanceOutlines(target, open);
-  if (final) renderDiagrams(target);
+  if (final) renderDiagrams(target).catch(error=>console.warn("Could not draw diagram",error));
   return { generated, tasks };
 }
 

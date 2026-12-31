@@ -7,7 +7,8 @@ const base=process.env.TUTOR_URL || "http://127.0.0.1:8787/";
 assert.equal(new Set(fundamentalNotes.map(n=>n.id)).size,fundamentalNotes.length);
 for (const note of fundamentalNotes) {
   assert.equal(fundamentalLookup.get(subject(note.question))?.answer,note.answer);
-  assert.match(note.answer,/\]\(https:\/\//);
+  if(note.id==="localhost") assert.match(note.answer,/4200/);
+  else assert.match(note.answer,/\]\(https:\/\//);
 }
 const browser=await chromium.launch({channel:"chrome",headless:true});
 try {
@@ -16,7 +17,8 @@ try {
   const errors=[];
   page.on("pageerror",err=>errors.push(err.message));
   await page.goto(base);
-  await page.click("#hub-nav [data-page=fundamentals]");
+  await page.click("#hub-nav [data-page=brain]");
+  await page.click(".brain-shelf [data-page=fundamentals]");
   await page.waitForSelector(".fn-category");
   const rail=page.locator(".fn-request");
   const [download]=await Promise.all([page.waitForEvent("download"),rail.locator("a[download]").click()]);
@@ -44,13 +46,24 @@ try {
   await field.fill("");
   const notes=page.locator(".fn-note");
   assert.equal(await notes.count(),fundamentalNotes.length);
-  let films=0, diagrams=0;
+  let narrated=0, films=0, diagrams=0;
   for (const note of fundamentalNotes) {
     const panel=page.locator('.fn-note[data-id="'+note.id+'"]');
     await panel.evaluate(e=>{e.parentElement.open=true; e.open=true;});
     await panel.locator(".md > p").first().waitFor();
-    const movie=panel.locator("video"), animation=panel.locator(".fn-player");
-    assert.ok(await movie.count() || await animation.count(),note.id);
+    const movie=panel.locator(".fn-film video"), animation=panel.locator(".fn-player");
+    const clip=panel.locator(".concept-film video");
+    if(await clip.count()){
+      narrated++;
+      await clip.scrollIntoViewIfNeeded();
+      await page.waitForFunction(()=>document.querySelector(".fn-note[open] .concept-film video")?.currentTime>.1);
+      assert.ok(await clip.evaluate(v=>v.duration>=30 && v.textTracks[0].mode==="showing"));
+    }
+    if(!await movie.count() && !await animation.count() && !await clip.count()){
+      assert.ok(await panel.locator(".concept-intro").count(),note.id);
+      if(note.id==="localhost")assert.match(await panel.innerText(),/4200/);
+      else assert.ok(await panel.locator(".md a[href^='https']").count(),note.id);
+    }
     if (await movie.count()) {
       films++;
       const control=panel.locator(".fn-film-toggle");
@@ -73,6 +86,7 @@ try {
     assert.deepEqual(bad,[],note.id);
   }
   assert.equal(films,6);
+  assert.equal(narrated,4);
   await page.goto(base+"?q=JVM%20tuning");
   await page.click('.md [data-fundamental="tuning"]');
   await page.waitForSelector(".fn-note[data-id=tuning][open] .fn-player");

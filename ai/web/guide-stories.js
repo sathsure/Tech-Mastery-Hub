@@ -6,11 +6,11 @@ function story(title, frames, tip, decision) {
 
 export const stories = {
   map: story("From checkout to confirmation", [
-    ["browser","Browser","2 notebooks","You tap Buy. The browser sends the product ID, quantity and a key for this purchase."],
-    ["gateway","Gateway","POST /orders","The gateway reads the request path and routes it to the orders API."],
-    ["server","Orders API","2 × $20 = $40","The server looks up the price and calculates the total."],
-    ["database","Database","Order #42","The app saves the order and a pending receipt together. The API replies with order #42 and the $40 total."],
-    ["mail","Email worker","Receipt sent","The browser can show the confirmation right away. A separate worker sends the receipt in the background."]
+    ["browser","Browser","Cart data","The cart sends an item ID and quantity to the gateway."],
+    ["gateway","Gateway","POST /orders","The gateway routes this path to the orders service."],
+    ["server","Orders API","Validated order","The service checks the price and sends the order to storage."],
+    ["database","Database","Order ID","After commit the API returns the order ID. A receipt is waiting to be sent."],
+    ["mail","Email worker","Receipt","The worker reads the pending receipt and emails the customer."]
   ], ["What if the email fails?","Keep the order. Retry the pending email using its receipt ID so a retry can be recognized. This is the transactional outbox pattern."],
   ["Did the email service accept the receipt?","Mark it as sent","Retry the receipt later"]),
   java: story("How Order.java runs", [
@@ -24,7 +24,7 @@ export const stories = {
     ["browser","Browser","POST /orders","The buyer orders two notebooks. The browser sends the product ID and quantity."],
     ["gateway","Controller","Quantity = 2","Spring routes the request to a controller, which reads the JSON and validates the quantity."],
     ["server","Service","2 × $20 = $40","The service uses the shop’s price to calculate the total. A price on the screen can be edited."],
-    ["database","Repository","Order #42","The repository saves the order. The controller returns the new ID in a 201 Created response."]
+    ["database","Repository","Order #42","Here save() joins the service transaction. Commit makes the order permanent. A rollback cancels it, even after save() returns."]
   ], ["How do you avoid duplicate orders?","Use one request key per purchase and enforce uniqueness in the database. A retry with the same key and input gets the original result. This pattern is called idempotency."],
   ["Has this purchase already been saved?","Return order #42","Save the order once"]),
   angular: story("What a Buy click triggers", [

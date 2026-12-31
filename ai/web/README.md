@@ -2,20 +2,20 @@
 
 ## Start a conversation
 
-[Ask the tutor](http://127.0.0.1:8787/) a one-word topic or a full question. Pick a suggestion or use **New ideas** to see different examples. With the keyboard, use ↑ and ↓ to choose a suggested question, Enter to ask it, or Escape to dismiss the list.
+[Ask the tutor](http://127.0.0.1:8787/) a one-word topic or a full question. With the keyboard, use ↑ and ↓ to choose a suggested question, Enter to ask it, or Escape to dismiss the list.
 
-- [All topics](http://127.0.0.1:8787/?view=library) lists every subject in the catalog. Filter by subject, tool or technology.
+[Tech Brain](http://127.0.0.1:8787/?view=brain) has two views, Notebooks and Map. [Web foundations](http://127.0.0.1:8787/?view=library&book=web-basics&page=1) combines HTML and CSS into 23 pages. Swipe left to advance or use the arrow keys. Local bookmarks remember your place per notebook.
+
+- [Notebooks](http://127.0.0.1:8787/?view=library) contains 40 subjects. Each notebook includes worked examples, interview prompts and a visual cheat sheet. Search contents, filter by difficulty and turn pages using the page controls. The URL preserves the page. Levels and priorities are editorial study guidance.
 - [Interview prep](http://127.0.0.1:8787/?view=interview) reads a résumé or accepts manually selected skills.
-- [How apps connect](http://127.0.0.1:8787/?view=map) traces a single order from the browser to the database, confirmation and email receipt.
-- [Tool examples](http://127.0.0.1:8787/?view=tools) groups visual examples by use case. Open it from All topics or Tech Brain.
-- Open [Java](http://127.0.0.1:8787/?view=java), [Spring Boot](http://127.0.0.1:8787/?view=spring), [Angular](http://127.0.0.1:8787/?view=angular) or [SQL](http://127.0.0.1:8787/?view=sql) for one continuous guide. Jump to a section, search within the guide or choose **Expand all** to read straight through.
-- [Careers](http://127.0.0.1:8787/?view=market) compares roles, shows a dated hiring snapshot for India and checks up to five job descriptions locally.
+- [Checkout](http://127.0.0.1:8787/?view=library&book=web-architecture&journey=checkout) follows the request and response inside Web Architecture. Search the notebook shelf for a tool, topic or workflow.
+- [Career Atlas](http://127.0.0.1:8787/#atlas/overview) provides profile import, role research and job search.
 
 ## Video seminars
 
-[Inside a checkout](http://127.0.0.1:8787/?view=seminars) follows one order through 14 narrated chapters in five folders. Begin with the trip from click to receipt. Compare REST, SOAP, JSON and XML in [Web APIs](http://127.0.0.1:8787/?view=seminars&film=rest), then follow the request from Angular to Java. Continue through identity and access, server internals and reliable checkout. Select a term or transcript timestamp to see it in context. Each chapter explains an advantage and a trade-off and includes a worked example, a comparison with an earlier approach, version references, troubleshooting, a self-check and a download. The first lesson has a local practice cart. Change the quantity, inspect POST /orders, and try both commit and rollback without placing a real order. The REST and SOAP examples use simulated requests and sample responses. [Recommended talks](http://127.0.0.1:8787/?view=seminars&tab=references) links to six external presentations.
+[Course chapters](http://127.0.0.1:8787/?view=seminars) follows one order through 14 narrated chapters in five folders. Begin with the trip from click to receipt. Continue through API design, identity and access, server internals and reliable checkout. Videos start paused; press play when ready. The first chapter also has a local practice cart: change the quantity, inspect the API payload and try commit or rollback without placing a real order. [Recommended talks](http://127.0.0.1:8787/?view=seminars&tab=references) links to six external presentations.
 
-Videos start in view and pause offscreen. If the browser blocks sound, select the speaker beside **CC** on the timeline. English captions are on by default. Use **CC** to hide them in the app, including in the app’s fullscreen player. Each 30 fps MP4 includes a permanent caption band for downloads and native fullscreen, plus an optional English subtitle track. Inline playback replaces the band with responsive text synchronized to the same cues. **Jump to** moves to the welcome, main lesson, mid-lesson fact, trade-offs, takeaways or verdict. Select the highlighted term in a video or use **Jump to → Replay a term** to hear the example and its name again. Each “Did you know?” question leaves 1.5 seconds to think before the answer appears. **Quick check** pauses playback for a prediction and lets you resume or jump to the explanation. Select **Play next automatically** to watch consecutive chapters.
+English captions are embedded in each MP4 and remain visible in downloaded and fullscreen playback. Videos start paused. Use the speaker control to mute narration, the seek bar to move through a chapter, and the download control at the end of the timeline to save it. Select **Play next automatically** to continue through consecutive chapters.
 
 The MP4s and timing data are included. Playback needs no renderer, voice service or model downloads. The presenter is an original Three.js model. The films use synthesized narration from [Piper’s US English LJSpeech medium model](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models) trained on the [LJ Speech dataset](https://keithito.com/LJ-Speech-Dataset/).
 
@@ -23,29 +23,29 @@ For maintainers, edit the core scenes in `ai/web/checkout-story.js`, `ai/web/sem
 
 To regenerate media locally, use Node 22, Chrome, `playwright-core`, `three@0.188.0`, `@napi-rs/canvas@1.2.1`, `sherpa-onnx-node@1.13.8` and FFmpeg with libx264, AAC and mov_text. Set `FFMPEG` if the executable is outside PATH. Extract `vits-piper-en_US-ljspeech-medium.tar.bz2` under `HUB_MEDIA` (by default the system temporary directory’s `hub-motion` folder). Run `node scripts/seminar-video.mjs checkout rest` from the repository root to synthesize, animate, encode and install those chapters. Omit IDs for a full rebuild. With the local server running, `node scripts/seminar-smoke.mjs` verifies captions, playback, chapter controls and mobile layout.
 
-## Developer fundamentals
+## Inside the system
 
-[Fundamentals](http://127.0.0.1:8787/?view=fundamentals) follows an Angular request through Spring MVC and SQL, then back to the screen. Select a stage, play the sequence or use the arrow buttons to move one step. Search the questions below it for a focused explanation. Open [Spring Boot startup](http://127.0.0.1:8787/?view=fundamentals&topic=boot-start) or [search a B+ tree](http://127.0.0.1:8787/?view=fundamentals&topic=btree).
+Fundamental questions and interactive diagrams appear in the relevant handbooks. [Script timing](http://127.0.0.1:8787/?view=library&note=loading) lets you change network and execution time.
 
-The tutor and this page share `knowledge/guide-notes/fundamentals.md`. Each question has a stable link ID, chat aliases, an answer and source links. Restart the local server after editing the notes. With the server running, Chrome and `playwright-core` available, run `node scripts/fundamentals-smoke.mjs` to test the visuals. Rebuild the silent videos with `node scripts/guide-clips.mjs spring-start cpu-time image-layers array-growth index-pages git-snapshots`.
+The tutor and this page share `knowledge/guide-notes/fundamentals.md`. Each question has a stable link ID, chat aliases, an answer and source links. Restart the local server after editing the notes. With the server running, Chrome and `playwright-core` available, run `node scripts/reader-smoke.mjs` to test the visuals. Rebuild the silent videos with `node scripts/guide-clips.mjs spring-start cpu-time image-layers array-growth index-pages git-snapshots`.
 
 Use the download icon on the request player to [save the workflow GIF](http://127.0.0.1:8787/app/angular-to-sql.gif). Rebuild it with `node scripts/fundamentals-gif.mjs` while the server is running. This export also needs FFmpeg on PATH or the executable path in `FFMPEG`.
 
 ## Learn with examples
 
-The guide starts tracing a request when the diagram comes into view. Select a stage to pause and read its caption. The arrow keys move between stages. Open the question or tip under the diagram for a common mistake, decision or shortcut. For example, [Spring Boot](http://127.0.0.1:8787/?view=spring) shows how to keep a retry from creating a second order.
+Select a stage to pause and read its caption or use the timeline and speed controls. Open the question or tip under the diagram for a common mistake, decision or shortcut. For example, [Spring Boot](http://127.0.0.1:8787/?view=spring) shows how to keep a retry from creating a second order.
 
 Three tips contain optional silent videos. See the [JavaScript event loop](http://127.0.0.1:8787/?view=javascript), [binary search](http://127.0.0.1:8787/?view=dsa) and [SQL left join](http://127.0.0.1:8787/?view=sql). The diagrams and captions also cover each example without video.
 
-In a mock interview, open **How to approach this** and select a part of the answer outline for a coaching question. The sample answer stays hidden until scoring.
+In a mock interview, type or dictate an answer. Select **Read each question aloud** where supported. End the interview for answer suggestions and a practice review. Behavioral cues reflect wording only. Coding answers are for self-review.
 
 Ask **Docker vs Kubernetes** and choose **Simulate a pod loss** to see how the service gets back to three copies. Ask **Redis** and choose **Request again** to see a cache hit. Ask **SQL joins** to switch between two results for the same customers. These examples run locally with sample data.
 
-A flow uses arrows to show the order of events. Side-by-side items show alternatives or different responsibilities. Find a specific example under **All topics → Tool examples** or expand a concept in a topic guide. Copying a tutor answer preserves the example as text.
+A flow uses arrows to show the order of events. Side-by-side items show alternatives or different responsibilities. Find a specific example under **Tech Brain → Notebooks** or expand a concept in a topic guide. Copying a tutor answer preserves the example as text.
 
 The diagram data in `visual-examples.js` uses the headings in the guides and `knowledge/comparisons/checkout-stack.md`. Short glossary and interview answers use `practical-notes.js`. With the local tutor running, Chrome installed and `playwright-core` available, run `node scripts/visual-smoke.mjs` from the repository root.
 
-Guide examples live in `guide-stories.js`. With Chrome and `playwright-core`, run `node scripts/flows-smoke.mjs` against the local tutor to check playback, search, keyboard navigation and phone layouts. To regenerate the three MP4 files after editing the drawings, run `node scripts/guide-clips.mjs` from the repository root.
+Guide examples live in `guide-stories.js`. With Chrome and `playwright-core`, run `node scripts/reader-smoke.mjs` against the local tutor to check playback, search, keyboard navigation and phone layouts. To regenerate the three MP4 files after editing the drawings, run `node scripts/guide-clips.mjs` from the repository root.
 
 ## Tech brain
 
@@ -71,7 +71,7 @@ Add extra names in **Other skills**, separated by commas. **Submit** saves the r
 
 Choose **Use résumé** in the new chat box. Import a text-based PDF (first 15 pages), DOCX, TXT or Markdown file up to 8 MB. Alternatively, paste your technical skills. Scanned documents may need the paste option.
 
-The résumé form reads the file in the browser. Check the detected names and select as many interview skills as you like. The tutor receives the selected names, company and round settings. Your answers follow normal chat handling, including browser history and any configured model. Keep personal information out of the chat.
+The résumé form reads the file locally in your browser. The full document is not uploaded or saved; check the detected names and select only the interview skills you want to use. The tutor receives the selected names, company and round settings—not the raw document. Your answers follow normal chat handling, including browser history and any configured model. Keep personal information out of the chat.
 
 Search for a company such as **TCS** to preview its numbered study list. Matching skills come first. The rest of that company's questions can fill out the round. The list is curated and makes no claim about frequency. Follow the links to check the sources. Published examples are adapted from employer materials. Guide-based practice is written for the hub using the topics employers describe.
 
@@ -93,7 +93,7 @@ Tool explanations come from [the checkout guide](../../knowledge/comparisons/che
 2. Answer in English. Select **Stop** to review the transcript and play back the recording. If live dictation pauses, keep speaking. The browser can transcribe the clip locally after you stop.
 3. Correct any technical terms and press **Send** for feedback. **Cancel** during recording or **Discard** during review restores the text you had before speaking.
 
-The coach scores the submitted text. Recordings stay in memory for the current chat view and disappear when you switch chats or refresh. Your browser's [speech recognition service](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition) may process audio online. Use localhost or HTTPS in a supported browser. If the microphone button is unavailable, you can still use keyboard dictation or type.
+The coach scores the submitted text. Recordings stay in memory for the current chat view and disappear when you switch chats or refresh. Live dictation may send audio to your browser’s [speech recognition service](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition), depending on the browser. If the local fallback is needed, it downloads an English model and processes the recording on your device. The app sends only the reviewed transcript to the tutor. Use localhost or HTTPS in a supported browser. If the microphone button is unavailable, you can still use keyboard dictation or type.
 
 If live dictation fails, the local fallback uses [Transformers.js](https://huggingface.co/docs/transformers.js/en/custom_usage) with [Whisper Tiny English](https://huggingface.co/Xenova/whisper-tiny.en). The browser loads about 65 MB from the tutor on first use. It processes the clip in a worker on your device. Give it time to finish before editing or sending. You can retry a failed transcription without recording again. A recording stops after three minutes or when live text reaches the message limit of 2,000 characters.
 
@@ -114,6 +114,8 @@ The dashboard saves progress locally. Your written explanation stays in memory o
 
 ## Run it
 
+This local setup uses a terminal: a text window for running project commands.
+
 ```bash
 cd ai/runtime
 npm install
@@ -122,8 +124,7 @@ npm run setup-voice  # downloads and verifies the English model and browser runt
 npm run api          # then open http://127.0.0.1:8787
 ```
 
-Set `ANTHROPIC_API_KEY` to have Claude write the answers from your notes. Without a key the chat
-answers straight from the notes (no model, no cost). See `ai/runtime/src/answer-model.ts` for
+Set `ANTHROPIC_API_KEY` only if you want a paid external model named Claude to write the answers from your notes. This is optional: without an API key, the chat answers directly from the repository notes (no external model and no model cost). See `ai/runtime/src/answer-model.ts` for
 `TUTOR_ANSWER_MODE`, `TUTOR_CLAUDE_MODEL` and `TUTOR_CLAUDE_EFFORT`.
 
 ## Put it online for free (Render)
@@ -188,7 +189,7 @@ Run `node scripts/voice-smoke.mjs` to check spoken interview answers with a simu
 | `resume.js` | Browser-only document reading and skill confirmation |
 | `interview-round.js`, `interview.css` | Company search, question preview, duration and coding controls |
 | [Interview bank](../runtime/src/interview-bank.ts), [skill matching](../runtime/src/interview-skills.ts) | Report links, question selection and coaching points |
-| `course.js`, `courses.js`, `connections.js`, `guides.css`, `decisions.js` | Single-page guides, diagrams, examples, self-checks and workplace decisions |
+| `notebooks.js`, `notebook-page.js`, `notebook-labs.js`, `page-curl.js` | Reader, notes, interactive examples and paper motion |
 | `market.js` | Dated hiring snapshot and browser-only job description comparison |
 | `workshop.js`, `workshop-lessons.js`, `workshop.css` | Interactive exercises and progress |
 | `render.js` | Markdown rendering and enhancements |

@@ -4,6 +4,7 @@
 
 ### 1. Non-thread-safe singleton
 - ❌ `if (instance == null) instance = new Config();` with many threads → two instances.
+- **Why** Two startup threads can both see an empty instance field before either has stored its new object.
 - ✅ Use an `enum` singleton or the holder idiom (or let Spring manage it).
 
 ### 2. Singleton everywhere

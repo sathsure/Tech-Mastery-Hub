@@ -3,6 +3,9 @@
 > The classic "X vs Y" questions, side by side.
 
 ## Block vs inline vs inline-block
+
+A paragraph starts a new block. A word inside `span` flows with the sentence. Use inline-block for a badge with an explicit width.
+
 | | Block | Inline | Inline-block |
 |---|---|---|---|
 | New line | ✅ | ❌ | ❌ |

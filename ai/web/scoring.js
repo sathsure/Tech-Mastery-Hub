@@ -22,11 +22,11 @@ function questionsIn(body) {
   let section = "";
   for (const element of body.querySelectorAll("h3, h4, p")) {
     if (element.tagName !== "P") {
-      section = (element.textContent ?? "").split(" · ")[0].replace(/\s*\(\d+ min\)$/, "").trim();
+      section = (element.textContent ?? "").split(" · ")[0].replace(/\(\d{1,4} min\)$/, "").trim();
       continue;
     }
     const strong = element.querySelector(":scope > strong:first-child");
-    const match = /^Q(\d+)\.\s+(.+)$/.exec(strong?.textContent?.trim() ?? "");
+    const match = /^Q(\d+)\.\s+(\S.*)$/.exec(strong?.textContent?.trim() ?? "");
     if (!match) continue;
     const after = element.nextElementSibling?.tagName === "UL" ? element.nextElementSibling : element;
     list.push({ n: match[1], text: match[2], section, after });
@@ -89,7 +89,7 @@ function summaryHtml(questions, scores, bar) {
 }
 
 /** The suggested bar sentence from the set itself ("average 3+, … and no 1s"). */
-const barOf = body => /Suggested bar:\s*(.+?)\.\s/.exec(body.textContent ?? "")?.[1] ?? null;
+const barOf = body => /Suggested bar:\s*(\S.*?)\.\s/.exec(body.textContent ?? "")?.[1] ?? null;
 
 /** Adds score rows and the summary to a rendered question set. */
 export function enhanceScoring(body, message) {

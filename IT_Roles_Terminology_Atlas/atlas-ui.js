@@ -8,7 +8,12 @@
 (() => {
   // Opened on its own from the tutor (an old copied link, a refresh of the frame): load it inside the tutor
   // instead, so "Chat" and the tutor's navigation are always there.
-  if (window.parent === window && location.pathname === "/atlas/IT_Roles_Terminology_Atlas.html") {
+  window.atlasPractice = window.parent === window && new URLSearchParams(location.search).get("practice") === "1" && /^#roletest(?:\/|$)/.test(location.hash);
+  if (window.atlasPractice) {
+    document.documentElement.classList.add("practice");
+    document.title = "Role readiness | Interview Preparations";
+  }
+  if (!window.atlasPractice && window.parent === window && location.pathname === "/atlas/IT_Roles_Terminology_Atlas.html") {
     window.atlasRedirecting = true;
     location.replace(`/#atlas/${location.hash.slice(1) || "overview"}`);
     return;

@@ -21,15 +21,15 @@
   const store = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch { /* private mode: values last for this visit */ } };
 
   // ---------- Sub-views ----------
-  const VIEWS = [["calc", "Take-home calculator"], ["offers", "Compare offers"], ["world", "Income tax by country"]];
+  const VIEWS = [["calc", "Take-home calculator"], ["world", "Income tax by country"]];
   $("#ptTabs").innerHTML = VIEWS.map(([id, label]) => `<button type="button" role="tab" data-pt="${id}">${label}</button>`).join("");
   function showView(id) {
+    if(!VIEWS.some(([key])=>key===id)) id="calc";
     saved.view = id; store();
     panel.querySelectorAll("[data-pt]").forEach((b) => { const on = b.dataset.pt === id; b.classList.toggle("active", on); b.setAttribute("aria-selected", on); });
     panel.querySelectorAll(".pt-view").forEach((v) => { v.hidden = v.id !== `pt-${id}`; });
     // Linkable: #pay/offers, #pay/world.
     if (location.hash.startsWith("#pay")) window.atlasNav.go(id === "calc" ? "pay" : `pay/${id}`);
-    if (id === "offers") renderOffers();
     if (id === "world") renderWorld();
   }
   $("#ptTabs").addEventListener("click", (e) => { const b = e.target.closest("[data-pt]"); if (b) showView(b.dataset.pt); });
@@ -168,92 +168,9 @@
     }
   });
 
-  // ---------- 2. Compare offers ----------
-  const OFFER_DEFAULTS = [
-    { name: "Offer A", ctc: 1800000, variablePct: 10, joining: 0, stock: 0, vestYears: 4, metro: true, pfMode: "ceiling" },
-    { name: "Offer B", ctc: 2000000, variablePct: 20, joining: 150000, stock: 0, vestYears: 4, metro: true, pfMode: "basic" },
-    { name: "Offer C", ctc: 1700000, variablePct: 0, joining: 0, stock: 800000, vestYears: 4, metro: false, pfMode: "ceiling" },
-  ];
-  const offers = (saved.offers || OFFER_DEFAULTS).map((o, i) => ({ ...OFFER_DEFAULTS[i], ...o }));
-  let offerCount = saved.offerCount || 2;
-  let currentCtc = saved.currentCtc || 0;
-  const OFFER_FIELDS = [
-    { id: "name", label: "Name", text: true },
-    { id: "ctc", label: "CTC (₹/yr)", step: 10000 },
-    { id: "variablePct", label: "Variable (% of CTC)", step: 1 },
-    { id: "joining", label: "Joining bonus (₹)", step: 10000 },
-    { id: "stock", label: "Stock grant, total (₹)", step: 10000, hint: "ESOP/RSU value at grant" },
-    { id: "vestYears", label: "Vesting (years)", step: 1 },
-    { id: "metro", label: "City", options: [["1", "HRA metro"], ["0", "Other city"]] },
-    { id: "pfMode", label: "PF on", options: [["ceiling", "₹25,000 ceiling"], ["basic", "Full basic"], ["none", "No PF"]] },
-  ];
-  function renderOffers() {
-    const cols = offers.slice(0, offerCount);
-    const inputs = cols.map((o, i) => `<div class="card-block pt-offer"><div class="est-controls pt-form one">${OFFER_FIELDS.map((f) => {
-      const hint = f.hint ? ` title="${esc(f.hint)}"` : "";
-      if (f.text) return `<label>${f.label}<input data-o="${i}" data-k="name" type="text" maxlength="30" value="${esc(o.name)}"></label>`;
-      if (f.options) { const cur = typeof o[f.id] === "boolean" ? (o[f.id] ? "1" : "0") : o[f.id]; return `<label${hint}>${f.label}<select data-o="${i}" data-k="${f.id}">${f.options.map(([v, t]) => `<option value="${v}"${v === cur ? " selected" : ""}>${t}</option>`).join("")}</select></label>`; }
-      return `<label${hint}>${f.label}<input data-o="${i}" data-k="${f.id}" type="number" min="0" step="${f.step}" value="${o[f.id]}"></label>`;
-    }).join("")}</div></div>`).join("");
-    $("#pt-offers").innerHTML = `
-      <p class="pt-note">Each offer uses your rent, investments, payout % and professional tax from the <button type="button" class="btn-link" data-pt="calc">calculator</button>, and the better tax regime for that offer.</p>
-      <div class="pt-offer-top"><label class="inline-select">Current CTC (₹, optional) <input id="ptCurrent" type="number" min="0" step="10000" value="${currentCtc || ""}" placeholder="for hike %"></label>
-        <span>${offerCount < 3 ? `<button type="button" class="btn-ghost" data-act="add-offer">+ Add a third offer</button>` : `<button type="button" class="btn-ghost" data-act="remove-offer">Remove offer C</button>`}</span></div>
-      <div class="pt-offers c${offerCount}">${inputs}</div>
-      <div id="ptOfferResult"></div>`;
-    renderOfferResult();
-  }
-  function renderOfferResult() {
-    const personal = { ...calcValues };
-    const cols = offers.slice(0, offerCount);
-    const vals = cols.map((o) => T.valueOffer(o, personal));
-    const hike = (n) => (currentCtc ? `${(((n - currentCtc) / currentCtc) * 100).toFixed(0)}%` : "—");
-    const rows = [
-      ["CTC", vals.map((v, i) => cols[i].ctc), inr, true],
-      ["Fixed pay (guaranteed)", vals.map((v) => v.fixed), inr, true],
-      ["Variable you expect", vals.map((v) => v.variableExpected), inr, true],
-      ["Monthly take-home", vals.map((v) => v.monthly), inr, true],
-      ["Better tax regime", vals.map((v) => v.regime), (r) => (r === "new" ? "New" : "Old"), false],
-      ["Year-1 take-home (incl. joining bonus & stock, after tax)", vals.map((v) => v.year1Net), inr, true],
-      ["Year-2+ take-home (incl. stock, after tax)", vals.map((v) => v.laterNet), inr, true],
-      ["Year-1 total comp (before tax)", vals.map((v) => v.totalComp1), inr, true],
-      ["Hike on CTC", cols.map((o) => o.ctc), hike, false],
-      ["Hike on fixed pay", vals.map((v) => v.fixed), hike, false],
-    ];
-    const cell = (vals2, fmt, compare) => {
-      const top = compare ? Math.max(...vals2) : null;
-      return vals2.map((v) => `<td class="${compare && v === top && vals2.filter((x) => x === top).length === 1 ? "pt-best" : ""}">${fmt(v)}</td>`).join("");
-    };
-    const names = cols.map((o) => o.name || "Offer");
-    const lead = (i) => names[i];
-    const best = (key) => vals.reduce((b, v, i) => (v[key] > vals[b][key] ? i : b), 0);
-    const m = best("monthly"), y1 = best("year1Net"), y2 = best("laterNet");
-    const verdict = [`<b>${esc(lead(m))}</b> pays the most every month.`];
-    if (y1 !== m) verdict.push(`<b>${esc(lead(y1))}</b> gives the most cash in year 1${cols[y1].joining ? " thanks to its joining bonus" : ""}.`);
-    if (y2 !== m && y2 !== y1) verdict.push(`<b>${esc(lead(y2))}</b> is best from year 2${cols[y2].stock ? " if its stock holds its value" : ""}.`);
-    $("#ptOfferResult").innerHTML = `<div class="table-wrap"><table class="gloss pt-table pt-cmp">
-      <thead><tr><th></th>${names.map((n) => `<th>${esc(n)}</th>`).join("")}</tr></thead>
-      <tbody>${rows.map(([label, v, fmt, compare]) => `<tr><td>${esc(label)}</td>${cell(v, fmt, compare)}</tr>`).join("")}</tbody></table></div>
-      <p class="pt-verdict">${verdict.join(" ")}</p>`;
-  }
-  $("#pt-offers").addEventListener("input", (e) => {
-    const el = e.target;
-    if (el.id === "ptCurrent") { currentCtc = Math.max(0, Number(el.value) || 0); saved.currentCtc = currentCtc; store(); return renderOfferResult(); }
-    if (el.dataset.o == null) return;
-    const o = offers[Number(el.dataset.o)], k = el.dataset.k;
-    o[k] = k === "name" ? el.value : k === "metro" ? el.value === "1" : k === "pfMode" ? el.value : Math.max(0, Number(el.value) || 0);
-    saved.offers = offers; store();
-    renderOfferResult();
-  });
-  $("#pt-offers").addEventListener("click", (e) => {
-    if (e.target.closest('[data-act="add-offer"]')) { offerCount = 3; saved.offerCount = 3; store(); renderOffers(); }
-    if (e.target.closest('[data-act="remove-offer"]')) { offerCount = 2; saved.offerCount = 2; store(); renderOffers(); }
-    const go = e.target.closest("[data-pt]"); if (go) showView(go.dataset.pt);
-  });
-
   // ---------- 3. Income tax by country ----------
   let countryIndex = Math.min(saved.country || 0, A.taxes.countries.length - 1);
-  let worldExp = saved.worldExp ?? 5;
+  let worldExp = Number.isFinite(saved.worldExp) ? saved.worldExp : 5;
   const typicalPay = (c) => {
     const p = A.abroad.pay[c.c];
     if (!p) return null;
@@ -295,7 +212,7 @@
       : "";
     return `${lead}<div class="table-wrap"><table class="gloss pt-table">
       <thead><tr><th>Country</th><th>Top income-tax rate</th><th>Tax + social on typical pay*</th><th title="What your India take-home buys, at each country's prices">Same lifestyle as India / month†</th><th>Typical take-home there / month*</th><th title="Typical take-home there ÷ same-lifestyle pay">Real gain</th></tr></thead><tbody>${rows}</tbody></table></div>
-      <p class="pt-note">*Typical software-engineer take-home for ${worldExp} years' experience, from the Work Abroad pay data (the same for any tech role; India: your CTC from the calculator). ₹ values use the Atlas's exchange rates. †Your India take-home converted at each country's price level (<a href="${esc(A.taxes.ppp?.url || "")}" target="_blank" rel="noopener">${esc(A.taxes.ppp?.source || "World Bank PPP")}</a>); real gain = typical take-home there ÷ that amount. Estimates leave out: ${A.taxes.countries.filter((c) => c.excludes).map((c) => `${c.c} — ${c.excludes.charAt(0).toLowerCase()}${c.excludes.slice(1)}`).join("; ")}.</p>`;
+      <p class="pt-note">Illustrative estimates. * Sample pay for the selected experience. † Purchasing power adjusted using <a href="${esc(A.taxes.ppp?.url || "https://data.worldbank.org/indicator/PA.NUS.PRVT.PP")}">World Bank PPP</a>. Local deductions vary.</p>`;
   }
 
   function countryCard(c) {
@@ -307,7 +224,7 @@
     if (c.calc === "india") estimator = `<p><button type="button" class="btn" data-pt="calc">Work out your Indian take-home →</button></p>`;
     else if (c.calc) {
       const pay = typicalPay(c);
-      const gross = saved.worldGross?.[c.c] ?? Math.round(pay ? pay.gross : 50000);
+      const gross = Number.isFinite(saved.worldGross?.[c.c]) ? saved.worldGross[c.c] : Math.round(pay ? pay.gross : 50000);
       const ruling = c.calc === "netherlands" ? `<label class="pt-check"><input id="ptRuling" type="checkbox"${saved.ruling ? " checked" : ""}> I qualify for the 30% ruling</label>` : "";
       estimator = `<div class="pt-estimator"><label class="inline-select">Yearly gross salary (${esc(c.cur)}) <input id="ptAbroadGross" type="number" min="0" step="1000" value="${gross}"></label>${ruling}<div id="ptAbroadOut" aria-live="polite"></div></div>`;
     } else estimator = `<p class="pt-note"><b>No estimate here:</b> tax credits and deductions change the result too much for a simple estimate — use the official calculator linked below.</p>`;

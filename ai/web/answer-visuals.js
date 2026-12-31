@@ -97,7 +97,7 @@ function traceExample(figure) {
     label();
   });
   button.onclick=()=>{
-    manual=!!timer;
+    manual=!!timer || reduced.matches;
     if (timer) {
       clearTimeout(timer);
       timer=undefined;

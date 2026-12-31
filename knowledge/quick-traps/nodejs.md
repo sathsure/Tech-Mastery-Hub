@@ -4,6 +4,7 @@
 
 ### 1. "Node is single-threaded"
 - ❌ "So it can only do one thing at a time."
+- **Why** A long JavaScript calculation can block other callbacks even while the system handles network activity independently.
 - ✅ Your JS runs on one thread, but I/O runs in the background (libuv + thread pool).
 
 ### 2. Blocking the event loop

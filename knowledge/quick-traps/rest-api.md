@@ -2,9 +2,10 @@
 
 > Tricky spots interviewers love: what goes wrong, a tiny example, and the right answer.
 
-### 1. 401 vs 403
-- ❌ 403 for a missing token.
-- ✅ 401 = who are you? (not logged in). 403 = I know you, but no.
+### 1. Why does the app keep retrying a forbidden request?
+- ❌ The client tries to refresh its token after every 403 response.
+- **Why** A missing login and a signed-in shopper opening an admin page require different responses.
+- ✅ Handle missing or expired credentials on 401. If the API returns 403 for insufficient permissions, stop retrying and explain what access is required.
 
 ### 2. PUT vs PATCH
 - ❌ `PUT /users/1 { "name": "A" }` expecting other fields to stay.

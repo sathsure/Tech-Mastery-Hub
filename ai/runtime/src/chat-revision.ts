@@ -190,7 +190,7 @@ const normalize = (text: string) => text.toLowerCase().replace(/[^a-z0-9+#]+/g, 
 
 const namesOf = (topic: string) => {
   const label = topicLabel(topic);
-  return [topic, label, label.replace(/\(.*?\)/g, ""), ...label.split(/[&()]/), ...(ALIASES[topic] ?? [])].map(normalize).filter(Boolean);
+  return [topic, label, label.replace(/\([^()]*\)/g, ""), ...label.split(/[&()]/), ...(ALIASES[topic] ?? [])].map(normalize).filter(Boolean);
 };
 
 /**
@@ -282,17 +282,18 @@ export function revisionFollowUps(kind: RevisionKind, topic: string): string[] {
 
 export const REVISE_ASK = "Revise";
 const ALL_TOPICS = "all topics";
-const REVISE_PICKER = /^\s*(?:revise|revision|quick\s+revision|flash\s*cards?)\s*[.?!]?\s*$/i;
+const REVISE_PICKER = /^(?:revise|revision|quick revision|flash ?cards?)$/i;
 const REVISE_NAMED = [
-  /^\s*revise\s+(.+?)(?:\s+again)?\s*[.?!]?\s*$/i,
-  /^\s*(?:quick\s+)?revision\s+(?:for|on|of)\s+(.+?)(?:\s+again)?\s*[.?!]?\s*$/i,
-  /^\s*(.+?)\s+(?:flash\s*cards?|revision)(?:\s+again)?\s*[.?!]?\s*$/i,
+  /^revise (.+)$/i,
+  /^(?:quick )?revision (?:for|on|of) (.+)$/i,
+  /^(.+) (?:flash ?cards?|revision)$/i,
 ];
 
 const canRevise = (topic: string) => hasPage("oneliners", topic) || hasPage("traps", topic);
 
 /** "Revise Java and React" → ["java", "react"]; [] for the picker; null when it isn't a revise request. */
 export function reviseRequest(message: string): string[] | null {
+  message = message.trim().replace(/\s+/g," ").replace(/[.?!]$/,"").trimEnd().replace(/ again$/i,"");
   if (REVISE_PICKER.test(message)) return [];
   const topics = groupsWhere(canRevise).flatMap(group => group.topics);
   for (const pattern of REVISE_NAMED) {
@@ -301,7 +302,7 @@ export function reviseRequest(message: string): string[] | null {
     if (/^(?:all|all\s+topics|everything|every\s+topic)$/i.test(name)) return topics;
     const whole = findTopic(name, topics);
     if (whole && normalize(name) === normalize(topicLabel(whole))) return [whole];
-    const parts = name.split(/\s*(?:,|\band\b|\+)\s*/i).filter(Boolean);
+    const parts = name.split(/,|\band\b|\+/i).map(part=>part.trim()).filter(Boolean);
     const found = parts.map(part => findTopic(part, topics));
     if (found.length && found.every(Boolean)) return [...new Set(found as string[])];
     return whole ? [whole] : null;

@@ -4,6 +4,7 @@
 
 ### 1. Deleted log, disk still full
 - ❌ `rm app.log` but `df -h` still shows 100%.
+- **Why** A logging process can keep a deleted file open. Its blocks remain allocated until the last reference is gone.
 - ✅ A running process still holds the file. Find it with `lsof | grep deleted` and restart it (or truncate with `> app.log`).
 
 ### 2. `kill -9` first

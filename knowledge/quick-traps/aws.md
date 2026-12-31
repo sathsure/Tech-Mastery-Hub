@@ -4,6 +4,7 @@
 
 ### 1. Multi-AZ vs read replicas
 - ❌ "Multi-AZ makes reads faster."
+- **Why** A standby in a traditional RDS Multi-AZ DB instance deployment takes over after failure. It does not serve report queries.
 - ✅ Multi-AZ = standby for failover (availability). Read replicas = more read capacity.
 
 ### 2. Security Group vs NACL

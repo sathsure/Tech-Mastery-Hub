@@ -4,6 +4,7 @@
 
 ### 1. Mutable default argument
 - ❌ `def add(item, items=[])` → the same list is shared across calls.
+- **Why** Python creates a default list when defining the function. The second call can see items left by the first call.
 - ✅ `def add(item, items=None): items = items or []`
 
 ### 2. `is` vs `==`

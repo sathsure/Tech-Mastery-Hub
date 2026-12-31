@@ -221,24 +221,94 @@ function editor({file,rows,line,note,focus},progress){
   txt(note,738,610,30,903,"#99ffdf");
 }
 
+// The DNS answer travels back to the client. Only the HTTPS connection
+// carries an order. Keep the client on the left throughout the journey.
 function route(key,u){
-  const [left,packet,right,note]=routes[key];
-  const move=ease(u),x=493+509*move, encrypted=key==="encrypted";
-  robot(118,402,245,x,312);
-  lift(232,200,974,434,pearl,"#b2c2e4",26);
-  path([[426,410],[1030,410]],"#dce5fa",14);
-  path([[426,410],[430+600*move,410]],lilac,7);
-  for(const [i,name] of [left,right].entries()){
-    const at=426+i*604;
-    box(at-146,360,292,100,19,i?ink:"#e5eaff");
-    txt(name,at,410,32,264,i?pearl:ink);
+  const [headline,caption]=routes[key];
+  const returning=["ip","certificate"].includes(key);
+  const x=returning?862-272*u:590+272*u;
+  robot(123,411,247,x,384);
+  lift(240,198,970,437,pearl,"#bccee9",27);
+  txt(headline,725,251,34,900,aqua);
+  function node(cx,name,detail,fill=ink,y=402,w=282){
+    box(cx-w/2,y-69,w,138,19,fill);
+    txt(name,cx,y-20,31,w-24,pearl);
+    txt(detail,cx,y+25,27,w-20,"#e5eeff","center",650);
   }
-  const value=encrypted&&move>.08&&move<.96?"8f 32 b4 71 a6 …":packet;
-  box(726-376,243,752,77,16,"#e5f8f5");
-  txt(value,726,282,37,720,"#086356","center",750,true);
-  box(575+265*move,383,53,40,6,gold);
-  path([[577+265*move,389],[602+265*move,406],[626+265*move,389]],ink,3);
-  lines(note,724,546,878,33);
+  function arrow(a,b,y,progress=u,color=lilac){
+    const sign=Math.sign(b-a);
+    path([[a,y],[b,y]],"#dce4f9",9);
+    path([[a,y],[a+(b-a)*progress,y]],color,6);
+    path([[b-sign*13,y-12],[b,y],[b-sign*13,y+12]],color,6);
+    oval(a+(b-a)*progress,y,10,10,gold);
+  }
+  if(key==="address"){
+    box(295,301,861,98,22,"#edf2ff");
+    for(const [cx,str,name,color,width] of [[455,"https://","Protocol",ink,194],[728,"shop.example","Host",aqua,330],[1004,"/orders","Path",lilac,213]]){
+      txt(str,cx,350,42,width,color,"center",800,true);
+      path([[cx,388],[cx,388+49*u]],color,4);
+      txt(name,cx,475,33,width,color);
+    }
+  }else if(key==="reuse"){
+    node(469,"Open connection?","Same site",ink,399,352);
+    for(const [i,condition,result] of [[0,"Yes","Send securely"],[1,"No","Find the IP"]]){
+      const y=342+i*126;
+      path([[646,399],[688,399],[688,y],[800,y]],i?lilac:"#b3c1df",5);
+      txt(condition,752,y-24,25,80,ink);
+      box(803,y-45,353,90,16,i?lilac:"#e3f6f4");
+      txt(result,980,y,31,315,i?pearl:aqua);
+    }
+    oval(688,399+69*u,10,10,gold);
+  }else if(key==="checkcert"){
+    box(303,302,846,204,22,"#eef8fa");
+    ["Name matches shop.example","Within its validity period","Chain ends at a trusted authority"].forEach((text,i)=>{
+      const y=341+i*63;
+      const show=u>i*.35;
+      oval(357,y,20,20,show?aqua:"#b4c4d6");
+      if(show)path([[347,y],[355,y+8],[368,y-8]],pearl,4);
+      txt(text,400,y,32,707,ink,"left");
+    });
+  }else if(key==="route"){
+    node(440,"Load balancer","POST /orders",ink,398,307);
+    for(const [i,state] of ["Healthy","Offline"].entries()){
+      const y=340+i*129;
+      path([[596,398],[657,398],[657,y],[783,y]],i?"#d8dbeb":aqua,6);
+      box(784,y-47,372,94,18,i?"#fff1ee":"#dafff5");
+      txt("App "+(i?"B":"A")+"  /  "+state,970,y,32,336,i?coral:aqua);
+    }
+    oval(658+121*u,340,11,11,gold);
+  }else if(key==="tomcat"){
+    box(300,294,850,211,22,"#edf0ff");
+    txt("Embedded Java web server",725,337,34,792,ink);
+    box(338,383,345,91,18,lilac);
+    txt("Apache Tomcat",510,430,32,314,pearl);
+    txt("or",725,430,29,60,soft);
+    box(767,383,345,91,18,pearl);
+    txt("Eclipse Jetty",940,430,32,320,ink);
+  }else if(key==="dispatch"){
+    node(418,"Servlet filters","Check access",aqua,398,259);
+    node(727,"Spring MVC","DispatcherServlet",ink,398,270);
+    node(1036,"Controller","Create order",lilac,398,258);
+    arrow(551,585,398,clamp(u*2));
+    arrow(867,901,398,clamp(u*2-1));
+  }else if(key==="tcp"){
+    node(426,"Web browser","Client");
+    node(1025,"Load balancer","Server",aqua);
+    ["SYN  Ask","SYN-ACK  Reply","ACK  Confirm"].forEach((label,i)=>{
+      const back=i===1, y=348+i*78;
+      txt(label,726,y-28,25,280,back?aqua:lilac);
+      arrow(back?870:581,back?581:870,y,clamp(u*3-i),back?aqua:lilac);
+    });
+  }else{
+    const lookup=key==="dns"||key==="ip";
+    const edge=key==="edge";
+    node(426,edge?"Load balancer":"Web browser",edge?"Decrypt request":"Maya’s device");
+    node(1025,lookup?"DNS resolver":edge?"Route table":"Load balancer",lookup?"Find the IP":edge?"/orders":"Shop entrance",aqua);
+    const payload={dns:"shop.example",ip:"Shop IP address",certificate:"Certificate",encrypted:"8F 32 B4 71",edge:"POST /orders"}[key];
+    txt(payload,726,365,30,296,lilac,"center",800,true);
+    arrow(returning?870:581,returning?581:870,420);
+  }
+  lines(caption,725,567,879,31,ink);
 }
 
 function ledger(key,u){
@@ -260,6 +330,25 @@ function ledger(key,u){
   }else txt("No matching order",733,418,36,770,coral);
   txt(status,733,520,35,890,missing?coral:aqua);
   lines(note,736,588,890,28,soft);
+}
+
+function diagnosis(scene,active,u){
+  const [label,value]=scene[active+2].split("|");
+  const accent=active?aqua:lilac;
+  robot(154,415,298,394+u*550,370);
+  lift(300,210,906,396,pearl,"#bdccec",25);
+  box(337,249,832,82,16,active?"#def5f1":"#efedff");
+  txt(label,753,290,37,790,accent);
+  box(337,362,832,145,22,ink);
+  c.save();
+  c.translate((1-u)*22,0);
+  txt(value,753,432,43,764,pearl,"center",750,true);
+  c.restore();
+  for(const i of [0,1]){
+    const x=596+i*313;
+    oval(x-123,556,10,10,active===i?accent:"#c6cee4");
+    txt(i?"Second check":"First check",x,556,27,203,i===active?ink:soft);
+  }
 }
 
 function checkoutScene(key,u){
@@ -503,10 +592,11 @@ export function draw(film,timing,frame){
   else if(["fact","recap","verdict"].includes(type))special(film,scene,t,age,type==="fact"?p:u,active);
   else{
     const concept=terms.find(item=>frame>=item.start&&frame<item.end);
-    title(film,name,false,type==="code"?"CODE":type==="rows"?"COMPARE":"FOLLOW THE ORDER",concept?.term,concept?(frame-concept.start)/fps:0);
+    title(film,name,false,"",concept?.term,concept?(frame-concept.start)/fps:0);
     const code=codeShot(film,i,active);
     // Leave the completed underline visible through the trailing speech pause.
-    if(code)editor(code,clamp(p/.92));
+    if(type==="diagnosis")diagnosis(scene,active,u);
+    else if(code)editor(code,clamp(p/.92));
     else if(type==="demo")checkoutScene(scene[active+2],u);
     else if(fullMotion(scene)){
       const items=scene.slice(2,-1).map(s=>s.split("|"));

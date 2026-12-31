@@ -1,3 +1,4 @@
+import { conceptPractice } from "./concept-practice.js";
 // First-person candidate reports. Questions are paraphrased. Answer points are our coaching notes.
 const reports = {
   morgan: { company:"Morgan Stanley", url:"https://www.geeksforgeeks.org/interview-experiences/morgan-stanley-interview-experience-for-data-engineer-2021/" },
@@ -8,7 +9,7 @@ const reports = {
   fe1: { company: "Chubb", url: "https://www.geeksforgeeks.org/interview-experiences/chubb-interview-experience-assocaite-engineer-trainee-aet-on-campus/" },
   react2: { company: "ClearFeed", url: "https://www.geeksforgeeks.org/interview-experiences/clearfeed-interview-experience-for-sde-intern/" },
   ops0: { company: "HCLTech", url: "https://www.geeksforgeeks.org/interview-experiences/hcl-tech-azure-l3-support-devpos-interview-questions/" },
-  node0: { company: "TCS", url: "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-full-stack-developer-off-campus-2026/" },
+  node0: { interviewDate:"July 2026", checked:"2026-12-28", company: "TCS", url: "https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-full-stack-developer-off-campus-2026/" },
   python0: { company: "Modak Analytics", url: "https://www.geeksforgeeks.org/interview-experiences/modak-analytics-interview-experience-software-developer/" },
   ai0: { company: "Welspun", url: "https://www.geeksforgeeks.org/interview-experiences/welspun-interview-experiance-for-sr-data-scientist/" },
   testing2: { company: "PayU", url: "https://www.geeksforgeeks.org/interview-experiences/payu-qa-intern-interview-experience-2026/" },
@@ -22,11 +23,12 @@ export interface InterviewPrompt {
   answer: string;
   summary: string;
   skills?: string[];
-  report?: { company:string; url:string };
+  report?: { interviewDate?:string; checked?:string; company:string; url:string };
   official?: { company:string; url:string; published:boolean };
   steps?: string[];
   /** Reference code, with its language on the first line. */
   solution?: string;
+  explanation?: string;
 }
 
 function prompt(id:string, skills:string, question:string, a:string, b:string, source?:keyof typeof reports): InterviewPrompt {
@@ -35,6 +37,14 @@ function prompt(id:string, skills:string, question:string, a:string, b:string, s
 }
 
 export const interviewBank = [
+  prompt("tcs-hooks","React|JavaScript","What do hooks let a React function component do?",
+    "Use useState to remember values across renders.", "Use useEffect to synchronize with an external system. Call hooks at the top level in the same order.", "node0"),
+  prompt("tcs-traversal","Data Structures|Java|Python","How do breadth-first and depth-first traversal explore a graph?",
+    "Breadth-first search uses a queue and visits neighbors layer by layer. It finds shortest paths in unweighted graphs.",
+    "Depth-first search follows a path before backtracking, using recursion or a stack. Track visited nodes to handle cycles.", "node0"),
+  prompt("tcs-middleware","Node.js|JavaScript","What does middleware do when Express receives a request?",
+    "Middleware can inspect or update a request before it reaches the handler.",
+    "It either sends a response or calls next to continue. A logger can record the route and then call next.", "node0"),
   prompt("s3","AWS|Data Engineering","How is data organized inside an Amazon S3 bucket?",
     "S3 stores objects identified by keys within a bucket.", "Prefixes in keys let you group objects and list them like folders.", "morgan"),
   prompt("merge","Git","How would you handle a merge conflict in Git?",
@@ -113,4 +123,9 @@ export const interviewBank = [
     "Check latency percentiles by endpoint and when the increase started.", "Follow a slow trace to its longest span and inspect the matching logs."),
   prompt("css","HTML|CSS","A checkout form is hard to use on a phone. How would you improve and test it?",
     "Use responsive sizing, clear labels and reachable controls.", "Test narrow widths, zoom and keyboard navigation."),
+  ...conceptPractice,
+  prompt("both-script-flags","HTML|JavaScript","What happens if an external classic script has both async and defer?",
+    "Modern browsers follow async, so it runs when ready.", "Use defer alone for a script that depends on earlier deferred files or the parsed page."),
+  prompt("ai-ownership","AI|Agile","Why should we hire you when AI can do much of your work?",
+    "I can use AI for a draft, but I own the requirements, decisions and checks.", "For example, on a checkout change I would check duplicate payments, confirm the refund rules with support and monitor failures after release. Replace this example with your own verified result."),
 ];

@@ -1,0 +1,50 @@
+import {escapeHtml as esc} from "./render.js";
+
+// Prompt, observation, mechanism, practical rule.
+export const insights={
+ html:["Both async and defer on a classic external script. Which wins?","async wins.","A modern browser runs it when ready, even during parsing.","Use defer for ordered scripts that need the parsed document."],
+ css:["Will z-index: 9999 always put a menu on top?","A sibling panel can still cover it.","The parent stacking context competes as a unit. A child cannot out-rank that unit’s siblings.","Inspect stacking contexts before raising the number."],
+ javascript:["What do 1 < 2 < 3 and 3 > 2 > 1 return?","true, then false.","Comparisons run left to right. Both first comparisons give true. In the next numeric comparison true becomes 1. So 1 < 3 succeeds and 1 > 1 fails.","Write a > b && b > c for a descending range."],
+ typescript:["Will a value cast with as User reject missing fields at runtime?","No runtime check runs.","Type assertions disappear when TypeScript emits JavaScript.","Validate incoming JSON before relying on its shape."],
+ angular:["Can an OnPush component update with the same input object?","Yes. Clicking inside it can trigger a check.","Angular also marks views for checking after events in their subtree or changes to signals read by the template.","Use fresh input references and account for other triggers."],
+ react:["If count is 0, what happens after two setCount(count + 1) calls in one click?","The next count is 1.","Both calls read the same render snapshot and queue the value 1.","Queue setCount(c => c + 1) twice to reach 2."],
+ rxjs:["Does unsubscribing from a save undo the database write?","The change may already be committed.","Unsubscribing stops observation. A server can finish processing a request that already arrived.","Use switchMap for replaceable searches and design writes for retries."],
+ "web-vitals":["Can a fast first paint still feel slow?","Yes. The page may ignore a tap.","Long main-thread tasks delay event handling and the next paint.","Measure interaction latency as well as initial rendering."],
+ java:["Compare Integer.valueOf(127) objects with ==. Then try 128. Same outcome?","127 gives true. 128 may give false.","valueOf caches −128 through 127 and can cache more. == compares references here.","Use equals for numeric equality between non-null wrappers."],
+ spring:["Does repository.save() mean an order is permanent?","An outer transaction can still roll back.","SQL can run on flush before commit. A later error can undo it.","Check the transaction boundary before announcing success."],
+ "spring-cloud":["A fallback returned immediately. Did the service receive the request?","Possibly no request was sent.","An open circuit breaker can reject a call locally after repeated failures.","Check circuit state alongside downstream logs."],
+ "spring-security":["Can a signed-in user get a 403?","Yes, even with a valid login.","A request may lack a required authority or fail another security check such as CSRF validation.","Inspect the rejected check before changing access rules."],
+ nodejs:["Will wrapping a large loop in an async function keep the server responsive?","The loop can still block requests.","Synchronous work runs on the event loop until it yields.","Move heavy CPU work to workers."],
+ python:["What does 3 > 2 > 1 produce in Python?","True.","Python chains the comparisons as 3 > 2 and 2 > 1, evaluating the middle operand once.","Do not assume other languages chain comparisons this way."],
+ "rest-api":["Can identical DELETE requests return 204 and then 404?","Yes, the operation can still be idempotent.","The intended effect remains the same. The resource is absent after either call.","Compare final state when reasoning about retries."],
+ microservices:["A payment times out. Can a retry charge twice?","Yes. The response may have been lost.","The provider can complete the first charge before the client sees a timeout.","Reuse a stable payment key and deduplicate at the provider."],
+ "database/sql":["Does WHERE price = NULL find missing prices?","It selects no rows.","Even NULL = NULL evaluates to unknown in ordinary SQL comparisons. WHERE keeps only true rows.","Write WHERE price IS NULL."],
+ "data-engineering":["Can yesterday’s report change tomorrow?","Yes. A sale can arrive late.","The event time and the time the pipeline receives it may fall on different days.","Define a late-data policy and rerun affected windows safely."],
+ caching:["A Redis key has an hour left. Can it disappear now?","Yes, under an eviction policy.","At the memory limit Redis can evict eligible keys before their expiration time.","Handle cache misses even for recent writes."],
+ messaging:["Can a worker handle a message twice after a successful save?","Yes, if acknowledgement fails.","With at-least-once delivery the broker can redeliver after losing contact with the worker.","Record the message ID alongside the change."],
+ ai:["Does a confident answer prove the source exists?","A convincing citation can be invented.","A language model can generate plausible text without verifying a document.","Open the cited passage and check that it supports the claim."],
+ "system-design":["Will a new read replica always show your latest update?","An immediate read may show the old value.","Asynchronous replication takes time to apply a write.","Route consistency-sensitive reads to a source that has applied the write."],
+ "web-architecture":["Does an email failure erase the order?","In the checkout example, the order stays.","The database commits the order and pending email together. A separate worker sends it later.","Retry the pending message without placing another order."],
+ "design-patterns":["Is a singleton automatically thread-safe?","No. Multiple callers can change its state.","Controlling instance count does not serialize updates.","Prefer immutable shared state or coordinate concurrent changes."],
+ networking:["Send two TCP writes. How many reads arrive?","One, two or more reads can deliver the bytes.","TCP preserves byte order but has no application message boundaries.","Use a length prefix or delimiter and buffer incomplete messages."],
+ security:["Can someone read the claims of a signed JWT?","Yes, for a conventional signed-only JWT.","Base64url encoding is reversible. The signature protects integrity.","Keep secrets out of readable claims."],
+ "under-the-hood":["Can a garbage-collected program leak memory?","Yes. A growing cache can retain unused objects.","Reachable objects stay live even if the application no longer needs them.","Check retaining references and bound cache size."],
+ dsa:["Does binary search always find the first duplicate?","It can return any matching index.","A midpoint match can have equal values to its left.","Continue left on a match to find the lower bound."],
+ devops:["Will restarting a container test the latest image?","It can run the old build again.","A restart reuses the existing container and its image.","Recreate from a verified image digest and check the deployed version."],
+ aws:["Does stopping an EBS-backed EC2 instance stop every charge?","Attached storage can still cost money.","The EBS volume survives the stop and remains provisioned.","Review retained volumes and other billed resources."],
+ git:["Does deleting a branch immediately delete its commits?","Usually no.","A branch is a reference. Other references can still reach the commits, and unreachable objects can survive until cleanup.","Check other branches and the reflog promptly after accidental deletion."],
+ linux:["Why can a deleted log still consume disk space?","A process may still have the file open.","Removing the last directory entry does not release the data until open references close.","Check open deleted files before deleting more logs."],
+ terraform:["Can a plan change when the configuration has not?","Yes, an external edit can create drift.","Terraform can refresh resource state before comparing it with the desired configuration.","Review a fresh plan before applying changes."],
+ observability:["Can p99 improve while the error rate rises?","Yes. Failed requests may return quickly.","Fast failures can pull latency down, or be excluded from a success-only chart.","Read latency, throughput and errors together."],
+ testing:["Can every line run while a bug survives?","Yes. The test may never check the result.","Coverage counts executed code, including code with a wrong output.","Assert observable behavior and test boundaries."],
+ agile:["Does doubling story points prove a team delivers twice as much?","No. The estimation scale may have changed.","Points are relative estimates within a team.","Check cycle time and delivered outcomes."],
+ behavioral:["Can a successful project make a weak interview answer?","Yes, if your own contribution is unclear.","A team result alone leaves your decisions hidden.","Explain one decision you owned and its effect."],
+ "job-search":["Can a short bullet show more experience than a long tools list?","Yes. It can show the effect of a decision.","A reviewer can connect a specific action to a result, unlike a list of keywords.","Use a concrete change and an outcome you can substantiate."],
+ leadership:["Can adding developers delay an already late release?","Yes, especially on tightly coupled work.","Onboarding consumes experienced staff time and increases coordination.","Split independent work before expanding the team."],
+ salary:["Can a higher CTC give you less cash each month?","Yes. More of the package may be conditional.","Employer contributions and variable bonuses can raise total cost without raising fixed monthly pay.","Compare fixed cash, deductions and payout terms separately."]
+};
+
+export function reveal([prompt,result,why,rule],label="Did you know?",symbol="🤔"){
+ return `<aside class="nb-curious"><strong><span aria-hidden="true">${symbol}</span> ${esc(label)}</strong><p>${esc(prompt)}</p>
+ <details><summary>Reveal answer</summary><b>${esc(result)}</b><p>${esc(why)}</p>${rule?'<div><strong>Remember</strong> '+esc(rule)+'</div>':""}</details></aside>`;
+}

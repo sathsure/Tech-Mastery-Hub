@@ -3,6 +3,9 @@
 > The classic "X vs Y" questions, side by side.
 
 ## ETL vs ELT
+
+Remove personal fields before loading raw orders for ETL. Load permitted raw orders first and build daily totals in the warehouse for ELT.
+
 | | ETL | ELT |
 |---|---|---|
 | Transform | before loading | inside the warehouse |

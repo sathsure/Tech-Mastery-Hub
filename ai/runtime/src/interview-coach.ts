@@ -33,7 +33,7 @@ const examples: Record<string, string> = {
 };
 
 function sentence(text: string) {
-  const clean = text.trim().replace(/[;:,]+$/, "");
+  const clean = text.trim().replace(/[;:,]{1,12}$/, "");
   return /[.!?]$/.test(clean) ? clean : clean + ".";
 }
 
@@ -113,9 +113,9 @@ export function answerGuide(entry: InterviewPrompt) {
     : /\b(fail\w*|timeout|slow|wrong|problem|stale|prevent|investigate|broken|outdated|restarting)\b/i.test(question) ? "Name the symptom, say what you’d inspect first, then explain how you’d verify the fix."
     : "Give the main idea in one sentence. Explain how it works with a concrete example.");
   const example = examples[entry.id.replace(/^practice\//,"")];
-  const sample = experience
+  const sample = entry.explanation ?? (experience
     ? `“We needed ___. I chose ${entry.skills?.[0]} because ___. My part was ___. We verified it by ___.”`
-    : [...(points.length ? points : [entry.summary]).map(sentence), example].filter(Boolean).join(" ");
+    : [...(points.length ? points : [entry.summary]).map(sentence), example].filter(Boolean).join(" "));
   const steps=entry.steps ?? illustrations[entry.id.replace(/^practice\//,"")] ??
     (experience ? ["Describe the problem","Explain your decision","Verify the outcome"] : undefined);
   return {approach, points, sample, example, steps};
@@ -125,7 +125,7 @@ export function improveAnswer(entry: InterviewPrompt, grade: { missed:string[]; 
   const {example} = answerGuide(entry);
   if (grade.missed.length) {
     const missed = grade.missed[0];
-    if (missed.split(/\s+/).length < 5) return "Explain how “" + missed.replace(/[.:]+$/, "") + "” works in a real example.";
+    if (missed.split(/\s+/).length < 5) return "Explain how “" + missed.replace(/[.:]{1,12}$/, "") + "” works in a real example.";
     return "Add this point in your own words. " + sentence(missed);
   }
   if (entry.id.startsWith("experience/")) return "Finish with a result you personally verified. Use a real measurement if you have one.";

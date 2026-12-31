@@ -3,6 +3,9 @@
 > The classic "X vs Y" questions, side by side.
 
 ## Monolith vs modular monolith vs microservices
+
+One team can keep checkout and inventory as modules in one deployable app. Separate services become useful when teams need independent releases or scaling.
+
 | | Monolith | Modular monolith | Microservices |
 |---|---|---|---|
 | Deploy | one unit | one unit | many units |

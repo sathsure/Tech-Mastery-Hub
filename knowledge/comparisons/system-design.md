@@ -3,6 +3,9 @@
 > The classic "X vs Y" questions, side by side.
 
 ## Vertical vs horizontal scaling
+
+Give one worker more memory to handle a larger report. Add more workers to process separate reports at the same time.
+
 | | Vertical | Horizontal |
 |---|---|---|
 | How | bigger machine | more machines |

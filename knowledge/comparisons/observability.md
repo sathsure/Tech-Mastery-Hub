@@ -3,6 +3,9 @@
 > The classic "X vs Y" questions, side by side.
 
 ## Logs vs metrics vs traces
+
+For a slow checkout, start with a latency metric. Follow one slow trace to the payment service, then read the logs for that request.
+
 | | Logs | Metrics | Traces |
 |---|---|---|---|
 | Is | events as text | numbers over time | one request's path |

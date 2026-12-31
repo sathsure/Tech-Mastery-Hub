@@ -1,9 +1,9 @@
 import { escapeHtml as esc, icon } from "./render.js";
-import { providers, services, servicesFor, sharedJobs } from "./cloud-catalog.js";
+import { providers, services, servicesFor } from "./cloud-catalog.js";
 import { skillBar, skillDirectory, skillNote, addMarkers } from "./brain-personal.js";
 import { categories, savedNames } from "./skill-profile.js";
 import { groups, tools, links } from "./brain-data.js";
-import { changes, choices, distinctions, exampleBetween, journeys, neighbors, route } from "./brain-links.js";
+import { changes, choices, distinctions, journeys, neighbors } from "./brain-links.js";
 import { historyItems, forTool } from "./brain-history.js";
 import { brain } from "./brain-art.js";
 import { linkType, roleOf } from "./brain-types.js";
@@ -20,16 +20,10 @@ const source = (url,label="Source") => `<a class="tb-source" href="${esc(url)}" 
 const guideByTool = {js:"javascript",ts:"typescript",node:"nodejs",springsec:"spring-security",
   redis:"caching",terraform:"terraform",git:"git",jira:"agile",react:"react",css:"css",html:"html",
   python:"python",rxjs:"rxjs",java:"java",snowflake:"data-engineering",angular:"angular"};
-const openGuide = (g,id) => `<button class="tb-more" data-page="${guideByTool[id] || g.guide}">${icon("book")} Open related guide ${icon("arrow")}</button>`;
+const openGuide = (g,id) => `<button class="tb-more" data-page="${guideByTool[id] || g.guide}">${icon("book")} Open notebook ${icon("arrow")}</button>`;
 const crumb = (label,attribute)=>`<button ${attribute}>${label}</button> ${icon("chevron")}`;
 const home = crumb("All branches",'data-mode="map"');
 
-function selectTools(control, selected) {
-  const options=list=>list.map(t=>`<option value="${t.id}" ${t.id===selected?"selected":""}>${esc(t.name)}</option>`).join("");
-  const menu=providers.has(selected)?`<optgroup label="Cloud providers">${options([...providers.keys()].map(id=>tools.get(id)))}</optgroup>
-    <optgroup label="Other topics">${options(sorted.filter(t=>!providers.has(t.id)))}</optgroup>`:options(sorted);
-  return `<select aria-label="${control==="from"?"First technology":"Second technology"}" data-select="${control}">${menu}</select>`;
-}
 function groupPicker(current) {
   return `<select aria-label="Filter branches" data-select="filter"><option value="">Every branch</option>${[...groups.values()].map(g=>`<option value="${g.id}" ${g.id===current?"selected":""}>${esc(g.name)}</option>`).join("")}</select>`;
 }
@@ -46,14 +40,11 @@ function eventStamp(id) {
 function howToStart() {
   return `<aside class="tb-info">
     <h3>Explore connections</h3>
-    <button class="tb-more" data-page="tools">${icon("layers")} Tool examples ${icon("arrow")}</button>
     <button class="tb-more" data-group="cloud">${icon("cloud")} Cloud providers ${icon("arrow")}</button>
     <details class="tb-examples"><summary>Follow a request</summary>
     <div class="tb-stories">${journeys.map(([label],i)=>`<button data-path="${i}">${icon(["panel","lock","branch","sparkles","message"][i])} ${label} ${icon("arrow")}</button>`).join("")}</div>
     </details>
-    <details class="tb-examples"><summary>Common mix-ups</summary>
-    <div class="tb-pairs">${[["jms","ibmmq"],["jpa","hibernate"],["jwt","cookie"],["docker","k8s"]].map(([a,b])=>`<button data-pair="${a} ${b}">${name(a)} &amp; ${name(b)} ${icon("swap")}</button>`).join("")}</div>
-    </details>
+
   </aside>`;
 }
 
@@ -153,8 +144,8 @@ function sameJob(entry) {
     const label=choice.level==="overlap"?"Partial overlap":"Options for one job";
     return `<section class="tb-job">
       <div class="tb-job-label">${icon("swap")} ${label}</div>
-      <h4>${esc(choice.job)}</h4><p>${esc(choice.note)}</p>
-      <div class="tb-compare-links">${alternatives.map(id=>`<button data-pair="${entry.id} ${id}">Compare ${name(id)} ${icon("swap")}</button>`).join("")}</div>
+      <h4>${esc(choice.job)}</h4><p>${esc(choice.note)}</p>${alternatives.map(pill).join("")}
+      
     </section>`;
   }).join("")}</div>`;
 }
@@ -181,11 +172,6 @@ function branchList(g) {
     `<section>${roleBadge(items[0].id,false,true)}
       <div class="tb-catalog">${items.map(t=>`<button class="tb-chip" data-tool="${t.id}"><span><b>${name(t.id)}</b><small>${esc(roleOf(t.id).role)}</small></span>${icon("chevron")}</button>`).join("")}</div>
     </section>`).join("")}</div>`;
-}
-
-function suggestedPair(id) {
-  const recommended={docker:"k8s",k8s:"docker",jms:"ibmmq",eda:"rabbit",rabbit:"ibmmq",ibmmq:"rabbit",kafka:"rabbit"};
-  return recommended[id] || tools.get(id).peers.flatMap(c=>c.ids).find(key=>key!==id) || neighbors(id)[0];
 }
 
 const brokerOptions = [
@@ -225,7 +211,6 @@ function cloudPanel(id) {
   const picker=`<div class="tb-providers">${providerIds.map(key=>`<button data-tool="${key}" aria-pressed="${key===id}">
     <b>${name(key)}</b><small>${servicesFor(key).length} services</small></button>`).join("")}</div>`;
   const crumbTrail=entry ? crumb(title("cloud"),'data-group="cloud"')+" "+name(id) : title("cloud");
-  const other=id==="aws"?"azure":"aws";
   const catalog=new Map();
   for(const key of servicesFor(id)) {
     const {category}=services.get(key);
@@ -237,7 +222,7 @@ function cloudPanel(id) {
       <small>${esc(services.get(key).role)}</small></span>${icon("chevron")}</button>`).join("")}</div></section>`).join("");
   return `<div class="tb-crumbs">${home} ${crumbTrail}</div><div class="tb-stage tb-cloud">
     <div class="tb-overline"><h2>${entry?name(id)+" services":"Cloud providers"}</h2>
-    <button class="tb-action" data-pair="${id||"aws"} ${id?other:"azure"}">${icon("swap")} Compare providers</button></div>
+    </div>
     ${entry?skillNote(id):"<p>Choose a provider to see its services grouped by job.</p>"}${picker}
     ${entry?`<div class="tb-directory">${cards}</div>
       <div class="tb-sources-link">${source(providers.get(id)[2],name(id)+" product catalog")}</div>
@@ -245,18 +230,6 @@ function cloudPanel(id) {
       `<h2>Shared infrastructure</h2><p>These technologies can be used across clouds and in your own data center.</p>
         ${branchList({...g,items:g.items.filter(t=>!providers.has(t.id)&&!services.has(t.id))})}${openGuide(g)}`}
     </div>`;
-}
-
-function compareClouds(a,b) {
-  const columns=[a,b];
-  return `<div class="tb-cloud-matrix">
-    <div class="tb-cloud-head"><strong>Job</strong>${columns.map(id=>`<button data-tool="${id}">${name(id)} ${icon("chevron")}</button>`).join("")}</div>
-    ${sharedJobs(a,b).map(job=>`<div class="tb-cloud-row"><span>${esc(job.role)}</span>${columns.map(provider=>{
-      const id=job.ids.find(key=>services.get(key).provider===provider);
-      return `<button data-tool="${id}">${name(id)}</button>`;
-    }).join("")}</div>`).join("")}</div>
-    <p>Selected services with similar jobs. Check pricing, APIs and limits before switching.</p>
-    <div class="tb-sources-link">${columns.map(id=>source(providers.get(id)[2],name(id)+" catalog")).join("")}</div>`;
 }
 
 function deliverySteps(method) {
@@ -302,7 +275,7 @@ function focus(group,id) {
   const tabs=entry?`${home} ${crumb(title(group),`data-group="${group}"`)} ${parent} ${heading}`:`${home} ${heading}`;
   const choicesHere=choices.filter(choice=>choice.ids.filter(key=>tools.get(key).group===group).length>=2);
   const facts=entry?`<div class="tb-overline">${roleBadge(id,true)}
-      <button class="tb-action" data-pair="${id} ${suggestedPair(id)}">${icon("swap")} Compare</button></div>
+      </div>
     <h2>${heading}</h2>${skillNote(id)}<p class="tb-lead">${esc(entry.job)}</p>`:"";
   const peek = entry ? `<section class="tb-about">
     <div class="tb-kicker">${icon(g.icon)} ${title(group)}</div>
@@ -340,44 +313,6 @@ function example(index) {
     <div class="tb-layout"><div class="tb-stage"><h2>${label}</h2><p>One possible sequence. Choose any step to see its role.</p>
     ${sequence(ids,notes)}</div>${howToStart()}</div>`;
 }
-function compare(a,b) {
-  const pair=tools.get(a).peers.find(choice=>choice.ids.includes(b));
-  const change=changes.find(([from,to])=>[a,b].includes(from)&&[a,b].includes(to));
-  const path=route(a,b);
-  const direct=path.length===2;
-  const flow=direct ? null : exampleBetween(a,b);
-  const chosen=[a,b];
-  const clouds=chosen.every(id=>providers.has(id));
-  const containers=chosen.includes("docker")&&chosen.includes("k8s");
-  const broker=brokerOptions.find(([id])=>chosen.includes(id));
-  const messaging=broker && chosen.includes("jms")
-    ? "Java code calls JMS. The "+tools.get(broker[1]).name+" implements those calls and connects to "+tools.get(broker[0]).name+"."
-    : chosen.includes("eda") && (broker || chosen.includes("kafka"))
-    ? "Event-driven architecture is the design. "+tools.get(chosen.find(id=>id!=="eda")).name+" can carry the events between services."
-    : "";
-  const heading=messaging ? "Different roles" : pair ? (pair.level==="overlap"?"Partial overlap":"Similar job")+" · "+esc(pair.job) : direct ? "Direct connection" :
-    flow ? "Connected in an example · "+esc(flow.label) : "Connected through other tools";
-  const note=messaging || pair?.note || (direct ? "" : flow ? "Follow the steps of this example in order." :
-    "Read each arrow separately. This path links the two topics and can span different applications.");
-  const steps=flow ? sequence(flow.ids,flow.notes) : `<div class="tb-steps tb-trace">${path.slice(1).map((to,i)=>
-    statements(tools.get(path[i]).connections.filter(e=>e.from===to||e.to===to).map(edge=>[edge]))).join("")}</div>`;
-  return `<section class="tb-stage tb-compare"><h2>How do they relate?</h2>
-    <p>${clouds?"Choose two providers to match their services by job.":"Choose two topics to compare roles, connections and milestones."}</p>
-    <div class="tb-select-pair">${selectTools("from",a)}<button aria-label="Swap technologies" data-pair="${b} ${a}">${icon("swap")}</button>${selectTools("to",b)}</div>
-    ${a===b ? "<p>Select two different items to compare them.</p>" : `
-    <div class="tb-verdict${pair?" tb-shared":""}"><strong>${heading}</strong>${note?`<p>${esc(note)}</p>`:""}</div>
-    ${clouds?compareClouds(a,b):""}
-    ${direct||messaging?steps:""}
-    ${containers?delivery():""}
-    <div class="tb-versus">${[a,b].map(id=>{
-      const t=tools.get(id);
-      return `<article>${roleBadge(id,true)}<h3 data-topic-marker="${id}">${name(id)}</h3><p>${esc(t.job)}</p>${milestones(id,true)}<h4>Key parts</h4><p>${esc(t.inside)}</p><button class="tb-more" data-tool="${id}">See connections ${icon("arrow")}</button></article>`;
-    }).join("")}</div>
-    ${change?`<p class="tb-tip">${esc(change[2])} ${source(change[3])}</p>`:""}
-    ${!clouds && !direct && !messaging ? (pair ? `<details class="tb-changes"><summary>Trace their connection</summary>${steps}</details>` : `<h3>${flow?esc(flow.label):"Connection path"}</h3>${steps}`) : ""}
-    ${datedTopics([a,b])}`}
-    </section>`;
-}
 function timeline(filter,newest) {
   const matches = id => !filter || tools.get(id).group===filter;
   const dates=historyItems.filter(t=>matches(t.id));
@@ -392,13 +327,6 @@ function timeline(filter,newest) {
     <div class="tb-events">${dates.map(d=>`<div><b>${d.year}</b><button data-tool="${d.id}">${name(d.id)}</button><span>${esc(d.label)}</span>${source(d.source)}</div>`).join("")}</div>
     ${undated.length?`<h4>Without a dated milestone</h4><div class="tb-chips">${undated.map(t=>pill(t.id)).join("")}</div>`:""}
     </section>`;
-}
-function allNames(filter) {
-  return `<div class="tb-stage"><div class="tb-year-controls"><h2>Every topic</h2>${groupPicker(filter)}</div>
-    <div class="tb-index">${[...groups.values()].filter(g=>!filter||g.id===filter).map(g=>`<section>
-    <h3><button data-group="${g.id}">${icon(g.icon)} ${esc(g.name)} ${icon("chevron")}</button></h3><p>${esc(g.description)}</p>
-    <div class="tb-chips">${g.items.filter(t=>!services.has(t.id)).map(t=>pill(t.id)).join("")}</div>
-    ${g.id==="cloud"?[...providers.keys()].map(key=>`<h4>${name(key)} services</h4><div class="tb-chips">${servicesFor(key).map(pill).join("")}</div>`).join(""):""}</section>`).join("")}</div></div>`;
 }
 function hits(value) {
   const clean = str =>str.toLowerCase().replace(/[^a-z0-9]/g,"");
@@ -420,16 +348,15 @@ export function mountBrain(root, push) {
   const filter = groups.has(value("filter")) ? value("filter") : "";
   const index = params.has("path") ? Number(value("path")) : -1;
   const level=value("mode")==="skills" && Object.hasOwn(categories,value("level")) && savedNames().length ? value("level") : "";
-  const mode = level ? "skills" : ["compare","history","all"].includes(value("mode")) ? value("mode") : "map";
-  const from=tools.has(value("from"))?value("from"):"jpa",to=tools.has(value("to"))?value("to"):"hibernate";
-  const tabs=[["map","network","Brain"],["all","list","All names"],["compare","swap","Compare"],["history","history","Timeline"]];
+  const mode = level ? "skills" : value("mode")==="history" ? "history" : "map";
+  const tabs=[["map","network","Brain"],["history","history","Timeline"]];
   root.innerHTML=`<div class="tb-tools">
     <nav aria-label="Tech brain views">${tabs.map(([key,symbol,label])=>`<button data-mode="${key}" aria-pressed="${mode===key}">${icon(symbol)} ${label}</button>`).join("")}</nav>
-    <div class="tb-find">${icon("search")}<input type="search" placeholder="Find a tool or concept" aria-label="Find a tool or concept" autocomplete="off" aria-controls="tb-matches" aria-expanded="false" role="combobox"><div id="tb-matches" role="listbox" hidden></div></div>
+    <div class="tb-find">${icon("search")}<input type="search" placeholder="Find a tool or concept" aria-label="Find a tool or concept" autocomplete="off" aria-controls="tb-matches" aria-expanded="false" aria-autocomplete="list" role="combobox"><div id="tb-matches" role="listbox" aria-label="Matching tools and concepts" hidden></div><span id="tb-search-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span></div>
     <a class="tb-download" href="/app/tech-brain.svg" download="tech-brain.svg" title="Download the complete SVG poster" aria-label="Download complete poster">${icon("download")}<span>Poster</span></a>
     </div>
     ${skillBar(level)}
-    <div class="tb-view" tabindex="-1">${level?skillDirectory(level):mode==="all"?allNames(filter):mode==="history"?timeline(filter,value("sort")==="new"):mode==="compare"?compare(from,to):
+    <div class="tb-view" tabindex="-1">${level?skillDirectory(level):mode==="history"?timeline(filter,value("sort")==="new"):
       group?focus(group,tool):Number.isInteger(index)&&journeys[index]?example(index):overview()}</div>`;
 
   addMarkers(root);
@@ -457,6 +384,7 @@ export function mountBrain(root, push) {
     motion();
     let compact;
     const draw = () => {
+      if (!map.isConnected) return;
       const narrow = map.clientWidth < 540;
       if (narrow === compact) return;
       compact = narrow;
@@ -476,11 +404,13 @@ export function mountBrain(root, push) {
     root.querySelector(".tb-view").focus({preventScroll:true});
   }
   const input=root.querySelector(".tb-find input"), results=root.querySelector("#tb-matches");
+  const status=root.querySelector("#tb-search-status");
   let active=-1;
   const close=()=>{
     results.hidden=true;
     input.setAttribute("aria-expanded","false");
     input.removeAttribute("aria-activedescendant");
+    if(status) status.textContent="";
     active=-1;
   };
   input.oninput=()=>{
@@ -491,6 +421,7 @@ export function mountBrain(root, push) {
     addMarkers(results);
     results.hidden=false;
     input.setAttribute("aria-expanded","true");
+    if(status) status.textContent=options.length ? `${options.length} ${options.length===1?"option":"options"} available` : "No matching tools or concepts";
   };
   input.onfocus=input.oninput;
   root.querySelector(".tb-find").onfocusout=e=>{
@@ -508,12 +439,15 @@ export function mountBrain(root, push) {
       options.forEach((node,i)=>node.setAttribute("aria-selected",i===active));
       input.setAttribute("aria-activedescendant",options[active].id);
       options[active].scrollIntoView({block:"nearest"});
+      if(status) {
+        const name=options[active].querySelector("span")?.textContent || "";
+        status.textContent=`${name}, option ${active+1} of ${options.length}`;
+      }
     }
   };
   root.onchange=e=>{
     const key=e.target.dataset.select;
     if(key==="filter") visit({mode,filter:e.target.value,sort:value("sort")||"old"});
-    if(key==="from"||key==="to") visit({mode:"compare",from,to,[key]:e.target.value});
   };
   root.onkeydown=e=>{
     const node=e.target.closest("svg [role=button]");
@@ -542,7 +476,7 @@ export function mountBrain(root, push) {
       addMarkers(body);
       return;
     }
-    const el=e.target.closest("[data-tool],[data-group],[data-path],[data-mode],[data-pair],[data-history],[data-sort]");
+    const el=e.target.closest("[data-tool],[data-group],[data-path],[data-mode],[data-history],[data-sort]");
     if(!el)return;
     const d=el.dataset;
     if(d.tool) visit({tool:d.tool});
@@ -550,10 +484,6 @@ export function mountBrain(root, push) {
     else if(d.path) visit({path:d.path});
     else if(d.history) visit({mode:"history",filter:d.history});
     else if(d.sort) visit({mode,filter,sort:d.sort});
-    else if(d.pair) {
-      const [from,to]=d.pair.split(" ");
-      visit({mode:"compare",from,to});
-    } else if(d.mode==="compare" && tool) visit({mode:"compare",from:tool,to:suggestedPair(tool)});
     else if(d.mode) visit(d.mode==="map"?{}:{mode:d.mode});
   };
 }

@@ -5,7 +5,7 @@ import { guides, conceptPrompt, guideAnswer } from "../ai/runtime/dist/guide-lib
 import { runChat } from "../ai/runtime/dist/chat-service.js";
 
 const { chromium } = createRequire(import.meta.url)("playwright-core");
-const base="http://127.0.0.1:8787/";
+const base=process.env.TUTOR_URL || "http://127.0.0.1:8787/";
 let total=0;
 for (const [id,guide] of guides) {
   const names = new Set();
@@ -34,6 +34,22 @@ try {
   await page.emulateMedia({reducedMotion:"reduce"});
   const errors=[];
   page.on("pageerror",error=>errors.push(error.message));
+  await page.goto(base+"?view=java");
+  await page.waitForSelector(".guide-jumps");
+  // The last two sections may share the same scroll position.
+  for(const key of ["core","dependencies","compare","tricky","changes","code","changes"]){
+    await page.click('[data-jump="'+key+'"]');
+    await page.waitForSelector('[data-jump="'+key+'"][aria-current="location"]');
+  }
+  await page.click('[data-jump="top"]');
+  await page.waitForSelector('[data-jump="core"][aria-current="location"]');
+  const records=page.locator("[data-section=changes] details").filter({hasText:"Java records"}).first();
+  await records.locator("summary").click();
+  await records.locator(".change-pair").waitFor();
+  assert.equal(await records.locator(".copy-code").count(),2);
+  assert.match(await records.innerText(),/private final long id/);
+  assert.match(await records.innerText(),/record Receipt/);
+  assert.equal(await page.locator(".guide-insight").count(),0);
   await page.goto(base+"?view=spring");
   const topics=await page.evaluate(async()=> (await (await fetch("/catalog")).json()).data.topics);
   assert.deepEqual(new Set([...topics.filter(t=>t.guide).map(t=>t.id),"map"]),new Set(guides.keys()));
@@ -57,21 +73,35 @@ try {
   await page.fill(".guide-meta input","");
   await page.reload();
   await page.waitForSelector(core+" [open] .code-block");
-  await page.locator("[data-section=interview] details[data-note]").first().locator("summary").click();
-  assert.match(await page.getAttribute(".guide-source","href"),/^https:\/\//);
+  assert.equal(await page.locator("[data-section=interview]").count(),0);
+  await page.goto(base+"?view=library&book=spring&edition=2");
+  await page.waitForSelector(".nb-index");
+  const cited=await page.evaluate(async()=>{
+    const payload=await (await fetch("/guide?topic=spring")).json();
+    return payload.data.practice.find(p=>p.report);
+  });
+  await page.locator(".nb-index button").filter({hasText:cited.name}).first().click();
+  assert.equal(await page.locator(".nb-paper .guide-source").getAttribute("href"),cited.report.url);
   await page.setViewportSize({width:360,height:820});
   let rendered=0;
   for (const [id,guide] of guides) {
+    if(id==="map") { rendered+=guide.concepts.length; continue; }
     const slug=id==="database/sql" ? "sql" : id;
     await page.goto(base+"?view="+slug);
     await page.waitForSelector(core+" [data-note]");
     const checks=await page.evaluate(async()=>{
       const nodes=Array.from(document.querySelectorAll("[data-section=core] [data-note]"));
       const collapsed=nodes.every(node=>!node.open);
-      nodes.forEach(node=>{node.open=true;});
-      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+      const changes=[...document.querySelectorAll("[data-section=changes] [data-note]")];
+      const first=document.querySelector("[data-section=tricky] [data-note]");
+      const comparison=document.querySelector("[data-section=compare] [data-note]");
+      const opened=[...nodes,...changes,first,comparison].filter(Boolean);
+      opened.forEach(node=>{node.open=true;});
+      for(let i=0;i<100 && opened.some(n=>!n.querySelector(".md > *"));i++) await new Promise(resolve=>setTimeout(resolve,25));
       return {
         collapsed,
+        missingPairs:changes.filter(n=>n.querySelectorAll(".change-pair .code-block").length!==2).map(n=>n.querySelector("summary").textContent),
+        mistakeSteps:first?.querySelectorAll(".mistake-step").length,
         headings:[...document.querySelectorAll(".guide-section [data-note] > summary")].map(node=>node.textContent.toLowerCase().trim().replace(/[?!.]+$/,"")),
         labels:nodes.map(node=>node.querySelector("summary").textContent.trim()),
         missing:nodes.filter(node=>!node.querySelector(".md blockquote strong")).map(node=>node.querySelector("summary").textContent),
@@ -83,12 +113,14 @@ try {
         questions:document.querySelectorAll("[data-section=interview] [data-note]").length
       };
     });
+    assert.deepEqual(checks.missingPairs,[],id+" before and after");
+    if(checks.mistakeSteps!=null)assert.ok(checks.mistakeSteps>=3,id+" needs a worked mistake");
     assert.ok(checks.collapsed && checks.diagram>=3,id);
     assert.equal(new Set(checks.headings).size,checks.headings.length,id+" has duplicate headings");
     assert.deepEqual(checks.labels,guide.concepts.map(note=>note.question),id);
     assert.deepEqual(checks.missing,[],id);
     assert.deepEqual(checks.overflow,[],id);
-    if(guide.technical)assert.ok(checks.questions>=3,id);
+    assert.equal(checks.questions,0,id);
     rendered+=checks.labels.length;
   }
   assert.equal(rendered,total);

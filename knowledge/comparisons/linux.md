@@ -3,6 +3,9 @@
 > The classic "X vs Y" questions, side by side.
 
 ## Hard link vs soft link
+
+Rename a document. A hard link still reaches the same file. A symbolic link to the old path breaks unless that path exists again.
+
 | | Hard link | Soft link |
 |---|---|---|
 | Points to | the file data (inode) | a path |

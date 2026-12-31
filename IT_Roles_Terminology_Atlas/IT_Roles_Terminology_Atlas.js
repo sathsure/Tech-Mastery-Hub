@@ -75,8 +75,8 @@
   const icon = (k, cls = "") => `<svg class="ic ${cls}" aria-hidden="true"><use href="#i-${k}"/></svg>`;
   const FAM_ICON = { ai: "sparkles", dev: "code", data: "database", ops: "cloud", qa: "check", sec: "shield", design: "pen", arch: "building", support: "headset", biz: "chart" };
   const famIcon = (id) => icon(FAM_ICON[id] || "briefcase");
-  const TAB_ICON = { overview: "home", mypath: "compass", ladder: "stairs", roles: "briefcase", roletest: "target", glossary: "book", stack: "layers", salary: "rupee", pay: "wallet", abroad: "globe", lifecycle: "flow" };
-  document.querySelectorAll(".tabs button").forEach((b) => b.insertAdjacentHTML("afterbegin", icon(TAB_ICON[b.dataset.tab])));
+  const TAB_ICON = { jobs:"briefcase", market:"chart", overview: "home", mypath: "compass", ladder: "stairs", roles: "briefcase", roletest: "target", glossary: "book", stack: "layers", salary: "rupee", pay: "wallet", abroad: "globe", lifecycle: "flow" };
+  document.querySelectorAll(".tabs button[data-tab]").forEach((b) => b.insertAdjacentHTML("afterbegin", icon(TAB_ICON[b.dataset.tab])));
   const QUICK_ICON = { roles: "briefcase", salary: "rupee", abroad: "globe", mypath: "compass", roletest: "target" };
   document.querySelectorAll(".quick-card").forEach((b) => b.insertAdjacentHTML("afterbegin", `<span class="q-ic">${icon(QUICK_ICON[b.dataset.tab] || "sparkles")}</span>`));
 
@@ -169,35 +169,59 @@
 
   /* ---------- Tabs & routing (#tab or #tab/item) ---------- */
   const onShow = {}; // per-tab hooks, e.g. lazy-load live feeds
+  const menu = $("#sectionMenu");
+  const mobile = matchMedia("(max-width:900px)");
+  const payGroup = $("#paySections");
+  const closeMenu = () => menu.setAttribute("aria-expanded","false");
+  menu.onclick = () => menu.setAttribute("aria-expanded",String(menu.getAttribute("aria-expanded")!=="true"));
+  document.addEventListener("keydown",e=>{
+    if(e.key==="Escape" && menu.getAttribute("aria-expanded")==="true"){ closeMenu(); menu.focus(); }
+  });
+  document.addEventListener("click",e=>{if(!e.target.closest(".tabs"))closeMenu();});
+  mobile.addEventListener("change",()=>{closeMenu();payGroup.open=mobile.matches || !!payGroup.querySelector(".active");});
+  function reportActionError(error) {
+    console.warn(error);
+    toast("Could not complete the action");
+  }
   function showTab(id, { hash = id, scroll = true } = {}) {
     if (!document.getElementById(id) || !document.getElementById(id).classList.contains("panel")) id = hash = "overview";
+    if (id==="stack") return goStack();
+    if (id==="roletest" && !window.atlasPractice) {id=hash="overview";}
+    closeMenu();
+    if (mobile.matches || ["pay","salary","abroad"].includes(id)) payGroup.open=true;
     const current = document.querySelector(".panel.active");
     const swap = () => document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === id));
-    // The animated switch shows the new panel a moment later; callers wait for `shown` before scrolling in it.
-    const shown = current && current.id !== id ? Promise.resolve(transition(swap)?.updateCallbackDone).catch(() => {}) : (swap(), Promise.resolve());
-    document.querySelectorAll(".tabs button").forEach((b) => {
+    if (current && current.id !== id) {
+      Promise.resolve(transition(swap)?.updateCallbackDone).catch(swap);
+    } else swap();
+    document.querySelectorAll(".tabs button[data-tab]").forEach((b) => {
       const on = b.dataset.tab === (id === "compare" ? "roles" : id);
       b.classList.toggle("active", on);
-      if (on) b.scrollIntoView({ block: "nearest", inline: "nearest" });
+      if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
+      if(on) menu.querySelector("span").textContent=b.textContent.trim();
+      if (on && !mobile.matches) b.scrollIntoView({ block: "nearest", inline: "nearest" });
     });
     if (location.hash.slice(1) !== hash) window.atlasNav.go(hash);
     if (scroll) scrollTo({ top: 0 });
     onShow[id]?.();
-    return shown;
   }
   document.addEventListener("click", (e) => {
     const t = e.target.closest("[data-tab]");
     if (t) { e.preventDefault(); showTab(t.dataset.tab); }
   });
   function route() {
-    const [tab, item] = decodeURIComponent(location.hash.slice(1)).split("/");
+    const [tab, item, years] = decodeURIComponent(location.hash.slice(1)).split("/");
     if (tab === "roles" && item) {
       const i = A.roles.findIndex((r) => slug(r.name) === item);
-      if (i >= 0) return openRole(i);
+      if (i >= 0) {
+        if (years && Number.isFinite(+years) && +years >= 0 && +years <= 45) sal.exp = +years;
+        return openRole(i);
+      }
     }
     if (tab === "compare" && item) {
       const list = item.split(",").filter((s) => roleBySlug(s) >= 0).slice(0, 3);
       if (list.length >= 2) {
+        if (years && Number.isFinite(+years) && +years>=0 && +years<=45) sal.exp=+years;
         compareList = list; saveCompare(); renderTray();
         return openCompare();
       }
@@ -219,32 +243,9 @@
   addEventListener("hashchange", () => window.atlasNav.follow(route));
 
   /* ---------- Overview ---------- */
-  $("#heroCounts").textContent = `${A.roles.length} roles · ${A.glossary.length} terms · ${A.stack.reduce((n, s) => n + s.items.length, 0)} technologies`;
+  $("#heroCounts").textContent = personal ? "Profile saved on this device" : "Your document stays in this browser";
 
   const POPULAR = ["FDE", "RAG", "System Design", "Kubernetes", "SRE", "Spring Boot", "CTC", "Microservices"];
-  document.querySelector("[data-quick-ai]").addEventListener("click", () => {
-    termState.q = ""; termState.cat = "AI & ML"; $("#termFilter").value = "";
-    renderCatChips(); renderGlossary(); showTab("glossary");
-  });
-
-  // Each tile: icon + name + a bar for its role count (one series, shared scale across tiles).
-  const famCount = (id) => A.roles.filter((r) => r.family === id).length;
-  const maxFam = Math.max(...A.families.map((f) => famCount(f.id)));
-  $("#familyCards").innerHTML = A.families.map((f) => {
-    const n = famCount(f.id);
-    return `<button class="family${f.isNew ? " family-new" : ""}" data-family="${f.id}" title="${esc(f.desc)}">
-      <span class="fam-ic">${famIcon(f.id)}</span>
-      <span class="fam-body"><b>${esc(f.name)}${f.isNew ? NEW : ""}</b><small>${esc(f.desc)}</small>
-        <span class="fam-bar" data-tip="<b>${esc(f.name)}</b><br>${n} roles"><span style="width:${(n / maxFam) * 100}%"></span></span></span>
-      <span class="fam-n">${n}</span></button>`;
-  }).join("");
-  $("#familyCards").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-family]");
-    if (!b) return;
-    roleState.family = b.dataset.family; roleState.q = ""; roleState.ids = null; $("#roleFilter").value = "";
-    renderRoleChips(); renderRoles(); showTab("roles");
-  });
-
   /* ---------- Ladder ---------- */
   // Year ranges from the data, used by the ladder and salary bands alike.
   // "4–8" → exp in [4, 8); "12–15+" / "15+" → exp ≥ lower bound; "0" → first year.
@@ -303,13 +304,17 @@
   /* Skill matching: split items like "AWS/Azure/GCP" or "C# / .NET" into comparable parts. */
   const STOP = new Set(["varies", "basics", "etc", "and"]);
   const GENERIC = /\b(apis?|basics|framework|platform)\b/g; // so "REST APIs" matches "REST/GraphQL/gRPC APIs"
-  const parts = (s) => String(s).toLowerCase().split(/[/,()+|&]|\bor\b/)
-    .map((x) => x.replace(GENERIC, "").replace(/\s+/g, " ").trim()).filter((x) => x.length > 1 && !STOP.has(x));
+  const parts = (s) => String(s).toLowerCase().split(/[/,()|&]|\s+\+\s+|\bor\b/)
+    .map((x) => x.replace(GENERIC, "").replace(/\s+/g, " ").trim()).filter((x) => (x.length > 1 || x==="r" || x==="c") && !STOP.has(x));
   const roleItems = (r) => [...new Set([...r.languages, ...r.frameworks, ...r.tools, ...r.skills])];
   const rolePartSets = A.roles.map((r) => new Set(roleItems(r).flatMap(parts)));
   const covers = (set, item) => parts(item).some((p) => set.has(p));
   // Personal matching only once the user has given a profile.
-  const mySkillSet = () => new Set(personal ? sal.skills.flatMap(parts) : []);
+  const mySkillSet = () => {
+    const known=loadJSON("tmh.skills.v1",[]);
+    const names=Array.isArray(known)?known.filter(x=>typeof x==="string"):[];
+    return new Set((personal?sal.skills:names).flatMap(parts));
+  };
 
   /* Long language/framework/tool lists are alternatives ("Java, Python, C#, Go…"): you need a few, not all.
    * Lists of 5+ count as "pick N"; shorter lists and skills are all expected. */
@@ -355,10 +360,25 @@
     if (pct >= 60) return 2;
     return pct >= 35 ? 1 : 0;
   };
+  // In the unfiltered directory, show each field before repeating one.
+  const seenFamilies=new Map();
+  const familyOrder=A.roles.map(r=>{
+    const count=seenFamilies.get(r.family)||0;
+    seenFamilies.set(r.family,count+1);
+    return count;
+  });
+  let roleLimit=8,filterKey="";
   function renderRoleChips() {
-    $("#familyChips").innerHTML = [{ id: "all", name: "All" }, { id: "saved", name: `Saved (${saved.roles.length})` }, ...A.families]
-      .map((f) => `<button class="chip${roleState.family === f.id ? " active" : ""}" data-fam="${f.id}">${esc(f.name)}</button>`).join("");
+    $("#familyChips").innerHTML = [{id:"all",name:"All fields"}, {id:"saved",name:`Saved (${saved.roles.length})`}, ...A.families]
+      .map(f=>`<option value="${esc(f.id)}">${esc(f.name)}</option>`).join("");
+    $("#familyChips").value=roleState.family;
   }
+  $("#moreRoles").onclick=()=>{
+    const index=visibleRoles[roleLimit];
+    roleLimit+=8;
+    renderRoles();
+    $(`#roleGrid [data-role="${index}"]`)?.focus();
+  };
   function renderRoles() {
     const q = roleState.q.trim().toLowerCase();
     const tokens = q.split(/\s+/).filter(Boolean);
@@ -370,29 +390,32 @@
       return famOk && (!roleState.ids || roleState.ids.includes(i)) && tokens.every((t) => roleText(r).includes(t));
     });
     if (roleState.sort === "match") visibleRoles.sort((a, b) => pct.get(b) - pct.get(a));
-    $("#roleSort").closest("label").hidden = !personal;
+    else if(!q && roleState.family==="all" && !roleState.ids) visibleRoles.sort((a,b)=>familyOrder[a]-familyOrder[b]);
+    $("#roleSort").closest("label").hidden = !me.size;
     $("#roleSort").value = roleState.sort;
+    const key=JSON.stringify(roleState);
+    if(key!==filterKey){filterKey=key;roleLimit=8;}
     const usesLabel = visibleRoles.length === 1 ? "role uses" : "roles use";
     $("#roleCount").innerHTML = roleState.ids
       ? `<span class="uses-banner">${icon("book")} <b>${visibleRoles.length} ${usesLabel} “${esc(roleState.label)}”</b> <button class="btn-link" type="button" data-clear-roles>Show all roles</button></span>`
-      : `${visibleRoles.length} of ${A.roles.length} roles`;
-    $("#roleGrid").innerHTML = visibleRoles.map((idx) => {
-      const r = A.roles[idx];
-      const pills = [...r.languages.slice(0, 3), ...r.frameworks.slice(0, 3)].map((p) => `<span class="pill${me.size && covers(me, p) ? " pill-have" : ""}">${highlight(p, q)}</span>`).join("");
-      const badges = (saved.roles.includes(slug(r.name)) ? `<span class="star-on" title="Saved">★</span>` : "")
-        + (me.size ? `<span class="match-badge m${matchLevel(pct.get(idx))}" title="Share of this role's stack you already have">${pct.get(idx)}% match</span>` : "");
-      return `<button class="role" data-role="${idx}"><span class="card-top"><span class="fam-tag">${famIcon(r.family)}${esc(famName(r.family))}</span>${badges ? `<span class="card-badges">${badges}</span>` : ""}</span>
-        <h3>${highlight(r.name, q)}${r.isNew ? NEW : ""}</h3><p>${highlight(r.what, q)}</p><div class="pills">${pills}</div></button>`;
+      : `Showing ${Math.min(visibleRoles.length,roleLimit)} of ${visibleRoles.length} roles`;
+    $("#moreRoles").hidden=visibleRoles.length<=roleLimit;
+    $("#moreRoles").textContent="Show more roles ("+Math.max(0,visibleRoles.length-roleLimit)+" left)";
+    $("#roleGrid").innerHTML = visibleRoles.slice(0,roleLimit).map((idx) => {
+      const r=A.roles[idx];
+      const savedRole=saved.roles.includes(slug(r.name));
+      return `<button class="role field-${r.family}" data-role="${idx}">
+        <span class="role-icon">${famIcon(r.family)}</span>
+        <span class="role-copy"><small>${esc(famName(r.family))}</small>
+        <strong>${highlight(r.name,q)} ${savedRole?icon("bookmark"):""}</strong>
+        <span>${highlight(r.what,q)}</span></span>
+        <span class="role-link">${me.size?`<small>${pct.get(idx)}% fit</small>`:""}${icon("arrow")}</span></button>`;
     }).join("") || `<div class="empty">${roleState.family === "saved" && !saved.roles.length ? "No saved roles yet — open a role and press ☆ Save." : "No roles match."} <button class="btn-link" data-clear-roles>Clear filters</button></div>`;
     restoreRoleView();
   }
   $("#roleCount").addEventListener("click", (e) => { if (e.target.closest("[data-clear-roles]")) resetRoleFilters(); });
   $("#roleSort").addEventListener("change", (e) => { roleState.sort = e.target.value; renderRoles(); });
-  $("#familyChips").addEventListener("click", (e) => {
-    const c = e.target.closest("[data-fam]");
-    if (!c) return;
-    roleState.family = c.dataset.fam; renderRoleChips(); renderRoles();
-  });
+  $("#familyChips").onchange=e=>{roleState.family=e.target.value;roleState.ids=null;renderRoles();};
   $("#roleFilter").addEventListener("input", (e) => { roleState.q = e.target.value; renderRoles(); });
   $("#roleGrid").addEventListener("click", (e) => {
     if (e.target.closest("[data-clear-roles]")) return resetRoleFilters();
@@ -507,16 +530,22 @@
     const row = (label, arr) => arr && arr.length ? `<dt>${label}</dt><dd><div class="pills">${arr.map((x) => linkPill(x, me)).join("")}</div></dd>` : "";
     const ti = salaryTrackFor(r.name);
     const sim = similarRoles(i);
+    const roadmapUnavailable = A.roadmapStatus?.unavailable?.includes(r.name);
+    const roadmapStatus = roadmapUnavailable
+      ? `<p class="muted">Roadmap not published: this role has no matching study roadmap in the hub yet.</p>`
+      : ti >= 0
+        ? `<h4 class="sub">Skill roadmap <small class="muted">what's expected as you grow · ✓ = you have it</small></h4>${roadmapHtml(ti, me)}`
+        : `<p class="muted">Roadmap data unavailable: no salary-track skill map is published for this role.</p>`;
     views.role.el.innerHTML = `<div class="iv-head"><div><span class="fam-tag">${famIcon(r.family)}${esc(famName(r.family))}</span><h2 tabindex="-1">${esc(r.name)}${r.isNew ? NEW : ""}</h2><p class="what">${esc(r.what)}</p></div>
         <button class="iv-close" type="button" data-act="close-view" data-kind="role" aria-label="Close ${esc(r.name)}">✕</button></div>
-      <div class="role-actions">${saveBtn(i)}${cmpBtn(i)}<button class="btn-ghost" type="button" data-act="plan-to" data-i="${i}">Plan a switch here →</button><button class="btn-ghost" type="button" data-act="copy-role" data-i="${i}">Copy link</button><button class="btn-ghost" type="button" data-act="print">Print / PDF</button></div>
-      ${n ? `<div class="names">
+      <div class="role-actions"><button class="btn" data-find-jobs="${esc(withoutParenSuffix(r.name).split("/")[0].trim())}" data-tab="jobs">Find openings ${icon("arrow")}</button>${saveBtn(i)}${cmpBtn(i)}<button class="btn-ghost" type="button" data-act="plan-to" data-i="${i}">Plan a switch here →</button><button class="btn-ghost" type="button" data-act="copy-role" data-i="${i}">Copy link</button><button class="btn-ghost" type="button" data-act="print">Print / PDF</button></div>
+      ${n ? `<details class="ca-fold"><summary>Other names for this role</summary><div class="names">
         <div class="names-aka"><span class="c-label">Also called</span><div class="pills">${n.aka.map((a) => `<span class="pill">${esc(a)}</span>`).join("")}</div></div>
         <div class="names-at">${NAME_AT.map(([ic, label, eg, k]) => `<div class="at"><span class="at-ic">${icon(ic)}</span><span><small>${label}${eg ? ` · ${eg}` : ""}</small><b>${esc(n[k])}</b></span></div>`).join("")}</div>
-      </div>` : ""}
+      </div></details>` : ""}
       ${forYouHtml(i, me)}
       ${stackTabsHtml(r, me)}
-      ${ti >= 0 ? `<h4 class="sub">Skill roadmap <small class="muted">what's expected as you grow · ✓ = you have it</small></h4>${roadmapHtml(ti, me)}` : ""}
+      <details class="ca-fold"><summary>Skill roadmap</summary>${roadmapStatus}</details>
       ${sim.length ? `<h4 class="sub">Similar roles <small class="muted">by shared stack</small></h4><div class="pills">${sim.map((o) =>
         `<button class="pill pill-link" type="button" data-act="open-role" data-i="${o.j}">${esc(A.roles[o.j].name)} <small>${Math.round(o.s * 100)}%</small></button>`).join("")}</div>` : ""}
       ${ti >= 0 ? `<button class="btn btn-block" type="button" data-act="go-salary" data-i="${ti}">See salary &amp; skill check for this role →</button>` : ""}`;
@@ -545,13 +574,26 @@
     const b = bandFor(S.tracks[ti], exp), m = payMult();
     return [roundL(b.lpa[0] * m), roundL(b.lpa[1] * m)];
   }
-  const roleKey = (i) => { const ti = salaryTrackFor(A.roles[i].name); return ti >= 0 ? profileOf(ti).key : null; };
+  // Broad demand categories are separate from salary track coverage.
+  const demandGroups = [
+    [/data analyst|business intelligence|analytics engineer/i,"ds"],
+    [/front.end|ui developer/i,"fe"], [/back.end|backend/i,"be"],
+    [/platform engineer|site reliability|cloud engineer/i,"devops"],
+    [/security|penetration test/i,"sec"], [/machine learning|ai engineer/i,"ai"],
+    [/test engineer|quality assurance|automation tester/i,"qa"],
+    [/data engineer/i,"de"], [/android|ios developer/i,"mobile"]
+  ];
+  const roleKey = i => {
+    const name=A.roles[i].name;
+    const ti=salaryTrackFor(name);
+    return ti>=0 ? profileOf(ti).key : demandGroups.find(([pattern])=>pattern.test(name))?.[1] ?? null;
+  };
   const hotCountries = (key) => AB.countries.filter((k) => (k.demand[key] || 0) === 2).sort((a, b) => a.rank - b.rank).slice(0, 3);
   const countriesHtml = (key) => {
     const hot = hotCountries(key);
     const ti = S.tracks.findIndex((_, t) => profileOf(t).key === key);
     return hot.length ? hot.map((k) => `<span class="pill" data-tip="${esc(`<b>${k.c}</b><br>${payAbroad(k.c, ti, sal.exp).text} at ${sal.exp} yrs<br>${k.oddsText} · usually ${k.minExp}+ yrs`)}">${esc(k.c)}${sal.exp < k.minExp ? ` <small>(${k.minExp}+ yrs)</small>` : ""}</span>`).join("")
-      : `<span class="muted">No high-demand country in our list</span>`;
+      : `<span class="muted">No high-demand country is published in this Atlas snapshot</span>`;
   };
   /** One roadmap item: its alternatives ("Java|Kotlin") and whether the user has any of them. */
   const roadmapItem = (x, me) => {
@@ -596,7 +638,7 @@
     const lines = [];
     if (me.size) lines.push(matchHtml(m, ti));
     if (ti >= 0 && personal) lines.push(`<p><b>Pay at ${sal.exp} yrs</b> (${esc(S.cities[sal.city].n.split(" (")[0])}, ${esc(S.companies[sal.company].n)}): <b>${range(salaryAt(ti, sal.exp))}</b> typical</p>`);
-    if (key) lines.push(`<div class="fy-countries"><b>In demand abroad:</b> <span class="pills">${countriesHtml(key)}</span></div>`);
+    if (key) lines.push(`<div class="fy-countries"><b>${ti>=0?"In demand abroad":"Related field demand abroad"}</b> <span class="pills">${countriesHtml(key)}</span></div>`);
     const head = personal || me.size
       ? `<h3>For you</h3>`
       : `<h3>Personal fit <a class="btn-link fy-cta" href="welcome.html">Add your profile →</a></h3>`;
@@ -677,10 +719,9 @@
   const layerIcon = (name) => (LAYER_ICON.find(([re]) => re.test(name)) || [, "layers"])[1];
   $("#stackGrid").innerHTML = A.stack.map((s, si) => `<article class="stack-card" id="stack-${si}"><h3><span class="stack-ic">${icon(layerIcon(s.layer))}</span>${esc(s.layer)}${s.isNew ? NEW : ""}</h3><ul>
     ${s.items.map((it) => `<li><b>${esc(it.n)}</b><span>${esc(it.u)}</span></li>`).join("")}</ul></article>`).join("");
-  function goStack(si, ii) {
-    showTab("stack");
-    const card = document.getElementById(`stack-${si}`);
-    jumpTo((ii != null && card.querySelectorAll("li")[ii]) || card);
+  function goStack(){
+    if(window.parent!==window) window.parent.postMessage({source:"atlas",type:"brain"},location.origin);
+    else location.assign("/?view=brain");
   }
 
   /* ---------- Salary (India): estimator + resume skill builder ---------- */
@@ -691,7 +732,7 @@
   const roundL = (n) => (n < 10 ? Math.round(n * 2) / 2 : Math.round(n));
   const clamp = (n, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, n));
   const bandFor = (track, exp) => track.rows.find((r) => inYears(r.y, exp)) ||
-    (exp < parseFloat(track.rows[0].y) ? track.rows[0] : track.rows[track.rows.length - 1]);
+    (exp < Number.parseFloat(track.rows[0].y) ? track.rows[0] : track.rows[track.rows.length - 1]);
   const profileOf = (ti) => S.profiles.find((p) => p.track === S.tracks[ti].track);
   const info = (name) => SK.get(name.toLowerCase());
   const fits = (sk, key) => !!sk && (sk.t === "*" || sk.t.split(" ").includes(key));
@@ -1024,12 +1065,12 @@
       groups[c].push(s);
     });
     const text = Object.entries(groups).map(([c, l]) => `${c}: ${l.join(", ")}`).join("\n");
-    copyText(text, "Copied — paste into your resume");
+    copyText(text, "Copied — paste into your resume").catch(reportActionError);
   });
   [["#salTrack", "track"], ["#salCity", "city"], ["#salCompany", "company"], ["#salMode", "mode"]].forEach(([sel, k]) =>
     $(sel).addEventListener("change", (e) => { sal[k] = +e.target.value; renderSalary(); }));
   $("#myExp").addEventListener("input", (e) => {
-    const v = parseFloat(e.target.value);
+    const v = Number.parseFloat(e.target.value);
     if (Number.isFinite(v) && v >= 0 && v <= 45) { sal.exp = v; renderSalary(); }
   });
   $("#tierBody").innerHTML = S.tiers.map((t) => `<tr><td>${esc(t.tier)}</td><td>${esc(t.eg)}</td><td>${esc(t.mult)}</td></tr>`).join("");
@@ -1132,7 +1173,7 @@
   }
   $("#abroadRole").addEventListener("change", (e) => { ab.role = e.target.value; renderCountries(); });
   $("#abroadSort").addEventListener("change", (e) => { ab.sort = e.target.value; renderCountries(); });
-  $("#abroadExp").addEventListener("input", (e) => { const v = parseFloat(e.target.value); if (Number.isFinite(v) && v >= 0) { ab.exp = v; renderCountries(); } });
+  $("#abroadExp").addEventListener("input", (e) => { const v = Number.parseFloat(e.target.value); if (Number.isFinite(v) && v >= 0) { ab.exp = v; renderCountries(); } });
   renderCountries();
 
   const ago = (t) => {
@@ -1281,7 +1322,7 @@
   }
   setInterval(() => {
     if (!$("#abroad").classList.contains("active")) return;
-    if (feed.fetched && Date.now() - feed.fetched > 30 * 60 * 1000 && !$("#feedRefresh").disabled) loadFeed(true);
+    if (feed.fetched && Date.now() - feed.fetched > 30 * 60 * 1000 && !$("#feedRefresh").disabled) loadFeed(true).catch(reportActionError);
     else stampUpdated();
   }, 30000);
   function renderFeed() {
@@ -1302,16 +1343,16 @@
     const b = e.target.closest("[data-feed]");
     if (!b || b.dataset.feed === feed.cur) return;
     document.querySelectorAll(".live-tabs button").forEach((x) => x.classList.toggle("active", x === b));
-    feed.cur = b.dataset.feed; $("#feedFilter").value = ""; loadFeed();
+    feed.cur = b.dataset.feed; $("#feedFilter").value = ""; loadFeed().catch(reportActionError);
   });
-  $("#feedRefresh").addEventListener("click", () => loadFeed(true));
+  $("#feedRefresh").addEventListener("click", () => loadFeed(true).catch(reportActionError));
   $("#feedFilter").addEventListener("input", () => { feed.limit = 25; renderFeed(); });
   $("#feedList").addEventListener("click", (e) => { if (e.target.closest("[data-feed-more]")) { feed.limit += 25; renderFeed(); } });
   onShow.abroad = () => {
     if (!personal) return;
     renderCountries(); // picks up role/experience changes made in the Salary tab
-    if (!feed.loaded) { feed.loaded = true; loadFeed(); }
-    else if (Date.now() - feed.fetched > 30 * 60 * 1000) loadFeed(true);
+    if (!feed.loaded) { feed.loaded = true; loadFeed().catch(reportActionError); }
+    else if (Date.now() - feed.fetched > 30 * 60 * 1000) loadFeed(true).catch(reportActionError);
   };
 
   /* ---------- Lifecycle ---------- */
@@ -1650,7 +1691,7 @@
     if (document.documentElement.classList.contains("embedded")) {
       try { return `${parent.location.origin}${parent.location.pathname}#atlas/${hash}`; } catch { /* not same-origin */ }
     }
-    return `${location.href.split("#")[0].replace(/[?&]embed=1/, "")}#${hash}`;
+    return `${location.href.split("#")[0].replace(/[?&]embed=1\b/, "")}#${hash}`;
   };
   function renderTray() {
     tray.hidden = !compareList.length;
@@ -1685,7 +1726,7 @@
       views.cmp = { el };
     }
     renderCompare(ids);
-    showTab("compare", { hash: `compare/${compareList.join(",")}` });
+    showTab("compare", { hash: `compare/${compareList.join(",")}/${sal.exp}` });
   }
   function renderCompare(ids) {
     const me = mySkillSet();
@@ -1707,7 +1748,9 @@
           ${rowHtml("Also called", (i) => esc(A.roleNames[r(i).name]?.aka.join(", ") || "—"))}
           ${me.size ? rowHtml("Your match", (i) => { const m = matchRole(i, me); return `<b>${m.pct}%</b> <small class="muted">${m.steps} to learn</small>`; }) : ""}
           ${rowHtml(`Pay at ${sal.exp} yrs`, (i) => { const ti = salaryTrackFor(r(i).name); return ti >= 0 ? range(salaryAt(ti, sal.exp)) : `<span class="muted">No data</span>`; })}
-          ${rowHtml("In demand abroad", (i) => { const k = roleKey(i); return k ? `<div class="pills">${countriesHtml(k)}</div>` : `<span class="muted">No data</span>`; })}
+          ${rowHtml("In demand abroad", (i) => { const k = roleKey(i); return k ? `${salaryTrackFor(A.roles[i].name)<0?"<small>Atlas category only; no role-specific demand count</small>":""}<div class="pills">${countriesHtml(k)}</div>` : `<span class="muted">Demand data not published</span>`; })}
+          ${rowHtml("Roadmap", (i) => A.roadmapStatus?.unavailable?.includes(r(i).name) ? `<span class="muted">Not published</span>` : (salaryTrackFor(r(i).name) >= 0 ? "Skill-stage map available" : `<span class="muted">No salary-track map published</span>`))}
+          ${rowHtml("Readiness test", (i) => window.ROLE_TEST?.roles?.some((role) => role.name === r(i).name) ? "Available" : `<span class="muted">Not published</span>`)}
           ${rowHtml("Languages", (i) => cell(r(i).languages))}
           ${rowHtml("Frameworks", (i) => cell(r(i).frameworks))}
           ${rowHtml("Tools", (i) => cell(r(i).tools))}
@@ -1812,16 +1855,16 @@
       case "cmp": if (toggleCompare(i)) refreshPersonal(); break;
       case "cmp-open": openCompare(); break;
       case "cmp-clear": { const onPage = location.hash.startsWith("#compare"); compareList = []; saveCompare(); closeView("cmp"); refreshPersonal(); if (onPage) showTab("roles"); break; }
-      case "cmp-saved": compareList = saved.roles.filter((s) => roleBySlug(s) >= 0).slice(0, 3); saveCompare(); renderTray(); openCompare(b); break;
-      case "cmp-pair": compareList = [plan.from, plan.to].map((k) => slug(A.roles[k].name)); saveCompare(); renderTray(); openCompare(b); break;
-      case "cmp-link": copyText(linkTo(`compare/${compareList.join(",")}`), "Link copied — anyone can open this comparison"); break;
+      case "cmp-saved": compareList = saved.roles.filter((s) => roleBySlug(s) >= 0).slice(0, 3); saveCompare(); renderTray(); openCompare(); break;
+      case "cmp-pair": compareList = [plan.from, plan.to].map((k) => slug(A.roles[k].name)); saveCompare(); renderTray(); openCompare(); break;
+      case "cmp-link": copyText(linkTo(`compare/${compareList.join(",")}/${sal.exp}`), "Link copied — anyone can open this comparison").catch(reportActionError); break;
       case "stack-tab": {
         const box = b.closest(".inline-view");
         box.querySelectorAll("[data-act=stack-tab]").forEach((t) => { const on = t === b; t.classList.toggle("active", on); t.setAttribute("aria-selected", on); });
         box.querySelectorAll(".stack-pane").forEach((pane) => { pane.hidden = pane.dataset.k !== b.dataset.k; });
         break;
       }
-      case "copy-role": copyText(linkTo(`roles/${slug(A.roles[i].name)}`), "Link copied — share this role"); break;
+      case "copy-role": copyText(linkTo(`roles/${slug(A.roles[i].name)}/${sal.exp}`), "Link copied — share this role and experience").catch(reportActionError); break;
       case "open-role": openRole(i, b); break;
       case "close-view": closeView(b.dataset.kind); if (b.dataset.kind === "cmp") showTab("roles"); break;
       case "used-by": showRolesUsing(b); break; // just the roles that use this term, in the Roles tab
@@ -1829,7 +1872,7 @@
       case "go-salary": goTrack(i); break;
       case "plan-to": planTo(i); break;
       case "fit-more": mp.fitAll = !mp.fitAll; renderMyPath(); break;
-      case "copy-plan": copyText(planText(), "Plan copied — paste it into your notes"); break;
+      case "copy-plan": copyText(planText(), "Plan copied — paste it into your notes").catch(reportActionError); break;
       case "print": printFrom(b); break;
     }
   });
@@ -1847,7 +1890,6 @@
     ...AB.countries.map((k) => ({ kind: "Country", title: `${k.c} — ${k.oddsText}`, sub: `${k.visa} · ${k.pay}`, text: [k.c, k.visa, k.rule, k.hot, "abroad visa work overseas job"].join(" ").toLowerCase(),
       go: () => { showTab("abroad"); const d = [...document.querySelectorAll(".country")].find((el) => el.textContent.includes(k.c)); if (d) { d.open = true; window.atlasReveal?.(d); d.scrollIntoView({ block: "center" }); } } })),
     ...A.glossary.map((g, i) => ({ kind: "Term", title: g.t + (g.f ? ` — ${g.f}` : ""), sub: g.d, text: termText(g), go: () => goTerm(i) })),
-    ...A.stack.flatMap((s, si) => s.items.map((it, ii) => ({ kind: "Tech", title: it.n, sub: `${it.u} · ${s.layer}`, text: [it.n, it.u, s.layer].join(" ").toLowerCase(), go: () => goStack(si, ii) }))),
     ...S.tracks.map((t, i) => ({ kind: "Salary", title: `${t.track} salary`, sub: `${range(t.rows[0].lpa)} (entry) to ${range(t.rows[t.rows.length - 1].pot)} (top)`, text: [t.track, t.stack, "salary lpa ctc pay"].join(" ").toLowerCase(), go: () => goTrack(i) })),
     ...[...A.ladder.ic, ...A.ladder.mgmt].map((l) => ({ kind: "Level", title: `${l.title} (${l.level})`, sub: `${l.years} yrs · ${l.scope}`, text: [l.title, l.aka, l.scope, "career level"].join(" ").toLowerCase(), go: () => { ladderSel = l.level; showTab("ladder"); jumpTo($(`#ladderChart [data-lvl="${l.level}"]`)); } }))
   ];
@@ -1948,7 +1990,6 @@
   // "Treat this as a guide": a small caution note in the top-right corner of the pages it applies to.
   const GUIDE_NOTES = {
     ladder: "A general scale — each company sets its own levels.",
-    roles: "Titles and tools vary by company — treat as a guide.",
     lifecycle: "Who owns each step varies by company — treat as a guide.",
     stack: "Tools vary by company — treat as a guide.",
   };
@@ -1959,7 +2000,7 @@
     const row = e.target.closest("tr[id^=term-]");
     if (!row || e.target.closest("button")) return;
     const g = A.glossary[+row.id.slice(5)];
-    copyText(`${g.t}${g.f ? ` (${g.f})` : ""}: ${g.d}`, `Copied “${g.t}”`);
+    copyText(`${g.t}${g.f ? ` (${g.f})` : ""}: ${g.d}`, `Copied “${g.t}”`).catch(reportActionError);
   });
   $("#stackGrid").addEventListener("click", (e) => {
     const li = e.target.closest("li");
@@ -1972,6 +2013,7 @@
   });
 
   /* ---------- Init ---------- */
+  window.setupCareers({$,esc,icon,onShow,loadJSON,profileSkills:()=>personal?sal.skills:[]});
   onShow.roles = renderRoles; // picks up skill changes for match badges
   renderRoleChips(); renderRoles(); renderCatChips(); renderGlossary(); renderSalary(); renderTray();
   window.atlasNav.follow(route);

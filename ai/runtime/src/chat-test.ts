@@ -300,7 +300,7 @@ await check("mixed interview uses only the selected skills with a resumable stat
   const end = await collect({message:"end",mock:step.done!.mock!},null);
   assert.match(end.answer,/Your skills review/);
   const practice = await collect({message:"Mock interview (practice): JavaScript"},null);
-  assert.match(practice.answer,/Mock question|hiring guide|Published example/);
+  assert.match(practice.answer,/Original practice|Guide-based practice|Employer-published example/);
   assert.doesNotMatch(practice.answer,/Candidate report/);
   const api = await collect({message:"Explain how APIs work"},null);
   assert.match(api.answer,/Track order/);
@@ -320,9 +320,43 @@ await check("answer suggestions use the active question and include a specific e
   const answer = await collect({message:"It is a Spring feature.",mock:{
     topic:"resume",ids:["practice/di","practice/set"],index:0,scores:[]
   }},null);
-  assert.match(answer.answer,/Try this[\s\S]+constructor/);
-  assert.match(answer.answer,/View answer · Question 1/);
+  assert.doesNotMatch(answer.answer,/Ungraded answer|View answer/);
+  const result=await collect({message:"End the mock interview",mock:answer.done!.mock!},null);
+  assert.match(result.answer,/View answer · Question 1.*Ungraded answer/);
   assert.equal(answer.done!.mock!.index,1);
+});
+
+await check("short technical terms open the intended lesson in the selected subject", async () => {
+  for (const [message,topic,heading] of [
+    ["List","java","List, Set and Map"],["GET","rest-api","HTTP methods and idempotency"],
+    ["while","java","While loops"],["let","javascript","Values, types and variable scope"]
+  ]) {
+    const result=await collect({message, topic},null);
+    assert.ok(result.answer.includes(heading),message+" opened "+result.answer.slice(0,90));
+  }
+});
+
+await check("company questions stay within selected skills until learners opt in", async () => {
+  const {selectPractice}=await import("./interview-skills.js");
+  const command="Mock interview (mixed, 90 min, coding, TCS): Java";
+  const strict=selectPractice(command,[],()=>0)!;
+  assert.ok(strict.picked.length && strict.picked.every(q=>q.skills?.includes("Java")));
+  const broader=selectPractice(command+", Other company topics",[],()=>0)!;
+  assert.ok(broader.picked.some(q=>!q.skills?.includes("Java")));
+  assert.equal(validateChatRequest({message:command,recentIds:Array(31).fill("test")}).ok,false);
+});
+
+await check("company and guide question labels are truthful", async () => {
+  const { employerQuestions, questionSourceLabel } = await import("./employer-questions.js");
+  const candidate = employerQuestions.find(q => q.report);
+  assert.ok(candidate);
+  assert.equal(candidate!.official, undefined);
+  assert.match(questionSourceLabel(candidate!), /Candidate report — not employer-published/);
+  const guide = employerQuestions.find(q => q.official && q.official.published === false);
+  assert.ok(guide);
+  assert.match(questionSourceLabel(guide!), /Guide-based practice — not an employer-published question/);
+  const hub = employerQuestions.find(q => q.skills?.includes("RxJS") && !q.report && !q.official);
+  assert.ok(hub);
 });
 
 await check("timed rounds shuffle, include more than five skills, and stay within the company", async () => {
@@ -356,7 +390,10 @@ await check("timed rounds shuffle, include more than five skills, and stay withi
   const i=state.ids.findIndex(id=>practiceEntries.find(q=>q.id===id)?.solution);
   assert.ok(i>=0);
   const turn=await continueMock("I will use a loop.",{...state,index:i});
-  assert.match(turn.markdown,/Score: [1-4]\/4[\s\S]+View answer[\s\S]+review-flow[\s\S]+```(python|sql|java)/);
+  assert.equal(turn.state.scores[i],null);
+  const result=await continueMock("end",turn.state);
+  assert.match(result.markdown,/View answer[\s\S]+Coding[\s\S]+review-flow[\s\S]+\x60{3}(python|sql|java)/);
+  if(turn.state.index<state.ids.length)assert.doesNotMatch(turn.markdown,/View answer/);
   assert.equal(turn.state.endsAt,state.endsAt);
   const expired=await continueMock("This draft is too late.",{...state,endsAt:Date.now()-1});
   assert.equal(expired.state.index,state.ids.length);
@@ -373,13 +410,22 @@ await check("dictation punctuation does not change key point coverage", async ()
   assert.deepEqual(gradeAnswer(answer + ".", prompt), result);
 });
 
+await check("verbose keyword overlap cannot produce a misleading high score", async () => {
+  const prompt = interviewBank.find(entry => entry.id === "practice/put")!;
+  const verboseOverlap = "hash hash hash hash hash bucket bucket bucket bucket bucket key key key key key value value value value value map map map map map";
+  const result = gradeAnswer(verboseOverlap, prompt);
+  assert.equal(result.ungraded, true);
+  assert.ok(result.score <= 2);
+  assert.equal(gradeAnswer("Not sure. Maybe objects and methods.", prompt).ungraded, true);
+});
+
 await check("interview commands never swallow the start of a spoken explanation", async () => {
   const run = await collect({ message: "Quiz me on Java" }, null);
   const mock = run.done!.mock!;
   for (const message of ["Next I would check the logs.", "End-to-end tests check the entire flow.", "Pass the dependency into the constructor."]) {
     const answer = await collect({ message, mock }, null);
     assert.equal(answer.done!.mock!.index, 1);
-    assert.equal(typeof answer.done!.mock!.scores[0], "number");
+    assert.ok(answer.done!.mock!.scores[0] === null || typeof answer.done!.mock!.scores[0] === "number");
   }
   const skipped = await collect({ message: "Skip this question.", mock }, null);
   assert.equal(skipped.done!.mock!.scores[0], null);
@@ -398,10 +444,12 @@ await check("mock interview: asks one question at a time, scores answers, and en
   const { asInterview } = await import("./interview-prompts.js");
   const first = asInterview((await getQuestionById(mock.ids[0]))!);
   const good = await collect({ message: `${first.summary} ${coachingPoints(first).join(". ")}`, mock }, null);
-  assert.match(good.answer, /\*\*Score: [34]\/4\*\*/, good.answer.slice(0, 200));
+  assert.ok((good.done!.mock!.scores[0]??0)>=3);
+  assert.doesNotMatch(good.answer,/Score:|View answer/);
   assert.equal(good.done?.mock?.index, 1);
   const weak = await collect({ message: "Not sure, something about objects.", mock: good.done!.mock! }, null);
-  assert.match(weak.answer, /\*\*Score: [12]\/4\*\*/);
+  assert.ok((weak.done!.mock!.scores[1]??0)<=2);
+  assert.doesNotMatch(weak.answer,/Score:|View answer/);
   const end = await collect({ message: "End the mock interview", mock: weak.done!.mock! }, null);
   assert.match(end.answer, /Mock interview result: Java/);
   assert.equal(end.done?.mock?.index, mock.ids.length, "the interview is over");
@@ -442,11 +490,12 @@ await check("AI mock uses the scenario and matching rubric through review", asyn
   const resumed = await continueMock("I would start with an Angular chat component.", {
     topic:"ai",ids:[id,"practice/di"],index:0,scores:[]
   });
-  assert.match(resumed.markdown, /How would you build an AI chatbot with Spring Boot and Angular/);
-  assert.doesNotMatch(resumed.markdown, /A support chatbot takes 20 seconds/);
+  const legacy=await continueMock("end",resumed.state);
+  assert.match(legacy.markdown, /How would you build an AI chatbot with Spring Boot and Angular/);
+  assert.doesNotMatch(legacy.markdown, /A support chatbot takes 20 seconds/);
   assert.equal(resumed.state.scenarioFrom,1);
   const second = await continueMock("Skip this question", {...state!,ids:["practice/di",id]});
-  assert.match(second.markdown, /Mock question · Tech Mastery Hub/);
+  assert.match(second.markdown, /Original practice — Tech Mastery Hub/);
   assert.match(second.markdown, /A support chatbot takes 20 seconds/);
   const help = await interviewHelp(id);
   assert.ok(help && help.points.length === 3 && help.sample.includes("incomplete"));
@@ -464,8 +513,10 @@ await check("mock interview: Claude grades answers when available, and key-point
     yield final();
   });
   const graded = await collect({ message: "My answer in my own words, with an example and a trade-off.", mock }, grader);
-  assert.match(graded.answer, /\*\*Score: 4\/4\*\* — Clear and complete/);
-  assert.match(graded.answer, /Graded by Claude/);
+  assert.doesNotMatch(graded.answer,/Score:|View answer/);
+  const review=await collect({message:"end",mock:graded.done!.mock!},null);
+  assert.match(review.answer,/Score: 4\/4/);
+  assert.match(review.answer,/Graded by Claude. Clear and complete/);
   const sent = String(grader.inputs[0].messages[0].content);
   assert.ok(sent.includes("<candidate_answer>") && sent.includes("<model_answer>"), "the grader gets the model answer and the candidate's answer");
   const broken = new FakeModel(async function* () {
@@ -473,8 +524,8 @@ await check("mock interview: Claude grades answers when available, and key-point
     yield final();
   });
   const fallback = await collect({ message: "Another answer.", mock }, broken);
-  assert.match(fallback.answer, /\*\*Score: [1-4]\/4\*\*/);
-  assert.match(fallback.answer, /Graded by matching the key points/, "bad JSON falls back to the free grader");
+  assert.equal(fallback.done!.mock!.evidence![0]?.model,false);
+  assert.doesNotMatch(fallback.answer,/Score:|View answer/);
 });
 
 await check("home page hubs: Explore topics and Roadmaps list choices instead of opening one item", async () => {
@@ -773,6 +824,7 @@ await check("short follow-ups use the previous question to find sources", async 
   const start = await collect({ message: "Where do I start?", history }, null);
   assert.equal(start.meta?.searchedFor, "Where do I start?");
   assert.match(start.answer, /^\*\*Where to start\*\*/);
+  assert.match(start.answer, /HTML study path/);
 });
 
 await check("diagrams from the notes get browser URLs that exist on disk", async () => {

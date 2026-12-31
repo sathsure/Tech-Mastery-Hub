@@ -26,7 +26,7 @@ const aliases = new Map(Object.entries({
 }));
 
 export function subject(text: string) {
-  const key = text.trim().toLowerCase().replace(/[?!.]+$/, "")
+  const key = text.trim().toLowerCase().replace(/[?!.]{1,16}$/, "")
     .replace(/^(?:what (?:is|are) |explain |define |list |show me )(?:an? |the )?/, "")
     .replace(/^(?:a |an )?(?:diagram|flow ?chart|visual example|example) (?:of|for) /,"")
     .replace(/ (?:with )?(?:an? )?(?:real[- ](?:time|world) |visual |simple )?(?:examples?|diagrams?|flow ?charts?|use cases?)$/,"")
@@ -35,7 +35,7 @@ export function subject(text: string) {
     .replace(/ (?:basics|questions|topics|meaning|overview)$/, "").trim();
   // Short conversational forms such as "Docker and Kubernetes" refer to the
   // same entry. Leave comparisons across different entries to the chat service.
-  const names=key.split(/,\s*(?:and )?|\s+(?:and|versus|vs\.?)\s+|\s*\/\s*/);
+  const names=key.split(/,\s*(?:and )?|\s(?:and|versus|vs\.?)\s|\//).map(part=>part.trim());
   if (names.length>1 && !(names.length===2 && /\s(?:vs\.?|versus)\s/.test(key)) && !lessons.has(key) && !aliases.has(key)) {
     const items=names.map(name=>lessons.get(aliases.get(name) ?? name));
     if (items[0] && items.every(item=>item===items[0])) return items[0].question.toLowerCase();
@@ -71,7 +71,7 @@ for (const [i, line] of readFileSync(resolve(REPOSITORY_ROOT, guidePath), "utf8"
   groups.set(note.id, group);
   for (const name of [title, ...title.split(/, | \/ /)]) {
     const short = name.split(" (")[0];
-    const alternate = name.match(/\(([^)]+)\)/)?.[1];
+    const alternate = name.match(/\(([^()]+)\)/)?.[1];
     for (const key of [name, short, alternate, short.replace(/^(AWS|Spring) /, ""), short.replace(/ (?:encryption|EAP|BPM 7.x|2.0)$/, "")]) {
       if (key) lessons.set(key.toLowerCase(), note);
     }
@@ -136,6 +136,21 @@ for (let i = 0; i < fundamentals.length; i++) {
     fundamentalLookup.set(subject(term),note);
   }
 }
+
+const fundamentalCategoryOrder = ["Web & APIs", "Spring Boot", "Java", "SQL & Databases", "Developer tools"];
+const fundamentalTopicOrder = [
+  "localhost", "angular-server", "angular-click", "servers", "socket",
+  "boot-start", "beans", "mvc", "pool",
+  "jvm", "main", "collections", "streams", "hashmap", "memory", "gc", "concurrency", "event-loop",
+  "thread", "virtual", "race", "tuning", "defaults", "inheritance",
+  "sql-order", "btree", "pages", "query-plan", "docker", "git"
+];
+const categoryRank = new Map(fundamentalCategoryOrder.map((category, index) => [category, index]));
+const topicRank = new Map(fundamentalTopicOrder.map((topic, index) => [topic, index]));
+fundamentalNotes.sort((a, b) =>
+  (categoryRank.get(a.category) ?? Infinity) - (categoryRank.get(b.category) ?? Infinity) ||
+  (topicRank.get(a.id) ?? Infinity) - (topicRank.get(b.id) ?? Infinity)
+);
 
 export function neighbors(note: Evidence) {
   return groups.get(note.id)?.filter(other => other !== note)

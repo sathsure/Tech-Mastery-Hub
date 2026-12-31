@@ -3,6 +3,9 @@
 > The classic "X vs Y" questions, side by side.
 
 ## CI vs Continuous Delivery vs Continuous Deployment
+
+A commit runs tests in CI. A green build waiting for approval illustrates continuous delivery. Releasing every passing build automatically is continuous deployment.
+
 | | Automatic build + test | Ready to release | Released automatically |
 |---|---|---|---|
 | CI | ✅ | ❌ | ❌ |

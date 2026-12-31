@@ -4,6 +4,7 @@
 
 ### 1. Starting with microservices
 - ❌ A 3-person startup builds 15 services on day one.
+- **Why** Each new service adds network calls, failure handling and deployment work. Splitting early can slow down a small team.
 - ✅ Start with a modular monolith; split when teams or scale need it.
 
 ### 2. Shared database

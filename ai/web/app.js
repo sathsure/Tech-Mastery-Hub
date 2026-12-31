@@ -1,3 +1,4 @@
+import {spokenQuestions} from "./resume.js";
 import { fetchCatalog, fetchEntry, searchNotes, streamChat, suggestQuestions } from "./api.js";
 import { openWorkshop, workshopShortcut } from "./workshop.js";
 import { coachPages, renderCoach, navigation, bindCoach, restoreCoach } from "./coach.js";
@@ -21,6 +22,7 @@ let countdown;
 const composer = $("#composer");
 const sendButton = $("#send");
 const voice = setupVoice(composer, input, autosize);
+$("#voice").addEventListener("click",()=>window.speechSynthesis?.cancel(),true);
 const topicFilter = $("#topic-filter");
 
 const state = {
@@ -157,7 +159,7 @@ function pushScreen(id, page = null) {
 
 /** Update the current screen's chat without adding a history entry. */
 function replaceScreen(id) {
-  const url = ["brain","interview","fundamentals","seminars"].includes(state.page) && new URLSearchParams(location.search).get("view") === state.page
+  const url = ["brain","library","interview","fundamentals","seminars"].includes(state.page) && new URLSearchParams(location.search).get("view") === state.page
     ? location.search : screenUrl(id, state.page);
   history.replaceState({ ...history.state, tmh:nav.at, c:id, page:state.page }, "", url);
 }
@@ -312,14 +314,9 @@ function autosize() {
 
 /** Openings worth completing while typing. */
 const STARTERS = [
-  "Prepare interview questions for ",
-  "Prepare a question set to interview a ",
   "Explain ",
   "What is the difference between ",
   "Roadmap to become a ",
-  "Interview prep: ",
-  "Quiz me on ",
-  "Mock interview on ",
   "Where do I start?",
 ];
 
@@ -337,7 +334,7 @@ function pickSuggestion(typed) {
   if (!typed.trim()) return "";
   if (typed.trim().length < 2) return "";
   const lower = typed.toLowerCase();
-  const candidates = [...latestFollowUps(), ...suggest.hits, ...STARTERS];
+  const candidates = [...latestFollowUps(), ...suggest.hits, ...STARTERS].filter(text=>!isPracticeCommand(text));
   return candidates.find(text => text.length > typed.length && text.toLowerCase().startsWith(lower)) ?? "";
 }
 
@@ -469,6 +466,7 @@ function restoreSections() {
 
 function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
+  document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#0b0e1a" : "#ffffff";
   document.querySelector(".theme-icon use")?.setAttribute("href", theme === "dark" ? "#i-sun" : "#i-moon");
 }
 
@@ -528,7 +526,10 @@ function showAtlas(section) {
     atlasFrame = document.createElement("iframe");
     atlasFrame.className = "atlas-frame";
     atlasFrame.title = "Career Atlas";
-    atlasFrame.src = `${ATLAS_PAGE}?embed=1#${section}`;
+    const atlasTarget = new URL(ATLAS_PAGE, location.origin);
+    atlasTarget.searchParams.set("embed","1");
+    atlasTarget.hash = section;
+    atlasFrame.src = atlasTarget.href;
     atlasView.append(atlasFrame);
   } else {
     try {
@@ -589,6 +590,7 @@ function leaveAtlas() {
 addEventListener("message", event => {
   if (event.origin !== location.origin || !atlasFrame || event.source !== atlasFrame.contentWindow || event.data?.source !== "atlas") return;
   const { type } = event.data;
+  if (type === "brain") { location.assign("/?view=brain"); return; }
   if (type === "close") leaveAtlas();
   else if (type === "route" && !atlasView.hidden && typeof history.state?.atlas === "string") {
     const section = String(event.data.hash || "overview").slice(0, 200);
@@ -608,11 +610,16 @@ document.addEventListener("click", event => {
   const target = event.target.closest("[data-atlas]");
   if (!target || event.ctrlKey || event.metaKey || event.shiftKey) return;
   event.preventDefault();
+  if (target.dataset.atlas?.startsWith("roletest")) {
+    openPage("interview");
+    return;
+  }
   openAtlas(target.dataset.atlas || "overview");
 });
 
 // ---------- Learning pages ----------
 function syncPage() {
+  window.speechSynthesis?.cancel();
   closeExtraActions();
   if (!state.page && composer.parentElement !== $("#chat")) $("#chat").append(composer);
   topicFilter.closest(".topic-filter").classList.toggle("active", Boolean(topicFilter.value));
@@ -620,7 +627,7 @@ function syncPage() {
   $("#chat-title").textContent = label;
   document.title = label + " · Tech Mastery Hub";
   document.body.dataset.view = state.page || "chat";
-  const active = state.page !== "map" && state.catalog && guideTopic(state.page, state.catalog) ? "library" : state.page;
+  const active = state.page !== "map" && state.catalog && guideTopic(state.page, state.catalog) ? "brain" : ["library","paths","tools","fundamentals","map"].includes(state.page) ? "brain" : state.page;
   for (const link of document.querySelectorAll("#topic-list [data-page]")) {
     if (link.dataset.page === state.page) link.setAttribute("aria-current","page");
     else link.removeAttribute("aria-current");
@@ -628,7 +635,7 @@ function syncPage() {
   for (const item of document.querySelectorAll("#hub-nav [data-page]")) {
     if (item.dataset.page === active) {
       item.setAttribute("aria-current", "page");
-      item.closest(".hub-group").open = true;
+      if(item.closest(".hub-group")) item.closest(".hub-group").open = true;
     }
     else item.removeAttribute("aria-current");
   }
@@ -636,17 +643,25 @@ function syncPage() {
   updateNavButtons();
 }
 
+function notebookLink(page,note){
+  if(page==="fundamentals")return "?view=library"+(note?"&note="+encodeURIComponent(note):"");
+  if(["paths","tools"].includes(page))return "?view=library";
+  const book=page==="map"?"web-architecture":guideTopic(page,state.catalog)?.id;
+  return book?"?view=library&book="+encodeURIComponent(book)+(page==="map"?"&journey=checkout":""):"";
+}
+
 function openPage(page, trigger) {
   if (!Object.hasOwn(coachPages, page)) return;
   closeSidebar();
   closeOverlays();
+  const legacy=notebookLink(page,trigger?.dataset.fundamental);
+  if(legacy)page="library";
   if (state.page !== page) pushScreen(null,page);
+  if(legacy)history.replaceState(history.state,"",legacy);
   if (page === "seminars" && trigger?.dataset.course) {
     history.replaceState(history.state, "", "?view=seminars&film="+encodeURIComponent(trigger.dataset.course));
   }
-  if (page === "fundamentals" && trigger?.dataset.fundamental) {
-    history.replaceState(history.state, "", "?view=fundamentals&topic="+encodeURIComponent(trigger.dataset.fundamental));
-  }
+
   if (page === "interview" && trigger?.classList.contains("tb-edit")) {
     history.replaceState({...history.state,editSkills:true}, "");
   }
@@ -698,8 +713,13 @@ function assistantHead(message) {
   const mode = message.done?.answerMode ?? meta.answerMode;
   const model = mode === "claude" && message.done ? `<span class="mode">${escapeHtml(prettyModel(message.done.model ?? state.catalog?.model))}</span>` : "";
   // Read the local source without losing the thread. GitHub is available in the viewer.
-  const top = meta.evidence[0];
-  const sources = top ? `<button type="button" class="src-btn" data-entry-open="${escapeHtml(top.id)}">${icon("book")}Read source</button>` : "";
+  const cited = [...new Set(Array.from((message.content || "").matchAll(/\[(\d{1,2})\]/g), match => Number(match[1])))]
+    .filter(number => number >= 1 && number <= meta.evidence.length);
+  const sourceNumbers = cited.length ? cited : meta.evidence.map((_, index) => index + 1);
+  const sources = sourceNumbers.length ? `<span class="src-list" aria-label="Answer sources">${sourceNumbers.map(number => {
+    const entry = meta.evidence[number - 1];
+    return `<button type="button" class="src-btn" data-entry-open="${escapeHtml(entry.id)}" aria-label="Open source ${number}: ${escapeHtml(entry.question)}">${number}</button>`;
+  }).join("")}</span>` : "";
   const mock = message.done?.mock;
   const step = mock ? `<progress aria-label="Interview questions answered" value="${mock.index}" max="${mock.ids.length}"></progress>` : "";
   const interviewing = mock || message.done?.view === "mock";
@@ -734,7 +754,7 @@ const isSetSetup = message => message?.done?.view === "setup";
 const checklistKind = message => (isSetSetup(message) ? "set" : isPrepPicker(message) ? "prep" : false);
 
 /** Text of the plan bar for `picked` selected items. */
-function planBarText(picked, prep = false) {
+function planBarText(picked, prep) {
   if (prep === "set") return `${picked ? `${picked} selected.` : "Select the options for your interview."} The tutor will build a timed question set with expected answers.`;
   if (prep) {
     const lead = picked ? `${picked} selected.` : "Select the stacks your interview will cover.";
@@ -744,7 +764,7 @@ function planBarText(picked, prep = false) {
   return `${lead} The tutor will put them in the right order.`;
 }
 
-function planBarHtml(index, picked, prep = false) {
+function planBarHtml(index, picked, prep) {
   const disabled = picked ? "" : "disabled";
   const label = prep === "set" ? "Build question set" : prep ? "Build my interview prep" : "Build my learning plan";
   return `<div class="plan-bar"><span>${planBarText(picked, prep)}</span><button type="button" class="btn btn-primary" data-plan="${index}" ${disabled}>${icon("list")}<span>${label}</span></button></div>`;
@@ -756,7 +776,7 @@ function renderAnswerBody(element, message, final, index) {
   const evidence = message.meta?.evidence ?? [];
   const { tasks } = renderMarkdown(body, message.content, {
     evidenceCount: evidence.length,
-    sourceUrl: n => sourceUrl(evidence[n - 1]),
+    entryId: n => evidence[n - 1]?.id,
     final,
     checks: message.checks ?? {},
     open: message.open ?? {},
@@ -818,7 +838,7 @@ function renderFollowUps(element, message, final) {
       <button type="button" data-action="search-notes">Search notes</button></div>`;
     return;
   }
-  const chips = final && message.done ? message.done.followUps.slice(0, 3) : [];
+  const chips = final && message.done ? message.done.followUps.filter(item=>message.done.view === "mock" || !isPracticeCommand(item)).slice(0, 3) : [];
   const buttons = chips.map(text => `<button type="button" class="followup" data-ask="${escapeHtml(text)}"><span>${escapeHtml(text)}</span>${icon("arrow")}</button>`);
   element.querySelector(".followups").innerHTML = chips.length
     ? `<span class="followups-label">${message.done?.view === "mock" ? "Interview options" : "Related questions"}</span><div class="followup-list">${buttons.join("")}</div>`
@@ -833,7 +853,7 @@ function updateAssistant(element, message, { final, status } = {}) {
     const subject = question.trim().toLowerCase().replace(/^explore /, "");
     const guide = state.catalog.topics.find(item => item.guide && item.label.toLowerCase() === subject);
     if (guide && message.done.view === "overview") {
-      element.querySelector(".guide-slot").innerHTML = `<button data-page="${guideId(guide.id)}">${icon("book")} Open the full ${escapeHtml(guide.label)} guide ${icon("arrow")}</button>`;
+      element.querySelector(".guide-slot").innerHTML = `<button data-page="${guideId(guide.id)}">${icon("book")} Open the ${escapeHtml(guide.label)} notebook ${icon("arrow")}</button>`;
     }
     element.querySelector(".decision-slot").innerHTML = decisionPanel(question, message.done.view);
   }
@@ -855,6 +875,7 @@ function renderThread({ scrollTop } = {}) {
   syncPage();
   if (!messages.length) {
     $("#chat").append(composer);
+    thread.onkeydown=null;
     thread.innerHTML = renderCoach(state.page, state.catalog);
     if (state.page === "brain") mountBrain(thread.querySelector(".tech-brain"), () => pushScreen(null,"brain"));
     $("#composer-home")?.append(composer);
@@ -944,14 +965,30 @@ function renderPaletteResults(hits, result) {
   $("#palette-meta").innerHTML = result?.corrections.length ? `Showing results for “${escapeHtml(result.corrections.map(c => c.to).join(" "))}”` : "";
   const emptyState = result ? `<li class="palette-empty">Nothing matched. Press Enter to ask the tutor anyway.</li>` : "";
   $("#palette-results").innerHTML = hits.length
-    ? hits.map((hit, i) => `<li class="palette-item ${i === 0 ? "active" : ""}" data-i="${i}" role="option"><span class="kind ${KIND_CLASS[hit.kind] ?? ""}">${KIND_LABELS[hit.kind] ?? escapeHtml(hit.kind)}</span><span class="palette-q">${escapeHtml(hit.question)}</span><span class="palette-topic">${escapeHtml(hit.topics.map(topicLabel).join(", "))}</span><button type="button" class="icon-btn" data-entry-open="${escapeHtml(hit.id)}" aria-label="Read source">${icon("eye")}</button></li>`).join("")
+    ? hits.map((hit, i) => `<li class="palette-item ${i === 0 ? "active" : ""}" data-i="${i}" id="result-${i}" aria-selected="${i === 0}" role="option"><span class="kind ${KIND_CLASS[hit.kind] ?? ""}">${KIND_LABELS[hit.kind] ?? escapeHtml(hit.kind)}</span><span class="palette-q">${escapeHtml(hit.question)}</span><span class="palette-topic">${escapeHtml(hit.topics.map(topicLabel).join(", "))}</span></li>`).join("")
     : emptyState;
+  syncSearchSelection();
+}
+
+function syncSearchSelection() {
+  const field = $("#palette-input");
+  const hit = paletteHits[paletteActive];
+  field.setAttribute("aria-expanded",String(!!hit));
+  if(hit) field.setAttribute("aria-activedescendant","result-"+paletteActive);
+  else field.removeAttribute("aria-activedescendant");
+  $("#result-source").hidden = !hit;
+  if (hit) $("#result-source").dataset.entryOpen = hit.id;
 }
 
 function movePalette(delta) {
   if (!paletteHits.length) return;
   paletteActive = (paletteActive + delta + paletteHits.length) % paletteHits.length;
-  for (const item of document.querySelectorAll(".palette-item")) item.classList.toggle("active", Number(item.dataset.i) === paletteActive);
+  for (const item of document.querySelectorAll(".palette-item")) {
+    const selected = Number(item.dataset.i) === paletteActive;
+    item.classList.toggle("active", selected);
+    item.setAttribute("aria-selected",String(selected));
+  }
+  syncSearchSelection();
   document.querySelector(".palette-item.active")?.scrollIntoView({ block: "nearest" });
 }
 
@@ -959,7 +996,7 @@ function movePalette(delta) {
 
 function slashMatches() {
   const match = /^\/([\w-]*)$/.exec(input.value);
-  return match ? COMMANDS.filter(command => command.name.startsWith(match[1].toLowerCase())) : [];
+  return match ? COMMANDS.filter(command => !["quiz","interview","quick-traps","one-liners","revise"].includes(command.name) && command.name.startsWith(match[1].toLowerCase())) : [];
 }
 
 let slashActive = 0;
@@ -979,6 +1016,7 @@ function completeSlash(name) {
 }
 
 /** "/quiz java" → "Quiz me on java". Plain text passes through. */
+const isPracticeCommand = text => /^(?:quiz me|mock interview|interview me|revise|revision|flash ?cards?|prepare me for .* interview|prepare interview questions|prepare a question set)\b|(?:one-liners|quick traps|flash ?cards?|revision)$/i.test(text.trim());
 function expandCommand(text) {
   const trimmed = text.trim();
   if (!trimmed.startsWith("/")) return trimmed;
@@ -1072,6 +1110,21 @@ async function send(rawText, { replaceFrom, plan, overview, mock, fromComposer =
       input.value = "";
       return openPage("interview");
     }
+    if (state.page !== "interview" && !conversation.messages.at(-1)?.done?.view?.startsWith("mock") && isPracticeCommand(text)) {
+      input.value = "";
+      openPage("interview");
+      const skill = text.replace(/^quiz me on |^revise |^mock interview on /i,"").trim().toLowerCase();
+      const choice=state.catalog.interviewSkills.find(row=>[row.name,...row.aliases].some(name=>name.toLowerCase()===skill));
+      if(choice){
+        const select=$("#skill-picker");
+        if(select){
+          $("#clear-skills").click();
+          select.value=choice.name;
+          select.dispatchEvent(new Event("change"));
+        }
+      }
+      return;
+    }
     const page = Object.keys(coachPages).find(name => coachPages[name].toLowerCase() === text.toLowerCase());
     if (page) {
       input.value = "";
@@ -1083,6 +1136,7 @@ async function send(rawText, { replaceFrom, plan, overview, mock, fromComposer =
     input.value = "";
     dismissMatches();
     renderSuggestion();
+    if(state.page!=="interview") return openPage("interview");
     return launchWorkshop(activity);
   }
   const keepTyping = document.activeElement === input;
@@ -1132,6 +1186,13 @@ async function send(rawText, { replaceFrom, plan, overview, mock, fromComposer =
 
   try {
     const request = { message: text, history: turns, topic: conversation.topic, plan, overview, ...(mock ? { mock } : {}) };
+
+    if (!mock && /^Mock interview \(/i.test(text)) {
+      try {
+        const ids = JSON.parse(sessionStorage.getItem("interviewRecent") || "[]");
+        if (Array.isArray(ids)) request.recentIds = ids.slice(0,30);
+      } catch { /* Storage is optional. */ }
+    }
     await streamChat(request, event => {
       const next = applyEvent(assistant, event);
       if (next === undefined) return;
@@ -1146,7 +1207,18 @@ async function send(rawText, { replaceFrom, plan, overview, mock, fromComposer =
     setStreaming(false);
     if (!assistant.done && !assistant.error) assistant.error = "The answer ended unexpectedly.";
     paint(true);
-    saveConversation(conversation);
+    if (!discardedChats.has(conversation)) {
+      saveConversation(conversation);
+      const round = assistant.done?.mock;
+      if (round?.ids[round.index]) {
+        if(spokenQuestions && state.conversation===conversation && !document.hidden) view.querySelector(".speak-prompt")?.click();
+        try {
+          const previous = JSON.parse(sessionStorage.getItem("interviewRecent") || "[]");
+          const seen = new Set([round.ids[round.index], ...previous]);
+          sessionStorage.setItem("interviewRecent",JSON.stringify([...seen].slice(0,30)));
+        } catch { /* Storage is optional. */ }
+      }
+    }
     renderRecent();
     // Only if the reader is still on this chat (Back may have taken them to another one).
     if (state.conversation === conversation) replaceScreen(conversation.id);
@@ -1174,7 +1246,7 @@ function updateClock(mock) {
     // Leave unfinished text in the editor. Never submit a draft or a recording on timeout.
     if(!left && !state.controller && !state.page && !voice.busy && activeMock(state.conversation.messages)===mock) {
       clearInterval(countdown);
-      send("End the mock interview",{timeout:true});
+      send("End the mock interview",{timeout:true}).catch(actionFailed);
     }
   };
   countdown=setInterval(tick,1000);
@@ -1201,6 +1273,14 @@ function updateComposerHint() {
   updateClock(mock);
   composer.classList.toggle("coding",!!mock?.coding);
   composer.classList.toggle("answering",Boolean(mock));
+  const note = composer.querySelector(".composer-note");
+  if (note) {
+    note.textContent = mock
+      ? "Interview active: your next message is scored as this answer. Choose End interview to stop."
+      : "Answers use the hub’s notes. Open a source to check the details.";
+    note.style.display = mock ? "block" : "";
+    note.setAttribute("aria-live","polite");
+  }
   voice.setEnabled(Boolean(mock) && !state.controller && !state.page);
   queueMicrotask(renderSuggestion);
   updatePlaceholder();
@@ -1302,10 +1382,10 @@ function launchWorkshop(id) {
   dismissMatches();
   openWorkshop(id, question => {
     if (topicFilter.value && !activeMock(state.conversation.messages)) {
-      toast("Choose All topics to ask the workshop question.");
+      toast("Start a new chat to ask about another topic.");
       return;
     }
-    askFromNavigation(question);
+    askFromNavigation(question).catch(actionFailed);
   });
 }
 
@@ -1360,7 +1440,9 @@ function confirmDelete(id, button) {
   setTimeout(() => button.classList.remove("armed"), 3000);
 }
 
+const discardedChats = new WeakSet();
 function deleteChat(id) {
+  if (id === state.conversation.id) discardedChats.add(state.conversation);
   deleteConversation(id);
   if (id === state.conversation.id) loadConversation(null);
   renderRecent();
@@ -1369,7 +1451,7 @@ function deleteChat(id) {
 function retryAnswer(value) {
   const at = Number(value);
   const question = state.conversation.messages[at - 1];
-  if (question?.content) send(question.content, { replaceFrom: at - 1, plan: question.plan, overview: question.overview, mock: question.mock });
+  if (question?.content) send(question.content, { replaceFrom: at - 1, plan: question.plan, overview: question.overview, mock: question.mock }).catch(actionFailed);
 }
 
 /** Buttons identified by a data attribute, checked in this order: [dataset key, handler(value, button)]. */
@@ -1382,7 +1464,7 @@ const DATA_HANDLERS = [
       closeOverlays();
       closeSidebar();
       const ask = target.closest("#sidebar,.ask-link,.prompts,.path-section,.path-header,.path-prereqs,.topic-choices") ? askFromNavigation : send;
-      ask(value, { overview: target.dataset.overview });
+      ask(value, { overview: target.dataset.overview }).catch(actionFailed);
     },
   ],
   ["plan", value => submitPlan(Number(value))],
@@ -1399,7 +1481,7 @@ const DATA_HANDLERS = [
   ["copyPath", value => copyText(value, "Path copied")],
   ["copyQuestion", (_, target) => {
     const question = target.closest(".round-prompt, #company-preview li")?.querySelector("blockquote, .company-question");
-    if (question) copyText(question.textContent.trim(), "Question copied");
+    if (question) copyText(question.textContent.trim(), "Question copied").catch(actionFailed);
   }],
   ["copy", (_, target) => copyText(target.closest(".code-block")?.querySelector("pre")?.innerText ?? "", "Code copied")],
   ["copyAnswer", value => copyText(markdownToText(answerWithExamples(state.conversation.messages[Number(value)])), "Answer copied")],
@@ -1432,13 +1514,14 @@ function submitPlan(index) {
   const items = [...view.querySelectorAll("input[data-check]:checked")].map(box => ({ label: box.dataset.label || "Item", ...(box.dataset.topic ? { topic: box.dataset.topic } : {}) }));
   if (!items.length) return toast("Select at least one topic first", "error");
   // The roadmap's own title ("Roadmap: Forward Deployed Engineer"), else the answer's first heading.
-  const title = message.meta?.evidence[0]?.kind === "roadmap" ? message.meta.evidence[0].question : (view.querySelector(".md h1, .md h2, .md strong")?.textContent ?? "").trim();
+  const firstEvidence = message.meta?.evidence?.[0];
+  const title = firstEvidence?.kind === "roadmap" ? firstEvidence.question : (view.querySelector(".md h1, .md h2, .md strong")?.textContent ?? "").trim();
   const names = items.map(item => item.label);
   const kind = checklistKind(message);
   const list = `${names.slice(0, 6).join(", ")}${names.length > 6 ? ` and ${names.length - 6} more` : ""}`;
   const text = kind === "set" ? `Build the interview question set: ${list}` : kind ? `Build my interview prep: ${list}` : `Build my learning plan: ${list}`;
   const plan = { title: title.slice(0, 200), items: items.slice(0, 60).map(item => ({ ...item, label: item.label.slice(0, 200) })), ...(kind === "set" ? { kind: "question-set" } : kind ? { kind: "interview" } : {}) };
-  send(text, { plan });
+  send(text, { plan }).catch(actionFailed);
 }
 
 // Overview sections remember whether they are open, so Back and reloads show them as you left them.
@@ -1490,7 +1573,7 @@ $("#composer").addEventListener("submit", event => {
   event.preventDefault();
   if (state.controller) return state.controller.abort();
   if (voice.busy || sendButton.disabled) return;
-  send(input.value, { fromComposer:true });
+  send(input.value, { fromComposer:true }).catch(actionFailed);
 });
 
 input.addEventListener("input", () => {
@@ -1630,7 +1713,7 @@ $("#palette-input").addEventListener("input", event => {
   if (!query) return renderPaletteResults([], null);
   paletteTimer = setTimeout(async () => {
     try {
-      const result = await searchNotes(query, 10);
+      const result = await searchNotes(query, 50);
       if ($("#palette-input").value.trim() === query) renderPaletteResults(result.hits, result);
     } catch (error) {
       toast(friendlyError(error.message), "error");
@@ -1646,7 +1729,7 @@ $("#palette-results").addEventListener("click", event => {
   const text = hit?.question ?? (event.target.closest(".palette-empty") ? $("#palette-input").value.trim() : "");
   if (!text) return;
   closeOverlays();
-  askFromNavigation(text);
+  askFromNavigation(text).catch(actionFailed);
 });
 // The row under the mouse is the one Enter would open.
 $("#palette-results").addEventListener("mousemove", event => {
@@ -1667,7 +1750,7 @@ $("#palette-input").addEventListener("keydown", event => {
     const text = hit?.question ?? event.target.value.trim();
     if (!text) return;
     closeOverlays();
-    askFromNavigation(text);
+    askFromNavigation(text).catch(actionFailed);
   }
 });
 
@@ -1731,7 +1814,9 @@ async function start() {
   loadNav();
   const view = params.get("view");
   // Older film, outline and ?step= links open the continuous guide.
-  const page = ["film","guided"].includes(view) ? "map" : Object.hasOwn(coachPages, view) ? view : "home";
+  let page = ["film","guided"].includes(view) ? "map" : Object.hasOwn(coachPages, view) ? view : "home";
+  const legacy=notebookLink(page,params.get("topic"));
+  if(legacy){page="library";history.replaceState(history.state,"",legacy)}
   loadConversation(params.get("c"), { animate: false, remember: false, page });
   // After a reload, return to where this screen was scrolled.
   const top = nav.scroll[nav.at];
@@ -1745,11 +1830,15 @@ async function start() {
   if (section !== null) {
     history.replaceState({ ...(history.state ?? { tmh: nav.at }), atlas: section || "overview" }, "", atlasUrl(section || "overview"));
     showAtlas(section || "overview");
-  } else if (params.get("q")) send(params.get("q"));
+  } else if (params.get("q")) send(params.get("q")).catch(actionFailed);
   else if (page === "ask") input.focus();
 }
 
-start();
+function actionFailed(error) {
+  console.error("Hub action failed",error);
+  toast("Could not complete that action. Try again.");
+}
+start().catch(actionFailed);
 
 // ---------- Interview scoring sheet ----------
 
@@ -1776,7 +1865,7 @@ document.addEventListener("click", event => {
     saveConversation(state.conversation);
     refreshScoring(body, message, n);
   } else if (target.dataset.scoreCopy !== undefined) {
-    copyText(scorecardText(body, message), "Scorecard copied");
+    copyText(scorecardText(body, message), "Scorecard copied").catch(actionFailed);
   } else if (target.dataset.scorePrint !== undefined) {
     document.body.classList.add("print-one");
     view.classList.add("print-target");

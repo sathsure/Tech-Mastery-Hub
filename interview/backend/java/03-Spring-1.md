@@ -563,7 +563,7 @@ A Spring Profile is a way to activate different configurations for different env
 ```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/devdb
 spring.datasource.username=devuser
-spring.datasource.password=devpass
+spring.datasource.password=${DB_PASSWORD}
 ```
 
 **application-prod.properties**
@@ -571,7 +571,7 @@ spring.datasource.password=devpass
 ```properties
 spring.datasource.url=jdbc:mysql://prod-server:3306/proddb
 spring.datasource.username=produser
-spring.datasource.password=securepass
+spring.datasource.password=${DB_PASSWORD}
 ```
 
 **Activate Profile**
@@ -1030,7 +1030,7 @@ application.properties
 server.port=8081
 spring.datasource.url=jdbc:mysql://localhost:3306/testdb
 spring.datasource.username=root
-spring.datasource.password=admin
+spring.datasource.password=${DB_PASSWORD}
 ```
 
 application.yml
@@ -1043,7 +1043,7 @@ spring:
   datasource:
     url: jdbc:mysql://localhost:3306/testdb
     username: root
-    password: admin
+    password: ${DB_PASSWORD}
 ```
 
 > prefer `application.yml` for readability when configs grow.

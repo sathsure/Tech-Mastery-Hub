@@ -3,6 +3,9 @@
 > [See how the tools work together in a checkout](checkout-stack.md).
 
 ## CSR vs SSR vs SSG vs ISR
+
+Prebuild a help page. Render a personalized first page on the server when useful. Update the interactive cart in the browser.
+
 | | HTML built | SEO | First view | Fresh data |
 |---|---|---|---|---|
 | CSR | in browser | weak | slow | ✅ |

@@ -3,6 +3,9 @@
 > The classic "X vs Y" questions, side by side.
 
 ## `interface` vs `type`
+
+An interface can describe a receipt object. A type alias can also express a union such as `type Status = 'PAID' | 'PENDING'`.
+
 | | `interface` | `type` |
 |---|---|---|
 | Object shapes | ✅ | ✅ |

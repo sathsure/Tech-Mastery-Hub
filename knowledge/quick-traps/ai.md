@@ -4,7 +4,8 @@
 
 ### 1. Fine-tuning to add knowledge
 - ❌ Fine-tuning on company docs so the model "knows" them.
-- ✅ Use RAG for facts (easy to update, cites sources). Fine-tune for style or format.
+- **Why** A model trained on a 14-day return window can keep repeating it after the policy changes to 30 days.
+- ✅ Retrieve the current document and check the answer against it. Ask for a citation and verify it.
 
 ### 2. More context = better answers
 - ❌ Stuffing 50 chunks into the prompt.

@@ -1,0 +1,44 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.804
+Welcome! Two buyers want the last share at this price. How can an
+
+00:00:04.804 --> 00:00:07.133
+exchange avoid selling it twice?
+
+00:00:07.133 --> 00:00:12.097
+Imagine a market that uses price and time priority. At the same
+
+00:00:12.097 --> 00:00:15.200
+price, our sequencer puts buyer A first.
+
+00:00:15.200 --> 00:00:19.865
+Here is one possible design. A single matching engine owns this
+
+00:00:19.865 --> 00:00:23.000
+order book and processes commands in order.
+
+00:00:23.000 --> 00:00:26.886
+The engine matches A and reduces the remaining quantity before
+
+00:00:26.886 --> 00:00:28.367
+checking the next order.
+
+00:00:28.367 --> 00:00:33.113
+Buyer B sees zero at that price. A resting limit order can wait for
+
+00:00:33.113 --> 00:00:36.533
+another seller. Other instructions may cancel it.
+
+00:00:36.533 --> 00:00:40.635
+If a request repeats, recognize its order identifier. Record
+
+00:00:40.635 --> 00:00:44.333
+decisions durably so recovery can replay them in order.
+
+00:00:44.333 --> 00:00:48.597
+Different books can run in parallel. Keep one clear order within
+
+00:00:48.597 --> 00:00:52.467
+each book. That is how this design protects the last share.
+

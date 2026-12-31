@@ -412,10 +412,10 @@ export const examples = new Map([
     ["check","Equality","Match P7 and read 12"]
   ], "Different keys can share a bucket. Equality decides which entry matches.")],
   ["Stack, heap and garbage collection", flow("Finishing a report", [
-    ["file","Method call","Create a list"],
-    ["layers","Heap","Store the list"],
-    ["refresh","Garbage collector","Reclaim it later"]
-  ], "The list must first become unreachable. A cache can keep a reference alive.")],
+    ["file","Stack frame","Local variable points to a list"],
+    ["layers","Heap","The list holds report rows"],
+    ["refresh","Method returns","The local reference disappears"]
+  ], "A reachable cache keeps the list alive. With no path to it, the list is eligible for garbage collection. Collection can happen later.")],
   ["Indexes and query plans", flow("Finding one order", [
     ["search","Lookup","Order ID 42"],
     ["list","Index","Locate its entry"],

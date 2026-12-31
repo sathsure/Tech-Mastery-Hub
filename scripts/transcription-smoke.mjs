@@ -26,7 +26,7 @@ try {
       abort() {}
     };
   });
-  await page.goto("http://127.0.0.1:8787/?q=Quiz%20me%20on%20Java");
+  await page.goto("http://127.0.0.1:8787/?view=interview&q=Quiz%20me%20on%20Java");
   await page.click("#voice");
   await page.waitForSelector("#voice-timer time:not(:empty)");
   await page.waitForTimeout(10500);

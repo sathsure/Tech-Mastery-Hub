@@ -13,10 +13,11 @@ import { getQuestionsByTopic, isContextQuestion, loadQuestionIndex } from "./que
 import { entityKey, loadVocabulary } from "./question-search.js";
 import { keyPoints } from "./chat-question-set.js";
 import { TOPIC_DESCRIPTIONS, topicLabel } from "./topic-labels.js";
-import { practiceEntries, selectPractice } from "./interview-skills.js";
+import { practiceEntries, selectPractice, provenance, isExperienceQuestion } from "./interview-skills.js";
 import type { InterviewPrompt } from "./interview-bank.js";
-import { answerGuide, coachingPoints, improveAnswer } from "./interview-coach.js";
+import { answerGuide, coachingPoints } from "./interview-coach.js";
 import { asInterview } from "./interview-prompts.js";
+import { questionSourceLabel } from "./employer-questions.js";
 
 export const MOCK_PREFIX = "Mock interview: ";
 const DEFAULT_MINUTES = 45;
@@ -78,26 +79,29 @@ export async function interviewHelp(id: string) {
 
 function questionBlock(entry: InterviewPrompt, state: MockState): string {
   const {question}=entry;
-  const attribution=entry.official;
-  const origin = entry.report
-    ? `Candidate report · [${entry.report.company} interview](${entry.report.url}) · Paraphrased`
-    : attribution ? `${attribution.published?"Published example · Adapted":"Practice based on the hiring guide"} · [${attribution.company}](${attribution.url})`
-    : "Mock question · Tech Mastery Hub";
+  const origin = questionSourceLabel(entry);
   const tip=entry.solution?"Write your solution and explain a test case. Code is reviewed as text and is never executed."
     : answerGuide(entry).approach;
-  return [`**Question ${state.index+1} of ${state.ids.length}**${entry.solution?" · Coding":""}`, "", origin, "", `> ${question}`, "", `_${tip}_`].join("\n");
+  return [`**Question ${state.index+1} of ${state.ids.length}**${entry.solution?" · Coding":""}`, "", origin+(entry.report?.interviewDate?" ("+entry.report.interviewDate+")":"")+" | "+provenance(entry).phase, "", `> ${question}`, "", `_${tip}_`].join("\n");
 }
 
 /** Starts an interview, or asks which topic when none was named. */
-export async function startMock(message: string, random: () => number = Math.random): Promise<{ markdown: string; state: MockState | null; followUps: string[] }> {
+export async function startMock(message: string, random: () => number = Math.random, recentIds:string[] = []): Promise<{ markdown: string; state: MockState | null; followUps: string[] }> {
   if (/^Mock interview \(/i.test(message)) {
     const { entries } = await loadQuestionIndex();
-    const session = selectPractice(message, entries.filter(askable), random);
+    const session = selectPractice(message, entries.filter(askable), random, recentIds);
     if (session) {
-      const {picked, missing, minutes} = session;
-      if (!picked.length) return {markdown:session.mode==="reported"?"No candidate reports match these settings. Try a different source.":"No matching questions. Try another company or include coding.", state:null, followUps:["Mock interview"]};
+      let {picked, missing, minutes} = session;
+      const setup=/^Mock interview \((mixed|reported|practice)(?:, (30|45|60|90) min, (coding|discussion)(?:, ([^()]+))?)?\): (.+)$/i.exec(message);
+      if (session.company && setup) {
+        const broader=/(?:^|,\s*)(?:company topics|other company topics)(?:,|$)/i.test(setup[5] || "");
+        const requested=new Set((setup[5] || "").split(",").map(name=>name.trim().toLowerCase()).filter(Boolean));
+        if (!broader) picked=picked.filter(q=>q.skills?.some(skill=>requested.has(skill.toLowerCase())));
+      }
+      if (!picked.length) return {markdown:session.mode==="reported"?"No candidate reports match these selected skills. Try a different source or explicitly include company topics.":"No matching questions match the selected skills and company. This round does not silently add unrelated topics.", state:null, followUps:["Mock interview"]};
       const state=begin("resume",picked,minutes);
       const intro: string[] = [`**${session.company || "Skills interview"} · ${minutes} min**`];
+      if (session.planned < minutes-2) intro.push("About "+session.planned+" minutes of matching questions. This round may finish early.");
       if (missing.length) intro.push("No report available for " + missing.join(", ") + ".");
       intro.push(questionBlock(asInterview(picked[0]),state));
       return { markdown:intro.join("\n\n"), state, followUps:[SKIP,END] };
@@ -143,7 +147,7 @@ const stem = (word: string) => word.replace(/(ing|ed|es|s)$/, "").replace(/e$/, 
 
 function words(text: string): string[] {
   // Ignore sentence punctuation added by dictation while preserving names like .NET and Node.js.
-  const tokens = text.toLowerCase().replace(/[^a-z0-9+#.\s-]/g, " ").replace(/\.+(?=\s|$)/g, "").split(/[\s-]+/);
+  const tokens = text.toLowerCase().replace(/[^a-z0-9+#.\s-]/g, " ").replace(/(?<!\.)\.+(?=\s|$)/g, "").split(/[\s-]+/);
   return [...new Set(tokens.filter(word => word.length > 2 && !STOP.has(word)).map(stem))];
 }
 
@@ -151,27 +155,42 @@ export interface Grade {
   score: 1 | 2 | 3 | 4;
   covered: string[];
   missed: string[];
+  /** True when the answer does not contain enough specific evidence for a defensible score. */
+  ungraded?: boolean;
 }
 
-/** Scores an answer by the share of key points it covers (a point counts when ~40% of its main words appear). */
+/** Scores an answer only when enough distinct key-point evidence is present. */
 export function gradeAnswer(answer: string, entry: InterviewPrompt): Grade {
   const said = new Set(words(answer));
   const points = coachingPoints(entry);
   const covered: string[] = [];
   const missed: string[] = [];
+  const answerWords = answer.trim().split(/\s+/).filter(Boolean);
   for (const point of points) {
     const needed = words(point);
     const hits = needed.filter(word => said.has(word)).length;
-    (needed.length && hits / needed.length >= 0.4 ? covered : missed).push(point);
+    const threshold = needed.length >= 4 ? 0.4 : 0.67;
+    (needed.length >= 2 && hits >= 2 && hits / needed.length >= threshold ? covered : missed).push(point);
   }
-  // The summary's main words count too, for answers that explain the idea without the list's exact points.
-  const summaryWords = words(entry.summary);
-  const summaryShare = summaryWords.length ? summaryWords.filter(word => said.has(word)).length / summaryWords.length : 0;
-  const share = Math.max(points.length ? covered.length / points.length : 0, summaryShare * 0.8);
-  let score: Grade["score"] = share >= 0.75 ? 4 : share >= 0.5 ? 3 : share >= 0.25 ? 2 : 1;
-  // A one-liner can't be a complete interview answer.
-  if (answer.trim().split(/\s+/).length < 12 && score > 2) score = 2;
-  return { score, covered, missed };
+  const share = points.length ? covered.length / points.length : 0;
+  const specificEvidence = said.size >= 4;
+  if (answerWords.length < 8 || !specificEvidence || share === 0) {
+    return { score: 1, covered, missed, ungraded: true };
+  }
+  if (share >= 0.75 && answerWords.length >= 12) {
+    return { score: 4, covered, missed };
+  }
+  if (share >= 0.5 && answerWords.length >= 10) {
+    return { score: 3, covered, missed };
+  }
+  if (share >= 0.5 && answerWords.length >= 8) {
+    return { score: 2, covered, missed };
+  }
+  if (share >= 0.25 && answerWords.length >= 12) {
+    return { score: 2, covered, missed };
+  }
+  // Partial wording overlap is not enough to assert correctness.
+  return { score: 1, covered, missed, ungraded: true };
 }
 
 export interface ModelGrade extends Grade {
@@ -227,6 +246,44 @@ const SCORE_TEXT: Record<number, string> = {
   4: "Strong answer.",
 };
 
+// Store evidence markers, never the raw transcript, in the round state.
+const cues = [
+  [/\b(problem|issue|when|during|task|challenge|needed|failed|because|faced|incident|outage)\b/i,"context","Explain the problem and the constraint."],
+  [/\bI (?:led|built|proposed|changed|decided|owned|chose|implemented|fixed|introduced|measured|investigated|tested|designed|used|worked|reduced|reviewed|created|helped|coordinated)\b/i,"personal action","Describe one action you took personally."],
+  [/\b(instead|alternative|trade.?off|rather|because|risk|cost|considered|compared)\b/i,"reasoning","Explain an alternative and why you chose your approach."],
+  [/\b(result|reduced|improved|verified|decreased|increased|prevented|learned|measured|confirmed|saved|resolved)\b|\d+%/i,"outcome","Close with an observed result or a lesson learned."]
+] as const;
+function signals(answer:string){
+  return cues.reduce((mask,[pattern],i)=>pattern.test(answer)?mask|(1<<i):mask,0);
+}
+function responseReview(questions:InterviewPrompt[],state:MockState){
+  const lines:string[]=[];
+  for(const [i,entry] of questions.entries()){
+    const signal=state.evidence?.[i];
+    const score=state.scores[i];
+    if(!signal && score==null)continue;
+    const guide=answerGuide(entry);
+    const personal=isExperienceQuestion(entry.id);
+    const title=personal?"Behavioral example":entry.solution?"Coding · self-review":score==null?"Ungraded answer":"Score: "+score+"/4 · "+SCORE_TEXT[score];
+    lines.push("",`<details class="reveal scored-answer"><summary>View answer · Question ${i+1} · ${title}</summary>`,"","**"+entry.question+"**","");
+    if(signal?.model) lines.push("Graded by Claude. "+(signal.feedback??"").replace(/[<>\[\]!*_#~|\x60\r\n]/g," "),"");
+    if(personal&&signal){
+      const included=cues.filter((_,j)=>signal.flags&(1<<j)).map(([,name])=>name);
+      const missing=cues.filter((_,j)=>!(signal.flags&(1<<j))).map(([, ,tip])=>tip);
+      lines.push("**Story cues detected** "+(included.join(", ")||"No clear cues found.")+"","",missing.join(" ")||"Check that your example shows a specific decision and a verifiable outcome.","");
+    }else if(entry.solution){
+      lines.push("Code was not run. Trace one normal input and one boundary case.","");
+    }else if(signal?.gap!==undefined&&guide.points[signal.gap]){
+      lines.push("**Develop this point** "+guide.points[signal.gap],"");
+    }else lines.push(guide.approach,"");
+    lines.push("**Suggested answer**","",guide.sample,"");
+    if(guide.steps?.length)lines.push('<ol class="review-flow">'+guide.steps.map(s=>"<li>"+s+"</li>").join("")+"</ol>","");
+    if(entry.solution)lines.push("\x60\x60\x60"+entry.solution+"\n\x60\x60\x60","");
+    lines.push("</details>","");
+  }
+  return lines;
+}
+
 // A spoken answer may start with "Next I would..." or "End-to-end testing...".
 // Only treat a complete command as navigation, allowing for dictation punctuation.
 const isSkip = (message: string) => /^\s*(?:skip(?: (?:this )?question)?|pass|next(?: question)?|i don['’]?t know|no idea)[.!?]*\s*$/i.test(message);
@@ -242,7 +299,7 @@ export async function continueMock(message: string, state: MockState, model: Ans
   const questions = state.ids.map(id => byId.get(id)).filter((entry): entry is InterviewPrompt => Boolean(entry))
     .map((entry,i) => i < scenarioFrom ? entry : asInterview(entry));
   const lines: string[] = [];
-  const next: MockState = { ...state, scenarioFrom, scores: [...state.scores] };
+  const next: MockState = { ...state, scenarioFrom, scores: [...state.scores], evidence:[...(state.evidence??[])] };
   const current = questions[state.index];
 
   if (state.endsAt && Date.now() >= state.endsAt) {
@@ -255,20 +312,12 @@ export async function continueMock(message: string, state: MockState, model: Ans
       next.scores[state.index] = null;
       lines.push("**Skipped.** No score for this question.");
     } else {
-      const grade = await gradeWithModel(message, current, model, signal);
-      next.scores[state.index] = grade.score;
-      lines.push(`**Score: ${grade.score}/4** — ${grade.feedback ?? SCORE_TEXT[grade.score]}`, "");
-      const guide=answerGuide(current);
-      lines.push(`<details class="reveal scored-answer"><summary>View answer · Question ${state.index + 1}</summary>`,
-        "",`**${current.question}**`,"",guide.sample,"");
-      if (guide.steps?.length) {
-        lines.push('<ol class="review-flow">'+guide.steps.map(step=>"<li>"+step+"</li>").join("")+"</ol>","");
-      }
-      if (current.solution) lines.push("```"+current.solution+"\n```","");
-      if (grade.covered.length) lines.push(`- **You covered** — ${grade.covered[0]}`);
-      lines.push(`- **Try this** — ${improveAnswer(current, grade, message)}`);
-      lines.push("", "</details>");
-      lines.push("", grade.by === "claude" ? "_Graded by Claude against the model answer in your notes._" : "_Graded by matching the key points in your notes._");
+      const personal=isExperienceQuestion(current.id);
+      const grade=current.solution||personal?null:await gradeWithModel(message,current,model,signal);
+      next.scores[state.index]=grade&&!grade.ungraded?grade.score:null;
+      const points=coachingPoints(current);
+      const gap=points.findIndex(point=>grade?.missed.includes(point));
+      next.evidence![state.index]={flags:signals(message),model:grade?.by==="claude",feedback:grade?.feedback??undefined,...(gap>=0?{gap}:{})};
     }
     next.index = state.index + 1;
   }
@@ -282,30 +331,32 @@ export async function continueMock(message: string, state: MockState, model: Ans
     lines.push("", "---", "", questionBlock(questions[next.index], next));
     return { markdown: lines.join("\n"), state: next, followUps: [SKIP, END] };
   }
-  lines.push("", "---", "", ...summary(questions, next));
-  if (state.topic === "resume") return {markdown:lines.join("\n"),state:next,followUps:["Interviews","Mock interview"]};
+  lines.push("", "---", "", ...summary(questions, next),...responseReview(questions,next));
+  if (state.topic === "resume") return {markdown:lines.join("\n"),state:next,followUps:[]};
   return { markdown: lines.join("\n"), state: next, followUps: [`${MOCK_PREFIX}${topicLabel(state.topic)}`, `${topicLabel(state.topic)} study path`, "Mock interview"] };
 }
 
 function summary(questions: InterviewPrompt[], state: MockState): string[] {
   const scored = state.scores.filter((score): score is number => typeof score === "number");
   const average = scored.length ? scored.reduce((sum, score) => sum + score, 0) / scored.length : 0;
-  const verdict = !scored.length ? "No answers scored." : average >= 3.25 ? "Strong coverage of the sample answers." : average >= 2.5 ? "Review the weaker answers below." : "Review the key points and try explaining them again.";
+  const verdict = !scored.length ? "No technical scores available." : average >= 3.25 ? "Strong coverage of the sample answers." : average >= 2.5 ? "Review the weaker answers below." : "Review the key points and try explaining them again.";
   const rows = questions.slice(0,state.scores.length).map((entry, i) => {
     const score = state.scores[i];
-    return `| ${i + 1} | ${entry.question.replace(/\|/g, "\\|")} | ${score == null ? (i < state.index ? "skipped" : "—") : `${score}/4`} |`;
+    return `| ${i + 1} | ${entry.question.replace(/\|/g, "\\|")} | ${score == null ? (state.evidence?.[i] ? "Self-review" : "Skipped") : `${score}/4`} |`;
   });
+  const behavioral=questions.findIndex((entry,i)=>state.evidence?.[i] && (isExperienceQuestion(entry.id)));
   const review = state.scores.flatMap((score,i)=>score && score<=2?[i+1]:[]);
   return [
     state.topic === "resume" ? "**Your skills review**" : `**Mock interview result: ${topicLabel(state.topic)}**`,
     "",
-    `Average **${scored.length ? average.toFixed(1) : "–"}/4** over ${scored.length} answered question${scored.length === 1 ? "" : "s"}. ${verdict}`,
+    scored.length ? `Average **${average.toFixed(1)}/4** over ${scored.length} scored question${scored.length===1?"":"s"}. ${verdict}`
+      : state.evidence?.some(Boolean) ? "No technical score yet. Review the examples below and try explaining your reasoning with a specific example."
+      : "No answers to review. Start another round when you are ready.",
     "",
-    "| # | Question | Score |",
-    "|---|---|---|",
-    ...rows,
+    ...(behavioral<0?[]:["**Behavioral review** · Question "+(behavioral+1)+". Answer cues suggest "+cues.filter((_,j)=>state.evidence![behavioral]!.flags&(1<<j)).length+" of 4 story elements. Check the example below. This does not assess personality or voice.",""]),
+    ...(rows.length?["| # | Question | Score |","|---|---|---|",...rows]:[]),
     "",
-    ...(review.length ? ["Open **View answer** above to revisit questions "+review.join(", ")+".", ""] : []),
-    "_Treat scores as a guide. Without an AI model they come from matching key points, so a correct answer in different words can score lower._",
+    ...(review.length ? ["Open **View answer** below to revisit questions "+review.join(", ")+".", ""] : []),
+    ...(scored.length?["_Practice estimate only. Without an AI model, matching key points can miss correct answers phrased differently._"]:[]),
   ];
 }

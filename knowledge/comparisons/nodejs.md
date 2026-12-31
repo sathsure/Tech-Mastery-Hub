@@ -3,6 +3,9 @@
 > The classic "X vs Y" questions, side by side.
 
 ## `process.nextTick` vs `setImmediate` vs `setTimeout(0)`
+
+After a file read, use `setImmediate` to continue in the check phase. A long chain of `nextTick` callbacks can keep other I/O waiting.
+
 | | Runs |
 |---|---|
 | `process.nextTick` | right after the current code, before promises |

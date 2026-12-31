@@ -16,9 +16,9 @@ function label(button,name){
 
 // Both types of film share one set of keyboard and pointer controls. Silent
 // diagram clips have permanent labels and no audio stream to mute.
-export function mountPlayer(video,{cues}={}){
+export function mountPlayer(video,{cues,download,autoplay=true,narrated=!!cues}={}){
   const player=document.createElement("div");
-  player.className="lesson-video"+(cues?" narrated":" silent");
+  player.className="lesson-video"+(narrated?" narrated":" silent")+(narrated&&!cues?" embedded-captions":"");
   player.innerHTML=`<div class="media-frame">
     <div class="media-overlay">
       ${cues?'<div class="sv-caption" lang="en"></div>':""}
@@ -26,10 +26,12 @@ export function mountPlayer(video,{cues}={}){
         <button type="button" class="fn-film-toggle"></button>
         <span class="media-time"></span>
         <input type="range" min="0" max="12" value="0" step="0.1" aria-label="Video position" class="media-seek">
-        ${cues?`<div class="media-volume">
+        ${narrated?`<div class="media-volume">
           <button type="button" class="sv-sound"></button>
           <input type="range" aria-label="Volume" min="0" max="1" step="0.05">
-        </div><button type="button" class="sv-cc" aria-label="English captions" title="English captions">CC</button>`:""}
+        </div>`:""}
+        ${cues?'<button type="button" class="sv-cc" aria-label="English captions" title="English captions">CC</button>':""}
+        ${download?`<a class="media-download" href="${download}" download aria-label="Download video" title="Download video">${icon("download")}</a>`:""}
         <button type="button" class="fn-film-expand">${icon("expand")}</button>
       </div>
     </div>
@@ -67,7 +69,7 @@ export function mountPlayer(video,{cues}={}){
   for(const e of ["play","pause","ended"])video.addEventListener(e,state);
   for(const e of ["loadedmetadata","durationchange","timeupdate","seeked"])video.addEventListener(e,sync);
   seek.oninput=()=>{video.currentTime=+seek.value;sync();};
-  full.hidden=!(document.fullscreenEnabled||video.webkitEnterFullscreen);
+  full.hidden = !(document.fullscreenEnabled||video.webkitEnterFullscreen);
   const fullscreenLabel=()=>label(full,document.fullscreenElement===player?"Exit full screen":"Full screen");
   full.onclick=async()=>{
     try{
@@ -90,11 +92,16 @@ export function mountPlayer(video,{cues}={}){
         if(e.track!==track&&e.track.kind==="subtitles")e.track.mode="disabled";
       };
     }
-    const cc=find(".sv-cc"), sound=find(".sv-sound"), volume=find(".media-volume input");
+    const cc=find(".sv-cc");
     function updateCC(){
       caption.hidden=!showCaptions;
       cc.setAttribute("aria-pressed",String(showCaptions));
     }
+    cc.onclick=()=>{showCaptions=!showCaptions;updateCC();};
+    updateCC();
+  }
+  if(narrated){
+    const sound=find(".sv-sound"), volume=find(".media-volume input");
     function updateVolume(){
       const silent=video.muted||video.volume===0;
       sound.innerHTML=speaker(silent);
@@ -106,7 +113,6 @@ export function mountPlayer(video,{cues}={}){
       try{localStorage.setItem("tmh.seminars.muted",muted?"yes":"no");}catch{}
       updateVolume();
     }
-    cc.onclick=()=>{showCaptions=!showCaptions;updateCC();};
     video.muted=muted;
     video.addEventListener("volumechange",updateVolume);
     volume.oninput=()=>{
@@ -120,11 +126,10 @@ export function mountPlayer(video,{cues}={}){
       video.muted=!silent;
       remember();
     };
-    updateCC();
     updateVolume();
   }
   video.controls=false;
   state();
   sync();
-  autoVideo(video);
+  if(autoplay)autoVideo(video);
 }

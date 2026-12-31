@@ -71,12 +71,13 @@ export class ClaudeAnswerModel implements AnswerModel {
     }
 
     const final = await stream.finalMessage();
+    const details = final.stop_details;
     const refused = final.stop_reason === "refusal";
     yield {
       type: "final",
       model: final.model,
       stopReason: final.stop_reason,
-      refusal: refused ? { category: final.stop_details?.category ?? null, explanation: final.stop_details?.explanation ?? null } : null,
+      refusal: refused ? { category: details && "category" in details ? details.category ?? null : null, explanation: details && "explanation" in details ? details.explanation ?? null : null } : null,
       usage: {
         inputTokens: final.usage.input_tokens,
         outputTokens: final.usage.output_tokens,

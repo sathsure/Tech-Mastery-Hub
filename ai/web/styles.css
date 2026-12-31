@@ -601,9 +601,9 @@ html.theming .thread, html.atlas-switch .thread { view-transition-name: none; }
 .card-field { display: flex; flex-direction: column; gap: 5px; }
 .card-label { font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
 .card-field p { margin: 0; font-size: 14px; color: var(--text-2); }
-.card-dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0; font-size: 13.5px; }
+.card-dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; margin: 0; font-size: 13.5px; }
 .card-dl dt { color: var(--muted); }
-.card-dl dd { margin: 0; color: var(--text); }
+.card-dl dd { margin: 0; min-width: 0; overflow-wrap: anywhere; color: var(--text); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip-tag, .chip-link { padding: 2px 9px; border: 1px solid var(--border); border-radius: 999px; background: var(--bg-subtle); color: var(--text-2); font-size: 12.5px; line-height: 20px; }
 .chip-link { cursor: pointer; }
@@ -651,7 +651,7 @@ html.theming .thread, html.atlas-switch .thread { view-transition-name: none; }
 .md.scoring .score-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: -4px 0 18px; padding: 8px 10px; border: 1px solid var(--border-muted); border-radius: 10px; background: var(--bg-subtle); }
 .score-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
 .score-btns { display: inline-flex; gap: 4px; }
-.score-btn { width: 32px; height: 30px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text-2); font: inherit; font-weight: 700; cursor: pointer; }
+.score-btn { width: 32px; height: 30px; min-width: 32px; min-height: 30px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text-2); font: inherit; font-weight: 700; cursor: pointer; }
 .score-btn:hover { border-color: var(--accent); color: var(--accent); }
 .score-btn.on { color: #fff; border-color: transparent; }
 .score-btn.s1.on { background: var(--danger); }
@@ -730,3 +730,7 @@ body.atlas-open .shell { visibility: hidden; }
   .practice-strip b { width:100%; }
   .msg.assistant { padding:12px; }
 }
+
+.flow-card .map-film {display:inline-flex;align-items:center;gap:6px;margin:0 16px 14px;padding:9px 12px;font-weight:600;font-size:.9rem;text-decoration:none;color:var(--accent);background:var(--bg-hover);border-radius:10px}
+.flow-card .map-film:hover {text-decoration:underline}
+#result-source {margin:6px 12px 12px}

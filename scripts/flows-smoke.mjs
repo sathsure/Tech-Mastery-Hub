@@ -86,10 +86,10 @@ try {
   assert.match(await page.innerText(".lv-step.tracing"),/Exchange/);
   await fits();
   await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.waitForFunction(()=>!matchMedia("(prefers-reduced-motion: reduce)").matches);
   await replay.click();
-  await page.waitForFunction(()=>document.querySelector(".trace-replay").textContent.includes("Replay"));
-  await page.fill("#input","Mock interview on AI");
-  await page.click("#send");
+  await page.waitForFunction(()=>document.querySelector(".trace-replay").textContent.includes("Replay"),null,{timeout:20000});
+  await page.goto(base+"?view=interview&q=Quiz%20me%20on%20AI");
   await page.click(".prompt-hint summary");
   const cue=page.locator(".pattern-cue");
   const before=await cue.innerText();

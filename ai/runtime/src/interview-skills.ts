@@ -29,6 +29,20 @@ const topics: Record<string,string> = {
 };
 
 const curated=[...employerQuestions,...interviewBank];
+export function isExperienceQuestion(id:string) {
+  return id.startsWith("experience/") || ["practice/ai-ownership","round/ownership","round/project","round/delivery"].includes(id);
+}
+export function provenance(q:InterviewPrompt) {
+  const source=q.official ?? q.report;
+  return {
+    origin:q.report?"Candidate report":q.official?.published?"Employer-published example":
+      q.official?"Guide-based practice":"Original practice",
+    checked:q.report?.checked ?? (q.official && ["Amazon","Microsoft"].includes(q.official.company) ? "2026-12-28" : undefined),
+    date:q.report?q.report.interviewDate ?? "Interview date unknown":source?"Guide date unknown":"Undated",
+    phase:q.solution?"Coding and tests":isExperienceQuestion(q.id)
+      ?"Experience":q.skills?.includes("System Design")?"Design and trade-offs":"Technical discussion"
+  };
+}
 export const interviewSkills = Object.entries(aliases).map(([name,aliases]) => ({
   name, aliases, reports:curated.filter(q => q.report && q.skills?.includes(name)).length
 }));
@@ -39,7 +53,7 @@ export const companyQuestions=curated.flatMap(q=>{
   if(!source) return [];
   return [{company:source.company, guide:employerGuides[source.company], url:source.url,
     question:q.question, skills:q.skills, coding:!!q.solution,
-    origin:q.report?"Candidate report":q.official?.published?"Published example":"Guide-based practice"}];
+    ...provenance(q)}];
 });
 
 // A general experience question is useful when there are no technical notes for this particular tool.
@@ -53,16 +67,20 @@ export const practiceEntries = [...curated, ...Object.keys(aliases).map(experien
 
 // A short discussion gets three minutes. Reserve extra time for writing and testing code.
 // These are pacing estimates. The deadline belongs to the full round.
-export function selectPractice(message:string, notes:QuestionEntry[], random:()=>number) {
+export function selectPractice(message:string, notes:QuestionEntry[], random:()=>number, recentIds:string[]=[]) {
   const match=/^Mock interview \((mixed|reported|practice)(?:, (30|45|60|90) min, (coding|discussion)(?:, ([^()]+))?)?\): (.+)$/i.exec(message);
   if(!match) return null;
   const mode=match[1].toLowerCase(), minutes=Number(match[2] || 45);
   const company=match[4];
   const requested=new Set(match[5].toLowerCase().split(",").map(name=>name.trim()));
   const skills=interviewSkills.filter(s=>requested.has(s.name.toLowerCase())).map(s=>s.name);
+  const recent=new Set(recentIds);
   const shuffle=<T,>(items:T[])=>items.map(item=>({item,order:random()})).sort((a,b)=>a.order-b.order).map(p=>p.item);
+  const fresh=(pool:InterviewPrompt[])=>shuffle(pool).sort((a,b)=>Number(recent.has(a.id))-Number(recent.has(b.id)));
   const relevant=(q:InterviewPrompt)=>q.skills?.some(skill=>skills.includes(skill));
-  const options=curated.filter(q=>(company ? (q.report ?? q.official)?.company===company : relevant(q)) &&
+  const broaden=!!company && (requested.has("company topics") || requested.has("other company topics"));
+  const options=curated.filter(q=>(!company || (q.report ?? q.official)?.company===company) &&
+    (broaden || relevant(q)) && (match[3]!=="discussion" || !q.solution) &&
     (mode==="mixed" || (mode==="reported")===!!q.report));
   const missing=mode==="reported" && !company ? skills.filter(s=>!options.some(q=>q.skills?.includes(s))) : [];
   const picked:InterviewPrompt[]=[];
@@ -77,26 +95,34 @@ export function selectPractice(message:string, notes:QuestionEntry[], random:()=
     remaining-=cost;
     return true;
   }
-  const prioritize=(pool:InterviewPrompt[])=>shuffle(pool).sort((a,b)=>Number(relevant(b))-Number(relevant(a)));
-  if(match[3]!=="discussion") {
+  if(!company && mode!=="reported" && skills.length) take(experience(skills[0]));
+  const prioritize=(pool:InterviewPrompt[])=>fresh(pool).sort((a,b)=>Number(relevant(b))-Number(relevant(a)));
+  if(company) {
+    // Fill the chosen skills first, including discussion before unrelated coding.
+    for(const exact of [true,false]) {
+      const pool=prioritize(options.filter(q=>!!relevant(q)===exact));
+      const coding=pool.filter(q=>q.solution);
+      const slots=minutes>=90?3:minutes>=60?2:1;
+      coding.slice(0,slots).forEach(take);
+      pool.filter(q=>!q.solution).forEach(take);
+      coding.slice(slots).forEach(take);
+    }
+  } else if(match[3]!=="discussion") {
     const count=minutes>=90?3:minutes>=60?2:1;
     for(const task of prioritize(options.filter(q=>q.solution))) {
       take(task);
-      if(picked.length>=count) break;
+      if(picked.filter(q=>q.solution).length>=count) break;
     }
   }
   const discussion=options.filter(q=>!q.solution);
-  if(company) {
-    for(const q of prioritize(discussion)) take(q);
-    // A company may have just a handful of prompts. Never fill with another employer.
-    if(match[3]!=="discussion") for(const q of prioritize(options.filter(q=>q.solution))) take(q);
-  } else {
+  if(!company) {
     const pools=shuffle(skills).map(name=>{
       const matches=discussion.filter(q=>q.skills?.includes(name));
       const indexed=mode==="reported"?[]:notes.filter(q=>topics[name] ? q.topics[0]===topics[name] :
         (" "+q.question.toLowerCase().replace(/[^a-z0-9+.#/]+/g," ")+" ").includes(" "+name.toLowerCase()+" "));
-      return {reports:shuffle(matches.filter(q=>q.report)), practice:mode==="reported"?[]:
-        [...shuffle(matches.filter(q=>!q.report)),...shuffle(indexed),experience(name)] as InterviewPrompt[]};
+      return {reports:fresh(matches.filter(q=>q.report)), practice:mode==="reported"?[]:
+        [...fresh(matches.filter(q=>!q.report)),...fresh(indexed),experience(name)]
+          .sort((a,b)=>Number(recent.has(a.id))-Number(recent.has(b.id)))};
     });
     // Randomize which skill gets the first slot, then cycle through all selected skills.
     let preferReport=true;
@@ -110,5 +136,7 @@ export function selectPractice(message:string, notes:QuestionEntry[], random:()=
       if(before===picked.length) break;
     }
   }
-  return {picked:shuffle(picked),minutes,company,mode,missing};
+  const phases=["Experience","Coding and tests","Technical discussion","Design and trade-offs"];
+  const order=(q:InterviewPrompt)=>phases.indexOf(provenance(q).phase);
+  return {picked:shuffle(picked).sort((a,b)=>order(a)-order(b)),minutes,company,mode,missing,planned:minutes-remaining};
 }

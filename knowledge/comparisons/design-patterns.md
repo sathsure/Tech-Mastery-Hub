@@ -3,6 +3,9 @@
 > The classic "X vs Y" questions, side by side.
 
 ## Factory vs Abstract Factory vs Builder
+
+A factory picks a PDF exporter. An abstract factory supplies matching invoice and receipt exporters. A builder assembles a report with optional charts and headers.
+
 | | Creates | Use when |
 |---|---|---|
 | Factory | one object, class chosen for you | many subtypes |

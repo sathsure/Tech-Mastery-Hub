@@ -8,6 +8,7 @@
  *   GET /atlas/<file>     the IT Roles & Terminology Atlas (incl. the Role Readiness Test); /atlas → /#atlas,
  *                         where the tutor shows it over the chat
  */
+import { careerJobs } from "./career-jobs.js";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { readFile } from "node:fs/promises";
 import { dirname, extname, isAbsolute, relative, resolve } from "node:path";
@@ -53,6 +54,7 @@ async function completions(typed: string, profile: boolean, topic?: string): Pro
 const guideSkills: Record<string, string[]> = {
   "database/sql":["SQL"], spring:["Spring Boot"], ai:["AI","RAG"], "rest-api":["REST API"],
   devops:["DevOps","Docker","Kubernetes"], messaging:["Kafka"], testing:["Testing"],
+  networking:["REST API"], security:["Spring Security","OAuth","JWT"],
   caching:["Redis"], "system-design":["System Design"], "data-engineering":["Data Engineering"],
   observability:["Observability"], terraform:["Terraform"], java:["Java"], angular:["Angular"],
   "web-architecture":["REST API"], javascript:["JavaScript"], react:["React"], aws:["AWS"],
@@ -81,6 +83,7 @@ const TYPES: Record<string, string> = {
   ".png": "image/png",
   ".woff2": "font/woff2",
   ".mp4": "video/mp4",
+  ".vtt": "text/vtt; charset=utf-8",
   ".gif": "image/gif",
   ".webmanifest": "application/manifest+json",
 };
@@ -269,6 +272,10 @@ export async function handleWebRoute(request: IncomingMessage, response: ServerR
     await serveStatic(response, file, "no-cache", ATLAS_CSP);
     return true;
   }
+  if (path === "/career-jobs") {
+    sendJson(response, 200, await careerJobs());
+    return true;
+  }
   if (path === "/catalog") {
     sendJson(response, 200, { data: await buildCatalog() });
     return true;
@@ -297,7 +304,7 @@ export async function handleWebRoute(request: IncomingMessage, response: ServerR
       const changes = upgradeSections.get(topic + " before and after")?.map(item => ({name:item.question, text:item.answer}));
       const skills = guideSkills[topic] ?? [TOPIC_LABELS[topic]];
       const practice = interviewBank.filter(item => item.skills?.some(skill => skills.includes(skill)))
-        .map(({question,answer,report}) => ({name:question, text:answer, report}));
+        .map(item => ({name:item.question, text:item.explanation ? item.explanation + (item.solution ? "\n\n\x60\x60\x60"+item.solution+"\n\x60\x60\x60" : "") : item.answer, report:item.report}));
       sendJson(response, 200, {data:{...Object.fromEntries(pages), sheet:guide.sheet, changes, practice}});
     } else sendJson(response, 404, {error:{message:"Unknown topic guide."}});
     return true;

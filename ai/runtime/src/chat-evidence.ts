@@ -121,6 +121,17 @@ export function composeRepositoryAnswer(search: SearchResult, evidence: Evidence
     ].join("\n");
   }
 
+  if (search.mode === "browse" && evidence[0].path === "roadmap/topics/README.md" && evidence[0].question === "Where to start") {
+    const [start, ...tracks] = evidence;
+    return [
+      `**${conciseTitle(start)}**`,
+      "",
+      start.answer ?? start.summary,
+      "",
+      ...tracks.map(item => `- ${askLink(conciseTitle(item), item.question)}`),
+    ].join("\n");
+  }
+
   // An overview led by a roadmap shows the roadmap itself (a checklist), then the rest.
   if (search.mode === "browse" && evidence[0].kind !== "roadmap") {
     const heading = search.topics.length ? `**${search.topics.map(item => topicLabel(item.topic)).join(", ")}**` : "**Closest topics**";

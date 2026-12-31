@@ -4,11 +4,12 @@
 
 ### 1. Comparing with NULL
 - ❌ `WHERE manager_id = NULL` → no rows.
+- **Why** An employee without a manager has no value to compare. SQL treats the equality test as unknown.
 - ✅ `WHERE manager_id IS NULL`.
 
 ### 2. `NOT IN` with a NULL
 - ❌ `WHERE id NOT IN (SELECT manager_id FROM emp)` → no rows if any `manager_id` is NULL.
-- ✅ Use `NOT EXISTS`.
+- ✅ Use `WHERE NOT EXISTS (SELECT 1 FROM emp e WHERE e.manager_id = person.id)` to keep people who manage nobody.
 
 ### 3. Alias in WHERE
 - ❌ `SELECT salary * 12 AS yearly FROM emp WHERE yearly > 100000` → error.

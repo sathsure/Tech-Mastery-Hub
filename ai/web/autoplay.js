@@ -17,11 +17,15 @@ document.addEventListener("visibilitychange",()=>{
   for(const target of visible)actions.get(target)(!document.hidden && target.isConnected);
 });
 
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+reduced.addEventListener("change",()=>{
+  for(const target of visible) actions.get(target)(!document.hidden && target.isConnected);
+});
 export function whenVisible(element,start,stop,{motion=true}={}) {
-  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+
   actions.set(element,shown=>{
-    if(!shown)stop();
-    else if(!motion || !reduced.matches)start();
+    if(!shown || (motion && reduced.matches))stop();
+    else start();
   });
   observer.observe(element);
 }

@@ -5,11 +5,16 @@
 > The classic "X vs Y" questions, side by side.
 
 ## JDK vs JRE vs JVM
-| | Contains | Needed to |
+
+You build a checkout app on your laptop and run it on a server.
+
+| Part | Job | Example |
 |---|---|---|
-| JVM | runtime engine | run bytecode |
-| JRE | JVM + libraries | run apps |
-| JDK | JRE + compiler, tools | build apps |
+| JDK | Build and run Java programs | Use `javac` to compile `Receipt.java` |
+| JRE | Supply the JVM and runtime libraries | Run an already compiled app |
+| JVM | Execute bytecode | Load the class and run its methods |
+
+**Choose** a JDK for development. For deployment you can ship a full JDK or a runtime image with the modules the app needs. A separate JRE download is optional.
 
 ## Abstract class vs interface
 | | Abstract class | Interface |

@@ -79,16 +79,65 @@ export function sourceAt(film,index){
   const raw=film.origin.indexOf(index);
   return film.sources?.[raw]??[film.id,raw];
 }
+// A worked diagnosis belongs next to the demonstration, before the recap.
+// Each pair of labels appears as its matching line is spoken.
+const cases = {
+  checkout:["Why recalculate the price?", "Browser input|NB-7, quantity 2", "Server lookup|2 at $20 each = $40",
+    "Anyone can edit a price in a browser, so the server accepts a product code and a quantity.",
+    "The order service looks up the price in the catalog and calculates the total before saving."],
+  rest:["Why did the warehouse reject the order?", "Plain XML|<order>42</order>", "SOAP 1.2|application/soap+xml",
+    "The warehouse expects a SOAP envelope, so a plain order element is not enough.",
+    "Read its WSDL contract, match the operation and namespace, then send the envelope with the correct content type."],
+  "angular-http":["The click sends nothing", "No HttpClient provider|NullInjectorError", "Application providers|provideHttpClient()",
+    "An injector error means Angular could not supply the client, so no request left the browser.",
+    "In a standalone app, register the HTTP client in the application providers and then check the network panel again."],
+  mvc:["Which request failed?", "405 Method Not Allowed|GET /orders", "415 Unsupported Media Type|POST /orders  +  text/plain",
+    "For a controller that accepts only post, check the method first if you see a four oh five.",
+    "If you see four fifteen, compare the content type with what the handler accepts, such as JSON."],
+  jakarta:["Find the incompatible library", "Tomcat 9|javax.servlet.Filter", "Tomcat 10.1|jakarta.servlet.Filter",
+    "An older filter library can still reference the old servlet interface after you upgrade.",
+    "Choose a compatible build of that library and test it with the new servlet container."],
+  identity:["Check the return address", "Registered callback|https://shop.example/login", "Requested callback|https://shop.example/login/",
+    "The client registered this exact return address with the identity provider.",
+    "An extra slash can fail the comparison, so check the scheme, port and path before changing your login code."],
+  tokens:["Two different access failures", "401  •  Invalid credential|Check expiry and issuer", "403  •  Access denied|Check role and order owner",
+    "An expired access token can require renewal or a new sign in.",
+    "If the token is valid but the user lacks permission, refreshing it repeatedly will not grant access."],
+  scale:["Find the unreachable server", "NGINX upstream|orders:8080", "Application listener|orders:8081",
+    "A bad gateway response can mean the proxy could not reach its destination.",
+    "Here the app listens on a different port, so correct the upstream address before adding replicas."],
+  threads:["Why did the pool fill up?", "HikariCP|10 of 10 connections busy", "Trace one transaction|Waiting for an external API",
+    "A pool timeout tells us that a caller waited too long to borrow a connection.",
+    "If a slow remote call holds a database connection open, shorten the transaction before increasing the pool size."],
+  sql:["A fast plan can still wait", "PostgreSQL|Index lookup on order 42", "Lock wait|Another update is still open",
+    "An index can locate the row quickly while a competing update still holds its lock.",
+    "Check lock waits alongside the query plan, and remember that explain analyze actually runs the statement."],
+  memory:["The heap looks fine", "JVM heap|400 MB in use", "Container limit|512 MB for the whole process",
+    "The heap figure leaves out native memory, thread stacks and other costs.",
+    "Check total process memory alongside the heap, using Java Flight Recorder to investigate allocation pressure."],
+  payment:["A payment notification arrives twice", "First delivery|Event 72  •  Apply once", "Retry of the same event|Event 72  •  Already recorded",
+    "After verifying the provider signature, store the event identifier and the payment update in one transaction.",
+    "A unique event identifier lets a retry acknowledge the previous result without crediting the order again."],
+  sagas:["A cancellation arrives twice", "Release stock|Reservation 12 is active", "Retry release|Reservation 12 is closed",
+    "The inventory service can receive the same compensation more than once.",
+    "Record which reservation was released so a duplicate message cannot add the stock back twice."],
+  choices:["Changing a web server", "Default starter|spring-boot-starter-tomcat", "Alternative starter|spring-boot-starter-jetty",
+    "In a servlet application, remove the default server dependency before bringing in its replacement.",
+    "Keep the controller and repeat the same request tests to check that the replacement behaves as expected."]
+};
+
 export function present(film){
   const [why,gain,cost,pro,con]=decisions[film.id];
   const [prop,left,right,hook,question,reveal,fact,a,b,summary,decision,verdict]=direction[film.id];
   const cut=film.factAfter??Math.ceil(film.scenes.length/2);
   const intro=hook.split(/(?<=\.) /);
+  const [caseTitle,first,second,observation,diagnosis]=cases[film.id];
   const scenes=[
     ["Welcome","welcome",...intro.map((_,i)=>i?right:left),hook],
     ...film.scenes.slice(0,cut),
     ["Did you know?","fact",question,reveal,question.replace("save()","calling save")+"\n"+fact],
     ...film.scenes.slice(cut),
+    [caseTitle,"diagnosis",first,second,observation+" "+diagnosis],
     [why,"rows","check|Benefit|"+gain,"alert|Trade-off|"+cost,pro+" "+con],
     ["Key takeaways","recap",a,b,summary],
     ["Verdict","verdict",decision,verdict]
@@ -100,8 +149,8 @@ export function present(film){
     const lines=scene[1]==="fact"?text.split("\n"):text.split(/(?<=\.) /);
     if(lines.length!==scene.length-3)throw Error(film.id+" / "+scene[0]+" cue mismatch");
     const groups=lines.map(line=>line.split("\n").map(phrase=>({
-      text:phrase.replace(/\[\[(.+?)\]\]/g,"$1"),
-      term:phrase.match(/\[\[(.+?)\]\]/)?.[1]
+      text:phrase.replace(/\[\[([^\]]+)\]\]/g,"$1"),
+      term:phrase.match(/\[\[([^\]]+)\]\]/)?.[1]
     })));
     scenes[i]=[...scene.slice(0,-1),groups.flat().map(p=>p.text).join(" ")];
     return groups;

@@ -230,7 +230,7 @@ async function directAnswer(request: ChatRequest, model: AnswerModel | null = nu
       : builtAnswer(request, emptySearch({ mode: "browse" }), "overview", revisionPicker(revision.kind, revision.unknown), [other, "Interview prep"]);
   }
   if (!request.plan && !request.overview && isMockRequest(request.message)) {
-    const start = await startMock(request.message);
+    const start = await startMock(request.message, Math.random, request.recentIds);
     return builtAnswer(request, emptySearch({ intents: ["quiz"] }), "mock", start.markdown, start.followUps, [], start.state);
   }
   // An interviewer's question set: first ask for the details, then build the set from the ticked options.
@@ -474,7 +474,7 @@ export async function* runChat(request: ChatRequest, options: ChatOptions = {}):
   const key = subject(request.message);
   const broad = Object.keys(TOPIC_DESCRIPTIONS).find(id =>
     !ATLAS_TOPICS.has(id) && (id === key || TOPIC_LABELS[id]?.toLowerCase() === key));
-  const bare = request.message.trim().toLowerCase().replace(/[?!.]+$/, "");
+  const bare = request.message.trim().toLowerCase().replace(/[?!.]{1,16}$/, "");
   const upgradeKey = key.replace("before & after", "before and after")
     .replace(/^before and after (?:in )?(.+)$/, "$1 before and after");
   const upgrades = upgradeSections.get(upgradeKey);
@@ -490,7 +490,7 @@ export async function* runChat(request: ChatRequest, options: ChatOptions = {}):
     yield* builtAnswer(request, emptySearch({}), "answer", text, neighbors(fundamental), [fundamental]);
     return;
   }
-  const pair = key.split(/\s+(?:vs\.?|versus)\s+/);
+  const pair = key.split(/\s(?:vs\.?|versus)\s/).map(part=>part.trim());
   if (!request.topic && pair.length === 2) {
     const left = lessons.get(subject(pair[0]));
     const right = lessons.get(subject(pair[1]));

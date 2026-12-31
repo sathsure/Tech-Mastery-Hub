@@ -133,7 +133,7 @@ try {
     if (doc.querySelector("parsererror")) throw Error("Invalid poster XML");
     return Array.from(doc.querySelectorAll("[data-entry]"),el=>el.dataset.entry);
   },svg);
-  assert.deepEqual(entries.sort(),[...tools.keys()].sort());
+  assert.deepEqual(entries.sort((a,b)=>a.localeCompare(b)),[...tools.keys()].sort((a,b)=>a.localeCompare(b)));
   console.log("Passed map navigation, deep links, Back, keyboard search, examples, comparisons, timeline and SVG download.");
 
   // Verify each statement against the stored direction, including grouped
@@ -147,7 +147,7 @@ try {
       for (const t of tools.values()) {
         history.replaceState(history.state,"","?view=brain&tool="+t.id);
         mountBrain(root,()=>{});
-        const expected=t.connections.map(e=>[e.from,e.verb,e.to].join("/")).sort();
+        const expected=t.connections.map(e=>[e.from,e.verb,e.to].join("/")).sort((a,b)=>a.localeCompare(b));
         const shown=[];
         for (const row of root.querySelectorAll(".tb-graph .tb-statement")) {
           const verb=row.querySelector(".tb-verb span").textContent.replace(/^each /,"");
@@ -157,7 +157,7 @@ try {
           for (const n of nodes) shown.push([key(n),verb,to].join("/"));
           if (!row.getAttribute("aria-label") || !row.querySelector(".tb-verb i")) problems.push(t.id+" arrow");
         }
-        if (JSON.stringify(shown.sort())!==JSON.stringify(expected)) problems.push(t.id+" edge");
+        if (JSON.stringify(shown.sort((a,b)=>a.localeCompare(b)))!==JSON.stringify(expected)) problems.push(t.id+" edge");
         if (root.querySelector(".tb-node:not(:has(.tb-role))")) problems.push(t.id+" role");
       }
     } finally { history.replaceState(history.state,"",url); }

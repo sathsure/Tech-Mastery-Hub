@@ -2,9 +2,10 @@
 
 > Tricky spots interviewers love: what goes wrong, a tiny example, and the right answer.
 
-### 1. 401 vs 403
-- ❌ Returning 401 for "you're not an admin".
-- ✅ 401 = not logged in; 403 = logged in but not allowed.
+### 1. Why does signing in again fail to unlock a refund?
+- ❌ A shopper signs in successfully. The refund endpoint returns 401 and sends them back to login.
+- **Why** A valid login establishes identity. Signing in again cannot grant the missing admin role.
+- ✅ For this API, return 403 when a signed-in shopper lacks the required role. Show a permission message instead of reopening login.
 
 ### 2. Disabling CSRF everywhere
 - ❌ `csrf.disable()` on a cookie/session web app.

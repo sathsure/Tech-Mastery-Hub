@@ -60,6 +60,13 @@ html[data-theme] {
 .welcome p { margin:0; color:var(--muted); font-size:16px; line-height:1.6 }
 .welcome p button,.prompt-head button { padding:0; font:inherit; color:var(--accent); font-weight:700; border:none; background:transparent }
 .welcome p button:hover { text-decoration:underline }
+.beginner-route { max-width:690px; margin:18px auto 0; padding:16px 18px; border:1px solid var(--border); border-radius:16px; background:var(--bg-subtle); text-align:left }
+.beginner-route > strong { display:block; font-size:14px; color:var(--text) }
+.beginner-route ol { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin:11px 0 0; padding:0; list-style:none; counter-reset:beginner-step }
+.beginner-route li { min-width:0; padding:11px; border:1px solid var(--border-muted); border-radius:12px; background:var(--bg); color:var(--text-2); font-size:13px; line-height:1.55 }
+.beginner-route li::before { display:grid; place-items:center; width:24px; height:24px; margin-bottom:7px; border-radius:8px; background:var(--accent-subtle); color:var(--accent); font-size:12px; font-weight:800; counter-increment:beginner-step; content:counter(beginner-step) }
+.beginner-route li button { padding:0; color:var(--accent); font-size:inherit; font-weight:750; text-align:left; text-decoration:underline; text-underline-offset:2px }
+.beginner-route li button:hover { color:var(--accent-hover) }
 .tutor-emblem { width:80px; height:80px; position:relative; margin:auto; display:grid; place-items:center; isolation:isolate }
 .tutor-emblem::before,.tutor-emblem::after { content:""; position:absolute; width:106px; height:44px; border:1.5px solid #8b8eff7a; border-radius:50%; transform:rotate(-28deg); z-index:-1 }
 .tutor-emblem::after { z-index:1; mask-image:linear-gradient(0deg,black 17%,transparent 55%); border-color:#cac9ff }
@@ -217,6 +224,10 @@ html[data-theme] {
   :is([data-view=home],[data-view=ask]) .thread { padding:26px 16px 42px }
   .welcome h2 { font-size:clamp(28px,7.2vw,34px); max-width:16ch; text-wrap:balance; margin:16px auto 9px }
   .welcome p { font-size:14px }
+  .beginner-route { margin-top:14px; padding:13px }
+  .beginner-route ol { grid-template-columns:1fr; gap:7px }
+  .beginner-route li { display:flex; align-items:center; gap:10px; padding:9px 10px }
+  .beginner-route li::before { flex:none; margin:0 }
   .tutor-emblem { width:70px; height:70px }
   .tutor-emblem div { width:60px; height:60px }
   .tutor-emblem::before,.tutor-emblem::after { width:93px; height:39px }

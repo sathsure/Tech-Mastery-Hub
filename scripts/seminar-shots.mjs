@@ -51,18 +51,18 @@ panel("Network   /   Refresh receipt",["GET /orders/42 HTTP/1.1","HTTP/1.1 200 O
   "{ \"id\": 42,","  \"totalCents\": 4000,","  \"status\": \"PAID\" }"],{read:[4,"The same order now shows PAID"]});
 
 export const routes={
-  address:["Browser","https://shop.example/orders","Host and path","Only the host goes to DNS"],
-  reuse:["Browser","shop.example","Connection pool","Can we reuse an open connection?"],
-  dns:["Browser","shop.example","DNS resolver","Which IP address serves this name?"],
-  ip:["DNS resolver","192.0.2.40","Browser","Example public IP address"],
-  tcp:["Browser","192.0.2.40   •   port 443","Load balancer","TCP opens a connection"],
-  certificate:["Shop","Certificate for shop.example","Browser","The site presents its identity"],
-  checkcert:["Browser","shop.example   ✓","Trust store","Name matches   ·   Valid dates   ·   Trusted issuer"],
-  encrypted:["Browser","POST /orders","Load balancer","TLS protects the order in transit"],
-  edge:["TLS endpoint","POST /orders","Routing rules","The load balancer can now read the path"],
-  route:["Load balancer","/orders  →  order-app:8080","Healthy server","The same method and path travel with the body"],
-  tomcat:["Tomcat","POST /orders","Servlet filters","Check the request before routing it"],
-  dispatch:["DispatcherServlet","POST /orders","OrderController","Spring matches @PostMapping(\"/orders\")"]
+  address:["The browser reads three parts","Only the host name goes to DNS."],
+  reuse:["Browser connection pool","Follow the lower branch for a new connection."],
+  dns:["DNS resolver lookup","A DNS resolver finds the address for shop.example."],
+  ip:["DNS reply","The IP points to the load balancer. No order has been sent."],
+  tcp:["TCP three-way handshake","The address and port depend on the destination."],
+  certificate:["TLS handshake","The shop presents its certificate to the browser."],
+  checkcert:["Inside the browser","The trust store holds trusted certificate authorities."],
+  encrypted:["Encrypted request","The path and JSON body travel together inside TLS."],
+  edge:["Inside the load balancer","The path selects the order application."],
+  route:["Health checks select a working copy","App A receives the request. App B is skipped."],
+  tomcat:["Java web server","Examples: Apache Tomcat and Eclipse Jetty. Both can host Java servlets."],
+  dispatch:["POST /orders","After access checks, Spring matches the method and path."]
 };
 export const ledger={
   flush:["INSERT INTO orders …","Pending","Transaction open","SQL sent. The row can still be undone."],

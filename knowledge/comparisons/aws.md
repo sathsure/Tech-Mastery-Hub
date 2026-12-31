@@ -3,6 +3,9 @@
 > The classic "X vs Y" questions, side by side.
 
 ## EC2 vs Lambda vs ECS/Fargate
+
+A thumbnail job runs when a photo arrives. A short event handler can use Lambda. A long-running container fits ECS on Fargate. Choose EC2 when you need control of the machine.
+
 | | EC2 | Lambda | ECS / Fargate |
 |---|---|---|---|
 | You manage | the server | only code | containers |

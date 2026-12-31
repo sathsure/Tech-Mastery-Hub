@@ -5,6 +5,7 @@
 }
 .lesson-video .media-frame { position:relative; width:100%; min-width:0; display:block; margin:auto; container-type:inline-size; overflow:hidden }
 .lesson-video .media-frame::before { display:block; content:""; padding-top:43% }
+.lesson-video.embedded-captions .media-frame::before { padding-top:56.25% }
 .lesson-video.silent .media-frame::before { padding-top:70.37% }
 .lesson-video .media-frame video {
   display:block; position:absolute; inset:0; width:100%; height:100%; max-width:none;
@@ -44,6 +45,11 @@
   width:40px; height:40px; min-height:0; flex:none; border-radius:9px; background:transparent;
   color:#fff; font-size:14px; font-weight:850; cursor:pointer;
 }
+.lesson-video .media-bar .media-download {
+  display:inline-grid; place-items:center; flex:none; width:40px; height:40px; border-radius:9px;
+  color:#fff; text-decoration:none;
+}
+.lesson-video .media-bar .media-download:hover { background:#344069 }
 .lesson-video .media-bar button:is(:hover,:focus-visible) { color:white; background:#344069 }
 .lesson-video .media-bar svg { width:21px; height:21px; color:inherit }
 .lesson-video .media-bar .sv-cc { position:relative; letter-spacing:.25px }
@@ -68,6 +74,7 @@
 .lesson-video.native.silent .media-frame::before { padding-top:70.37% }
 .lesson-video:fullscreen { display:grid; align-items:center; border-radius:0; background:#050a17 }
 .lesson-video:fullscreen .media-frame { width:min(100%,calc((100dvh - 68px) / .53)) }
+.lesson-video.embedded-captions:fullscreen .media-frame { width:min(100%,calc((100dvh - 50px) / .5625)) }
 .lesson-video.silent:fullscreen .media-frame { width:min(100%,calc((100dvh - 45px) / .704)) }
 .lesson-video:fullscreen .media-frame video { object-fit:contain }
 .lesson-video video::-webkit-media-text-track-container { display:none }
@@ -85,6 +92,7 @@
 @container(max-width:460px) {
   .lesson-video .media-bar { gap:1px; padding:0 4px 3px }
   .lesson-video .media-bar button { width:35px; height:39px; font-size:13px }
+  .lesson-video .media-bar .media-download { width:35px; height:39px }
   .lesson-video .media-bar svg { width:18px; height:18px }
   .lesson-video .media-time { font-size:11px }
   .lesson-video .media-volume input { display:none }

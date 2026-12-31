@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 
 const { chromium } = createRequire(import.meta.url)("playwright-core");
-const mockUrl = "http://127.0.0.1:8787/?q=Quiz%20me%20on%20Java";
+const mockUrl = "http://127.0.0.1:8787/?view=interview&q=Quiz%20me%20on%20Java";
 const browser = await chromium.launch({
   channel:"chrome", headless:true,
   args:["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"]
@@ -116,7 +116,7 @@ try {
   await input.fill(edited);
   const total = await page.locator(".interview-answer progress").first().getAttribute("max");
   await send.click();
-  await page.waitForFunction(count => document.querySelector("#input").placeholder.includes("2 of " + count), total);
+  await page.waitForFunction(count => document.querySelector("#question-position").textContent.includes("2 of " + count), total);
   assert.equal(posts.length,2);
   assert.equal(posts[1].message,edited);
   assert.doesNotMatch(JSON.stringify(posts),/blob:|data:audio|"audio":/);

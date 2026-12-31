@@ -3,6 +3,9 @@
 > The classic "X vs Y" questions, side by side.
 
 ## Array vs linked list
+
+Choose an array to jump straight to seat 42. A linked list can insert after a known node without shifting later entries, but finding that node still takes time.
+
 | | Array (`list`) | Linked list |
 |---|---|---|
 | Access by index | O(1) | O(n) |

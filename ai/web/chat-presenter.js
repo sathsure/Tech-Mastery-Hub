@@ -1,5 +1,4 @@
 import { escapeHtml as esc, icon } from "./render.js";
-import { answerPattern } from "./answer-patterns.js";
 
 // Use the existing Markdown for saved chats as well as live rounds. Keep the
 // previous score and its answer disclosure separate from the new prompt.
@@ -41,14 +40,24 @@ export function presentInterview(body, mock, topic) {
   question.before(prompt);
   source.className = "prompt-source";
   prompt.append(question, source);
-  if (tip?.matches("p:has(em)")) {
-    const help = document.createElement("details");
-    help.className = "prompt-hint";
-    help.innerHTML = `<summary>${icon("sparkles")}How to approach this${icon("chevron")}</summary>`;
-    help.append(answerPattern(question.textContent, mock.coding));
-    if (/^(Give the main idea|Explain the idea|Start with what they have|Name the symptom)/.test(tip.textContent)) tip.remove();
-    else help.append(tip);
-    prompt.append(help);
+  if(tip?.matches("p:has(em)")) tip.remove();
+  if("speechSynthesis" in window){
+    const speak=document.createElement("button");
+    speak.className="speak-prompt";
+    speak.type="button";
+    speak.textContent="Listen to question";
+    speak.onclick=()=>{
+      const playing=speak.getAttribute("aria-pressed")==="true";
+      speechSynthesis.cancel();
+      if(playing){reset();return}
+      const line=new SpeechSynthesisUtterance(question.innerText);
+      line.lang="en-US";
+      line.onend=reset;line.onerror=reset;
+      speak.textContent="Stop reading";speak.setAttribute("aria-pressed","true");
+      speechSynthesis.speak(line);
+    };
+    function reset(){speak.textContent="Listen to question";speak.setAttribute("aria-pressed","false")}
+    prompt.append(speak);
   }
 }
 

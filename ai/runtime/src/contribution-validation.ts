@@ -86,7 +86,7 @@ export function validateContributionContent(
 
     if (
       path.toLowerCase().endsWith(".md") &&
-      !/^\s*#\s+\S+/m.test(file.content)
+      !/^[ \t]*#[ \t]+\S+/m.test(file.content)
     ) {
       findings.push(
         "Markdown contribution lacks a top-level heading: " + path

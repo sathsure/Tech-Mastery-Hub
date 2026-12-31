@@ -269,8 +269,8 @@ export function asInterview(entry: InterviewPrompt): InterviewPrompt {
     return {...entry,question:"How do declarative transactions, Spring transaction management and Spring Data JPA work together?"};
   }
   // Leave complete questions such as “X vs Y — when do you use each?” alone.
-  if (/\s+vs\.?\s+/i.test(title) && !/^(what|how|why|when|which|explain|compare|is|does)\b|[?].+|[—–]|\. /i.test(title)) {
-    const parts = title.replace(/[?.]$/,"").split(/\s+vs\.?\s+/i);
+  if (/\svs\.?\s/i.test(title) && !/(?:^(?:what|how|why|when|which|explain|compare|is|does)\b)|(?:[?].+)|[—–]|\. /i.test(title)) {
+    const parts = title.replace(/[?.]$/,"").split(/\svs\.?\s/i).map(part=>part.trim());
     const last = parts.pop();
     return {...entry,question:`How do ${parts.join(", ")} and ${last} differ? Give an example of each.`};
   }

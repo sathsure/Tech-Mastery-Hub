@@ -4,7 +4,7 @@ Open the AI Tutor and type **workshop**. Choose **Build the checkout app** to tr
 
 ## Run the app
 
-Use Node 22.12 or a compatible later 22.x release, Java 21 or 25 and Maven 3.9. From the repository root run each command in order.
+Use Node.js 26, JDK 27 and Maven 3.10.3. From the repository root run each command in order.
 
 ```sh
 cd projects/intermediate/checkout

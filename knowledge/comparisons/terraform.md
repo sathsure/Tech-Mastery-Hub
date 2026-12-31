@@ -3,6 +3,9 @@
 > The classic "X vs Y" questions, side by side.
 
 ## Terraform vs CloudFormation vs Pulumi vs Ansible
+
+Use infrastructure definitions to create a server and its network. A configuration tool such as Ansible can then install and configure the app.
+
 | | Terraform | CloudFormation | Pulumi | Ansible |
 |---|---|---|---|---|
 | Clouds | any | AWS only | any | any |

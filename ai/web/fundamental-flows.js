@@ -15,9 +15,17 @@ function player(host, title, frames, content, draw) {
       <input type="range" min="0" value="0" aria-label="Animation step">
       <small></small><button type="button" aria-label="Next step">${icon("arrow")}</button></footer>`;
   host.append(box);
+  const options=document.createElement("div");
+  options.className="fn-rate";
+  options.innerHTML='<button type="button">Reset</button><select aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>';
+  box.append(options);
+  options.firstElementChild.onclick=()=>show(0);
+  const speed=options.lastElementChild;
+  speed.onchange=()=>{if(timer){pause();tick()}};
   const run = box.querySelector(".fn-run");
   const slider = box.querySelector("input");
   const [previous,next] = box.querySelectorAll("footer button");
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   let index = 0, timer;
   function paint() {
     const last = index === frames.length - 1;
@@ -44,12 +52,15 @@ function player(host, title, frames, content, draw) {
   }
   function tick() {
     if (!box.isConnected) return pause();
+    if (reduced.matches) return show(index);
     if (document.hidden || !box.getClientRects().length) return show(index);
     if (index===frames.length-1) return show(index);
-    timer = setTimeout(()=>{ index++; tick(); },Math.max(2800,frames[index][1].length*47));
+    timer = setTimeout(()=>{ index++; tick(); },Math.max(2000,Math.min(2800,frames[index][1].length*28))/Number(speed.value));
     paint();
   }
   let manual=false;
+  const stopForReducedMotion=()=>{ if(reduced.matches && timer) show(index); };
+  reduced.addEventListener?.("change",stopForReducedMotion);
   box.addEventListener("fn-pause",()=>{ if (timer) show(index); });
   box.addEventListener("click",e=>{
     if(e.target.closest("button"))manual=!run.contains(e.target) || !!timer;
@@ -60,6 +71,14 @@ function player(host, title, frames, content, draw) {
   },()=>{ if(timer)show(index); });
   run.onclick = ()=>{
     if (timer) return show(index);
+    if (reduced.matches) {
+      manual=true;
+      if (index===frames.length-1) index=0;
+      else index++;
+      paint();
+      draw(box,index,frames[index]);
+      return;
+    }
     pauseOthers(box);
     if (index===frames.length-1) index=0;
     tick();
@@ -74,19 +93,19 @@ function player(host, title, frames, content, draw) {
 }
 
 const trip = [
-  ["Click","Angular calls the click handler. Subscribing to HttpClient starts a request for order 42.",0,"GET /api/orders/42"],
-  ["Network","The browser sends the HTTP request. Here a proxy forwards the API path to port 8080.",1,"HTTP → :8080"],
-  ["Servlet","Tomcat assigns work to a request thread. Security filters run before Spring MVC dispatches.",2,"GET • request thread"],
+  ["Click","Angular handles the click. Subscribing to its API client sends a request for order 42.",0,"GET /api/orders/42"],
+  ["API request","The browser sends the request over HTTP. A proxy forwards it to the application server.",1,"API → :8080"],
+  ["Web server","A Java web server, such as Tomcat or Jetty, accepts the request. Security filters run first.",2,"GET • request thread"],
   ["Handler","Spring finds the controller. The service checks access and asks the repository for the order.",3,"findById(42)"],
   ["Query","Hibernate can use JDBC to borrow a connection and bind the ID to a query parameter.",4,"WHERE id = ?  •  42"],
   ["Database","The database chooses a plan, finds a row and returns the selected columns.",5,"42   |   PAID   |   40"],
   ["Mapping","The driver exposes the row. Hibernate maps it to a Java object. The connection can go back to the pool.",4,"Order(42, PAID, 40)"],
   ["Response","The service returns the result. Spring converts the response object to JSON.",3,'{"id":42,"total":40}'],
-  ["Send","The servlet finishes and Tomcat sends the response through the proxy.",2,"200 OK"],
+  ["Send","The servlet finishes and the web server sends the response through the proxy.",2,"200 OK"],
   ["Callback","The browser receives the response. Angular passes the parsed result to the subscriber.",1,"next(order)"],
   ["Paint","The component updates a signal. Angular refreshes the view and the browser paints the total.",0,"Order #42  ·  $40"]
 ];
-const stations = [["hexagon","Angular"],["globe","HTTP"],["server","Tomcat"],["leaf","Spring"],["plug","JDBC"],["database","SQL"]];
+const stations = [["hexagon","Angular"],["globe","API"],["server","Web server"],["leaf","Spring"],["plug","JDBC"],["database","SQL"]];
 
 export function requestAnimation(host) {
   const nodes = stations.map(([symbol,name],i)=>`<button data-frame="${i}" type="button">
@@ -107,6 +126,7 @@ export function requestAnimation(host) {
 
 // A deliberately small B+ tree. Each leaf has room for three keys.
 function tree(host) {
+  /** @type {number | "split"} */
   let query = 42;
   const groups = [[8,12,19],[36,42,50],[66,78,90]];
   function scenario() {
@@ -143,10 +163,10 @@ function tree(host) {
 }
 
 const experiments = {
-  servers:["A static file and a Java request",["Browser","Apache httpd","Tomcat"],[
+  servers:["A static file and a Java request",["Browser","Web server","Java web server"],[
     ["Static file","The browser requests a file available to the web server.","GET /app.js","Read file","Idle"],
-    ["Deliver","HTTP Server can send that file back directly.","app.js","200 OK","Idle"],
-    ["API route","A separate request for order 42 is forwarded to Java.","GET /api/…","Proxy →","Servlet"],
+    ["Deliver","The web server can send that file back directly.","app.js","200 OK","Idle"],
+    ["API route","A web server forwards the request for order 42 to a Java web server, such as Tomcat or Jetty.","GET /api/…","Proxy →","Servlet"],
     ["Return","The application response comes back through the proxy.","Order 42","← JSON","200 OK"]
   ]],
   main:["Launch Hello red blue",["Launcher","args","Output"],[
@@ -240,6 +260,26 @@ export function illustrateNote(body,id) {
   const host = document.createElement("div");
   body.querySelector("p")?.after(host);
   const list = body.querySelector(":scope > ol");
+  if (id==="tuning") {
+    const frames=[
+      ["Baseline","One sample checkout takes 800 ms. Where does the time go?",40,160,600],
+      ["Trace","The query alone takes 600 ms. The app also waits 160 ms for a connection. A bigger Java heap may have little effect.",40,160,600],
+      ["Inspect","The query plan shows a full scan for a single order number. Try an index on that column and repeat the same load.",40,160,600],
+      ["Measure again","In this example the indexed query takes 30 ms. Connections return sooner, so the pool wait drops too. Check p95 and errors across the full run.",40,10,30]
+    ];
+    const labels=["Java work","Pool wait","SQL query"];
+    const bars=labels.map(name=>`<label>${name}<meter min="0" max="800"></meter><span></span></label>`).join("");
+    return player(host,"Where did 800 ms go?",frames,
+      `<div class="fn-latency">${bars}<strong></strong></div>`,(box,index,frame)=>{
+        const chart=box.querySelector(".fn-latency");
+        chart.querySelectorAll("meter").forEach((meter,i)=>{
+          meter.value=frame[i+2];
+          meter.nextElementSibling.textContent=meter.value+" ms";
+          meter.parentElement.classList.toggle("fn-slow",index===1&&i===2);
+        });
+        chart.querySelector("strong").textContent="Sample request · "+(frame[2]+frame[3]+frame[4])+" ms";
+      });
+  }
   if (films[id]) {
     const [file,title] = films[id];
     film(host,...films[id]);
@@ -268,7 +308,7 @@ export function illustrateNote(body,id) {
       }));
     return;
   }
-  sequence(host,list);
+  host.remove();
 }
 
 function sequence(host,list) {

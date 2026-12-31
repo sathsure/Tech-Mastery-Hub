@@ -1,61 +1,31 @@
-import { fundamentalsPage, mountFundamentals } from "./fundamentals.js";
+import {sources,owner,noteBook} from "./notebook-sources.js";
+import {mountNotebooks} from "./notebooks.js";
+
 import { chapterResults, seminarsPage, mountSeminars } from "./seminars.js";
 import { topicDot } from "./skill-profile.js";
 import { escapeHtml as esc, icon } from "./render.js";
-import { marketPage, bindMarket } from "./market.js";
-import { interviewPage, setupInterview, practiceSkills } from "./resume.js";
-import { guideId, guideTopic, guidePage, mountGuide, checkAnswer } from "./course.js";
+import { interviewPage, setupInterview } from "./resume.js";
+
 
 export const coachPages = {
   seminars:"Course chapters",
-  home:"Tech tutor", fundamentals:"Fundamentals", library:"All topics", interview:"Interview prep", market:"Careers", guided:"How apps connect",
-  paths:"Learning paths", tools:"Tool examples", ask:"New chat", map:"How apps connect", brain:"Tech brain",
+  home:"Tech tutor", fundamentals:"Notebooks", library:"Notebooks", interview:"Interview Preparations",  guided:"Notebooks",
+  paths:"Notebooks", tools:"Notebooks", ask:"New chat", map:"Notebooks", brain:"Tech Brain",
   java:"Java essentials", spring:"Spring Boot essentials", angular:"Angular essentials"
 };
-export function navigation(count) {
-  const groups=[
-    ["Learn","book",[["seminars","play"],["fundamentals","layers"],["library","grid"]]],
-    ["Explore systems","network",[["brain","network"],["map","route"]]],
-    ["Interviews & careers","briefcase",[["interview","message"],["market","briefcase"]]]
-  ];
-  return groups.map(([title,symbol,links],i)=>`<details class="hub-group" ${i===0?"open":""}>
-    <summary>${icon(symbol)}${title}${icon("chevron")}</summary>
-    ${links.map(([id,glyph])=>`<button type="button" data-page="${id}" class="nav-item">
-      ${icon(glyph,"nav-ic")}${coachPages[id]}${id==="library"?`<span class="topic-total">${count}</span>`:""}</button>`).join("")}
-  </details>`).join("");
+export function navigation() {
+  return [["brain","network"],["seminars","play"],["interview","message"]].map(([id,symbol])=>
+    `<button class="nav-item" data-page="${id}">${icon(symbol,"nav-ic")}${coachPages[id]}</button>`).join("")+
+    `<button type="button" class="nav-item" data-atlas="overview">${icon("compass","nav-ic")}Career Atlas</button>`;
+}
+
+function brainNav(page){
+  return '<nav class="brain-shelf" aria-label="Tech Brain">'+[["library","Notebooks"],["brain","Map"]].map(([key,label])=>
+    `<button data-page="${key}" ${page===key?'aria-current="page"':""}>${label}</button>`).join("")+"</nav>";
 }
 
 const intro = (title, description) => `<header class="coach-intro"><h2>${title}</h2><p>${description}</p></header>`;
 const topic = text => `<button class="subject" data-ask="${esc(text)}">${esc(text)}</button>`;
-const link = (symbol,label,action) => `<button class="link-row" ${action}>${icon(symbol)} ${label} ${icon("chevron")}</button>`;
-const group = (symbol,title,contents) => `<details class="disclose"><summary>${icon(symbol)} ${title} ${icon("chevron")}</summary>${contents}</details>`;
-
-function resources() {
-  return `<nav class="topic-guides" aria-label="More ways to learn">
-    <button data-page="tools">${icon("layers")} Tool examples ${icon("chevron")}</button>
-    <button data-page="paths">${icon("map")} Learning paths ${icon("chevron")}</button>
-    <button data-action="workshop">${icon("puzzle")} Practice exercises ${icon("chevron")}</button>
-    <a href="/sql/">${icon("database")} SQL practice ${icon("chevron")}</a>
-  </nav>`;
-}
-
-const routes = [
-  ["Frontend","panel","HTML","CSS","JavaScript","Angular"],
-  ["Backend","server","Java","Spring Boot","REST API","SQL"],
-  ["Cloud and operations","cloud","Git","Docker","Kubernetes","Prometheus"],
-  ["AI and data","sparkles","SQL","OpenSearch","RAG","LangChain"],
-  ["Testing","flask","Testing","JUnit","Playwright","JMeter"]
-];
-
-function paths() {
-  return intro("Learning paths","Pick a role. Follow the topics in order, then test yourself.") +
-    `<section class="rows route-list">${routes.map(([name,symbol,...subjects]) => group(symbol,name,
-      `<ol>${subjects.map(t=>`<li>${topic(t)}</li>`).join("")}</ol>`)).join("")}
-      ${link("map","All roadmaps",'data-ask="Roadmaps" data-overview="roadmaps-hub"')}
-      ${link("target","Test my skills",'data-atlas="roletest"')}
-    </section>`;
-}
-
 const groups = [
   ["Frontend", "panel", "html css javascript typescript angular react rxjs web-vitals"],
   ["Backend & APIs", "server", "java spring spring-cloud spring-security nodejs python rest-api microservices"],
@@ -79,76 +49,62 @@ function topicResults(catalog, query="") {
       (matchesText(title) || matchesText(t.label) || matchesText(t.id) || (!direct && matchesText(t.description))));
     if (!matches.length) return "";
     const grid = `<div class="catalog-grid">${matches.map(t=>
-      `<button ${t.guide ? `data-page="${guideId(t.id)}"` : ""} data-overview="${esc(t.id)}" data-ask="Explore ${esc(t.label)}">${esc(t.label)}${icon("chevron")}${topicDot(t.id,t.label)}</button>`).join("")}</div>`;
+      `<button data-book="${esc(t.id)}">${esc(t.label)}${icon("chevron")}${topicDot(t.id,t.label)}</button>`).join("")}</div>`;
     if (q) return `<section><h3>${title}</h3>${grid}</section>`;
     const open = history.state?.categories?.includes(title);
     return `<details class="catalog-category" data-category="${title}" ${open ? "open" : ""}>
       <summary>${icon(symbol)} ${title} <small>${matches.length}</small> ${icon("chevron")}</summary>
       ${grid}</details>`;
   }).join("");
-  const tools = q && catalog.interviewSkills.filter(s=>(matchesText(s.name) || (!direct && s.aliases.some(matchesText))) &&
-    !catalog.topics.some(t=>t.label.toLowerCase()===s.name.toLowerCase())).slice(0,12);
-  const extra = tools.length ? `<section><h3>Ask the tutor</h3><div class="topic-strip">${tools.map(s=>topic(s.name)).join("")}</div></section>` : "";
+  const tools = q ? catalog.interviewSkills.filter(s=>(matchesText(s.name) || (!direct && s.aliases.some(matchesText))) &&
+    !catalog.topics.some(t=>t.label.toLowerCase()===s.name.toLowerCase())) : [];
+  const visibleTools = tools.slice(0,12);
+  const remainingTools = tools.slice(12);
+  const extra = tools.length ? `<section><h3>Ask the tutor</h3><div class="topic-strip">${visibleTools.map(s=>topic(s.name)).join("")}</div>
+    ${remainingTools.length ? `<details class="matching-skills"><summary>Show all ${tools.length} matching skills</summary><div class="topic-strip">${remainingTools.map(s=>topic(s.name)).join("")}</div></details>` : ""}</section>` : "";
   return sections + chapterResults(q) + extra || `<p>No exact match. Try asking about ${topic(query.slice(0,120))}</p>`;
 }
 
 function library(catalog) {
-  return intro("All topics",`Open a category or search across all topics.`) +
+  return '<div id="book-reader" hidden></div><div id="book-shelf">'+intro("Notebooks","Choose a subject to read, work through an example or revise for an interview.") +
     `<label class="catalog-search">${icon("search")}<input type="search" id="topic-query" placeholder="Filter topics and tools" aria-label="Filter topics and tools"></label>
-    <div id="topic-results">${topicResults(catalog)}</div><div class="other-guides">${resources()}</div>`;
+    <button class="nb-starter link-row" data-book="web-basics">${icon("book")} Web foundations · HTML &amp; CSS ${icon("arrow")}</button><div id="chapter-matches"></div><div id="topic-results">${topicResults(catalog)}</div></div>`;
 }
 
-const starters = [
-  ["book","Explain how APIs work","Docker vs Kubernetes","Quiz me on Java"],
-  ["globe","How does DNS work?","Angular vs React","Quiz me on SQL"],
-  ["database","Explain SQL joins","JPA vs Hibernate","Quiz me on Spring Boot"],
-  ["sparkles","What is RAG?","TCP vs UDP","Quiz me on Python"]
-];
-let suggestion = 0;
-function ideas() {
-  const skills = practiceSkills();
-  const [symbol,...prompts] = skills.length && suggestion === 0 ?
-    ["book", "Explain " + skills[0], skills[1] ? "What is " + skills[1] + "?" : "How does DNS work?", "Practice my skills"] :
-    starters[suggestion];
-  return prompts.map((prompt,i)=>`<button data-ask="${esc(prompt)}">${icon([symbol,"swap","target"][i])}<span>${esc(prompt)}</span>${icon("arrow")}</button>`).join("");
-}
-function welcome(count) {
-  suggestion = 0;
-  return `<div class="welcome-content">
-    <div class="tutor-emblem" aria-hidden="true"><div>${icon("sparkles")}</div></div>
-    <h2>What would you like to learn?</h2>
-    <p>Explore <button data-page="library">all ${count} topics</button> or ask a question.</p>
-    <div id="composer-home"></div>
-    <div class="guide-shortcuts">${[["seminars","play","Course chapters"],["brain","network","Tech brain"],["interview","message","Interview prep"]].map(([page,symbol,label])=>`<button data-page="${page}">${icon(symbol)}${label}</button>`).join("")}</div>
-    <div class="prompt-head">Try asking <button type="button" data-fresh>${icon("refresh")} New ideas</button></div>
-    <div class="prompts">${ideas()}</div>
-  </div>`;
+function welcome(){
+  return `<div class="welcome-content"><svg class="hub-mark" aria-hidden="true"><use href="#i-logo"/></svg>
+    <h2>What would you like to learn?</h2><div id="composer-home"></div>
+    <nav class="start-links"><button data-page="brain">${icon("network")}Tech Brain</button><button data-page="interview">${icon("message")}Mock interview</button></nav></div>`;
 }
 
 export function renderCoach(page, catalog) {
   if (page==="seminars") return seminarsPage();
-  if (page==="fundamentals") return fundamentalsPage();
-  if (page==="brain") return '<div class="tech-brain"></div>';
-  if (page==="home" || page==="ask") return `<div class="welcome">${welcome(catalog.topics.length)}</div>`;
-  const guide = guideTopic(page, catalog);
-  const content = guide ? guidePage(guide)
-    : {paths, interview:()=>interviewPage(catalog.interviewSkills),market:marketPage,library:()=>library(catalog),
-       guided:()=>guidePage(guideTopic("map",catalog))}[page]();
-  return `<div class="coach${guide ? " guide-wrap" : ""}">${content}</div>`;
+  if (page==="brain") return brainNav(page)+'<div class="tech-brain"></div>';
+  if (page==="home" || page==="ask") return `<div class="welcome">${welcome()}</div>`;
+  return page==="interview" ? `<div class="coach">${interviewPage(catalog.interviewSkills)}</div>` : brainNav("library")+`<div class="coach">${library(catalog)}</div>`;
 }
 
 // Remember only presentation choices in this history entry. Job text stays in the form.
 export function restoreCoach(thread, catalog, scrollTop) {
   if (thread.querySelector(".seminars")) return mountSeminars(thread);
-  if (thread.querySelector(".fundamentals")) return mountFundamentals(thread,scrollTop);
-  mountGuide(thread,catalog,scrollTop);
+  mountNotebooks(thread,catalog);
   setupInterview(thread, catalog.interviewSkills, catalog.companyQuestions);
   const filter = thread.querySelector("#topic-query");
   if (filter) {
     filter.value = history.state?.filter ?? "";
     filter.oninput = () => {
+      const q=filter.value.trim().toLowerCase();
+      thread.querySelector(".nb-starter").hidden=!!q;
+      const panel=thread.querySelector("#chapter-matches");
+      panel.replaceChildren();
+      if(q.length>=2)sources().then(([notes,tools])=>{
+        if(!panel.isConnected||q!==filter.value.trim().toLowerCase())return;
+        const entries=[...notes.map(n=>[n.question,n.aliases.join(" "),noteBook.get(n.id),"note",n.id]),...tools.tools.map(t=>[t.name,"",owner(t.name),"toolName",t.name])];
+        const results=entries.filter(([title,alias])=>(title+" "+alias).toLowerCase().includes(q)).slice(0,8);
+        if(!results.length)return;
+        panel.innerHTML="<h3>Notebook pages</h3>"+results.map(([title,,book,key,value])=>'<a href="?view=library&amp;book='+encodeURIComponent(book)+'&amp;'+key+'='+encodeURIComponent(value)+'">'+esc(title)+'</a>').join("");
+      }).catch(()=>{ /* Local topic filtering remains available offline. */ });
       thread.querySelector("#topic-results").innerHTML = topicResults(catalog,filter.value);
-      thread.querySelector(".other-guides").hidden = !!filter.value.trim();
       history.replaceState({...history.state,filter:filter.value},"");
     };
     if (filter.value) filter.oninput();
@@ -160,7 +116,6 @@ export function restoreCoach(thread, catalog, scrollTop) {
 }
 
 export function bindCoach(thread) {
-  bindMarket(thread);
   thread.addEventListener("toggle", event => {
     if (event.target.matches(".catalog-category")) {
       const categories = [...thread.querySelectorAll(".catalog-category[open]")].map(el=>el.dataset.category);
@@ -172,15 +127,4 @@ export function bindCoach(thread) {
     const expanded = panels.flatMap((el,i) => el.open ? [i] : []);
     history.replaceState({ ...history.state, expanded }, "");
   }, true);
-  thread.addEventListener("click",event=>{
-    const button = event.target.closest("button");
-    if (!button) return;
-    if (button.hasAttribute("data-fresh")) {
-      suggestion=(suggestion+1)%starters.length;
-      thread.querySelector(".prompts").innerHTML=ideas();
-    }
-    if (button.hasAttribute("data-choice")) {
-      checkAnswer(button);
-    }
-  });
 }

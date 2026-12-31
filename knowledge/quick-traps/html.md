@@ -4,6 +4,7 @@
 
 ### 1. Clickable `<div>`s
 - ❌ `<div onclick="save()">Save</div>` — no keyboard, no screen reader support.
+- **Why** A plain div with a click handler lacks built-in keyboard activation and button semantics.
 - ✅ Use `<button>`: focus and Enter/Space work for free.
 
 ### 2. Missing vs empty `alt`

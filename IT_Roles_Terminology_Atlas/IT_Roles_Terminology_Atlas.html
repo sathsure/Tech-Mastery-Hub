@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -9,6 +9,7 @@
 <script src="theme-boot.js"></script>
 <link rel="expect" href="#atlas-ready" blocking="render">
 <link rel="stylesheet" href="IT_Roles_Terminology_Atlas.css">
+<link rel="stylesheet" href="career.css">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#4f46e5">
@@ -20,7 +21,7 @@
     <a class="brand" href="#overview" data-tab="overview"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span class="brand-text">Career Atlas</span></a>
     <div class="search-wrap">
       <svg class="search-ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <input id="globalSearch" type="search" placeholder="Search roles, terms, tools, salaries" autocomplete="off" aria-label="Search the atlas" aria-controls="searchResults" role="combobox" aria-expanded="false">
+      <input id="globalSearch" type="search" placeholder="Search roles, terms and pay" autocomplete="off" aria-label="Search the atlas" aria-controls="searchResults" role="combobox" aria-expanded="false">
       <kbd class="search-kbd">Ctrl K</kbd>
       <div id="searchResults" class="search-results" role="listbox" hidden></div>
     </div>
@@ -31,50 +32,47 @@
 
 <div class="layout">
 <nav class="tabs rail" aria-label="Sections">
+  <button id="sectionMenu" type="button" aria-expanded="false" aria-controls="sectionLinks">All sections <span></span></button>
+  <div id="sectionLinks">
   <p class="rail-label">Explore</p>
   <button data-tab="overview" class="active">Overview</button>
   <button data-tab="roles">Roles</button>
+  <button data-tab="market">Market insights</button>
+  <button data-tab="jobs">Job search</button>
+  <p class="rail-label">Reference</p>
   <button data-tab="ladder">Career ladder</button>
   <button data-tab="lifecycle">Who does what</button>
-  <button data-tab="stack">Tech stack</button>
   <button data-tab="glossary">Glossary</button>
   <p class="rail-label">Your career</p>
   <button data-tab="mypath">My path</button>
-  <button data-tab="roletest">Readiness test</button>
-  <p class="rail-label">Pay &amp; moves</p>
+  <details id="paySections"><summary>Pay &amp; relocation</summary>
   <button data-tab="pay">Take-home &amp; tax</button>
   <button data-tab="salary">Salary (India)</button>
   <button data-tab="abroad">Work abroad</button>
+  </details>
+  </div>
 </nav>
 
 <main>
   <!-- Overview -->
+  <section id="market" class="panel"></section>
+  <section id="jobs" class="panel"></section>
   <section id="overview" class="panel active">
     <div class="panel-head">
       <div>
         <p class="eyebrow">Career Atlas</p>
-        <h1 class="h1">Find your place in tech</h1>
-        <p class="career-intro">Start with the work you enjoy. Compare roles, follow a team through a release, then test your skills.</p>
+        <h1 class="h1">Your career dashboard</h1>
+        <p class="career-intro">Start with your résumé. Check the market, then shortlist openings that use your skills.</p>
+        <a class="btn" href="welcome.html">Review your profile →</a>
         <p id="heroCounts" class="lead">Roles, career levels, terms, tools and salaries, explained simply.</p>
       </div>
     </div>
-    <div class="career-route">
-      <button class="btn-link" data-tab="roles">Explore roles</button><span aria-hidden="true">→</span>
-      <button class="btn-link" data-tab="lifecycle">Meet the team</button><span aria-hidden="true">→</span>
-      <button class="btn-link" data-tab="stack">See their tools</button>
+    <div class="atlas-routes">
+      <button data-tab="mypath"><span>Plan</span><b>My path</b><small id="quickPath">Review skill gaps</small></button>
+      <button data-tab="market"><span>Research</span><b>Check the market</b><small>Pay ranges and interview rates</small></button>
+      <button data-tab="jobs"><span>Apply</span><b>Match your résumé</b><small>Find openings by skill</small></button>
     </div>
-    <h2 class="h3">Plan your next step</h2>
-    <div class="quick">
-      <button class="quick-card" data-tab="mypath"><b>Find my fit</b><span id="quickPath">Match your skills to roles</span></button>
-      <button class="quick-card" data-tab="salary"><b>Compare pay</b><span>Indicative ranges for India</span></button>
-      <button class="quick-card" data-tab="roletest"><b>Readiness test</b><span>Score yourself for a role</span></button>
-      <button class="quick-card" data-tab="abroad"><b>Work abroad</b><span>Compare destinations and work routes</span></button>
-    </div>
-    <div class="section-head">
-      <h2 class="h3">Role families</h2>
-      <button class="btn-link" type="button" data-quick-ai>AI-era terms →</button>
-    </div>
-    <div id="familyCards" class="family-grid"></div>
+
   </section>
 
   <!-- My path -->
@@ -97,7 +95,7 @@
       <section id="planner" class="card-block">
         <div class="plan-controls">
           <label>From<select id="planFrom"></select></label>
-          <span class="plan-arrow" aria-hidden="true">→</span>
+          <span class="plan-arrow" aria-hidden="true">â†’</span>
           <label>To<select id="planTo"></select></label>
         </div>
         <div id="planOut"></div>
@@ -127,7 +125,7 @@
     </div>
     <div class="subview" data-sub="titles" data-label="Titles by company">
       <p id="levelNote" class="count"></p>
-      <div class="table-wrap"><table id="levelMatrix" class="gloss level-matrix"></table></div>
+      <div class="table-wrap"><table id="levelMatrix" class="gloss level-matrix"><thead><tr><th scope="col">Level</th><th scope="col">Title</th></tr></thead></table></div>
       <ul id="ladderNotes" class="notes"></ul>
     </div>
   </section>
@@ -137,36 +135,37 @@
     <div class="panel-head">
       <div>
         <p class="eyebrow">Explore</p>
-        <h2 class="h2">IT roles</h2>
-        <p class="lead">What each role does, its tools, and what companies call it.</p>
+        <h2 class="h2">Role explorer</h2>
+        <p class="lead">Select a role to see its work, skills and career path.</p>
       </div>
     </div>
     <div class="filters">
       <div class="filter-row">
         <input id="roleFilter" type="search" placeholder="Filter roles, languages, tools" aria-label="Filter roles">
+        <label class="inline-select">Field <select id="familyChips" aria-label="Role family"></select></label>
         <label class="inline-select">Sort <select id="roleSort">
             <option value="default">Default</option>
             <option value="match">Best match for me</option>
           </select></label>
       </div>
-      <div id="familyChips" class="chips"></div>
     </div>
     <p id="roleCount" class="count"></p>
     <div id="roleGrid" class="role-grid"></div>
+    <button id="moreRoles" class="btn-ghost" hidden>Show more roles</button>
   </section>
 
   <!-- Compare roles: a page of its own (#compare/a,b), opened from the compare tray -->
   <section id="compare" class="panel">
     <div class="panel-head">
       <div>
-        <button class="btn-link back-link" type="button" data-tab="roles">← Back to roles</button>
+        <button class="btn-link back-link" type="button" data-tab="roles">â† Back to roles</button>
       </div>
     </div>
     <div id="cmpPage"></div>
   </section>
 
   <!-- Role readiness test -->
-  <section id="roletest" class="panel"><div id="rtRoot" class="rt"></div></section>
+  <section id="roletest" class="panel"><a class="btn-link" href="/?view=interview">â† Interview Preparations</a><div id="rtRoot" class="rt"></div></section>
 
   <!-- Glossary -->
   <section id="glossary" class="panel">
@@ -209,9 +208,9 @@
       <div>
         <p class="eyebrow">Pay &amp; moves</p>
         <h2 class="h2">Salary in India</h2>
-        <p class="lead">Use these estimates as a starting point. Check recent offers for the same role, city and experience level. <a href="#pay" data-tab="pay">Calculate take-home pay →</a></p>
+        <p class="lead">These are planning estimates. <a data-tab="market" href="#market">View published salary data</a> or <a href="#pay" data-tab="pay">calculate take-home pay â†’</a></p>
       </div>
-      <p class="guide-note est-note"><span class="hint-tip" tabindex="0" aria-describedby="salaryNote"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><span class="tip-box" role="tooltip" id="salaryNote"></span></span>Estimates only</p>
+      <p class="guide-note est-note"><button type="button" class="hint-tip" aria-label="About salary estimates" aria-describedby="salaryNote"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><span class="tip-box" role="tooltip" id="salaryNote"></span></button>Estimates only</p>
     </div>
 
     <div class="subview" data-sub="estimate" data-label="Estimate">
@@ -279,7 +278,7 @@
     <div class="subview" data-sub="boosters" data-label="Boosters">
       <div id="boosters" class="boosters"></div>
     </div>
-    <div class="subview" data-sub="market" data-label="Market now">
+    <div class="subview" data-sub="market" data-label="Planning notes">
       <div id="reality" class="reality"></div>
     </div>
   </section>
@@ -290,13 +289,12 @@
       <div>
         <p class="eyebrow">Pay &amp; moves</p>
         <h2 class="h2">Take-home &amp; tax</h2>
-        <p class="lead">CTC to monthly in-hand, offer comparison, and tax abroad.</p>
+        <p class="lead">Estimate monthly take-home pay and explore tax abroad.</p>
       </div>
-      <p class="guide-note est-note"><span class="hint-tip info" tabindex="0" aria-describedby="payTaxNote"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span class="tip-box" role="tooltip" id="payTaxNote"></span></span>Rules used</p>
+      <p class="guide-note est-note"><button type="button" class="hint-tip info" aria-label="About tax rules" aria-describedby="payTaxNote"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span class="tip-box" role="tooltip" id="payTaxNote"></span></button>Rules used</p>
     </div>
     <div id="ptTabs" class="seg" role="tablist" aria-label="Pay and tax tools"></div>
     <div id="pt-calc" class="pt-view"></div>
-    <div id="pt-offers" class="pt-view" hidden></div>
     <div id="pt-world" class="pt-view" hidden></div>
   </section>
 
@@ -315,7 +313,7 @@
       <label>My role <select id="abroadRole"></select></label>
       <label>Experience <input id="abroadExp" type="number" min="0" max="40" step="0.5"></label>
       <label>Sort <select id="abroadSort">
-          <option value="odds">Odds: realistic → very hard</option>
+          <option value="odds">Odds: realistic â†’ very hard</option>
           <option value="fit">Best fit for my role</option>
           <option value="pay">Highest pay for my role</option>
         </select></label>
@@ -349,7 +347,7 @@
           </div>
           <div class="refresh-wrap">
             <small id="feedUpdated" class="muted"></small>
-            <button id="feedRefresh" class="btn-ghost" type="button" aria-label="Refresh live data"><span class="spin-icon" aria-hidden="true">↻</span> Refresh</button>
+            <button id="feedRefresh" class="btn-ghost" type="button" aria-label="Refresh live data"><span class="spin-icon" aria-hidden="true">â†»</span> Refresh</button>
           </div>
         </div>
         <input id="feedFilter" type="search" placeholder="Filter, e.g. java, data, Berlin" aria-label="Filter feed">
@@ -376,7 +374,7 @@
       <summary>Keyboard shortcuts <kbd>?</kbd></summary>
       <dl class="sc-list">
         <dt><kbd>Ctrl</kbd> <kbd>K</kbd> or <kbd>/</kbd></dt><dd>Search everything</dd>
-        <dt><kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd></dt><dd>Move and open in search</dd>
+        <dt><kbd>â†‘</kbd> <kbd>â†“</kbd> <kbd>Enter</kbd></dt><dd>Move and open in search</dd>
         <dt><kbd>Esc</kbd></dt><dd>Close search or an open role / comparison</dd>
         <dt><kbd>?</kbd></dt><dd>Show or hide this list</dd>
       </dl>
@@ -386,12 +384,13 @@
 </div>
 
 <div id="cmpTray" class="cmp-tray" role="region" aria-label="Compare tray" hidden></div>
-<button id="toTop" class="to-top" type="button" aria-label="Back to top" hidden>↑</button>
+<button id="toTop" class="to-top" type="button" aria-label="Back to top" hidden>â†‘</button>
 <div id="toast" class="toast" role="status" hidden></div>
 
 
 <script src="atlas-ui.js"></script>
 <script src="it-atlas-data.js"></script>
+<script src="career.js"></script>
 <script src="IT_Roles_Terminology_Atlas.js"></script>
 <script src="pay-tax.js"></script>
 <script src="pay-tax-ui.js"></script>

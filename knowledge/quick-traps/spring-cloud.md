@@ -4,6 +4,7 @@
 
 ### 1. Naming old Netflix tools
 - ❌ "We use Hystrix, Ribbon and Zuul."
+- **Why** Replacing a client load balancer does not by itself add failure isolation or request routing.
 - ✅ They're retired. Say Resilience4j, Spring Cloud LoadBalancer and Spring Cloud Gateway.
 
 ### 2. Retrying everything

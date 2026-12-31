@@ -4,6 +4,7 @@
 
 ### 1. Rebasing a shared branch
 - ❌ `git rebase main` on a branch teammates use, then `push --force`.
+- **Why** Rebase creates new commit IDs. A teammate can still have work based on the original IDs.
 - ✅ Rebase only your own unpushed work. On shared branches, merge.
 
 ### 2. `reset` on pushed commits

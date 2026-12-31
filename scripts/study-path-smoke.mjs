@@ -53,6 +53,7 @@ try {
   await page.waitForSelector(".topic-card,.topic-choice");
   assert.match(await page.locator(".assistant").last().textContent(),/Collections Framework/);
   await ask("Mock interview");
+  await page.click('[data-ask="Mock interview"]');
   await page.waitForSelector(".topic-choices");
   const picker = page.locator(".assistant").last();
   await picker.locator(".path-search input").fill("LLMs");

@@ -183,7 +183,7 @@ const shortcuts = new Map(Object.entries({
   "teach back":"teach", "teach-back":"teach"
 }));
 export function workshopShortcut(text) {
-  return shortcuts.get(text.toLowerCase().replace(/[?!.]+$/, ""));
+  return shortcuts.get(text.toLowerCase().replace(/[?!.]{1,16}$/, ""));
 }
 export function openWorkshop(id, onAsk) {
   ask = onAsk;
