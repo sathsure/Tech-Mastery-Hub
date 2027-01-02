@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "indexed": [
+    2904,
+    "c36fcc6ae73d5847948a95f5b3722c9583c5074fe5a9a05c789b130d1e3fb100"
+  ],
+  "kinds": {
+    "question": [
+      1707,
+      "ce135fbca76e58ab3e2b7e87a5923607165369b8debc90988f7ed225a2b2f28c"
+    ],
+    "follow-up": [
+      448,
+      "108bcf23b549517814168b2cc841e86d80b79aafa8b01cac0103b1b663e19c29"
+    ],
+    "note": [
+      191,
+      "f1fa1bc6fd8f7b4be4c7ae923f7c1196e5d1468bb83749be2c9bb551f581192d"
+    ],
+    "roadmap": [
+      106,
+      "41a91b60f8a6b17598fe62a93857d01c0199cf9dd44caf3542be3a6551ef1b52"
+    ],
+    "role": [
+      74,
+      "26a31bc31227d74bc752f58f04be67de5b254eb2f9bc1dc4be15b38ef68eb9b6"
+    ],
+    "term": [
+      378,
+      "7365708082382bba304d6786f27cb030775f50bf7ce16b72460c9a6b891e2057"
+    ]
+  },
+  "practice": [
+    248,
+    "81ee34b0d0a3eb7866b3e49aaa4c4a27fceebf3c3873ff8991bbe07a379430f1"
+  ],
+  "origins": {
+    "Microsoft": [
+      6,
+      "a0d590483c09f8083e342a67a419a1e3597c77df08a18ff191ca9190655fb6d9"
+    ],
+    "Amazon": [
+      6,
+      "93509981d36556bc73baef4581f77d7b1dad65397e11cbee260b582793be1401"
+    ],
+    "Hub": [
+      186,
+      "3f56ebcd5adfaaccddd87e93df666bb5695c42569f0dad5c32418fbfb5398543"
+    ],
+    "TCS": [
+      20,
+      "e3b42984af962f58b4ec7a32a6281f15b81016ed0a70eb52bc04203e0fddb5c2"
+    ],
+    "Jane Street": [
+      3,
+      "458e6ea97232b5db1d2a906fd4ea75e8d223f0a187b55dac6178ea003caac533"
+    ],
+    "Atlassian": [
+      5,
+      "e621fa61aeb9ba99888e5ebf6e0c01f058bbbbe5b66b3e4a4fe10b52d4d1b85e"
+    ],
+    "Morgan Stanley": [
+      1,
+      "5c2f75988b61569627eb1b821b0c96623bbfac544bfb5c8c38e7ae825743f2b8"
+    ],
+    "Oracle": [
+      1,
+      "9f76a83944ff63eaccaf278b9a283a89a7c0f387b2e3bee403664bed36aa3806"
+    ],
+    "Arista Networks": [
+      1,
+      "04caac53cb5040d048fb41cf2ca327c400d6d8ea98d3d91480c69d94989837d5"
+    ],
+    "Paytm": [
+      4,
+      "4e53f258a67b35c0a2e49a3c882b74965cf32b71af19aed311100ef490e1bae3"
+    ],
+    "Heady": [
+      1,
+      "032668aba955461a73ec62ade36f0bba270a52b18d3cef90d92c26c9fd651c56"
+    ],
+    "Volkswagen IT Services": [
+      1,
+      "c4c9382e376a8611e53040e29b8d92d3e896eba2075acc57404255f582971485"
+    ],
+    "Modak Analytics": [
+      2,
+      "df203e8096a25ac73c5bc2ca0bea0d268b7fce132c93dfdc363d7a7686cf37c7"
+    ],
+    "Chubb": [
+      4,
+      "e2158399cc6cafd25f03455a834e631ae63fd7406dac479b2913f8c968f9ad0d"
+    ],
+    "ClearFeed": [
+      2,
+      "9ddc459c5742be2443ddfb47c9283e3fbd025e401b8dc78ec052e25e86f18d8a"
+    ],
+    "Welspun": [
+      2,
+      "3800f1bb390eb135c2043bafdeb543302b1ff5d6e7073361f2885d882f5b2199"
+    ],
+    "PayU": [
+      1,
+      "4a05647357221a98e9d6fac67ea19eb1f6d062724b529f45e6653481f84fa55a"
+    ],
+    "HCLTech": [
+      1,
+      "ca7880a1baf86361dad8f4d35b01caceb718069796da8e176fefdf5590b7c0e3"
+    ],
+    "EPAM": [
+      1,
+      "8ade6556dd1ca3ef5563e6db38c2354e33656646f2f7c41077614f2ade473d6e"
+    ]
+  },
+  "guides": [
+    313,
+    "67b48af27a05d0475e5ca274c21c2b8fa6b0eb664ac15c7d21b088aed084a45e"
+  ],
+  "selection": "a7b11eafc14c426abf37482b1b224de6f125e888dfbf3d7e5afa199a2338a3d8",
+  "assets": [
+    484,
+    "1b7f39563f082d9a189996d86100104872d60467d224384f189f5b495b1629f7"
+  ],
+  "references": [
+    17,
+    "2a86508635559021debd84c1bfcc4ca17019c838e786cbf708e5a50ba8efd782"
+  ]
+}

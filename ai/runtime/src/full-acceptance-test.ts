@@ -7,10 +7,10 @@ async function run(name: string, command: string): Promise<void> {
   console.log(`\n===== ${name} =====`);
 
   const result = await execFileAsync(
-    process.platform === "win32" ? "cmd.exe" : command,
+    process.platform === "win32" ? "cmd.exe" : "npm",
     process.platform === "win32"
-      ? ["/c", command]
-      : [],
+      ? ["/c", "npm.cmd", "run", command]
+      : ["run", command],
     {
       cwd: process.cwd(),
       maxBuffer: 10 * 1024 * 1024
@@ -27,13 +27,13 @@ async function run(name: string, command: string): Promise<void> {
 }
 
 async function main(): Promise<void> {
-  await run("FULL RUNTIME REGRESSION", "npm.cmd run full-regression");
-  await run("PRODUCT COMPLETION GATE", "npm.cmd run product-completion-check");
+  await run("FULL RUNTIME REGRESSION", "full-regression");
+  await run("PRODUCT COMPLETION GATE", "product-completion-check");
 
   console.log("");
   console.log("========================================");
   console.log("TECH-MASTERY-HUB AI TUTOR");
-  console.log("100% IMPLEMENTATION ACCEPTANCE: PASS");
+  console.log("TUTOR ACCEPTANCE SUITE: PASS");
   console.log("========================================");
 }
 

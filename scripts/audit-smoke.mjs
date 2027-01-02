@@ -3,13 +3,13 @@ import assert from "node:assert/strict";
 import {createRequire} from "node:module";
 const {chromium}=createRequire(import.meta.url)("playwright-core");
 const base=process.env.TUTOR_URL || "http://127.0.0.1:8787/";
-const browser=await chromium.launch({channel:"chrome",headless:true});
+const browser=await chromium.launch();
 try {
   const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:"reduce"});
   page.setDefaultTimeout(10000);
   const errors=[];
   page.on("pageerror",e=>errors.push(e.message));
-  await page.goto(base);
+  await page.goto(base+"?view=home");
   await page.fill("#input","Explain Java");
   await page.press("#input","Enter");
   await page.waitForSelector(".recent-del",{state:"attached"});

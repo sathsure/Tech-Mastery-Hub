@@ -1,0 +1,11 @@
+html:root[data-theme]{--bg:var(--bg-canvas);--panel:var(--bg-panel);--raised:var(--bg-surface);--line:var(--border-subtle);--text:var(--text-1);--muted:var(--text-2);--grid:var(--dot-grid);--blue:var(--sig-res);--hot:var(--sig-pub);--error:var(--sig-err)}
+body{padding:52px 0 0 var(--studio-rail)}
+#tray hub-choice{width:100%;margin:4px 0 10px}
+.tools hub-choice{max-width:min(200px,100%)}
+.tools,.bar,.playback{font-size:12px}
+#chrome :is(button,nav,header){min-height:0}
+#chrome nav{align-items:stretch}
+#chrome header{padding-block:0;flex-wrap:nowrap}
+#chrome button{min-width:0}
+#chrome .rail-btn{justify-content:flex-start}
+@media(max-width:720px){html,body{overflow:auto;height:auto}.tools,.bar,.playback{flex-wrap:wrap}#chrome{height:100dvh}}

@@ -10,18 +10,21 @@ import { interviewPage, setupInterview } from "./resume.js";
 export const coachPages = {
   seminars:"Course chapters",
   home:"Tech tutor", fundamentals:"Notebooks", library:"Notebooks", interview:"Interview Preparations",  guided:"Notebooks",
-  paths:"Notebooks", tools:"Notebooks", ask:"New chat", map:"Notebooks", brain:"Tech Brain",
+  paths:"Notebooks", tools:"Notebooks", ask:"New chat", map:"Notebooks",
   java:"Java essentials", spring:"Spring Boot essentials", angular:"Angular essentials"
 };
 export function navigation() {
-  return [["brain","network"],["seminars","play"],["interview","message"]].map(([id,symbol])=>
-    `<button class="nav-item" data-page="${id}">${icon(symbol,"nav-ic")}${coachPages[id]}</button>`).join("")+
-    `<button type="button" class="nav-item" data-atlas="overview">${icon("compass","nav-ic")}Career Atlas</button>`;
-}
-
-function brainNav(page){
-  return '<nav class="brain-shelf" aria-label="Tech Brain">'+[["library","Notebooks"],["brain","Map"]].map(([key,label])=>
-    `<button data-page="${key}" ${page===key?'aria-current="page"':""}>${label}</button>`).join("")+"</nav>";
+  const destinations = [
+    ["/","Architecture Playground","network"],
+    ["/?view=concepts","Concept Playground","layers"],
+    ["/?view=explorer","Technology Explorer","search"],
+    ["/?view=interview","Interview Preparations","message"],
+    ["/?view=seminars&amp;tab=references","References","book"]
+  ];
+  return destinations.map(([url,label,symbol])=>
+    `<a class="nav-item" href="${url}">${icon(symbol,"nav-ic")}${label}</a>`).join("")+
+    '<button class="nav-item" data-page="library">Interview notes</button>'+
+    '<button class="nav-item" data-atlas="overview">Career Atlas</button>';
 }
 
 const intro = (title, description) => `<header class="coach-intro"><h2>${title}</h2><p>${description}</p></header>`;
@@ -74,14 +77,13 @@ function library(catalog) {
 function welcome(){
   return `<div class="welcome-content"><svg class="hub-mark" aria-hidden="true"><use href="#i-logo"/></svg>
     <h2>What would you like to learn?</h2><div id="composer-home"></div>
-    <nav class="start-links"><button data-page="brain">${icon("network")}Tech Brain</button><button data-page="interview">${icon("message")}Mock interview</button></nav></div>`;
+    <nav class="start-links"><a href="/">Architecture Playground</a><button data-page="interview">${icon("message")}Mock interview</button></nav></div>`;
 }
 
 export function renderCoach(page, catalog) {
   if (page==="seminars") return seminarsPage();
-  if (page==="brain") return brainNav(page)+'<div class="tech-brain"></div>';
   if (page==="home" || page==="ask") return `<div class="welcome">${welcome()}</div>`;
-  return page==="interview" ? `<div class="coach">${interviewPage(catalog.interviewSkills)}</div>` : brainNav("library")+`<div class="coach">${library(catalog)}</div>`;
+  return page==="interview" ? `<div class="coach">${interviewPage(catalog.interviewSkills)}</div>` : `<div class="coach">${library(catalog)}</div>`;
 }
 
 // Remember only presentation choices in this history entry. Job text stays in the form.

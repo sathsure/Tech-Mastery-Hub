@@ -93,8 +93,8 @@ export function seminarsPage(){
     <header><div><h2>${ref?"Video library":"Course chapters"}</h2>
       ${ref?`<p>${paths.length} topics &middot; ${paths.flatMap(([,items])=>items).length} handpicked videos on YouTube</p>`:`<p>Follow an order from the first click to a confirmed receipt. Videos wait for you to press play.</p>`}</div>
       <nav aria-label="Video collection">
-        <button data-series="videos" aria-pressed="${!ref}">${icon("play")} Chapters</button>
-        <button data-series="references" aria-pressed="${ref}">${icon("book")} References</button>
+        <button data-series="references" aria-pressed="${ref}">${icon("book")} Video Library</button>
+        <button data-series="videos" aria-pressed="${!ref}">${icon("play")} Course Chapters</button>
       </nav>
     </header>
     ${ref?references():`<div class="sv-layout">

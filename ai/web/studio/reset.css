@@ -1,0 +1,8 @@
+.studio :where(*,::before,::after){border:0 solid var(--border-subtle);margin:0;padding:0}
+.studio :where(button,input){font:inherit;color:inherit;background:transparent}
+.studio :where(button){cursor:pointer}
+.studio :where(svg){display:block}
+.studio :where(ul){list-style:none}
+.studio :where(table){border-collapse:collapse;text-align:left}
+.studio :where(a){color:var(--accent-text)}
+.studio :where(button:disabled){cursor:default}

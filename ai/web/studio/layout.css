@@ -1,0 +1,104 @@
+:root{--studio-rail:60px}
+#workspace{position:fixed;inset:52px 0 0 var(--studio-rail);display:flex;flex-direction:column}
+#chrome{position:fixed;inset:0;pointer-events:none;z-index:41}
+#chrome>*{pointer-events:auto}
+#chrome>header{position:absolute;left:var(--studio-rail);right:0;top:0}
+#leftRail{position:absolute;inset:0 auto 0 0;color:var(--text-2)}
+#leftRail .rail-btn:hover,#leftRail [aria-current],.studio [aria-pressed=true]:not(.path-btn){background:var(--accent-soft);color:var(--accent-text)}
+#leftRail:not(.is-expanded) .rail-btn:focus-visible .rail-tooltip{opacity:1}
+#leftRail:not(.is-expanded) #btnToggleRail{position:absolute;right:-7px;top:17px;background:var(--bg-surface);border:1px solid var(--border-strong)}
+#leftRail.is-expanded #btnToggleRail{transform:rotate(180deg)}
+.studio .hidden,.focus-card.is-hidden,[hidden]{display:none!important}
+[data-theme=light] #iconSun.hidden{display:block!important}
+[data-theme=light] #iconMoon{display:none}
+.studio :focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
+.studio :is(#personaMenu,#toolsMenu,#stageMenu,#wiretapCard){position:fixed;right:auto;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto;overflow-wrap:anywhere}
+#stepper,#legend{left:calc(var(--studio-rail) + 12px)}
+#stepper{max-width:calc(100vw - var(--studio-rail) - 385px);z-index:32;pointer-events:none}
+#stepper>div>*{pointer-events:auto}
+#stepper #stageMenu{max-height:min(70dvh,calc(100dvh - 120px))}
+#playback{transform:translateX(-50%);left:calc(50% + var(--studio-rail)/2);max-width:calc(100vw - var(--studio-rail) - 575px)}
+#traceTicker{white-space:normal;overflow-wrap:anywhere}
+#briefCard,#focusCard{max-height:calc(100dvh - 138px);overflow:auto;overflow-wrap:anywhere}
+#focusCard{top:62px}
+#workspace:has(#vscrollWidget:not(.hidden)) #briefCard{max-height:calc(100dvh - 335px)}
+#vsRows{max-height:106px;overflow:auto}
+#vsSlider{min-width:0}
+#flowSvg{overflow:visible}
+.arch-node:focus-within .chip-fault-btn{opacity:1}
+.arch-node.is-down{animation:pulseErr 1.5s infinite}
+#studioDialog{max-width:min(680px,92vw);margin:auto;max-height:82vh;color:var(--text-1)}
+#studioDialog::backdrop{background:#020617aa}
+#dialogBody{margin-top:14px;white-space:pre-line;overflow-wrap:anywhere}
+#dialogBody input,#dialogBody button{display:block;width:100%;padding:8px;text-align:left;border-radius:8px}
+#dialogBody input,#dialogBody button:hover{background:var(--bg-panel)}
+#toast{pointer-events:none;max-width:320px}
+#cheatModal{z-index:60}
+#cheatModal table{table-layout:fixed;overflow-wrap:anywhere}
+@media(max-width:1050px){
+ #playback{max-width:52vw;left:55%}
+ #legend{bottom:75px}
+ #topStageBadge{display:none}
+}
+@media(max-width:780px){
+ #stepper{max-width:calc(100vw - var(--studio-rail) - 18px)}
+ #briefCard,#focusCard{top:215px;max-height:calc(100dvh - 340px);max-width:calc(100vw - var(--studio-rail) - 24px)}
+ #workspace:has(#vscrollWidget:not(.hidden)) #briefCard{max-height:calc(100dvh - 490px)}
+ #vscrollWidget{max-width:calc(100vw - var(--studio-rail) - 24px);bottom:106px}
+ #playback{left:calc(50% + var(--studio-rail)/2);max-width:calc(100vw - var(--studio-rail) - 20px);width:100%}
+ #zoom,#legend{bottom:66px}
+ #traceTicker{font-size:9px;max-height:38px;overflow:auto}
+ #legendBody{max-height:100px;overflow:auto}
+ #chrome>header{padding:0 6px;gap:3px}
+ #chrome #topTitle{font-size:11px;white-space:normal}
+ #chrome #btnPersona,#chrome #btnTools{padding:5px}
+}
+
+.studio .lab-links,.studio #results{display:flex;flex-wrap:wrap;gap:10px}
+.studio #results{max-height:130px;overflow:auto}
+.studio #results button,.studio #expNodes button{padding:8px 12px;background:var(--bg-panel);border:1px solid var(--border-strong);border-radius:10px}
+.studio #expNodes button{position:absolute;transform:translate(-50%,-50%);max-width:28%;overflow-wrap:anywhere}
+.studio #expNodes button[aria-pressed=true],.studio .lab-tab[aria-pressed=true],.studio #expNodes button:hover{background:var(--accent);color:white}
+.studio #expCardsWrap small{display:block;color:var(--accent-text);margin-block:6px}
+.studio #info p,.studio #info a{display:inline-block;margin:8px 8px 8px 0}
+.studio #info p{display:block}
+.studio summary{cursor:pointer}
+.studio #view-explorer .flex,.studio #view-concepts .flex{flex-wrap:wrap}
+#expSearch{background:var(--bg-panel)}
+#expMapWrap{padding:0}
+#workspace .arch-node .font-display{font-size:16px}
+#workspace .arch-node{min-height:74px;padding:6px 9px;overflow-wrap:anywhere}
+#workspace .arch-node>div:last-child{font-size:12px}
+#workspace .edge-badge{font-size:12px}
+#workspace .arch-node .chip-fault-btn{width:26px;height:23px;font-size:15px}
+#workspace .arch-node .font-mono-tech{font-size:11px}
+#workspace #btnStageDropdown,#chrome #btnTools,#chrome #btnPersona{font-size:12px}
+#chrome #leftRail .rail-label{font-size:12px}
+#chrome #leftRail{z-index:34}
+@media(max-width:620px){#expNodes button{font-size:10px;padding:4px}#workspace .lab-tab{padding:6px}}
+
+#workspace .arch-node.is-obs .font-display{font-size:14px}
+#workspace .arch-node[data-flow]{border-color:var(--hop);box-shadow:0 0 0 2px var(--hop),0 0 20px color-mix(in srgb,var(--hop) 32%,transparent)}
+#workspace .arch-node[data-flow=receive]{background:color-mix(in srgb,var(--hop) 19%,var(--bg-surface))}
+#workspace .edge-badge[data-flow]{border-color:var(--hop);color:var(--hop)}
+#flowSvg path[data-flow]{filter:drop-shadow(0 0 4px var(--hop))}
+#signalInfo p,#info p,#signalRoutes button,.signals p{margin-block:6px}
+#signalInfo,#compatibility,.signals{font-size:12px;line-height:1.55}
+#compatibility{padding:8px 10px;background:var(--sig-pub-soft);border-radius:8px;border-left:3px solid var(--sig-pub)}
+#signalRoutes button,#openSignals{text-align:left;display:block;color:var(--accent-text)}
+#dialogBody .signals{white-space:normal}
+#dialogBody .signal-choices{display:flex;flex-wrap:wrap;gap:4px}
+#dialogBody .signals button,#openSignals{display:inline-block;width:auto;max-width:100%;padding:5px 8px;background:var(--bg-panel);border-radius:7px}
+#dialogBody .signals button:is([aria-pressed=true],:hover),#dialogBody .signals [data-route]{background:var(--accent-soft);color:var(--accent-text)}
+.signals h3,.signals details,#openSignals{margin-top:14px}
+.signals [data-route]{margin:3px 10px}
+.signals pre{white-space:pre-wrap;font:11px/1.6 "JetBrains Mono",monospace}
+#signalInfo button{display:block}
+#workspace .arch-node.is-obs>div:last-child{font-size:10.5px}
+.studio #expSearch{width:228px}
+#stepper #faultActivePill{pointer-events:auto}
+
+#personaHint{display:block;color:var(--accent-text);font:12px/1.45 Inter,sans-serif;text-transform:none;letter-spacing:normal;margin-top:4px;max-width:48ch}
+
+#studioDialog>button{float:right;padding:5px 8px}
+#studioDialog>h2{font-size:16px}

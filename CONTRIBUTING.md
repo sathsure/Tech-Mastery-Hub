@@ -1,6 +1,6 @@
 # Contributing to Tech Mastery Hub
 
-Start with the [local setup](README.md#run-locally). Keep the API running for browser tests and use a second terminal at the repository root.
+Start with the [local setup](README.md#run-locally). Browser checks start a temporary server.
 
 ## Find the source before editing
 
@@ -35,26 +35,26 @@ For a worked example, compare the [Java model](ai/web/food-model.js) with the [o
 - Use meaningful labels, visible focus and readable contrast in both themes. Verify that code, tables and diagrams remain usable on narrow screens.
 - Keep existing links working when moving content. Prefer named sections such as [Java revision](http://127.0.0.1:8787/?view=library&book=java&section=sheet) for shared links. Test the shortcut back to the original page.
 
+## Add a relationship and test it
+
+Start with an isolated extension to [buildCatalog](ai/web/lab/catalog.js). The following example belongs in [playground.test.mjs](scripts/playground.test.mjs). It uses the same tuple contract as the shipped additions.
+
+```js
+test("a decoder reads JSON", () => {
+  const demo = ["decoder", "Decoder", "Adapter", "Decode input", "Reader and mapper", "json", "reads"];
+  const data = buildCatalog([demo]);
+  assert.equal(data.get("decoder").connections[0].to, "json");
+  assert.throws(() => buildCatalog([demo, demo]), /Duplicate/);
+});
+```
+
+For a real addition, check aliases and provide a primary technical source and a counterexample in the change description. Add the tuple once to the registry, adjust the test to read the permanent record, and check that both endpoints appear in Relationships. A record alone provides exploration. A simulation also needs inputs, transitions and observable results. See the [architecture guide](docs/architecture/ARCHITECTURE.md) for the distinction.
+
 ## Validate changes
 
-Run the checks relevant to your change from the repository root. Rebuild after TypeScript edits and restart the API after changing runtime code or notes loaded at startup.
+Follow [verification](README.md#verify-the-installation) from a clean checkout. Test keyboard focus, reduced motion, dark and light themes, small screens, overflow, and the three desktop sizes. Use synthetic data. Check reading positions, history and skills before and after refresh. Never recapture [protected content](scripts/protected-v1.json) just to silence a failure. Investigate changes by stable ID and review any intentional fixture revision separately.
 
-```sh
-npm --prefix ai/runtime run check
-npm --prefix ai/runtime run build
-npm --prefix ai/runtime run chat-check
-```
-
-For reader or UI changes, use Chrome and make `playwright-core` resolvable from the repository's `scripts/` directory. With the local API running, execute both browser checks.
-
-```sh
-node scripts/reader-smoke.mjs
-node scripts/hub-notebooks-smoke.mjs
-```
-
-The reader check visits all subjects and checks geometry, interactions, navigation and reduced motion. The hub check covers the catalog, interview review, résumé import and Atlas. For a quick manual comparison, open [Web foundations page 5](http://127.0.0.1:8787/?view=library&book=web-basics&page=5), turn to page 6 and expand the example. The paper and arrows should stay in place.
-
-For Atlas calculations, run `npm --prefix ai/runtime run atlas-check`. Use synthetic résumés and sample data for tests. Keep credentials, recordings and personal documents out of commits.
+Update the [delivery ledger](docs/project/IMPLEMENTATION_PROGRESS.md) and linked records with commands, actual results and pending evidence. Follow the local module's formatting. Use focused branches and pull requests for review. No branch naming rule is enforced here. The verification workflow covers automated checks. Review design and technical claims separately. Report vulnerabilities privately to the maintainers through an available private channel. Omit secrets, sensitive samples and exploit details from public issues.
 
 ## Submit a change
 

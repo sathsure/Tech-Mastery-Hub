@@ -4,17 +4,16 @@ import {cases} from "../ai/web/notebook-cases.js";
 import {guides} from "../ai/runtime/dist/guide-library.js";
 const {chromium}=createRequire(import.meta.url)("playwright-core");
 const base=process.env.TUTOR_URL||"http://127.0.0.1:8787/";
-const browser=await chromium.launch({channel:"chrome",headless:true});
+const browser=await chromium.launch({});
 try{
  const page=await browser.newPage({viewport:{width:1280,height:860},serviceWorkers:"block"});
  const errors=[];
  page.on("pageerror",e=>{errors.push(e.message);console.log(e.message)});
  page.setDefaultTimeout(9000);
- await page.goto(base);
+ await page.goto(base+"?view=home");
  await page.waitForSelector("#composer-home");
  assert.equal(await page.locator(".prompt-head,.beginner-route,.resume-shortcut").count(),0);
- await page.click("#hub-nav [data-page=brain]");
- await page.click(".brain-shelf [data-page=library]");
+ await page.click("#hub-nav [data-page=library]");
  await page.waitForSelector(".catalog-category");
  const ids=await page.locator(".catalog-category [data-book]").evaluateAll(a=>a.map(b=>b.dataset.book));
  assert.equal(new Set(ids).size,40);
@@ -43,7 +42,6 @@ try{
    await page.goto(base+"?view=library&book=java&page=3");
    await page.waitForSelector(".nb-paper");
    await page.waitForTimeout(350);
-   await page.screenshot({path:process.env.TEMP+"/reader"+width+".png"});
    assert(await page.locator("#thread").evaluate(e=>e.scrollWidth<=e.clientWidth+1));
    await page.click(".nb-turn [data-step='1']");
    await page.reload();await page.waitForSelector(".nb-paper");

@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 
 const { chromium } = createRequire(import.meta.url)("playwright-core");
-const mockUrl = "http://127.0.0.1:8787/?view=interview&q=Quiz%20me%20on%20Java";
+const mockUrl = (process.env.TUTOR_URL || "http://127.0.0.1:8787/")+"?view=interview&q=Quiz%20me%20on%20Java";
 const browser = await chromium.launch({
-  channel:"chrome", headless:true,
+  headless:true,
   args:["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"]
 });
 
@@ -158,8 +158,9 @@ try {
   await mic.click();
   await page.waitForFunction(() => window.grant);
   await page.setViewportSize({width:1366,height:820});
+  if(await page.isVisible("#studioTabs"))await page.click("#studioTabs [data-action=open-sidebar]");
   await page.click(".new-chat");
-  await page.waitForSelector(".prompts");
+  await page.waitForSelector("#composer-home #input");
   await page.evaluate(() => window.grant());
   await page.waitForFunction(() => window.pendingTrack.readyState === "ended");
   assert.ok(await mic.isHidden());

@@ -1,12 +1,12 @@
-// Applies the saved (or system) colour theme before the page draws, so there is no flash.
+// Applies the saved (or default) colour theme before the page draws, so there is no flash.
 (function () {
   var saved = null;
   try {
     saved = localStorage.getItem("tmh.theme");
   } catch {
-    saved = null; // Storage blocked: follow the system theme.
+    saved = null; // Storage blocked: follow the default theme.
   }
-  var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var dark = saved ? saved === "dark" : true;
   document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
-  document.querySelector('meta[name="theme-color"]').content = dark ? "#0b0e1a" : "#ffffff";
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#0B0F17" : "#ffffff";
 })();

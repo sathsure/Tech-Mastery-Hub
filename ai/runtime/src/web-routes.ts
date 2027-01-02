@@ -10,7 +10,9 @@
  */
 import { careerJobs } from "./career-jobs.js";
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { readFile } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
+import { createReadStream } from "node:fs";
+import { pipeline } from "node:stream/promises";
 import { dirname, extname, isAbsolute, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { rewriteImages, visualUrl } from "./chat-evidence.js";
@@ -134,32 +136,35 @@ function inside(root: string, encodedName: string): string | null {
 }
 
 // Browsers use single byte ranges to seek in the short, locally hosted lesson.
-function sendFilm(response: ServerResponse, film: Buffer, range?: string) {
+async function sendFilm(response: ServerResponse, file: string, range?: string) {
+  const {size} = await stat(file);
   response.setHeader("Accept-Ranges", "bytes");
   const match = /^bytes=(\d*)-(\d*)$/.exec(range ?? "");
-  if (!match || (!match[1] && !match[2])) {
-    response.setHeader("Content-Length", film.length);
-    return sendFile(response, 200, film, "video/mp4", "no-cache");
-  }
-  const start = match[1] ? Number(match[1]) : Math.max(0, film.length - Number(match[2]));
-  const end = match[1] && match[2] ? Math.min(Number(match[2]), film.length - 1) : film.length - 1;
+  const partial = match && (match[1] || match[2]);
+  const start = !partial ? 0 : match[1] ? Number(match[1]) : Math.max(0, size - Number(match[2]));
+  const end = match?.[1] && match[2] ? Math.min(Number(match[2]), size - 1) : size - 1;
   if (start > end) {
-    response.writeHead(416, { "Content-Range": `bytes */${film.length}` });
+    response.writeHead(416, { "Content-Range": `bytes */${size}` });
     return response.end();
   }
-  response.setHeader("Content-Range", `bytes ${start}-${end}/${film.length}`);
+  if (partial) response.setHeader("Content-Range", `bytes ${start}-${end}/${size}`);
   response.setHeader("Content-Length", end - start + 1);
-  sendFile(response, 206, film.subarray(start, end + 1), "video/mp4", "no-cache");
+  response.writeHead(partial ? 206 : 200, {
+    "content-type": "video/mp4", "cache-control": "no-cache",
+    "x-content-type-options": "nosniff", "referrer-policy": "no-referrer"
+  });
+  // A seek or navigation cancels the stream and closes its file descriptor.
+  await pipeline(createReadStream(file, {start, end}), response);
 }
 
 async function serveStatic(response: ServerResponse, file: string | null, cache: string, csp = CSP, range?: string): Promise<void> {
   const type = file ? TYPES[extname(file).toLowerCase()] : undefined;
   if (!file || !type) return sendJson(response, 404, { error: { code: "NOT_FOUND", message: "Not found." } });
   try {
-    const content = await readFile(file);
-    if (type === "video/mp4") sendFilm(response, content, range);
-    else sendFile(response, 200, content, type, cache, csp);
+    if (type === "video/mp4") await sendFilm(response, file, range);
+    else sendFile(response, 200, await readFile(file), type, cache, csp);
   } catch {
+    if (response.headersSent || response.destroyed) return;
     sendJson(response, 404, { error: { code: "NOT_FOUND", message: "Not found." } });
   }
 }
@@ -240,7 +245,10 @@ export async function handleWebRoute(request: IncomingMessage, response: ServerR
     return true;
   }
   if (path === "/" || path === "/index.html") {
-    await serveStatic(response, resolve(WEB_DIR, "index.html"), "no-cache");
+    const view = url.searchParams.get("view");
+    const workspace = view ? ["architecture", "concepts", "explorer", "brain"].includes(view)
+      : !["q", "c", "topic", "book", "section", "note", "page", "step"].some(key => url.searchParams.has(key));
+    await serveStatic(response, resolve(WEB_DIR, workspace ? (view==="concepts" && url.searchParams.has("scenario") ? "lab/index.html" : "studio/index.html") : "index.html"), "no-cache");
     return true;
   }
   if (path.startsWith("/app/")) {

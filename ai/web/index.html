@@ -15,7 +15,6 @@
   <link rel="stylesheet" href="/app/coach.css" />
   <link rel="stylesheet" href="/app/tutor.css" />
   <link rel="stylesheet" href="/app/guides.css" />
-  <link rel="stylesheet" href="/app/brain.css" />
   <link rel="stylesheet" href="/app/skills.css" />
   <link rel="stylesheet" href="/app/interview.css" />
   <link rel="stylesheet" href="/app/answer-visuals.css" />
@@ -25,6 +24,12 @@
   <link rel="stylesheet" href="/app/seminars.css" />
   <link rel="stylesheet" href="/app/layout.css" />
   <link rel="stylesheet" href="/app/video-player.css" />
+<link rel="stylesheet" href="/app/studio/reset.css">
+<link rel="stylesheet" href="/app/studio/tokens.css">
+<link rel="stylesheet" href="/app/studio/utilities.css">
+<link rel="stylesheet" href="/app/studio/canvas.css">
+<link rel="stylesheet" href="/app/studio/layout.css">
+<link rel="stylesheet" href="/app/studio/protected.css">
   <script type="module" src="/app/app.js"></script>
 <link rel="stylesheet" href="/app/notebooks.css">
   <link rel="stylesheet" href="/app/reader.css" />
@@ -157,6 +162,13 @@
         </div>
       </header>
 
+      <nav id="studioTabs" hidden aria-label="Interview workspace">
+        <button data-page="interview">Interview Studio</button>
+        <button data-page="library">Interview Notes</button>
+        <button data-atlas="overview">Career Atlas</button>
+        <button data-action="open-sidebar">History</button>
+        <button data-action="export">Download chat</button>
+      </nav>
       <section class="thread" id="thread" tabindex="-1" aria-label="Learning workspace"></section>
 
       <form class="composer" id="composer" autocomplete="off">
@@ -181,7 +193,7 @@
               <button class="tool-btn" type="button" data-action="slash" title="Commands" aria-label="Commands"><span class="slash">/</span><span class="tool-label">Commands</span></button>
               <label hidden class="topic-filter" title="Limit answers to one topic">
                 <svg class="icon"><use href="#i-filter"></use></svg>
-                <select id="topic-filter" aria-label="Topic filter"><option value="">All topics</option></select>
+                <hub-choice id="topic-filter" aria-label="Topic filter"><option value="">All topics</option></hub-choice>
               </label>
             </div>
             <button class="voice-btn" id="voice" type="button" aria-label="Speak your answer" aria-describedby="voice-status" hidden>

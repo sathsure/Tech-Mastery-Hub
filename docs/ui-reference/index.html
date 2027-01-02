@@ -1,0 +1,2611 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech Mastery Hub — End-to-End System Design &amp; What-If Evolution Simulator</title>
+
+  <!-- Fonts: Plus Jakarta Sans (Display), Inter (UI), JetBrains Mono (Code/Metrics) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ==========================================================================
+       1. CALM SLATE DESIGN TOKENS (DARK DEFAULT + CRISP LIGHT MODE)
+       ========================================================================== */
+    :root {
+      --bg-canvas: #0B0F17;
+      --bg-panel: #111827;
+      --bg-surface: #161F30;
+      --bg-elevated: rgba(30, 41, 59, 0.94);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --dot-grid: rgba(148, 163, 184, 0.11);
+
+      --accent: #6366F1;
+      --accent-soft: rgba(99, 102, 241, 0.16);
+      --accent-text: #818CF8;
+
+      --sig-sync: #10B981;
+      --sig-sync-soft: rgba(16, 185, 129, 0.15);
+      --sig-res: #38BDF8;
+      --sig-res-soft: rgba(56, 189, 248, 0.15);
+      --sig-pub: #F59E0B;
+      --sig-pub-soft: rgba(245, 158, 11, 0.16);
+      --sig-push: #A855F7;
+      --sig-push-soft: rgba(168, 85, 247, 0.18);
+      --sig-pull: #22D3EE;
+      --sig-pull-soft: rgba(34, 211, 238, 0.16);
+      --sig-ws: #14B8A6;
+      --sig-ws-soft: rgba(20, 184, 166, 0.16);
+      --sig-err: #F43F5E;
+      --sig-err-soft: rgba(244, 63, 94, 0.16);
+      --sig-obs: #64748B;
+
+      --text-1: #F3F4F6;
+      --text-2: #9CA3AF;
+      --text-3: #64748B;
+
+      --shadow-glass: 0 20px 44px -14px rgba(2, 6, 23, 0.76), 0 0 0 1px rgba(148, 163, 184, 0.14);
+      --shadow-node: 0 8px 20px -8px rgba(2, 6, 23, 0.65);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] {
+      --bg-canvas: #F8FAFC;
+      --bg-panel: #FFFFFF;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: rgba(255, 255, 255, 0.96);
+      --border-subtle: rgba(15, 23, 42, 0.10);
+      --border-strong: rgba(15, 23, 42, 0.24);
+      --dot-grid: rgba(15, 23, 42, 0.08);
+
+      --accent: #4F46E5;
+      --accent-soft: rgba(79, 70, 229, 0.10);
+      --accent-text: #4F46E5;
+
+      --sig-sync: #059669;
+      --sig-sync-soft: rgba(5, 150, 105, 0.12);
+      --sig-res: #0284C7;
+      --sig-res-soft: rgba(2, 132, 199, 0.12);
+      --sig-pub: #D97706;
+      --sig-pub-soft: rgba(217, 119, 6, 0.12);
+      --sig-push: #9333EA;
+      --sig-push-soft: rgba(147, 51, 234, 0.12);
+      --sig-pull: #0891B2;
+      --sig-pull-soft: rgba(8, 145, 178, 0.12);
+      --sig-ws: #0D9488;
+      --sig-ws-soft: rgba(13, 148, 136, 0.12);
+      --sig-err: #E11D48;
+      --sig-err-soft: rgba(225, 29, 72, 0.12);
+      --sig-obs: #64748B;
+
+      --text-1: #0F172A;
+      --text-2: #475569;
+      --text-3: #64748B;
+
+      --shadow-glass: 0 18px 40px -12px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.08);
+      --shadow-node: 0 6px 16px -6px rgba(15, 23, 42, 0.09);
+    }
+
+    /* ==========================================================================
+       2. BASE, TYPOGRAPHY & SLIM SCROLLBARS
+       ========================================================================== */
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden;
+      background: var(--bg-canvas); color: var(--text-1);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13px; line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-display { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.02em; }
+    .font-mono-tech { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    .kicker { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-3); }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 999px; }
+
+    .surface-panel { background: var(--bg-panel); border-color: var(--border-subtle); }
+    .surface-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); }
+    .surface-glass {
+      background: var(--bg-elevated);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-glass);
+    }
+    .canvas-grid {
+      background-color: var(--bg-canvas);
+      background-image: radial-gradient(var(--dot-grid) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* ==========================================================================
+       3. LEFT RAIL, NODES, EDGES & ANIMATIONS
+       ========================================================================== */
+    .left-rail { width: 60px; transition: width 220ms var(--ease); }
+    .left-rail.is-expanded { width: 224px; }
+    .rail-label { opacity: 0; width: 0; overflow: hidden; white-space: nowrap; transition: opacity 150ms var(--ease); }
+    .left-rail.is-expanded .rail-label { opacity: 1; width: auto; }
+    .rail-btn { position: relative; }
+    .rail-tooltip {
+      position: absolute; left: 54px; top: 50%; transform: translateY(-50%) translateX(-4px);
+      opacity: 0; pointer-events: none; white-space: nowrap;
+      padding: 4px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 500;
+      background: var(--bg-elevated); color: var(--text-1); box-shadow: var(--shadow-glass);
+      transition: opacity 140ms var(--ease), transform 140ms var(--ease); z-index: 60;
+    }
+    .left-rail:not(.is-expanded) .rail-btn:hover .rail-tooltip { opacity: 1; transform: translateY(-50%) translateX(0); }
+
+    #canvasViewport { cursor: grab; touch-action: none; }
+    #canvasViewport.is-panning { cursor: grabbing; }
+    #canvasWorld { transform-origin: 0 0; will-change: transform; }
+
+    /* Technology Chip */
+    .arch-node {
+      position: absolute;
+      width: 190px;
+      border-radius: 13px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-node);
+      padding: 9px 11px;
+      cursor: grab;
+      user-select: none;
+      transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease), opacity 220ms var(--ease);
+    }
+    .arch-node:active { cursor: grabbing; }
+    .arch-node:hover { border-color: var(--border-strong); }
+    .arch-node.is-selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow-node); }
+    .arch-node.is-obs { width: 178px; border-style: dashed; border-color: rgba(100, 116, 139, 0.45); }
+    .arch-node.is-obs-lit {
+      border-color: var(--accent-text) !important;
+      box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-node) !important;
+    }
+    .arch-node.is-down {
+      border-color: var(--sig-err) !important;
+      box-shadow: 0 0 0 3px var(--sig-err-soft), 0 10px 24px -8px rgba(244, 63, 94, 0.48) !important;
+    }
+    .arch-node.is-dimmed { opacity: 0.36; filter: saturate(0.45); }
+
+    /* Quick Fault Button on Chip Hover */
+    .chip-fault-btn {
+      opacity: 0;
+      transition: opacity 150ms var(--ease), transform 150ms var(--ease);
+    }
+    .arch-node:hover .chip-fault-btn,
+    .arch-node.is-selected .chip-fault-btn,
+    .arch-node.is-down .chip-fault-btn { opacity: 1; }
+
+    @keyframes pulseErr {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.45); }
+      50% { box-shadow: 0 0 0 7px rgba(244, 63, 94, 0.05); }
+    }
+    .pulse-err { animation: pulseErr 1.5s infinite; }
+
+    /* Edge Protocol Badges */
+    .edge-badge {
+      position: absolute; transform: translate(-50%, -50%);
+      padding: 2.5px 8px; border-radius: 999px;
+      font-size: 9.5px; font-family: 'JetBrains Mono', monospace; font-weight: 600;
+      background: var(--bg-panel); border: 1px solid var(--border-subtle);
+      color: var(--text-2); cursor: pointer; white-space: nowrap;
+      transition: transform 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
+      pointer-events: auto;
+    }
+    .edge-badge:hover { border-color: var(--accent); color: var(--text-1); transform: translate(-50%, -50%) scale(1.06); }
+    .edge-badge.is-pub { border-color: rgba(245, 158, 11, 0.6); color: var(--sig-pub); background: var(--bg-canvas); }
+    .edge-badge.is-push { border-color: rgba(168, 85, 247, 0.65); color: var(--sig-push); background: var(--bg-canvas); }
+    .edge-badge.is-pull { border-color: rgba(34, 211, 238, 0.65); color: var(--sig-pull); background: var(--bg-canvas); }
+    .edge-badge.is-ws { border-color: rgba(20, 184, 166, 0.70); color: var(--sig-ws); background: var(--bg-canvas); }
+    .edge-badge.is-err { border-color: rgba(244, 63, 94, 0.75); color: var(--sig-err); background: var(--bg-canvas); }
+    .edge-badge.is-dormant { opacity: 0.55; border-style: dashed; }
+
+    .focus-card { transition: transform 220ms var(--ease), opacity 180ms var(--ease); }
+    .focus-card.is-hidden { opacity: 0; transform: translateX(18px); pointer-events: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="flex h-screen w-screen overflow-hidden">
+
+  <!-- ========================================================================
+       1. SLIM COLLAPSIBLE LEFT RAIL (UNIFIED ACROSS ALL 5 VIEWS)
+       ======================================================================== -->
+  <aside id="leftRail" class="left-rail shrink-0 surface-panel border-r flex flex-col justify-between py-3 px-2.5 z-30">
+    <div class="space-y-4">
+      <div class="flex items-center justify-between px-1">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-xl shrink-0 flex items-center justify-center font-display font-bold text-xs text-white select-none" style="background: linear-gradient(135deg, #6366F1, #10B981);">TM</div>
+          <span class="rail-label font-display font-bold text-sm truncate">Tech Mastery</span>
+        </div>
+        <button id="btnToggleRail" title="Expand / Collapse Rail" class="p-1 rounded-lg hover:bg-slate-500/15 transition opacity-70 hover:opacity-100">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+
+      <nav class="flex flex-col gap-1">
+        <button data-view="playground" class="rail-btn nav-item h-10 px-2.5 rounded-xl flex items-center gap-3 transition">
+          <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4M17.5 10v4"/></svg>
+          <span class="rail-label text-xs font-medium">Architecture Playground</span>
+          <span class="rail-tooltip">Architecture Playground</span>
+        </button>
+
+        <button data-view="concepts" class="rail-btn nav-item h-10 px-2.5 rounded-xl flex items-center gap-3 transition">
+          <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          <span class="rail-label text-xs font-medium">Concept Playground</span>
+          <span class="rail-tooltip">Concept Playground</span>
+        </button>
+
+        <button data-view="explorer" class="rail-btn nav-item h-10 px-2.5 rounded-xl flex items-center gap-3 transition">
+          <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M14.2 9.8L17.5 6.5M9.8 14.2L6.5 17.5M14.2 14.2l3.3 3.3"/></svg>
+          <span class="rail-label text-xs font-medium">Technology Explorer</span>
+          <span class="rail-tooltip">Technology Explorer</span>
+        </button>
+
+        <button data-view="interviews" class="rail-btn nav-item h-10 px-2.5 rounded-xl flex items-center gap-3 transition">
+          <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span class="rail-label text-xs font-medium">Interview Preparations</span>
+          <span class="rail-tooltip">Interview Preparations</span>
+        </button>
+
+        <button data-view="references" class="rail-btn nav-item h-10 px-2.5 rounded-xl flex items-center gap-3 transition">
+          <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span class="rail-label text-xs font-medium">References</span>
+          <span class="rail-tooltip">References</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <button id="btnCmd" class="rail-btn h-10 px-2.5 rounded-xl flex items-center gap-3 hover:bg-slate-500/10 transition" style="color: var(--text-2);">
+        <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <span class="rail-label text-xs font-medium">Command <span class="font-mono-tech text-[10px] opacity-60 ml-1">⌘K</span></span>
+        <span class="rail-tooltip">Command Palette (⌘K)</span>
+      </button>
+      <button id="btnTheme" class="rail-btn h-10 px-2.5 rounded-xl flex items-center gap-3 hover:bg-slate-500/10 transition" style="color: var(--text-2);">
+        <svg id="iconMoon" class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg id="iconSun" class="w-[18px] h-[18px] shrink-0 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <span class="rail-label text-xs font-medium">Theme</span>
+        <span class="rail-tooltip">Dark / Light Mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       2. MAIN WORKSPACE COLUMN (QUIET 3-ELEMENT TOP BAR + 90% OPEN CANVAS)
+       ======================================================================== -->
+  <div class="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
+
+    <!-- Quiet 3-Element Top Bar (52px) -->
+    <header class="h-[52px] shrink-0 surface-panel border-b px-4 flex items-center justify-between gap-3 z-30">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <h1 id="topTitle" class="font-display font-bold text-[15px] truncate">Architecture Playground</h1>
+        <span id="topStageBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium" style="background: var(--accent-soft); color: var(--accent-text);">
+          Stage 1/12 · Basic App (100 Users)
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Persona Lens Switcher -->
+        <div class="relative">
+          <button id="btnPersona" class="px-2.5 py-1.5 rounded-xl border text-xs font-medium flex items-center gap-1.5 hover:bg-slate-500/10 transition" style="border-color: var(--border-subtle);">
+            <span class="w-1.5 h-1.5 rounded-full" style="background: var(--accent);"></span>
+            <span id="personaLabel">Developer</span>
+            <span class="opacity-60">▾</span>
+          </button>
+          <div id="personaMenu" class="hidden absolute right-0 top-10 w-56 surface-glass rounded-2xl p-1.5 z-50">
+            <button data-persona="beginner" class="persona-opt w-full px-2.5 py-1.5 rounded-xl text-left hover:bg-slate-500/15 transition">
+              <div class="text-xs font-semibold">Beginner</div>
+              <div class="text-[10px]" style="color:var(--text-2);">Plain-English purpose &amp; layers</div>
+            </button>
+            <button data-persona="developer" class="persona-opt w-full px-2.5 py-1.5 rounded-xl text-left hover:bg-slate-500/15 transition">
+              <div class="text-xs font-semibold">Developer</div>
+              <div class="text-[10px]" style="color:var(--text-2);">Under-the-hood, DS &amp; wire payloads</div>
+            </button>
+            <button data-persona="techlead" class="persona-opt w-full px-2.5 py-1.5 rounded-xl text-left hover:bg-slate-500/15 transition">
+              <div class="text-xs font-semibold">Tech Lead</div>
+              <div class="text-[10px]" style="color:var(--text-2);">Trade-offs, PULL vs PUSH &amp; swaps</div>
+            </button>
+            <button data-persona="manager" class="persona-opt w-full px-2.5 py-1.5 rounded-xl text-left hover:bg-slate-500/15 transition">
+              <div class="text-xs font-semibold">Manager</div>
+              <div class="text-[10px]" style="color:var(--text-2);">Team ownership, SLA &amp; blast radius</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Single Tools Dropdown (Playgrounds Only) -->
+        <div id="toolsWrap" class="relative">
+          <button id="btnTools" class="px-2.5 py-1.5 rounded-xl border text-xs font-medium hover:bg-slate-500/10 transition" style="border-color: var(--border-subtle); color: var(--text-1);">⋯ Tools</button>
+          <div id="toolsMenu" class="hidden absolute right-0 top-10 w-56 surface-glass rounded-2xl p-1.5 z-50 space-y-0.5">
+            <button id="toolCheatSheet" class="w-full px-2.5 py-1.5 rounded-lg text-left text-xs hover:bg-slate-500/15 transition">📋 Design Cheat-Sheet</button>
+            <button id="toolClearFaults" class="w-full px-2.5 py-1.5 rounded-lg text-left text-xs hover:bg-slate-500/15 transition">✓ Clear All Faults</button>
+            <button id="toolToggleObs" class="w-full px-2.5 py-1.5 rounded-lg text-left text-xs hover:bg-slate-500/15 transition flex items-center justify-between">
+              <span>📡 Telemetry Wires</span>
+              <span id="obsToggleState" class="font-mono-tech text-[10px] font-semibold" style="color: var(--sig-sync);">ON</span>
+            </button>
+            <button id="toolResetPos" class="w-full px-2.5 py-1.5 rounded-lg text-left text-xs hover:bg-slate-500/15 transition">↺ Reset Layout</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         VIEW 1: ARCHITECTURE PLAYGROUND
+         ====================================================================== -->
+    <main id="view-playground" class="view-pane flex-1 relative overflow-hidden canvas-grid">
+
+      <!-- FLOATING TOP-LEFT: SLEEK 12-STAGE CHAINED WHAT-IF STEPPER + HAPPY/ALTERNATE + STAGE TOGGLES -->
+      <div class="fixed top-[62px] left-[72px] z-20 flex flex-col gap-1.5 max-w-[calc(100vw-420px)]">
+        <div class="flex items-center gap-2 flex-wrap">
+          <!-- Compact Chained What-If Stepper: [‹] [Stage X/12: Title ▾] [›] -->
+          <div class="relative">
+            <div class="surface-glass rounded-2xl p-1 flex items-center gap-1">
+              <button id="btnPrevStage" title="Previous What-If Stage" class="w-7 h-7 rounded-xl flex items-center justify-center text-xs font-bold hover:bg-slate-500/15 transition">‹</button>
+              <button id="btnStageDropdown" class="px-2.5 py-1 rounded-xl text-[11.5px] font-semibold flex items-center gap-2 hover:bg-slate-500/15 transition">
+                <span id="stepperLabel" class="font-display">Stage 1/12 · Basic App (100 Users)</span>
+                <span class="opacity-60 text-[10px]">▾</span>
+              </button>
+              <button id="btnNextStage" title="Next What-If Stage" class="w-7 h-7 rounded-xl flex items-center justify-center text-xs font-bold hover:bg-slate-500/15 transition">›</button>
+            </div>
+
+            <!-- Grouped 12-Stage What-If Dropdown Menu -->
+            <div id="stageMenu" class="hidden absolute left-0 top-11 w-[360px] max-w-[90vw] max-h-[70vh] overflow-y-auto surface-glass rounded-2xl p-2 z-50 space-y-2">
+              <div id="stageMenuBody" class="space-y-2"></div>
+            </div>
+          </div>
+
+          <!-- ONLY 2 PATHS: Happy Path (Always Fastest) | Alternate Path -->
+          <div class="surface-glass rounded-2xl p-1 flex items-center gap-1">
+            <button id="btnPathHappy" data-path="happy" class="path-btn px-2.5 py-1 rounded-xl text-[11px] font-semibold transition">✓ Happy Path · 28ms</button>
+            <button id="btnPathAlt" data-path="alternate" class="path-btn px-2.5 py-1 rounded-xl text-[11px] font-semibold transition">⇄ Alternate Path · 64ms</button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <!-- Stage 5 Only: Cache HIT vs Cache MISS Toggle -->
+          <div id="cacheToggleWrap" class="hidden surface-glass rounded-2xl p-1 flex items-center gap-1">
+            <button id="btnCacheHit" class="px-2.5 py-1 rounded-xl text-[11px] font-semibold transition">Cache: HIT (4ms)</button>
+            <button id="btnCacheMiss" class="px-2.5 py-1 rounded-xl text-[11px] font-semibold transition">Cache: MISS → DB (28ms)</button>
+          </div>
+
+          <!-- Dynamic Rose Fault Status Pill (appears when >= 1 chip is DOWN) -->
+          <button id="faultActivePill" class="hidden surface-glass px-3 py-1.5 rounded-2xl text-[11px] font-semibold flex items-center gap-1.5 transition hover:opacity-90" style="border: 1px solid var(--sig-err); color: var(--sig-err);">
+            <span id="faultPillText">⚠ Fault Active · HTTP 503</span>
+            <span class="underline opacity-85 ml-1">(Clear Faults)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- FLOATING TOP-RIGHT: NON-TRUNCATED ARCHITECTURE BRIEF (AUTO-COLLAPSES WHEN FOCUS CARD OPENS) -->
+      <aside id="briefCard" class="fixed top-[62px] right-4 z-20 w-[340px] max-w-[92vw] surface-glass rounded-2xl p-3.5 space-y-2.5">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span id="briefPathPill" class="font-mono-tech text-[9.5px] font-semibold px-2 py-0.5 rounded-full">✓ HAPPY PATH</span>
+              <span id="briefKpi" class="font-mono-tech text-[10.5px]" style="color: var(--text-2);">42ms · 100/s · 200 OK</span>
+            </div>
+            <h2 id="briefPattern" class="font-display font-bold text-[13.5px] mt-1 leading-snug">3-Tier Modular Monolith</h2>
+          </div>
+          <button id="btnToggleBrief" title="Collapse / Expand Brief" class="p-1 rounded-lg hover:bg-slate-500/15 text-xs opacity-75 hover:opacity-100 shrink-0">▾</button>
+        </div>
+
+        <div id="briefBody" class="space-y-2.5 text-[11.5px] leading-relaxed">
+          <div class="p-2.5 rounded-xl" style="background: var(--bg-canvas); border: 1px solid var(--border-subtle);">
+            <div class="kicker mb-0.5">Problem → Solution</div>
+            <div id="briefProbSol" style="color: var(--text-1);"></div>
+          </div>
+
+          <div>
+            <div class="kicker mb-1">Key Data Structures (Where Used)</div>
+            <ul id="briefDSList" class="space-y-1 text-[11px]" style="color: var(--text-2);"></ul>
+          </div>
+
+          <div class="pt-1.5 border-t space-y-1 text-[10.5px]" style="border-color: var(--border-subtle);">
+            <div class="kicker">System-Wide Monitoring (All Tiers)</div>
+            <div><strong style="color: var(--accent-text);">Traces:</strong> <span style="color: var(--text-2);">All Tiers → OTel Collector → Jaeger</span></div>
+            <div><strong style="color: var(--accent-text);">Metrics:</strong> <span style="color: var(--text-2);">Exporters + JVM + Broker Lag → Prometheus &amp; Grafana</span></div>
+            <div><strong style="color: var(--accent-text);">Logs:</strong> <span style="color: var(--text-2);">Gateway + Services + DB → Splunk / ELK</span></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- STAGE 6 ONLY: COLLAPSIBLE 1M-ROW VIRTUAL SCROLL PREVIEW (BOTTOM-RIGHT ABOVE ZOOM) -->
+      <div id="vscrollWidget" class="hidden fixed right-4 bottom-[66px] z-20 w-[290px] surface-glass rounded-2xl p-3 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="kicker" style="color: var(--sig-sync);">1M-Row Virtual Scroll</span>
+          <span class="font-mono-tech text-[9.5px] px-1.5 py-0.5 rounded-full" style="background: var(--sig-sync-soft); color: var(--sig-sync);">15 / 1,000,000 DOM</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="vsSlider" type="range" min="1" max="999996" value="1" class="flex-1 accent-emerald-500 cursor-pointer" />
+          <span id="vsRowNum" class="font-mono-tech text-[10.5px] font-semibold w-16 text-right">#1</span>
+        </div>
+        <div id="vsRows" class="rounded-xl p-1.5 space-y-1 font-mono-tech text-[10px]" style="background: var(--bg-canvas); border: 1px solid var(--border-subtle);"></div>
+      </div>
+
+      <!-- INFINITE PANNABLE / ZOOMABLE / CHIP-DRAGGABLE CANVAS -->
+      <div id="canvasViewport" class="w-full h-full relative overflow-hidden">
+        <div id="canvasWorld" class="absolute top-0 left-0" style="width: 1960px; height: 860px;">
+
+          <!-- Subtle Tier Guides -->
+          <div class="pointer-events-none opacity-40">
+            <div class="absolute top-[16px] left-[40px] kicker">Tier 1 · Client &amp; Browser</div>
+            <div class="absolute top-[16px] left-[500px] kicker">Tier 2 · Edge, LB &amp; Gateway</div>
+            <div class="absolute top-[16px] left-[950px] kicker">Tier 3 · Services &amp; Brokers</div>
+            <div class="absolute top-[16px] left-[1420px] kicker">Tier 4 · Workers, Cache &amp; DB</div>
+          </div>
+
+          <!-- Dedicated Bottom Observability Lane -->
+          <div id="obsLaneBg" class="absolute left-[40px] top-[585px] w-[1820px] h-[160px] rounded-2xl border border-dashed pointer-events-none flex items-start justify-between px-4 pt-2.5" style="border-color: rgba(100, 116, 139, 0.36); background: rgba(99, 102, 241, 0.025);">
+            <span class="kicker" style="color: var(--accent-text);">📡 System-Wide Observability Lane (Hover any telemetry node to illuminate ALL monitored tiers)</span>
+            <span class="font-mono-tech text-[10px]" style="color: var(--text-3);">All Active Tiers ──(OTLP)──▶ OpenTelemetry Collector ──▶ Jaeger · Prometheus+Grafana · Splunk/ELK</span>
+          </div>
+
+          <!-- SVG Connectors & 60FPS Animated Packets -->
+          <svg id="flowSvg" class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1960 860">
+            <defs>
+              <marker id="arrSync" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/></marker>
+              <marker id="arrRes" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/></marker>
+              <marker id="arrPub" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/></marker>
+              <marker id="arrPush" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#A855F7"/></marker>
+              <marker id="arrPull" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/></marker>
+              <marker id="arrWs" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#14B8A6"/></marker>
+              <marker id="arrErr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#F43F5E"/></marker>
+              <marker id="arrObs" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#818CF8"/></marker>
+              <marker id="arrDormant" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/></marker>
+            </defs>
+            <g id="svgObsPaths"></g>
+            <g id="svgDormantPaths"></g>
+            <g id="svgMainPaths"></g>
+            <g id="svgErrorPaths"></g>
+            <g id="svgObsPackets"></g>
+            <g id="svgPackets"></g>
+          </svg>
+
+          <!-- HTML Technology Chips -->
+          <div id="nodesLayer" class="absolute inset-0"></div>
+
+          <!-- Clickable Protocol Edge Badges -->
+          <div id="edgesLayer" class="absolute inset-0 pointer-events-none"></div>
+        </div>
+      </div>
+
+      <!-- FLOATING EDGE WIRETAP POPOVER -->
+      <div id="wiretapCard" class="hidden fixed z-40 surface-glass rounded-2xl p-3 w-[310px]">
+        <div class="flex items-center justify-between mb-1">
+          <span id="wtTag" class="font-mono-tech text-[9.5px] font-semibold px-2 py-0.5 rounded-full">HTTPS</span>
+          <button id="btnCloseWt" class="text-xs opacity-60 hover:opacity-100">✕</button>
+        </div>
+        <div id="wtMode" class="text-[10.5px] font-semibold mb-0.5" style="color: var(--accent-text);"></div>
+        <div id="wtMeta" class="text-[11px] font-medium mb-1.5" style="color: var(--text-2);"></div>
+        <pre id="wtBody" class="font-mono-tech text-[10.5px] p-2 rounded-xl overflow-x-auto leading-relaxed whitespace-pre-wrap" style="background: var(--bg-canvas); border: 1px solid var(--border-subtle);"></pre>
+      </div>
+
+      <!-- ON-DEMAND FLOATING CHIP FOCUS CARD (AUTO-COLLAPSES BRIEF CARD SO ZERO OVERLAP) -->
+      <aside id="focusCard" class="focus-card is-hidden fixed right-4 top-[116px] w-[340px] max-w-[92vw] surface-glass rounded-2xl p-3.5 z-30 space-y-2.5 max-h-[calc(100vh-190px)] overflow-y-auto">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <h3 id="fcName" class="font-display font-bold text-sm">Spring Boot</h3>
+              <span id="fcWrittenIn" class="font-mono-tech text-[9.5px] px-1.5 py-0.5 rounded" style="background: var(--accent-soft); color: var(--accent-text);">Written in: Java</span>
+            </div>
+            <div id="fcKind" class="text-[11px] mt-0.5" style="color: var(--text-2);">Application Framework</div>
+          </div>
+          <button id="btnCloseFocus" class="p-1 rounded-lg hover:bg-slate-500/15 text-xs opacity-70 hover:opacity-100">✕</button>
+        </div>
+
+        <!-- Accurate Technical Taxonomy -->
+        <div class="p-2.5 rounded-xl space-y-1.5 text-[11px]" style="background: var(--bg-canvas); border: 1px solid var(--border-subtle);">
+          <div><span class="kicker block text-[9px]">Under the Hood</span><span id="fcUnderHood" style="color: var(--text-1);"></span></div>
+          <div><span class="kicker block text-[9px]">Data Structure</span><span id="fcDS" class="font-mono-tech text-[10.5px]" style="color: var(--accent-text);"></span></div>
+          <div><span class="kicker block text-[9px]">Monitored By</span><span id="fcMon" class="font-mono-tech text-[10.5px]" style="color: var(--text-2);"></span></div>
+        </div>
+
+        <!-- 3 Instant Action Buttons -->
+        <div class="grid grid-cols-3 gap-1.5">
+          <button id="fcBtnSwap" class="py-1.5 px-2 rounded-xl border text-[11px] font-medium hover:bg-slate-500/10 transition" style="border-color: var(--border-subtle);">⇄ Swap</button>
+          <button id="fcBtnFault" class="py-1.5 px-2 rounded-xl border text-[11px] font-semibold transition" style="border-color: var(--border-subtle);">⚡ Fault</button>
+          <button id="fcBtnXray" class="py-1.5 px-2 rounded-xl border text-[11px] font-medium hover:bg-slate-500/10 transition" style="border-color: var(--border-subtle);">🔬 Inside</button>
+        </div>
+
+        <!-- Bidirectional Swap Tray (Always includes original tech + Restore button) -->
+        <div id="fcSwapTray" class="hidden space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="kicker">Swap Within Family</span>
+            <button id="fcBtnRestore" class="hidden font-mono-tech text-[10px] px-2 py-0.5 rounded-full font-semibold" style="background: var(--accent-soft); color: var(--accent-text);">↺ Restore Original</button>
+          </div>
+          <div id="fcSwapList" class="space-y-1"></div>
+        </div>
+
+        <!-- Inline X-Ray Pipeline -->
+        <div id="fcXrayTray" class="hidden p-2 rounded-xl font-mono-tech text-[10.5px]" style="background: var(--bg-canvas); border: 1px dashed var(--accent); color: var(--text-2);"></div>
+
+        <!-- 1 Persona-Tailored Insight Block -->
+        <div class="p-2.5 rounded-xl text-[11px]" style="background: var(--accent-soft); border: 1px solid rgba(99, 102, 241, 0.25);">
+          <div id="fcPersonaTitle" class="kicker mb-0.5" style="color: var(--accent-text);">Developer Lens</div>
+          <div id="fcPersonaBody" style="color: var(--text-1);"></div>
+        </div>
+      </aside>
+
+      <!-- BOTTOM-LEFT COMPACT VISUAL FLOW LEGEND (COLLAPSIBLE) -->
+      <div class="fixed bottom-4 left-[72px] z-20 surface-glass rounded-2xl px-3 py-2 text-[10px] max-w-[260px]">
+        <button id="btnToggleLegend" class="w-full flex items-center justify-between gap-2 font-semibold">
+          <span class="kicker">Flow Legend</span>
+          <span id="legendChev" class="opacity-70">▾</span>
+        </button>
+        <div id="legendBody" class="mt-1.5 grid grid-cols-2 gap-x-3 gap-y-1 font-mono-tech">
+          <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:var(--sig-sync);"></span><span>Sync Req</span></div>
+          <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:var(--sig-res);"></span><span>Response</span></div>
+          <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm" style="background:var(--sig-pub);"></span><span>■ Publish</span></div>
+          <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full ring-2 ring-purple-500/50" style="background:var(--sig-push);"></span><span>⚡ Broker PUSH</span></div>
+          <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:var(--sig-pull);"></span><span>◀ Consumer PULL</span></div>
+          <div class="flex items-center gap-1.5"><span class="text-[10px] font-bold" style="color:var(--sig-ws);">⇄</span><span>WebSocket</span></div>
+          <div class="flex items-center gap-1.5"><span class="text-[10px] font-bold" style="color:var(--sig-err);">▲</span><span>Fault Error</span></div>
+        </div>
+      </div>
+
+      <!-- BOTTOM-CENTER FLOATING PLAYBACK CAPSULE -->
+      <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-20 surface-glass rounded-2xl px-3 py-1.5 flex items-center gap-2 max-w-[46vw]">
+        <button id="btnPlayPause" title="Play / Pause (Space)" class="w-7 h-7 rounded-xl text-xs font-bold text-white flex items-center justify-center transition hover:opacity-95 shrink-0" style="background: var(--accent);">❚❚</button>
+        <button id="btnStepBack" title="Previous Hop" class="p-1 rounded-lg hover:bg-slate-500/15 transition text-xs">⏮</button>
+        <button id="btnStepFwd" title="Next Hop" class="p-1 rounded-lg hover:bg-slate-500/15 transition text-xs">⏭</button>
+        <button id="btnSpeed" class="px-2 py-0.5 rounded-lg border font-mono-tech text-[10.5px] hover:bg-slate-500/15 transition shrink-0" style="border-color: var(--border-subtle); color: var(--text-2);">1x</button>
+        <div class="h-4 w-px opacity-20 shrink-0" style="background: var(--text-2);"></div>
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span id="traceDot" class="w-2 h-2 rounded-full shrink-0" style="background: var(--sig-sync);"></span>
+          <span id="traceTicker" class="font-mono-tech text-[11px] truncate">Hop 1 · Angular → Angular HttpClient</span>
+        </div>
+      </div>
+
+      <!-- BOTTOM-RIGHT ZOOM HUD (- | Fit | + | 100%) -->
+      <div class="fixed bottom-4 right-4 z-20 surface-glass rounded-2xl p-1 flex items-center gap-0.5 font-mono-tech text-[11px]">
+        <button id="btnZoomOut" class="px-2 py-1 rounded-xl hover:bg-slate-500/15 transition" title="Zoom Out">−</button>
+        <button id="btnZoomFit" class="px-2 py-1 rounded-xl hover:bg-slate-500/15 transition" title="Auto-Fit">Fit</button>
+        <button id="btnZoomIn" class="px-2 py-1 rounded-xl hover:bg-slate-500/15 transition" title="Zoom In">+</button>
+        <button id="btnZoomReset" class="px-2 py-1 rounded-xl hover:bg-slate-500/15 transition opacity-80 hover:opacity-100" title="Reset Zoom">100%</button>
+      </div>
+    </main>
+
+    <!-- ======================================================================
+         VIEW 2: CONCEPT PLAYGROUND (B+ TREE, BLOOM FILTER, CACHE HIT/MISS)
+         ====================================================================== -->
+    <main id="view-concepts" class="view-pane hidden flex-1 overflow-y-auto p-6 canvas-grid">
+      <div class="max-w-4xl mx-auto space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="kicker" style="color: var(--accent-text);">Interactive Data Structure Micro-Labs</div>
+            <h2 class="font-display font-bold text-xl">Concept Playground</h2>
+          </div>
+          <div class="flex p-1 rounded-2xl border gap-1" style="background: var(--bg-panel); border-color: var(--border-subtle);">
+            <button data-lab="btree" class="lab-tab px-3 py-1 rounded-xl text-xs font-medium transition">B+ Tree Index</button>
+            <button data-lab="lru" class="lab-tab px-3 py-1 rounded-xl text-xs font-medium transition">Cache Hit / Miss (LRU)</button>
+            <button data-lab="bloom" class="lab-tab px-3 py-1 rounded-xl text-xs font-medium transition">Bloom Filter</button>
+          </div>
+        </div>
+
+        <div id="lab-btree" class="lab-pane surface-card rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div><span class="kicker">MariaDB InnoDB · O(log N) vs Full Scan O(N)</span><div class="font-display font-bold text-sm">B+ Tree Clustered Index Seek</div></div>
+            <button onclick="runBtreeSeek()" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-white" style="background:var(--accent);">▶ Seek Order #482</button>
+          </div>
+          <div class="space-y-2.5 py-2 text-center font-mono-tech text-xs">
+            <div id="bt0" class="inline-block px-4 py-2 rounded-xl border transition" style="background:var(--bg-canvas);border-color:var(--border-subtle);">Root Node [1 .. 1,000,000]</div>
+            <div class="flex justify-center gap-4">
+              <div id="bt1" class="px-3 py-1.5 rounded-xl border transition" style="background:var(--bg-canvas);border-color:var(--border-subtle);">Internal [1 .. 500,000]</div>
+              <div class="px-3 py-1.5 rounded-xl border opacity-35" style="background:var(--bg-canvas);border-color:var(--border-subtle);">Internal [500,001 .. 1M]</div>
+            </div>
+            <div id="bt2" class="inline-block px-3 py-1.5 rounded-xl border transition" style="background:var(--bg-canvas);border-color:var(--border-subtle);">Leaf Page #12 → Row #482 (3 hops · 2.1ms vs 820ms table scan)</div>
+          </div>
+        </div>
+
+        <div id="lab-lru" class="lab-pane hidden surface-card rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div><span class="kicker">Hash Table + Doubly-Linked List (Capacity: 4)</span><div class="font-display font-bold text-sm">Redis Cache-Aside Hit / Miss &amp; LRU Eviction</div></div>
+            <div class="flex gap-1.5 flex-wrap">
+              <button onclick="lruAccess('order:101')" class="px-2.5 py-1 rounded-lg border text-xs font-mono-tech hover:bg-slate-500/15" style="border-color:var(--border-subtle);">GET 101</button>
+              <button onclick="lruAccess('order:202')" class="px-2.5 py-1 rounded-lg border text-xs font-mono-tech hover:bg-slate-500/15" style="border-color:var(--border-subtle);">GET 202</button>
+              <button onclick="lruAccess('order:303')" class="px-2.5 py-1 rounded-lg border text-xs font-mono-tech hover:bg-slate-500/15" style="border-color:var(--border-subtle);">GET 303</button>
+              <button onclick="lruAccess('order:505')" class="px-2.5 py-1 rounded-lg text-xs font-mono-tech text-white" style="background:var(--accent);">GET 505 (Miss → Evict)</button>
+            </div>
+          </div>
+          <div id="lruSlots" class="flex items-center gap-2.5 flex-wrap"></div>
+          <div id="lruStatus" class="font-mono-tech text-xs" style="color:var(--text-2);">Click any key to watch O(1) HashMap lookup + Doubly-Linked List Head promotion.</div>
+        </div>
+
+        <div id="lab-bloom" class="lab-pane hidden surface-card rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div><span class="kicker">Probabilistic Bit Array (16 bits · 2 Hashes)</span><div class="font-display font-bold text-sm">Bloom Filter (Skip Unnecessary DB Lookups)</div></div>
+            <div class="flex gap-1.5">
+              <input id="bloomInput" type="text" placeholder="user_42" value="user_42" class="w-28 px-2.5 py-1 rounded-lg border bg-transparent font-mono-tech text-xs outline-none" style="border-color:var(--border-subtle);" />
+              <button onclick="bloomAdd()" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-white" style="background:var(--accent);">Insert</button>
+              <button onclick="bloomCheck()" class="px-2.5 py-1 rounded-lg border text-xs font-semibold" style="border-color:var(--border-subtle);">Check</button>
+            </div>
+          </div>
+          <div id="bloomBits" class="grid grid-cols-8 sm:grid-cols-16 gap-1.5 font-mono-tech text-xs"></div>
+          <div id="bloomMsg" class="font-mono-tech text-xs" style="color:var(--text-2);">0 bit = Definitely NOT in DB (skip disk read). All 1s = Possibly in DB (verify).</div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ======================================================================
+         VIEW 3: TECHNOLOGY EXPLORER
+         ====================================================================== -->
+    <main id="view-explorer" class="view-pane hidden flex-1 overflow-y-auto p-6 canvas-grid">
+      <div class="max-w-4xl mx-auto space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div><div class="kicker" style="color: var(--accent-text);">Ecosystem Knowledge Graph</div><h2 id="expTitle" class="font-display font-bold text-xl">Spring Boot</h2></div>
+          <div class="flex items-center gap-2">
+            <div class="flex p-0.5 rounded-xl border" style="background: var(--bg-panel); border-color: var(--border-subtle);">
+              <button id="expBtnMap" class="px-3 py-1 rounded-lg text-xs font-medium transition">Visual Map</button>
+              <button id="expBtnCards" class="px-3 py-1 rounded-lg text-xs font-medium transition">Relationships</button>
+            </div>
+            <input id="expSearch" type="text" placeholder="Search (Spring Boot, Kafka, RabbitMQ)..." class="w-56 px-3 py-1.5 rounded-xl text-xs border bg-transparent outline-none focus:border-indigo-500" style="border-color: var(--border-subtle);" />
+          </div>
+        </div>
+        <div id="expMapWrap" class="surface-card rounded-2xl p-5 relative overflow-hidden" style="height: 360px;">
+          <svg id="expSvg" class="absolute inset-0 w-full h-full pointer-events-none"></svg>
+          <div id="expNodes" class="relative w-full h-full"></div>
+        </div>
+        <div id="expCardsWrap" class="hidden grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
+      </div>
+    </main>
+
+    <!-- ======================================================================
+         VIEW 4: INTERVIEW PREPARATIONS (2-COLUMN STUDIO)
+         ====================================================================== -->
+    <main id="view-interviews" class="view-pane hidden flex-1 overflow-y-auto p-6 canvas-grid">
+      <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-5">
+        <div class="md:col-span-7 space-y-4">
+          <div onclick="showToast('Imported 6 skills from résumé locally')" class="surface-card rounded-2xl p-5 border-dashed border-2 text-center cursor-pointer hover:border-indigo-500/60 transition">
+            <div class="text-sm font-semibold">Drop résumé or click to detect skills</div>
+            <div class="text-xs mt-0.5" style="color: var(--text-2);">Local browser parsing · PDF, DOCX, TXT</div>
+          </div>
+          <div class="surface-card rounded-2xl p-4 space-y-3">
+            <div class="kicker">Selected Skills (<span id="ivCount">6</span>)</div>
+            <div id="ivSkillsWrap" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+        <div class="md:col-span-5">
+          <div class="surface-card rounded-2xl p-5 space-y-4 sticky top-4">
+            <div class="kicker">Mock Interview Studio</div>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button data-dur="30" class="iv-dur py-1.5 rounded-xl border text-xs font-mono-tech transition" style="border-color: var(--border-subtle);">30m</button>
+              <button data-dur="45" class="iv-dur py-1.5 rounded-xl border text-xs font-mono-tech transition" style="border-color: var(--border-subtle);">45m</button>
+              <button data-dur="60" class="iv-dur py-1.5 rounded-xl border text-xs font-mono-tech transition" style="border-color: var(--border-subtle);">60m</button>
+            </div>
+            <div class="p-2.5 rounded-xl font-mono-tech text-[11px]" style="background: var(--bg-canvas); color: var(--text-2);">10m Experience · 15m Coding · 20m System Design</div>
+            <button onclick="showToast('Mock Interview session started!')" class="w-full py-2.5 rounded-xl text-xs font-semibold text-white transition hover:opacity-95" style="background: var(--accent);">Start Mock Interview →</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ======================================================================
+         VIEW 5: REFERENCES
+         ====================================================================== -->
+    <main id="view-references" class="view-pane hidden flex-1 overflow-y-auto p-6 canvas-grid">
+      <div class="max-w-3xl mx-auto space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div><div class="kicker" style="color: var(--accent-text);">Curated Engineering Tracks</div><h2 class="font-display font-bold text-xl">References &amp; Video Library</h2></div>
+          <div class="flex p-0.5 rounded-xl border" style="background: var(--bg-panel); border-color: var(--border-subtle);">
+            <button class="px-3 py-1 rounded-lg text-xs font-medium text-white" style="background: var(--accent);">Video Library</button>
+            <button onclick="showToast('Course Chapters synced')" class="px-3 py-1 rounded-lg text-xs font-medium" style="color: var(--text-2);">Course Chapters</button>
+          </div>
+        </div>
+        <div id="refTracks" class="space-y-3"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- DESIGN CHEAT-SHEET MODAL -->
+  <div id="cheatModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(2, 6, 23, 0.72); backdrop-filter: blur(5px);">
+    <div class="surface-glass w-full max-w-5xl max-h-[85vh] rounded-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b flex items-center justify-between gap-3" style="border-color: var(--border-subtle);">
+        <div>
+          <div class="kicker" style="color: var(--accent-text);">Full Architecture Design Cheat-Sheet</div>
+          <h3 id="cheatTitle" class="font-display font-bold text-base">Stage 1 · Happy Path</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btnCopyCheat" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-white" style="background: var(--accent);">Copy Markdown</button>
+          <button id="btnCloseCheat" class="px-2.5 py-1.5 rounded-xl border text-xs hover:bg-slate-500/15" style="border-color: var(--border-subtle);">✕</button>
+        </div>
+      </div>
+      <div class="p-4 overflow-auto">
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="border-b" style="border-color: var(--border-subtle); color: var(--text-3);">
+              <th class="py-2 pr-3">Component</th>
+              <th class="py-2 pr-3">Kind</th>
+              <th class="py-2 pr-3">Written In</th>
+              <th class="py-2 pr-3">Under the Hood</th>
+              <th class="py-2 pr-3">Data Structure</th>
+              <th class="py-2">Monitored By</th>
+            </tr>
+          </thead>
+          <tbody id="cheatBody" class="divide-y" style="border-color: var(--border-subtle);"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMAND PALETTE (Cmd/Ctrl + K) -->
+  <div id="cmdModal" class="hidden fixed inset-0 z-50 flex items-start justify-center pt-[14vh] px-4" style="background: rgba(2, 6, 23, 0.62); backdrop-filter: blur(4px);">
+    <div class="surface-glass w-full max-w-md rounded-2xl overflow-hidden">
+      <div class="p-3 border-b flex items-center gap-2" style="border-color: var(--border-subtle);">
+        <input id="cmdInput" type="text" placeholder="Jump to Stage 1–7, Cache HIT/MISS, or View..." class="flex-1 bg-transparent text-sm outline-none" />
+        <kbd class="font-mono-tech text-[10px] px-1.5 py-0.5 rounded border opacity-60" style="border-color: var(--border-subtle);">ESC</kbd>
+      </div>
+      <div id="cmdList" class="p-2 max-h-72 overflow-y-auto space-y-1"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed bottom-16 right-4 z-50 surface-glass px-3.5 py-2 rounded-xl text-xs font-medium" style="border-left: 3px solid var(--accent);"></div>
+
+  <!-- ========================================================================
+       APPLICATION ENGINE
+       ======================================================================== -->
+  <script>
+    const state = {
+      view: 'playground',
+      persona: 'developer',
+      theme: 'dark',
+      railExpanded: false,
+      stage: 1,
+      path: 'happy',        // ALWAYS 'happy' by default; only 'happy' | 'alternate'
+      cacheMode: 'hit',     // Stage 5: 'hit' | 'miss'
+      showObs: true,
+      obsHighlight: false,
+      briefCollapsed: false,
+      legendCollapsed: false,
+      selectedNode: null,
+      faultedNodes: new Set(), // Active DOWN node IDs in current stage
+      swappedNodes: {},        // key `${stage}_${path}_${nodeId}` -> catalogId
+      customPos: {},
+      zoom: 0.72, panX: 30, panY: 118,
+      playing: true, speed: 1, hopIndex: 0, hopProgress: 0, lastFrame: 0,
+      activeLab: 'btree', lru: ['order:101','order:202','order:303'], bloom: new Array(16).fill(0),
+      expCenter: 'Spring Boot', expView: 'map',
+      ivDur: 45, ivSkills: new Set(['Java','Spring Boot','Angular','Kafka','RabbitMQ','Redis'])
+    };
+
+    /* ------------------------------------------------------------------------
+       1. CANONICAL BIDIRECTIONAL SWAP FAMILIES & ACCURATE TAXONOMY CATALOG
+       ------------------------------------------------------------------------ */
+    const SWAP_FAMILIES = {
+      frontend: ['angular', 'react', 'vue'],
+      gateway:  ['nginx', 'kong', 'envoy'],
+      backend:  ['spring', 'quarkus', 'nestjs'],
+      orm:      ['hibernate', 'springjdbc', 'jooq'],
+      broker:   ['kafka', 'rabbitmq', 'sqs', 'pulsar'],
+      cache:    ['redis', 'memcached', 'valkey'],
+      db:       ['mariadb', 'postgres', 'oracle'],
+      vector:   ['qdrant', 'milvus', 'pinecone']
+    };
+
+    const CATALOG = {
+      // Frontend
+      angular:    { fam:'frontend', name:'Angular', kind:'Frontend SPA Framework', writtenIn:'TypeScript', underHood:'RxJS Observables + Signals/Zone.js + Browser DOM', ds:'Component & DOM Tree', mon:'OTel Web SDK (Browser RUM Traces) → Jaeger', xray:'Template → Component → Signals → Real DOM' },
+      react:      { fam:'frontend', name:'React', kind:'Frontend UI Library', writtenIn:'JavaScript / TypeScript', underHood:'React Fiber Reconciler + Virtual DOM Diffing', ds:'Fiber Tree (Linked List)', mon:'OTel Web SDK → Jaeger', xray:'JSX → Fiber Reconciler → Commit Phase → DOM' },
+      vue:        { fam:'frontend', name:'Vue', kind:'Progressive Frontend Framework', writtenIn:'TypeScript', underHood:'Proxy-Based Fine-Grained Reactivity + Virtual DOM', ds:'Reactive Dependency Graph', mon:'OTel Web SDK → Jaeger', xray:'Template → Proxy Track → Patch DOM' },
+      httpclient: { name:'Angular HttpClient', kind:'HTTP Client Library (@angular/common/http)', writtenIn:'TypeScript', underHood:'RxJS Observables + Browser Fetch/XHR + Interceptors', ds:'Interceptor Chain (Pipeline)', mon:'OTel W3C traceparent propagation', xray:'HttpClient.get() → Auth Interceptor → Fetch API' },
+
+      // Gateways & LBs
+      nginx:   { fam:'gateway', name:'NGINX', kind:'Reverse Proxy / Load Balancer', writtenIn:'C', underHood:'Event-Driven Non-Blocking Epoll Worker Loop', ds:'Red-Black Tree / Upstream Ring', mon:'NGINX VTS Exporter → Prometheus + Splunk', xray:'Epoll Loop → TLS → L7 Route → Upstream', faultHttp:'HTTP 503 Service Unavailable (Gateway Down)' },
+      kong:    { fam:'gateway', name:'Kong API Gateway', kind:'API Gateway & Rate Limiter', writtenIn:'Lua / C (OpenResty)', underHood:'NGINX + LuaJIT Plugin Pipeline (JWT, Rate Limit)', ds:'Radix Tree Router + Token Bucket', mon:'Kong OTel + Prometheus Plugin', xray:'Client Req → JWT Plugin → Rate Limit → Route', faultHttp:'HTTP 503 Service Unavailable (Gateway Down)' },
+      envoy:   { fam:'gateway', name:'Envoy Proxy', kind:'Cloud-Native L7 Service Proxy', writtenIn:'C++', underHood:'Multi-Threaded Event Loop + xDS Dynamic Config', ds:'Weighted Round-Robin Ring', mon:'Envoy OTel + Stats → Prometheus', xray:'Listener → HTTP Filter Chain → Cluster LB', faultHttp:'HTTP 503 Service Unavailable (Gateway Down)' },
+      bff:     { name:'BFF (HttpOnly Cookie)', kind:'Backend-for-Frontend Auth Proxy', writtenIn:'Java / TypeScript', underHood:'Terminates OAuth2/OIDC tokens server-side, issues HttpOnly SameSite Cookie', ds:'Session Cookie Map + CSRF Token', mon:'OTel BFF Spans → Jaeger', xray:'Cookie Extract → Redis Session → Forward JWT', faultHttp:'HTTP 401 Unauthorized (BFF Session Proxy Down)' },
+      cdn:     { name:'CloudFront CDN', kind:'Global Edge Cache & CDN', writtenIn:'C / Rust (Edge PoPs)', underHood:'Anycast Edge PoPs caching static assets & edge responses near users', ds:'Edge LRU Cache + Anycast Routing Table', mon:'CloudFront Real-Time Logs → Splunk', xray:'User → Nearest PoP → Edge Cache HIT/Forward', faultHttp:'HTTP 503 Service Unavailable (Edge PoP Down)' },
+      geodns:  { name:'Route 53 Geo-DNS', kind:'Latency-Based Anycast DNS', writtenIn:'C / Go (AWS)', underHood:'Routes client DNS lookup to lowest-RTT healthy regional cluster', ds:'Geo-IP Prefix Trie + Health Check Map', mon:'Route 53 Health Checks → Grafana', xray:'DNS Query → Geo-IP Lookup → Nearest Region IP', faultHttp:'HTTP 503 Service Unavailable (DNS Route Failed)' },
+      wsgw:    { name:'WebSocket Gateway', kind:'Stateful Bi-Directional Gateway', writtenIn:'Go / Java (Netty)', underHood:'Upgrades HTTP/1.1 to persistent full-duplex TCP WebSocket frames', ds:'Concurrent Connection Registry Map (50K+ sockets)', mon:'Netty Socket Gauge → Prometheus', xray:'HTTP Upgrade → Persistent Frame Loop ↔ Client', faultHttp:'HTTP 503 Service Unavailable (WS Gateway Down)' },
+
+      // Backend & Services
+      spring:      { fam:'backend', name:'Spring Boot', kind:'Application Framework', writtenIn:'Java', underHood:'Spring Framework + Embedded Tomcat (Servlet API) + JVM', ds:'IoC Bean HashMap + Thread Pool Queue', mon:'OTel Java Agent + Micrometer → Jaeger/Prom', xray:'Tomcat → Security Filter → Controller → Service', faultHttp:'HTTP 502 Bad Gateway' },
+      quarkus:     { fam:'backend', name:'Quarkus', kind:'Cloud-Native JVM Framework', writtenIn:'Java', underHood:'Build-Time DI + Vert.x Reactive Event Loop + GraalVM', ds:'Reactive Event Queue', mon:'OTel Extension + Micrometer', xray:'Vert.x Loop → CDI Bean → Native Binary', faultHttp:'HTTP 502 Bad Gateway' },
+      nestjs:      { fam:'backend', name:'Node.js / NestJS', kind:'Backend TypeScript Framework', writtenIn:'TypeScript / C++ (V8)', underHood:'V8 JS Engine + libuv Single-Threaded Event Loop', ds:'libuv Event Queue + DI Container Map', mon:'OTel Node SDK → Jaeger/Prom', xray:'Event Loop → Guard → Controller → Provider', faultHttp:'HTTP 502 Bad Gateway' },
+      lambda:      { name:'AWS Lambda', kind:'Serverless FaaS Runtime', writtenIn:'Java / Firecracker (Rust)', underHood:'MicroVM Firecracker container spun up on-demand (Cold-Start latency)', ds:'Event Payload + Ephemeral Container Pool', mon:'CloudWatch + OTel Lambda Layer', xray:'Invoke → Cold Start JVM → Handler → RDS Proxy', faultHttp:'HTTP 502 Bad Gateway (Lambda Execution Error)' },
+      rdsproxy:    { name:'RDS Proxy', kind:'Managed Serverless DB Pool', writtenIn:'C++ (AWS)', underHood:'Pools short-lived Lambda DB connections into warm MariaDB sockets', ds:'Multiplexed Connection Pool', mon:'CloudWatch RDS Proxy Metrics → Grafana', xray:'Lambda Conn → Warm Pool → MariaDB', faultHttp:'HTTP 500 Internal Server Error (RDS Proxy Down)' },
+      podA:        { fam:'backend', name:'Spring Boot Pod A', kind:'Stateless App Instance (Pod A)', writtenIn:'Java', underHood:'K8s Pod running Embedded Tomcat + JVM', ds:'Tomcat Thread Pool Queue', mon:'OTel Java Agent + cAdvisor → Prom', xray:'LB Route → Pod A Controller → Replica', faultHttp:'HTTP 502 Bad Gateway' },
+      podB:        { fam:'backend', name:'Spring Boot Pod B', kind:'Stateless App Instance (Pod B)', writtenIn:'Java', underHood:'K8s Pod running Embedded Tomcat + JVM', ds:'Tomcat Thread Pool Queue', mon:'OTel Java Agent + cAdvisor → Prom', xray:'LB Route → Pod B Controller → Replica', faultHttp:'HTTP 502 Bad Gateway' },
+      hpa:         { fam:'backend', name:'Spring Boot HPA Pods', kind:'Auto-Scaled App Pods (2↔12)', writtenIn:'Java / Go (K8s HPA)', underHood:'K8s HPA scales Stateless Spring Boot Pods on RPS', ds:'Desired-State Map + Priority Pod Queue', mon:'kube-state-metrics + OTel → Grafana', xray:'HPA Loop → Scale Pods → Produce Event', faultHttp:'HTTP 502 Bad Gateway' },
+      ordersvc:    { fam:'backend', name:'Order Service', kind:'Microservice (Spring Boot)', writtenIn:'Java', underHood:'Spring Boot + REST/gRPC Client + Broker Producer', ds:'Thread Pool + Outbox Table', mon:'OTel Java Agent → Jaeger/Prom', xray:'REST Handler → Publish Event → 201 Created', faultHttp:'HTTP 502 Bad Gateway' },
+      inventorysvc:{ name:'Inventory Service', kind:'Microservice (Consumer / gRPC)', writtenIn:'Go / Java', underHood:'Reserves stock asynchronously or via RPC', ds:'Atomic Stock Counter + Row Lock', mon:'OTel Spans → Jaeger', xray:'Consume Event → CheckStock → Update DB', faultHttp:'HTTP 504 Gateway Timeout (Inventory Service Down)' },
+      paymentsvc:  { name:'Payment Service', kind:'FinTech Service (Resilience4j)', writtenIn:'Java', underHood:'Spring Boot + Resilience4j Sliding Window Ring Bit Buffer', ds:'3-State Machine (CLOSED/OPEN/HALF-OPEN) + Ring Buffer', mon:'resilience4j_circuitbreaker_state → Prom', xray:'Idemp Check → Ledger Commit → Outbox Publish', faultHttp:'HTTP 502 Bad Gateway' },
+      consumer:    { name:'Order Consumer Service', kind:'Async Event Consumer Service', writtenIn:'Java', underHood:'Broker Consumer Group / AMQP Worker Pool', ds:'Consumer Offset Map + Batch Buffer', mon:'OTel Consumer Spans + Lag → Grafana', xray:'Receive/Poll Event → Validate → Write DB', faultHttp:'HTTP 502 Bad Gateway' },
+      settlesvc:   { name:'Settlement Service', kind:'FinTech Clearing Consumer', writtenIn:'Java', underHood:'Async Consumer reconciling Double-Entry Ledger', ds:'Immutable Journal + Offset Map', mon:'OTel Audit Spans → Splunk', xray:'Consume Outbox Event → Settle Funds', faultHttp:'HTTP 502 Bad Gateway' },
+      regionCluster:{ name:'Regional Cluster (AP-South)', kind:'Active-Active Regional App Cluster', writtenIn:'Java (Spring Boot + K8s)', underHood:'Local Kubernetes cluster serving users within <20ms RTT', ds:'Stateless Pod Pool + Local Config Map', mon:'OTel Regional Collector → Grafana', xray:'Local Ingress → Spring Pod → Local Replica', faultHttp:'HTTP 503 Service Unavailable (Region Down)' },
+      springsec:   { name:'Spring Security', kind:'AuthN & AuthZ Security Framework', writtenIn:'Java', underHood:'Servlet SecurityFilterChain validating Session/JWT & RBAC', ds:'Filter Chain Pipeline + Authority Set', mon:'OTel Security Audit Logs → Splunk', xray:'Session/Token → SecurityContext → RBAC Check', faultHttp:'HTTP 401 Unauthorized (Auth Check Failed)' },
+      keycloak:    { name:'Keycloak IdP', kind:'Identity Provider (OIDC / OAuth2)', writtenIn:'Java (Quarkus)', underHood:'Remote Token Introspection & JWKS Key Signing Server', ds:'Realm User Store + Token Revocation List', mon:'Keycloak Metrics → Prometheus', xray:'Introspect Token → Validate Active → Return Claims', faultHttp:'HTTP 401 Unauthorized (Keycloak IdP Unreachable)' },
+      webflux:     { name:'Spring WebFlux', kind:'Reactive Non-Blocking Framework', writtenIn:'Java (Project Reactor)', underHood:'Netty Event Loop handling 50K+ concurrent reactive streams', ds:'Publisher/Subscriber Reactive Stream Queue', mon:'Reactor Micrometer Metrics → Grafana', xray:'Redis Pub/Sub → Flux Stream → WS Frame Push', faultHttp:'HTTP 502 Bad Gateway (WebFlux Down)' },
+      searchsvc:   { name:'Search Service', kind:'Query & Facet Microservice', writtenIn:'Java / Go', underHood:'Translates UI filters into OpenSearch DSL queries', ds:'Query AST + Filter Cache', mon:'OTel Search Latency Spans → Jaeger', xray:'Parse Filter → OpenSearch DSL → Top 50 Hits', faultHttp:'HTTP 502 Bad Gateway (Search Service Down)' },
+      springai:    { name:'Spring AI Orchestrator', kind:'Enterprise RAG Orchestrator', writtenIn:'Java', underHood:'Embeddings + Semantic Cache Lookup + Prompt Assembly + SSE Stream', ds:'Prompt Context Window + Token Buffer', mon:'OTel GenAI Spans (TTFB/Tokens) → Grafana', xray:'Embed Query → Cache/Vector → Stream LLM SSE', faultHttp:'HTTP 502 Bad Gateway (AI Orchestrator Down)' },
+      qdrant:      { fam:'vector', name:'Qdrant Vector DB', kind:'Vector Similarity Database', writtenIn:'Rust', underHood:'HNSW Approximate Nearest Neighbor Graph over float32 embeddings', ds:'HNSW Multi-Layer Proximity Graph', mon:'Qdrant Prometheus Metrics → Grafana', xray:'Query Vector → HNSW Graph Walk → Top-K Chunks', faultHttp:'HTTP 503 Service Unavailable (Vector DB Down)' },
+      milvus:      { fam:'vector', name:'Milvus Vector DB', kind:'Distributed Vector Database', writtenIn:'Go / C++', underHood:'Distributed IVF_FLAT / HNSW index over billions of vectors', ds:'HNSW / IVF Inverted File Index', mon:'Milvus Prometheus Metrics → Grafana', xray:'Vector Search → Segment Scan → Top-K', faultHttp:'HTTP 503 Service Unavailable (Vector DB Down)' },
+      pinecone:    { fam:'vector', name:'Pinecone Vector DB', kind:'Managed Serverless Vector DB', writtenIn:'Rust (Cloud)', underHood:'Serverless blob-backed ANN vector index', ds:'Partitioned ANN Vector Graph', mon:'Pinecone Metrics → Grafana', xray:'API Query → Namespace ANN → Top-K', faultHttp:'HTTP 503 Service Unavailable (Vector DB Down)' },
+      llm:         { name:'Streaming LLM (SSE)', kind:'Foundation Model Inference', writtenIn:'Python / CUDA C++', underHood:'Transformer Decoder streaming tokens via Server-Sent Events (SSE)', ds:'KV-Cache Attention Tensors', mon:'OTel Token/TTFB Telemetry → Grafana', xray:'Prompt + Context → KV-Cache → Token Stream', faultHttp:'HTTP 504 Gateway Timeout (LLM Inference Timeout)' },
+      twopc:       { name:'2PC Lock Coordinator', kind:'Distributed Transaction Lock Manager', writtenIn:'Java / C++', underHood:'Blocks all participating services during Prepare & Commit lock phases', ds:'Distributed Lock Table + XA Log', mon:'Lock Wait Time Metrics → Prometheus', xray:'Prepare Lock → Wait All → Commit/Rollback', faultHttp:'HTTP 504 Gateway Timeout (Distributed Lock Deadlock)' },
+
+      // ORM & Pool
+      hibernate:   { fam:'orm', name:'Hibernate / JPA', kind:'ORM Framework', writtenIn:'Java', underHood:'Implements JPA Spec, delegates SQL execution via JDBC', ds:'1st-Level Cache (Session HashMap)', mon:'OTel JDBC Span Instrumentation', xray:'EntityManager → SQL Gen → JDBC Call', faultHttp:'HTTP 500 Internal Server Error (ORM/DB Failure)' },
+      springjdbc:  { fam:'orm', name:'Spring Data JDBC', kind:'Lightweight Persistence Library', writtenIn:'Java', underHood:'Direct Aggregate SQL Mapping over JDBC (no 1st-level cache)', ds:'Aggregate Root Graph', mon:'OTel JDBC Spans → Jaeger', xray:'Repository → Direct SQL → JDBC', faultHttp:'HTTP 500 Internal Server Error (DB Failure)' },
+      jooq:        { fam:'orm', name:'jOOQ', kind:'Type-Safe SQL DSL Library', writtenIn:'Java', underHood:'Generates Java DSL from DB Schema, runs directly over JDBC', ds:'SQL AST Builder', mon:'OTel JDBC Spans → Jaeger', xray:'DSL.select() → Raw SQL → JDBC', faultHttp:'HTTP 500 Internal Server Error (DB Failure)' },
+      hikari:      { name:'HikariCP / JDBC', kind:'Connection Pool Library + JDBC API', writtenIn:'Java', underHood:'Lock-free ConcurrentBag wrapping JDBC Driver TCP Sockets', ds:'ConcurrentBag (Lock-Free Bounded Pool)', mon:'HikariCP Micrometer Metrics → Prom', xray:'getConnection() → Borrow Socket → Execute SQL', faultHttp:'HTTP 500 Internal Server Error (DB Pool Exhausted · SQLSTATE 08S01)' },
+      proxysql:    { name:'ProxySQL Pool', kind:'External MySQL/MariaDB Connection Multiplexer', writtenIn:'C++', underHood:'Multiplexes thousands of app sockets onto pooled DB threads', ds:'Connection Multiplexing Table', mon:'ProxySQL Exporter → Prometheus', xray:'App Socket → Query Rule → Pooled DB Conn', faultHttp:'HTTP 500 Internal Server Error (DB Proxy Down · SQLSTATE 08S01)' },
+
+      // Brokers (Dynamic PULL vs PUSH)
+      kafka:    { fam:'broker', delivery:'pull', name:'Apache Kafka', kind:'Distributed Event Log', writtenIn:'Scala / Java (JVM)', underHood:'Append-Only Partitioned Commit Log + OS Page Cache + sendfile()', ds:'Append-Only Partition Log + Consumer Offset Map', mon:'Kafka JMX Exporter (Consumer Lag) → Grafana', xray:'Producer Publish → Partition Log ← Consumer poll(offset)', faultHttp:'HTTP 503 Service Unavailable (Broker Unreachable)' },
+      rabbitmq: { fam:'broker', delivery:'push', name:'RabbitMQ', kind:'AMQP Message Broker', writtenIn:'Erlang', underHood:'Erlang/OTP Actor Model + AMQP Exchanges, Bindings & Queues', ds:'FIFO Priority Queue + Routing Trie', mon:'RabbitMQ Prometheus Plugin + Splunk', xray:'basic.publish → Exchange → Queue → basic.deliver (PUSH)', faultHttp:'HTTP 503 Service Unavailable (Broker Unreachable)' },
+      sqs:      { fam:'broker', delivery:'pull', name:'AWS SQS', kind:'Managed Cloud Message Queue', writtenIn:'Java / Rust (AWS)', underHood:'Distributed Replicated Queue with Visibility Timeout', ds:'Partitioned FIFO/Standard Queue', mon:'CloudWatch Queue Depth → Grafana', xray:'SendMessage → Replicated Queue ← Long-Poll ReceiveMessage', faultHttp:'HTTP 503 Service Unavailable (Broker Unreachable)' },
+      pulsar:   { fam:'broker', delivery:'pull', name:'Apache Pulsar', kind:'Cloud-Native Pub/Sub Event Log', writtenIn:'Java', underHood:'Stateless Brokers + Apache BookKeeper Segmented Storage', ds:'Segmented Append-Only Ledger', mon:'Pulsar Prometheus Metrics → Grafana', xray:'Produce → BookKeeper Ledger ← Consumer Cursor', faultHttp:'HTTP 503 Service Unavailable (Broker Unreachable)' },
+
+      // Caches & Search
+      redis:     { fam:'cache', name:'Redis Cache', kind:'In-Memory Key-Value Data Store', writtenIn:'C', underHood:'Single-Threaded Event Loop + RAM Hash Tables + Optional AOF', ds:'Hash Table + Skip List / LRU List', mon:'redis_exporter (Hit Ratio) → Prometheus', xray:'RESP GET → Hash Table O(1) → Immediate Return', faultHttp:'HTTP 503 Service Unavailable (Cache Cluster Down)' },
+      memcached: { fam:'cache', name:'Memcached', kind:'Distributed In-Memory Object Cache', writtenIn:'C', underHood:'Multi-Threaded Slab Allocator storing volatile KV pairs in RAM', ds:'Hash Table + Slab LRU', mon:'memcached_exporter → Prometheus', xray:'GET key → Slab Lookup → Return Bytes', faultHttp:'HTTP 503 Service Unavailable (Cache Cluster Down)' },
+      valkey:    { fam:'cache', name:'Valkey', kind:'Open-Source In-Memory Key-Value Store', writtenIn:'C', underHood:'Multi-Threaded I/O Event Loop (Redis-compatible fork)', ds:'Hash Table + Skip List', mon:'valkey_exporter → Prometheus', xray:'RESP GET → O(1) RAM Lookup', faultHttp:'HTTP 503 Service Unavailable (Cache Cluster Down)' },
+      opensearch:{ name:'OpenSearch', kind:'Distributed Search & Analytics Engine', writtenIn:'Java (Apache Lucene)', underHood:'Sharded Lucene Segments + search_after Point-in-Time Pagination', ds:'Inverted Index + FST Term Dictionary', mon:'opensearch_exporter → Prometheus', xray:'Query → Scatter Shards → Inverted Index → Top 50', faultHttp:'HTTP 500 Internal Server Error (Search Cluster Down)' },
+
+      // Databases
+      mariadb:  { fam:'db', name:'MariaDB', kind:'Relational SQL DBMS', writtenIn:'C / C++', underHood:'InnoDB Storage Engine + Buffer Pool + Write-Ahead Redo Log', ds:'B+ Tree Clustered Index', mon:'mysqld_exporter + Slow Query Logs → Splunk', xray:'SQL Parser → Optimizer → Buffer Pool → B+ Tree', faultHttp:'HTTP 500 Internal Server Error (DB Unreachable · SQLSTATE 08S01)' },
+      postgres: { fam:'db', name:'PostgreSQL', kind:'Object-Relational SQL DBMS', writtenIn:'C', underHood:'MVCC Tuple Storage + Shared Buffers + Write-Ahead Log', ds:'B-Tree / GIN / GiST Indexes', mon:'postgres_exporter → Prometheus + Splunk', xray:'Parser → Planner → MVCC Heap / B-Tree', faultHttp:'HTTP 500 Internal Server Error (DB Unreachable · SQLSTATE 08S01)' },
+      oracle:   { fam:'db', name:'Oracle DB', kind:'Enterprise Relational DBMS', writtenIn:'C / C++', underHood:'SGA Buffer Cache + Undo Tablespaces + Redo Logs', ds:'B-Tree & Bitmap Indexes', mon:'Oracle Enterprise Manager / Exporter', xray:'Shared Pool → Optimizer → SGA Buffer → Disk', faultHttp:'HTTP 500 Internal Server Error (DB Unreachable · SQLSTATE 08S01)' },
+      replica:  { name:'MariaDB Read Replica', kind:'Read-Only SQL Replica Node', writtenIn:'C / C++', underHood:'Async Binlog Replication Thread + Read-Only InnoDB Pool', ds:'Binlog Stream + Read-Only B+ Tree', mon:'mysqld_exporter (replica_lag) → Grafana', xray:'Primary Binlog → Relay Log → Read-Only SELECT', faultHttp:'HTTP 500 Internal Server Error (DB Replica Unreachable · SQLSTATE 08S01)' },
+
+      // Observability Lane
+      otel:   { obs:true, name:'OpenTelemetry', kind:'Observability Collector (OTLP)', writtenIn:'Go + Multi-Lang SDKs', underHood:'W3C TraceContext + OTLP gRPC Pipeline from ALL active tiers', ds:'Directed Acyclic Span Tree (Trace DAG)', mon:'Receives from Angular, Gateway, Services, Brokers & DB Exporters', xray:'OTLP Receivers → Batch → Jaeger/Prom/Splunk' },
+      jaeger: { obs:true, name:'Jaeger', kind:'Distributed Tracing Backend', writtenIn:'Go', underHood:'Stores & visualizes end-to-end W3C Trace DAGs from OTel', ds:'Trace DAG Index (TraceID → Spans)', mon:'Visualizes request waterfall across all tiers', xray:'OTLP Spans → Storage → Waterfall UI' },
+      prom:   { obs:true, name:'Prometheus + Grafana', kind:'Time-Series Metrics & Alerting', writtenIn:'Go / TypeScript', underHood:'Pull /metrics scraping + PromQL + Grafana Dashboards', ds:'Gorilla-Compressed TSDB', mon:'Tracks p99 latency, HikariCP pool, Kafka lag & Redis hits', xray:'Exporters → TSDB Chunks → Grafana Alerts' },
+      splunk: { obs:true, name:'Splunk / ELK', kind:'Centralized Log Aggregation', writtenIn:'C++ / Java', underHood:'Ingests structured JSON logs from all tiers & indexes every token', ds:'Inverted Full-Text Log Index', mon:'Correlates error logs by trace_id across all tiers', xray:'OTel Logs → JSON Parse → Inverted Index' }
+    };
+
+    function getEffectiveCatalogId(nodeId) {
+      const k = `${state.stage}_${state.path}_${nodeId}`;
+      return state.swappedNodes[k] || nodeId;
+    }
+
+    function getNodeMeta(nodeId) {
+      return CATALOG[getEffectiveCatalogId(nodeId)] || CATALOG[nodeId];
+    }
+
+    /* ------------------------------------------------------------------------
+       2. 12-STAGE CHAINED WHAT-IF ARCHITECTURE DEFINITIONS
+          STRICT LATENCY INVARIANT: happy.ms < alternate.ms IN EVERY STAGE!
+       ------------------------------------------------------------------------ */
+    const STAGE_GROUPS = [
+      { label: 'Scale & Traffic', stages: [1, 2, 3] },
+      { label: 'Speed & Data', stages: [5, 6, 11] },
+      { label: 'Comms & Security', stages: [4, 9, 10] },
+      { label: 'Resilience & AI', stages: [7, 8, 12] }
+    ];
+
+    const STAGE_SUMMARIES = {
+      1:  { short: 'Basic App (100 Users)', happyMs: 28, altMs: 64 },
+      2:  { short: 'Load Balancers & Scaling (10K)', happyMs: 24, altMs: 46 },
+      3:  { short: 'Dynamic Spikes (1K ↔ 1M)', happyMs: 19, altMs: 34 },
+      4:  { short: 'Microservices Communication', happyMs: 22, altMs: 68 },
+      5:  { short: 'Fast Loading (<50ms)', happyMs: 4, altMs: 32 },
+      6:  { short: '1M UI Records', happyMs: 18, altMs: 145 },
+      7:  { short: 'FinTech Faults & Resilience', happyMs: 26, altMs: 84 },
+      8:  { short: 'Global Users (Multi-Region)', happyMs: 22, altMs: 142 },
+      9:  { short: 'Zero-Trust Auth & BFF', happyMs: 14, altMs: 38 },
+      10: { short: 'Real-Time Live Updates (50K)', happyMs: 6, altMs: 195 },
+      11: { short: 'Heavy Search & Analytics (10M)', happyMs: 16, altMs: 290 },
+      12: { short: 'Enterprise AI / RAG Assistant', happyMs: 140, altMs: 480 }
+    };
+
+    function getStageBase(stage, path) {
+      const obsNodes = [
+        { id:'otel', x:460, y:635 },
+        { id:'jaeger', x:900, y:635 },
+        { id:'prom', x:1225, y:635 },
+        { id:'splunk', x:1550, y:635 }
+      ];
+
+      const stages = {
+        1: {
+          title: 'Stage 1/12 · Basic App (100 Users)',
+          happy: {
+            ms: 28,
+            pattern: 'Modular 3-Tier Monolith',
+            kpi: '28ms · 100/s · 200 OK',
+            probSol: 'For 100 steady users, a warm Modular 3-Tier Monolith (Angular → Spring Boot → Hibernate/JDBC → MariaDB) delivers 28ms latency with zero cold starts or distributed overhead.',
+            dsList: [
+              '<strong>Angular</strong> → Component &amp; DOM Tree',
+              '<strong>HikariCP</strong> → Lock-free ConcurrentBag Pool',
+              '<strong>MariaDB</strong> → B+ Tree Clustered Index'
+            ],
+            nodes: [
+              { id:'angular', x:40, y:235 }, { id:'httpclient', x:280, y:235 }, { id:'nginx', x:520, y:235 },
+              { id:'spring', x:770, y:235 }, { id:'hibernate', x:1025, y:235 }, { id:'hikari', x:1280, y:235 }, { id:'mariadb', x:1535, y:235 }
+            ],
+            edges: [
+              { from:'angular', to:'httpclient', mode:'sync', proto:'RxJS Call', pay:'orderService.getOrder(123)' },
+              { from:'httpclient', to:'nginx', mode:'sync', proto:'HTTPS/JSON', pay:'GET /api/orders/123\ntraceparent: 00-4bf92f...' },
+              { from:'nginx', to:'spring', mode:'sync', proto:'Reverse Proxy', pay:'proxy_pass http://spring:8080 (warm JVM)' },
+              { from:'spring', to:'hibernate', mode:'sync', proto:'JPA Entity', pay:'orderRepository.findById(123L)' },
+              { from:'hibernate', to:'hikari', mode:'sync', proto:'JDBC API', pay:'Borrow warm TCP socket (1ms)' },
+              { from:'hikari', to:'mariadb', mode:'sync', proto:'TCP / SQL', pay:'SELECT * FROM orders WHERE id = 123;' },
+              { from:'mariadb', to:'angular', mode:'res', proto:'200 OK (28ms)', pay:'{"id":123,"status":"CONFIRMED"}' }
+            ]
+          },
+          alternate: {
+            ms: 64,
+            pattern: 'Serverless Lambda + RDS Proxy',
+            kpi: '64ms · Cold-Start Overhead',
+            probSol: 'Running a small app on AWS Lambda + RDS Proxy saves idle compute cost, but adds JVM cold-start and proxy hops (64ms vs 28ms warm monolith).',
+            dsList: [
+              '<strong>AWS Lambda</strong> → Ephemeral Firecracker MicroVM',
+              '<strong>RDS Proxy</strong> → Multiplexed Connection Pool'
+            ],
+            nodes: [
+              { id:'angular', x:40, y:235 }, { id:'httpclient', x:290, y:235 }, { id:'kong', x:555, y:235 },
+              { id:'lambda', x:845, y:235 }, { id:'rdsproxy', x:1145, y:235 }, { id:'mariadb', x:1445, y:235 }
+            ],
+            edges: [
+              { from:'angular', to:'httpclient', mode:'sync', proto:'RxJS Call', pay:'orderService.getOrder(123)' },
+              { from:'httpclient', to:'kong', mode:'sync', proto:'API Gateway', pay:'GET /api/orders/123' },
+              { from:'kong', to:'lambda', mode:'sync', proto:'Invoke (Cold)', pay:'Spin up MicroVM + JVM init (+26ms)' },
+              { from:'lambda', to:'rdsproxy', mode:'sync', proto:'Pool Borrow', pay:'Borrow warm DB connection via RDS Proxy' },
+              { from:'rdsproxy', to:'mariadb', mode:'sync', proto:'SQL', pay:'SELECT * FROM orders WHERE id = 123;' },
+              { from:'mariadb', to:'angular', mode:'res', proto:'200 OK (64ms)', pay:'Zero idle cost, but higher tail latency' }
+            ]
+          }
+        },
+
+        2: {
+          title: 'Stage 2/12 · Load Balancers & Scaling (10K)',
+          happy: {
+            ms: 24,
+            pattern: 'NGINX Least-Conn LB + Read/Write Split',
+            kpi: '24ms · 10K/s · 200 OK',
+            probSol: 'NGINX Least-Conn balances 10K RPS across stateless Pod A & Pod B into MariaDB Read Replica (24ms). Faulting Pod A fails over cleanly to Pod B; faulting both returns HTTP 503.',
+            dsList: [
+              '<strong>NGINX</strong> → Least-Conn Upstream Ring (auto-failover if 1 pod dies)',
+              '<strong>MariaDB Replica</strong> → Async Binlog Stream + Read-Only B+ Tree'
+            ],
+            nodes: [
+              { id:'angular', x:35, y:235 }, { id:'httpclient', x:265, y:235 }, { id:'nginx', x:505, y:235 },
+              { id:'podA', x:805, y:125 }, { id:'podB', x:805, y:345 },
+              { id:'hikari', x:1110, y:235 }, { id:'replica', x:1410, y:135 }, { id:'mariadb', x:1410, y:355 }
+            ],
+            lbFailover: { lb:'nginx', pods:['podA','podB'], next:'hikari' },
+            edges: [
+              { from:'angular', to:'httpclient', mode:'sync', proto:'GET /orders', pay:'10K concurrent read requests' },
+              { from:'httpclient', to:'nginx', mode:'sync', proto:'HTTPS/2', pay:'NGINX Least-Conn Load Balancer' },
+              { from:'nginx', to:'podA', mode:'sync', proto:'Least-Conn #1', pay:'Balanced to Pod A' },
+              { from:'nginx', to:'podB', mode:'sync', proto:'Least-Conn #2', pay:'Balanced to Pod B' },
+              { from:'podA', to:'hikari', mode:'sync', proto:'RO Pool', pay:'@Transactional(readOnly = true)' },
+              { from:'podB', to:'hikari', mode:'sync', proto:'RO Pool', pay:'@Transactional(readOnly = true)' },
+              { from:'hikari', to:'replica', mode:'sync', proto:'SELECT (Read)', pay:'Read Replica serves 100% of GETs' },
+              { from:'replica', to:'angular', mode:'res', proto:'200 OK (24ms)', pay:'Primary untouched by GET traffic!' }
+            ],
+            dormantEdges: [
+              { from:'mariadb', to:'replica', proto:'Async Binlog Sync (Background)', pay:'Primary replicates writes asynchronously to Read Replica (3ms lag)' }
+            ]
+          },
+          alternate: {
+            ms: 46,
+            pattern: 'Sticky Sessions + Vertical Single-DB Scale',
+            kpi: '46ms · Vertical Ceiling',
+            probSol: 'Sticky sessions pin users to a single vertically scaled Spring Boot box and single MariaDB instance (46ms) — simpler, but hits CPU/connection ceiling under load.',
+            dsList: [
+              '<strong>Envoy Proxy</strong> → Sticky Cookie Hash Ring',
+              '<strong>ProxySQL</strong> → External Connection Multiplexing Table'
+            ],
+            nodes: [
+              { id:'angular', x:40, y:235 }, { id:'httpclient', x:290, y:235 }, { id:'envoy', x:555, y:235 },
+              { id:'spring', x:845, y:235 }, { id:'proxysql', x:1145, y:235 }, { id:'mariadb', x:1445, y:235 }
+            ],
+            edges: [
+              { from:'angular', to:'httpclient', mode:'sync', proto:'GET /orders', pay:'10K RPS' },
+              { from:'httpclient', to:'envoy', mode:'sync', proto:'Sticky Cookie', pay:'Pins session to single 16-vCPU box' },
+              { from:'envoy', to:'spring', mode:'sync', proto:'Vertical Box', pay:'Vertically scaled Spring Boot' },
+              { from:'spring', to:'proxysql', mode:'sync', proto:'Multiplex', pay:'ProxySQL pools 5,000 → 100 DB threads' },
+              { from:'proxysql', to:'mariadb', mode:'sync', proto:'Single DB', pay:'Primary handles both reads & writes' },
+              { from:'mariadb', to:'angular', mode:'res', proto:'200 OK (46ms)', pay:'No read replica; single point of contention' }
+            ]
+          }
+        },
+
+        3: {
+          title: 'Stage 3/12 · Dynamic Spikes (1K ↔ 1M)',
+          happy: {
+            ms: 19,
+            pattern: 'CloudFront + Kong + HPA + Kafka (Consumer PULL)',
+            kpi: '19ms Ack · 1M/s · 202 Accepted',
+            probSol: 'CloudFront CDN & Kong Rate Limiter shield Auto-Scaling HPA Pods; Spring Boot PUBLISHes (■) to Kafka for a 19ms 202 Accepted ack while Order Consumer PULLs (◀) safely into MariaDB.',
+            dsList: [
+              '<strong>Kong</strong> → Token Bucket Rate Limiter',
+              '<strong>Apache Kafka</strong> → Append-Only Partition Log + Consumer Offset Map'
+            ],
+            nodes: [
+              { id:'angular', x:25, y:235 }, { id:'cdn', x:240, y:235 }, { id:'kong', x:460, y:235 },
+              { id:'hpa', x:695, y:235 }, { id:'kafka', x:985, y:235 }, { id:'consumer', x:1310, y:235 }, { id:'mariadb', x:1600, y:235 }
+            ],
+            edges: [
+              { from:'angular', to:'cdn', mode:'sync', proto:'POST /orders', pay:'Flash Sale 1M Spike' },
+              { from:'cdn', to:'kong', mode:'sync', proto:'Edge Forward', pay:'Static assets cached at Edge; API routed' },
+              { from:'kong', to:'hpa', mode:'sync', proto:'Token Bucket', pay:'Rate-limited → Elastic HPA 2↔12 Pods' },
+              { from:'hpa', to:'kafka', mode:'publish', proto:'■ PUBLISH (produce)', pay:'producer.send("orders", payload)\nAppends to partition log (3ms)' },
+              { from:'kafka', to:'angular', mode:'res', proto:'202 Accepted (19ms)', pay:'{"status":"QUEUED","orderId":991}' },
+              { from:'kafka', to:'consumer', mode:'broker_out', brokerId:'kafka', proto:'◀ CONSUMER PULL (poll offset)', pay:'Consumer actively polls Kafka broker at its own pace using committed partition offset.' },
+              { from:'consumer', to:'mariadb', mode:'sync', proto:'Batch SQL', pay:'Steady 500 rows/tx write to MariaDB' }
+            ]
+          },
+          alternate: {
+            ms: 34,
+            pattern: 'Kong + HPA + RabbitMQ (Broker PUSH)',
+            kpi: '34ms Ack · AMQP Broker PUSH',
+            probSol: 'Spring Boot PUBLISHes (■ basic.publish) to RabbitMQ (34ms), and RabbitMQ proactively PUSHes (⚡ basic.deliver) frames to Worker Service over persistent AMQP channels.',
+            dsList: [
+              '<strong>RabbitMQ</strong> → FIFO Priority Queue + Topic Exchange Routing Trie'
+            ],
+            nodes: [
+              { id:'angular', x:25, y:235 }, { id:'cdn', x:240, y:235 }, { id:'kong', x:460, y:235 },
+              { id:'hpa', x:695, y:235 }, { id:'rabbitmq', x:985, y:235 }, { id:'consumer', x:1310, y:235 }, { id:'mariadb', x:1600, y:235 }
+            ],
+            edges: [
+              { from:'angular', to:'cdn', mode:'sync', proto:'POST /orders', pay:'Flash Sale Spike' },
+              { from:'cdn', to:'kong', mode:'sync', proto:'Edge Forward', pay:'Routed to Kong' },
+              { from:'kong', to:'hpa', mode:'sync', proto:'Token Bucket', pay:'Elastic Spring Boot Pods' },
+              { from:'hpa', to:'rabbitmq', mode:'publish', proto:'■ PUBLISH (basic.publish)', pay:'channel.basicPublish("orders.ex", msg)' },
+              { from:'rabbitmq', to:'angular', mode:'res', proto:'202 Accepted (34ms)', pay:'{"status":"QUEUED","broker":"RabbitMQ"}' },
+              { from:'rabbitmq', to:'consumer', mode:'broker_out', brokerId:'rabbitmq', proto:'⚡ BROKER PUSH (basic.deliver) ▶', pay:'Broker initiates delivery over persistent AMQP TCP channel; consumer passively receives pushed frames up to prefetch limit.' },
+              { from:'consumer', to:'mariadb', mode:'sync', proto:'SQL Insert', pay:'Persist order row cleanly' }
+            ]
+          }
+        },
+
+        4: {
+          title: 'Stage 4/12 · Microservices Communication',
+          happy: {
+            ms: 22,
+            pattern: 'Decoupled Kafka Event Bus (Consumer PULL)',
+            kpi: '22ms · Decoupled · 201 Created',
+            probSol: 'Order Service PUBLISHes (■) to Kafka Event Bus and returns 201 Created in 22ms while Payment & Inventory microservices PULL (◀) independently without blocking checkout.',
+            dsList: [
+              '<strong>Kong</strong> → Radix Tree L7 Microservice Router',
+              '<strong>Apache Kafka</strong> → Partitioned Commit Log (Independent Consumer Groups)'
+            ],
+            nodes: [
+              { id:'angular', x:30, y:235 }, { id:'httpclient', x:250, y:235 }, { id:'kong', x:480, y:235 },
+              { id:'ordersvc', x:730, y:235 }, { id:'kafka', x:1045, y:235 },
+              { id:'paymentsvc', x:1425, y:125 }, { id:'inventorysvc', x:1425, y:345 }
+            ],
+            edges: [
+              { from:'angular', to:'httpclient', mode:'sync', proto:'POST /checkout', pay:'Place order #441' },
+              { from:'httpclient', to:'kong', mode:'sync', proto:'HTTPS/JSON', pay:'JWT verified at Gateway' },
+              { from:'kong', to:'ordersvc', mode:'sync', proto:'Route', pay:'Forward to Order Service' },
+              { from:'ordersvc', to:'kafka', mode:'publish', proto:'■ PUBLISH (produce)', pay:'Topic: order.placed (partition 2)' },
+              { from:'ordersvc', to:'angular', mode:'res', proto:'201 Created (22ms)', pay:'Decoupled from Payment & Inventory!' },
+              { from:'kafka', to:'paymentsvc', mode:'broker_out', brokerId:'kafka', proto:'◀ CONSUMER PULL (poll offset)', pay:'Payment group actively polls Kafka offset.' },
+              { from:'kafka', to:'inventorysvc', mode:'broker_out', brokerId:'kafka', proto:'◀ CONSUMER PULL (poll offset)', pay:'Inventory group actively polls Kafka offset.' }
+            ]
+          },
+          alternate: {
+            ms: 68,
+            pattern: 'Synchronous REST Chain (Coupled)',
+            kpi: '68ms · Cascading Latency',
+            probSol: 'Order Service calls Payment Service then Inventory Service synchronously over REST — latencies add up (68ms) and any single downstream fault blocks checkout.',
+            dsList: [
+              '<strong>Order Service</strong> → Blocking HTTP Thread Pool'
+            ],
+            nodes: [
+              { id:'angular', x:30, y:235 }, { id:'httpclient', x:250, y:235 }, { id:'kong', x:480, y:235 },
+              { id:'ordersvc', x:730, y:235 }, { id:'paymentsvc', x:1045, y:235 }, { id:'inventorysvc', x:1365, y:235 }
+            ],
+            edges: [
+              { from:'angular', to:'httpclient', mode:'sync', proto:'POST /checkout', pay:'Place order #441' },
+              { from:'httpclient', to:'kong', mode:'sync', proto:'HTTPS/JSON', pay:'Route to Order Service' },
+              { from:'kong', to:'ordersvc', mode:'sync', proto:'Sync REST', pay:'Blocks thread waiting for chain' },
+              { from:'ordersvc', to:'paymentsvc', mode:'sync', proto:'Sync REST (+24ms)', pay:'POST /payments/charge' },
+              { from:'paymentsvc', to:'inventorysvc', mode:'sync', proto:'Sync REST (+22ms)', pay:'POST /inventory/reserve' },
+              { from:'inventorysvc', to:'angular', mode:'res', proto:'200 OK (68ms)', pay:'Tightly coupled: 3x latency & failure risk' }
+            ]
+          }
+        },
+
+        5: {
+          title: 'Stage 5/12 · Fast Loading (<50ms)',
+          happy: {
+            ms: state.cacheMode === 'hit' ? 4 : 28,
+            pattern: state.cacheMode === 'hit' ? 'CloudFront + Redis Cache-Aside (HIT · 4ms)' : 'CloudFront + Redis Cache-Aside (MISS → DB · 28ms)',
+            kpi: state.cacheMode === 'hit' ? '4ms · 92% Hit · DB Bypassed' : '28ms · Miss → B+ Tree → Populate',
+            probSol: state.cacheMode === 'hit'
+              ? 'Request hits Redis in RAM (1ms) and returns in 4ms — MariaDB is completely bypassed (IDLE) with zero SQL queries executed.'
+              : 'On Cache MISS, Spring Boot queries MariaDB via B+ Tree Index (14ms), populates Redis, and returns 200 OK in 28ms (still faster than uncached 32ms).',
+            dsList: [
+              '<strong>Redis Cache</strong> → Hash Table + LRU List (O(1) RAM lookup)',
+              '<strong>MariaDB</strong> → B+ Tree Index (Fallback Only on Cache Miss)'
+            ],
+            nodes: [
+              { id:'angular', x:35, y:235 }, { id:'cdn', x:265, y:235 }, { id:'nginx', x:505, y:235 },
+              { id:'spring', x:760, y:235 }, { id:'redis', x:1095, y:125 }, { id:'mariadb', x:1095, y:365, bypassed: state.cacheMode === 'hit' }
+            ],
+            edges: state.cacheMode === 'hit' ? [
+              { from:'angular', to:'cdn', mode:'sync', proto:'GET /order/123', pay:'Edge assets served in 1ms' },
+              { from:'cdn', to:'nginx', mode:'sync', proto:'HTTP/3', pay:'GET /api/orders/123' },
+              { from:'nginx', to:'spring', mode:'sync', proto:'Proxy', pay:'Cache-Aside lookup' },
+              { from:'spring', to:'redis', mode:'sync', proto:'RESP GET (1ms)', pay:'GET order:123 → CACHE HIT!' },
+              { from:'redis', to:'angular', mode:'res', proto:'200 OK · 4ms (HIT)', pay:'X-Cache: HIT · MariaDB completely bypassed!' }
+            ] : [
+              { from:'angular', to:'cdn', mode:'sync', proto:'GET /order/999', pay:'Cold key request' },
+              { from:'cdn', to:'nginx', mode:'sync', proto:'HTTP/3', pay:'GET /api/orders/999' },
+              { from:'nginx', to:'spring', mode:'sync', proto:'Proxy', pay:'Cache-Aside lookup' },
+              { from:'spring', to:'redis', mode:'sync', proto:'RESP (MISS)', pay:'GET order:999 → (nil) Cache Miss' },
+              { from:'spring', to:'mariadb', mode:'sync', proto:'B+ Tree Seek', pay:'SELECT * FROM orders WHERE id = 999 (14ms)' },
+              { from:'mariadb', to:'redis', mode:'sync', proto:'SETEX 300s', pay:'Populate Redis cache for future hits' },
+              { from:'redis', to:'angular', mode:'res', proto:'200 OK · 28ms (MISS)', pay:'X-Cache: MISS → Cached for next read' }
+            ],
+            dormantEdges: state.cacheMode === 'hit' ? [
+              { from:'spring', to:'mariadb', proto:'Cache Miss Fallback Only (Bypassed)', pay:'No SQL query executed during Redis Cache HIT.' }
+            ] : []
+          },
+          alternate: {
+            ms: 32,
+            pattern: 'Direct MariaDB Indexed Query (No Cache)',
+            kpi: '32ms · Every Read Hits Disk/DB',
+            probSol: 'Skipping Redis simplifies consistency, but every single user read travels all the way to MariaDB (32ms vs 4ms Redis Cache HIT).',
+            dsList: [
+              '<strong>MariaDB</strong> → B+ Tree Clustered Index (No RAM Cache Layer)'
+            ],
+            nodes: [
+              { id:'angular', x:35, y:235 }, { id:'httpclient', x:275, y:235 }, { id:'nginx', x:520, y:235 },
+              { id:'spring', x:785, y:235 }, { id:'hikari', x:1060, y:235 }, { id:'mariadb', x:1345, y:235 }
+            ],
+            edges: [
+              { from:'angular', to:'httpclient', mode:'sync', proto:'GET /order/123', pay:'No cache layer' },
+              { from:'httpclient', to:'nginx', mode:'sync', proto:'HTTP/2', pay:'Forward to Spring Boot' },
+              { from:'nginx', to:'spring', mode:'sync', proto:'Proxy', pay:'Direct DB query' },
+              { from:'spring', to:'hikari', mode:'sync', proto:'JDBC Pool', pay:'Borrow DB socket' },
+              { from:'hikari', to:'mariadb', mode:'sync', proto:'B+ Tree Seek', pay:'SELECT * FROM orders WHERE id = 123;' },
+              { from:'mariadb', to:'angular', mode:'res', proto:'200 OK · 32ms', pay:'Always hits MariaDB' }
+            ]
+          }
+        },
+
+        6: {
+          title: 'Stage 6/12 · 1M UI Records',
+          happy: {
+            ms: 18,
+            pattern: 'Cursor Pagination + Angular Virtual Scroll',
+            kpi: '18ms · 60 FPS · 15 DOM Rows',
+            probSol: 'MariaDB seeks 50 indexed rows via keyset cursor (`WHERE id > cursor LIMIT 50`) in 18ms, and Angular Virtual Scroll recycles ~15 visible DOM rows at 60 FPS.',
+            dsList: [
+              '<strong>Angular CDK</strong> → Sliding Window (~15 recycled DOM nodes)',
+              '<strong>MariaDB</strong> → B+ Tree Range Seek (O(log N))'
+            ],
+            nodes: [
+              { id:'angular', x:40, y:235 }, { id:'httpclient', x:295, y:235 }, { id:'nginx', x:555, y:235 },
+              { id:'spring', x:825, y:235 }, { id:'mariadb', x:1120, y:235 }
+            ],
+            edges: [
+              { from:'angular', to:'httpclient', mode:'sync', proto:'Virtual Scroll', pay:'Viewport renders only ~15 DOM rows' },
+              { from:'httpclient', to:'nginx', mode:'sync', proto:'?cursor=9050&limit=50', pay:'Keyset Cursor Pagination' },
+              { from:'nginx', to:'spring', mode:'sync', proto:'HTTP/2', pay:'Stream 50-row slice' },
+              { from:'spring', to:'mariadb', mode:'sync', proto:'B+ Tree Seek', pay:'WHERE id > 9050 ORDER BY id LIMIT 50' },
+              { from:'mariadb', to:'angular', mode:'res', proto:'12 KB · 18ms (60 FPS)', pay:'50 rows returned · 48 MB Browser RAM' }
+            ]
+          },
+          alternate: {
+            ms: 145,
+            pattern: 'Offset Pagination (OFFSET 500000) + Full DOM',
+            kpi: '145ms · O(N) Scan · Jank',
+            probSol: 'Using `OFFSET 500000` forces MariaDB to scan & discard 500,000 rows on every page turn (145ms) while rendering thousands of DOM nodes stalls the browser.',
+            dsList: [
+              '<strong>MariaDB</strong> → Sequential Row Discard O(N)'
+            ],
+            nodes: [
+              { id:'angular', x:40, y:235 }, { id:'httpclient', x:295, y:235 }, { id:'nginx', x:555, y:235 },
+              { id:'spring', x:825, y:235 }, { id:'mariadb', x:1120, y:235 }
+            ],
+            edges: [
+              { from:'angular', to:'httpclient', mode:'sync', proto:'Full DOM List', pay:'Paints heavy DOM nodes' },
+              { from:'httpclient', to:'nginx', mode:'sync', proto:'?page=10000', pay:'Offset-based pagination' },
+              { from:'nginx', to:'spring', mode:'sync', proto:'HTTP/2', pay:'Requests deep offset page' },
+              { from:'spring', to:'mariadb', mode:'sync', proto:'OFFSET 500000', pay:'Scans & discards 500,000 rows!' },
+              { from:'mariadb', to:'angular', mode:'res', proto:'145ms (Slow UI)', pay:'Deep pagination degrades linearly' }
+            ]
+          }
+        },
+
+        7: {
+          title: 'Stage 7/12 · FinTech Faults & Resilience',
+          happy: {
+            ms: 26,
+            pattern: 'Idempotency + Resilience4j + Kafka Outbox (PULL)',
+            kpi: '26ms · 0 Double-Charges',
+            probSol: 'Payment Service checks Redis Idempotency, guards with Resilience4j, commits MariaDB Ledger, and PUBLISHes (■) to Kafka so Settlement PULLs (◀) safely in 26ms.',
+            dsList: [
+              '<strong>Resilience4j</strong> → 3-State Machine + Ring Bit Buffer',
+              '<strong>Redis</strong> → Idempotency Key Set (SETNX)',
+              '<strong>Apache Kafka</strong> → Transactional Outbox Log (Consumer PULL)'
+            ],
+            nodes: [
+              { id:'angular', x:30, y:235 }, { id:'httpclient', x:245, y:235 }, { id:'kong', x:465, y:235 },
+              { id:'paymentsvc', x:705, y:235 }, { id:'redis', x:1015, y:85 }, { id:'mariadb', x:1015, y:235 },
+              { id:'kafka', x:1015, y:385 }, { id:'settlesvc', x:1415, y:385 }
+            ],
+            edges: [
+              { from:'angular', to:'httpclient', mode:'sync', proto:'POST /pay', pay:'X-Idempotency-Key: pay_991' },
+              { from:'httpclient', to:'kong', mode:'sync', proto:'HTTPS/mTLS', pay:'Mutual TLS + JWT' },
+              { from:'kong', to:'paymentsvc', mode:'sync', proto:'Circuit Guard', pay:'Resilience4j State: CLOSED' },
+              { from:'paymentsvc', to:'redis', mode:'sync', proto:'SETNX Check', pay:'Verify pay_991 not already processed' },
+              { from:'paymentsvc', to:'mariadb', mode:'sync', proto:'Ledger Commit', pay:'ACID Double-Entry + Outbox Row' },
+              { from:'paymentsvc', to:'kafka', mode:'publish', proto:'■ PUBLISH (Outbox)', pay:'Publish payment.committed to Kafka' },
+              { from:'paymentsvc', to:'angular', mode:'res', proto:'200 OK (26ms)', pay:'Zero double-charges guaranteed' },
+              { from:'kafka', to:'settlesvc', mode:'broker_out', brokerId:'kafka', proto:'◀ CONSUMER PULL (poll offset)', pay:'Settlement service polls Kafka offset safely.' }
+            ]
+          },
+          alternate: {
+            ms: 84,
+            pattern: 'Synchronous Two-Phase Commit (2PC Lock)',
+            kpi: '84ms · Distributed Lock Wait',
+            probSol: 'Holding synchronous 2PC distributed locks across Payment and Settlement databases guarantees strict atomicity, but blocks threads for 84ms and risks deadlocks.',
+            dsList: [
+              '<strong>2PC Coordinator</strong> → Distributed Lock Table + XA Prepare Log'
+            ],
+            nodes: [
+              { id:'angular', x:30, y:235 }, { id:'httpclient', x:250, y:235 }, { id:'kong', x:475, y:235 },
+              { id:'paymentsvc', x:720, y:235 }, { id:'twopc', x:1035, y:235 }, { id:'mariadb', x:1365, y:135 }, { id:'settlesvc', x:1365, y:345 }
+            ],
+            edges: [
+              { from:'angular', to:'httpclient', mode:'sync', proto:'POST /pay', pay:'Sync payment request' },
+              { from:'httpclient', to:'kong', mode:'sync', proto:'HTTPS/mTLS', pay:'Route to Payment' },
+              { from:'kong', to:'paymentsvc', mode:'sync', proto:'Start XA Tx', pay:'Begin distributed transaction' },
+              { from:'paymentsvc', to:'twopc', mode:'sync', proto:'XA Prepare', pay:'Acquire locks across all participants' },
+              { from:'twopc', to:'mariadb', mode:'sync', proto:'Lock Row', pay:'Hold DB lock until Phase 2' },
+              { from:'twopc', to:'settlesvc', mode:'sync', proto:'Lock Ledger', pay:'Wait for remote prepare vote' },
+              { from:'twopc', to:'angular', mode:'res', proto:'200 OK (84ms)', pay:'High contention under concurrent load' }
+            ]
+          }
+        },
+
+        8: {
+          title: 'Stage 8/12 · Global Users (Multi-Region)',
+          happy: {
+            ms: 22,
+            pattern: 'Route 53 Geo-DNS + Nearest Regional Cluster',
+            kpi: '22ms Local · Active-Active',
+            probSol: 'Route 53 Geo-DNS routes overseas users to the nearest Regional Cluster (AP-South / US-East) and local Active-Active Read Replica for 22ms local latency.',
+            dsList: [
+              '<strong>Route 53</strong> → Geo-IP Prefix Trie',
+              '<strong>MariaDB Replica</strong> → Cross-Region Async Binlog Replication'
+            ],
+            nodes: [
+              { id:'angular', x:30, y:235 }, { id:'geodns', x:265, y:235 }, { id:'cdn', x:515, y:235 },
+              { id:'regionCluster', x:785, y:235 }, { id:'replica', x:1095, y:235 }, { id:'mariadb', x:1415, y:365, bypassed:true }
+            ],
+            edges: [
+              { from:'angular', to:'geodns', mode:'sync', proto:'Geo-DNS', pay:'Resolves user to nearest region (AP-South)' },
+              { from:'geodns', to:'cdn', mode:'sync', proto:'Anycast Edge', pay:'Nearest CloudFront PoP (3ms)' },
+              { from:'cdn', to:'regionCluster', mode:'sync', proto:'Local RTT', pay:'AP-South K8s Cluster (8ms)' },
+              { from:'regionCluster', to:'replica', mode:'sync', proto:'Local Read', pay:'Local Active-Active Read Replica (6ms)' },
+              { from:'replica', to:'angular', mode:'res', proto:'200 OK (22ms)', pay:'Zero cross-ocean WAN round-trip!' }
+            ],
+            dormantEdges: [
+              { from:'mariadb', to:'replica', proto:'Cross-Region Async Replication', pay:'Primary region replicates asynchronously to AP-South' }
+            ]
+          },
+          alternate: {
+            ms: 142,
+            pattern: 'Single-Region Primary + Cross-Region WAN',
+            kpi: '142ms · Trans-Oceanic RTT',
+            probSol: 'Routing global users to a single US-East cluster incurs ~120ms of speed-of-light cross-ocean WAN latency on every request (142ms total).',
+            dsList: [
+              '<strong>NGINX</strong> → Single-Region Ingress'
+            ],
+            nodes: [
+              { id:'angular', x:40, y:235 }, { id:'httpclient', x:300, y:235 }, { id:'nginx', x:640, y:235 },
+              { id:'spring', x:940, y:235 }, { id:'mariadb', x:1250, y:235 }
+            ],
+            edges: [
+              { from:'angular', to:'httpclient', mode:'sync', proto:'GET /orders', pay:'User in Bengaluru, India' },
+              { from:'httpclient', to:'nginx', mode:'sync', proto:'WAN Hop (+115ms)', pay:'Cross-ocean TCP/TLS to US-East' },
+              { from:'nginx', to:'spring', mode:'sync', proto:'US-East App', pay:'Single regional cluster' },
+              { from:'spring', to:'mariadb', mode:'sync', proto:'US-East DB', pay:'Single primary DB' },
+              { from:'mariadb', to:'angular', mode:'res', proto:'200 OK (142ms)', pay:'High WAN latency for global users' }
+            ]
+          }
+        },
+
+        9: {
+          title: 'Stage 9/12 · Zero-Trust Auth & BFF',
+          happy: {
+            ms: 14,
+            pattern: 'BFF (HttpOnly Cookie) + Redis Session Store',
+            kpi: '14ms · Zero Token-in-Browser',
+            probSol: 'BFF keeps OAuth tokens out of browser JS via HttpOnly SameSite Cookies and validates sessions in Redis RAM (1ms) before forwarding to Spring Security (14ms).',
+            dsList: [
+              '<strong>BFF</strong> → HttpOnly Session Cookie + CSRF Token',
+              '<strong>Redis</strong> → O(1) Session Hash Table'
+            ],
+            nodes: [
+              { id:'angular', x:35, y:235 }, { id:'bff', x:290, y:235 }, { id:'redis', x:575, y:115 },
+              { id:'springsec', x:575, y:325 }, { id:'ordersvc', x:905, y:235 }
+            ],
+            edges: [
+              { from:'angular', to:'bff', mode:'sync', proto:'HttpOnly Cookie', pay:'Cookie: __Host-sid=abc (XSS-safe)' },
+              { from:'bff', to:'redis', mode:'sync', proto:'GET Session (1ms)', pay:'Lookup session & attach internal JWT' },
+              { from:'bff', to:'springsec', mode:'sync', proto:'mTLS + JWT', pay:'Spring Security verifies RBAC locally' },
+              { from:'springsec', to:'ordersvc', mode:'sync', proto:'Authorized', pay:'GET /api/orders/123' },
+              { from:'ordersvc', to:'angular', mode:'res', proto:'200 OK (14ms)', pay:'Fast + instant session revocation!' }
+            ]
+          },
+          alternate: {
+            ms: 38,
+            pattern: 'Browser JWT + Remote Keycloak Introspection',
+            kpi: '38ms · Remote IdP Hop',
+            probSol: 'Storing JWTs in the browser and introspecting them remotely against Keycloak IdP on every API request adds a network hop (38ms) and increases XSS token-theft surface.',
+            dsList: [
+              '<strong>Keycloak IdP</strong> → Token Revocation List'
+            ],
+            nodes: [
+              { id:'angular', x:35, y:235 }, { id:'httpclient', x:275, y:235 }, { id:'kong', x:525, y:235 },
+              { id:'keycloak', x:815, y:115 }, { id:'ordersvc', x:815, y:335 }
+            ],
+            edges: [
+              { from:'angular', to:'httpclient', mode:'sync', proto:'Bearer JWT', pay:'Authorization: Bearer eyJhbGci...' },
+              { from:'httpclient', to:'kong', mode:'sync', proto:'HTTPS', pay:'Gateway extracts Bearer token' },
+              { from:'kong', to:'keycloak', mode:'sync', proto:'Introspect (+18ms)', pay:'POST /oauth/introspect (remote IdP call)' },
+              { from:'kong', to:'ordersvc', mode:'sync', proto:'Authorized', pay:'Forward after IdP confirmation' },
+              { from:'ordersvc', to:'angular', mode:'res', proto:'200 OK (38ms)', pay:'Extra remote IdP hop on every request' }
+            ]
+          }
+        },
+
+        10: {
+          title: 'Stage 10/12 · Real-Time Live Updates (50K)',
+          happy: {
+            ms: 6,
+            pattern: 'Persistent WebSocket + Redis Pub/Sub + WebFlux',
+            kpi: '6ms Push · 50K Sockets',
+            probSol: 'A single persistent WebSocket connection carries bi-directional Teal frames (⇄) from Spring WebFlux & Redis Pub/Sub to 50K browsers in 6ms with zero HTTP polling overhead.',
+            dsList: [
+              '<strong>WebSocket Gateway</strong> → Concurrent Socket Registry Map',
+              '<strong>Redis Pub/Sub</strong> → Channel Subscription Hash Map'
+            ],
+            nodes: [
+              { id:'angular', x:45, y:235 }, { id:'wsgw', x:365, y:235 }, { id:'redis', x:725, y:235 }, { id:'webflux', x:1085, y:235 }
+            ],
+            edges: [
+              { from:'angular', to:'wsgw', mode:'ws', proto:'⇄ WebSocket (WSS)', pay:'Full-duplex persistent TCP frame stream (6ms push)' },
+              { from:'wsgw', to:'redis', mode:'ws', proto:'⇄ Redis Pub/Sub', pay:'SUBSCRIBE ticker:orders · Fan-out to all gateways' },
+              { from:'redis', to:'webflux', mode:'ws', proto:'⇄ Reactive Flux', pay:'Non-blocking Netty event loop pushes live updates' }
+            ]
+          },
+          alternate: {
+            ms: 195,
+            pattern: 'Short HTTP Polling (Every 2s) → MariaDB',
+            kpi: '195ms · 25K Empty Polls/sec',
+            probSol: '50K browsers polling `GET /updates` every 2 seconds hammers NGINX, Spring Boot, and MariaDB with 25,000 mostly-empty HTTP requests/sec (195ms latency + wasted CPU).',
+            dsList: [
+              '<strong>Angular</strong> → setInterval(2000ms) Timer'
+            ],
+            nodes: [
+              { id:'angular', x:40, y:235 }, { id:'httpclient', x:295, y:235 }, { id:'nginx', x:565, y:235 },
+              { id:'spring', x:845, y:235 }, { id:'mariadb', x:1135, y:235 }
+            ],
+            edges: [
+              { from:'angular', to:'httpclient', mode:'sync', proto:'Poll every 2s', pay:'setInterval(() => getUpdates(), 2000)' },
+              { from:'httpclient', to:'nginx', mode:'sync', proto:'25K RPS', pay:'Full HTTP headers on every poll' },
+              { from:'nginx', to:'spring', mode:'sync', proto:'Thread Load', pay:'95% of polls return 304 / empty' },
+              { from:'spring', to:'mariadb', mode:'sync', proto:'Repeated SELECT', pay:'Constant DB read pressure' },
+              { from:'mariadb', to:'angular', mode:'res', proto:'200 OK (195ms)', pay:'Stale up to 2s + heavy server load' }
+            ]
+          }
+        },
+
+        11: {
+          title: 'Stage 11/12 · Heavy Search & Analytics (10M)',
+          happy: {
+            ms: 16,
+            pattern: 'OpenSearch Inverted Index + Debezium CDC',
+            kpi: '16ms · 10M Products · Facets',
+            probSol: 'Search Service queries OpenSearch’s distributed Inverted Index in 16ms across 10M products, while MariaDB stays off the read path and syncs async via Debezium CDC + Kafka.',
+            dsList: [
+              '<strong>OpenSearch</strong> → Sharded Inverted Index + FST Term Dictionary',
+              '<strong>Apache Kafka</strong> → Debezium CDC Binlog Stream'
+            ],
+            nodes: [
+              { id:'angular', x:35, y:235 }, { id:'httpclient', x:275, y:235 }, { id:'searchsvc', x:540, y:235 },
+              { id:'opensearch', x:865, y:235 }, { id:'kafka', x:1220, y:370, bypassed:true }, { id:'mariadb', x:1510, y:370, bypassed:true }
+            ],
+            edges: [
+              { from:'angular', to:'httpclient', mode:'sync', proto:'GET /search?q=shoe', pay:'Autocomplete + faceted search' },
+              { from:'httpclient', to:'searchsvc', mode:'sync', proto:'HTTPS', pay:'Translate filters to OpenSearch DSL' },
+              { from:'searchsvc', to:'opensearch', mode:'sync', proto:'Inverted Index', pay:'Scatter-gather Lucene shards (9ms)' },
+              { from:'opensearch', to:'angular', mode:'res', proto:'200 OK (16ms)', pay:'Top 50 ranked hits · MariaDB bypassed!' }
+            ],
+            dormantEdges: [
+              { from:'mariadb', to:'kafka', proto:'Debezium CDC (Async)', pay:'Streams MariaDB binlog changes to Kafka' },
+              { from:'kafka', to:'opensearch', proto:'Index Sync (Async)', pay:'Keeps OpenSearch index updated within 1s' }
+            ]
+          },
+          alternate: {
+            ms: 290,
+            pattern: "MariaDB Full-Text LIKE '%query%' Table Scan",
+            kpi: '290ms · Full Table Scan',
+            probSol: "Running `LIKE '%running shoe%'` on 10M MariaDB rows cannot use a standard B+ Tree prefix index, triggering a 290ms full table scan that spikes DB CPU.",
+            dsList: [
+              '<strong>MariaDB</strong> → Full Table Scan O(N) (B+ Tree Bypassed)'
+            ],
+            nodes: [
+              { id:'angular', x:40, y:235 }, { id:'httpclient', x:295, y:235 }, { id:'nginx', x:565, y:235 },
+              { id:'spring', x:845, y:235 }, { id:'mariadb', x:1135, y:235 }
+            ],
+            edges: [
+              { from:'angular', to:'httpclient', mode:'sync', proto:'GET /search', pay:'q=running shoe' },
+              { from:'httpclient', to:'nginx', mode:'sync', proto:'HTTPS', pay:'Forward search query' },
+              { from:'nginx', to:'spring', mode:'sync', proto:'Proxy', pay:'Executes SQL LIKE wildcard' },
+              { from:'spring', to:'mariadb', mode:'sync', proto:"LIKE '%shoe%'", pay:'Full scan over 10,000,000 rows!' },
+              { from:'mariadb', to:'angular', mode:'res', proto:'200 OK (290ms)', pay:'Slow, no typo tolerance or relevance scoring' }
+            ]
+          }
+        },
+
+        12: {
+          title: 'Stage 12/12 · Enterprise AI / RAG Assistant',
+          happy: {
+            ms: 140,
+            pattern: 'Spring AI + Redis Semantic Cache + Qdrant HNSW + SSE',
+            kpi: '140ms TTFB · Streaming SSE',
+            probSol: 'Spring AI checks Redis Semantic Cache, retrieves Top-K chunks from Qdrant Vector DB (HNSW Graph) in 12ms, and streams tokens via LLM SSE for a snappy 140ms TTFB.',
+            dsList: [
+              '<strong>Qdrant Vector DB</strong> → HNSW Multi-Layer Proximity Graph',
+              '<strong>Redis</strong> → Semantic Vector Cache',
+              '<strong>LLM</strong> → KV-Cache Attention Tensors'
+            ],
+            nodes: [
+              { id:'angular', x:30, y:235 }, { id:'httpclient', x:250, y:235 }, { id:'springai', x:505, y:235 },
+              { id:'redis', x:845, y:105 }, { id:'qdrant', x:845, y:355 }, { id:'llm', x:1215, y:235 }
+            ],
+            edges: [
+              { from:'angular', to:'httpclient', mode:'sync', proto:'POST /ai/ask', pay:'"Summarize Q4 SLA breaches"' },
+              { from:'httpclient', to:'springai', mode:'sync', proto:'SSE Stream', pay:'Spring AI embeds query vector' },
+              { from:'springai', to:'redis', mode:'sync', proto:'Semantic Cache', pay:'Check cosine similarity > 0.95 (2ms)' },
+              { from:'springai', to:'qdrant', mode:'sync', proto:'HNSW Top-5 (12ms)', pay:'ANN search returns 5 grounded doc chunks' },
+              { from:'springai', to:'llm', mode:'sync', proto:'Prompt + Context', pay:'Grounded RAG prompt → Token stream' },
+              { from:'llm', to:'angular', mode:'res', proto:'SSE 140ms TTFB', pay:'First streamed token arrives in 140ms!' }
+            ]
+          },
+          alternate: {
+            ms: 480,
+            pattern: 'Uncached Brute-Force Retrieval + Cold LLM',
+            kpi: '480ms TTFB · Blocking Wait',
+            probSol: 'Scanning raw documents without a Vector HNSW index or semantic cache and waiting for the full non-streaming LLM completion stalls the UI for 480ms+ TTFB.',
+            dsList: [
+              '<strong>Brute-Force Scan</strong> → Linear Cosine Similarity O(N)'
+            ],
+            nodes: [
+              { id:'angular', x:40, y:235 }, { id:'httpclient', x:290, y:235 }, { id:'springai', x:565, y:235 },
+              { id:'mariadb', x:895, y:235 }, { id:'llm', x:1225, y:235 }
+            ],
+            edges: [
+              { from:'angular', to:'httpclient', mode:'sync', proto:'POST /ai/ask', pay:'Blocking JSON request' },
+              { from:'httpclient', to:'springai', mode:'sync', proto:'HTTPS', pay:'No semantic cache' },
+              { from:'springai', to:'mariadb', mode:'sync', proto:'Brute-Force Scan', pay:'Linear scan over unindexed doc chunks (+160ms)' },
+              { from:'mariadb', to:'llm', mode:'sync', proto:'Cold Full Prompt', pay:'Non-streaming full completion wait' },
+              { from:'llm', to:'angular', mode:'res', proto:'200 OK (480ms TTFB)', pay:'Sluggish UX waiting for entire response' }
+            ]
+          }
+        }
+      };
+
+      const cfg = stages[stage][path];
+      return {
+        ...cfg,
+        stageTitle: stages[stage].title,
+        happyMs: stages[stage].happy.ms,
+        altMs: stages[stage].alternate.ms,
+        obsNodes
+      };
+    }
+
+    /* ------------------------------------------------------------------------
+       3. DYNAMIC EXECUTION & FAULT-HALTING ROUTER
+       ------------------------------------------------------------------------ */
+    function resolveExecution(cfg) {
+      const faults = state.faultedNodes;
+      const dormant = [...(cfg.dormantEdges || [])];
+
+      // Resolve dynamic broker_out edges based on current swapped technology (Kafka PULL vs RabbitMQ PUSH)
+      const resolvedEdges = cfg.edges.map(e => {
+        if (e.mode === 'broker_out') {
+          const effMeta = getNodeMeta(e.brokerId);
+          const isPush = effMeta.delivery === 'push';
+          return {
+            ...e,
+            mode: isPush ? 'push' : 'pull',
+            proto: isPush ? '⚡ BROKER PUSH (basic.deliver) ▶' : '◀ CONSUMER PULL (poll offset)',
+            pay: isPush
+              ? 'Broker initiates delivery over persistent AMQP TCP channel; consumer passively receives pushed frames up to prefetch limit.'
+              : 'Consumer actively polls broker at its own pace using committed partition offset.'
+          };
+        }
+        return { ...e };
+      });
+
+      // Special Stage 2 Happy Path Load Balancer Failover Logic
+      if (cfg.lbFailover && faults.size > 0) {
+        const { lb, pods } = cfg.lbFailover;
+        const pA = pods[0], pB = pods[1];
+        const aDown = faults.has(pA), bDown = faults.has(pB);
+        if (!faults.has(lb) && (aDown !== bDown)) {
+          // Single-pod failover! Route cleanly around the dead pod
+          const deadPod = aDown ? pA : pB;
+          const livePod = aDown ? pB : pA;
+          const active = resolvedEdges.filter(e => e.from !== deadPod && e.to !== deadPod);
+          return {
+            activeEdges: active,
+            errorEdges: [],
+            dormantEdges: dormant,
+            unreachedNodes: new Set([deadPod]),
+            faultSummary: null,
+            failoverNote: `200 OK · Failover to ${getNodeMeta(livePod).name}`
+          };
+        }
+        if (!faults.has(lb) && aDown && bDown) {
+          // Both pods down -> halt at LB!
+          const visited = resolvedEdges.filter(e => e.to === 'httpclient' || e.to === lb);
+          const errHttp = 'HTTP 503 No Healthy Upstream Pods';
+          return {
+            activeEdges: visited,
+            errorEdges: [{ from: lb, to: 'angular', mode:'error', proto: `✕ ${errHttp}`, pay: `Both Pod A & Pod B are DOWN.\nNGINX LB halts traffic and returns ${errHttp}.` }],
+            dormantEdges: dormant,
+            unreachedNodes: new Set(['hikari', 'replica', 'mariadb']),
+            faultSummary: errHttp,
+            failoverNote: null
+          };
+        }
+      }
+
+      // If no faults active -> Normal Happy/Alternate Path
+      if (faults.size === 0) {
+        const unreached = new Set(cfg.nodes.filter(n => n.bypassed).map(n => n.id));
+        return { activeEdges: resolvedEdges, errorEdges: [], dormantEdges: dormant, unreachedNodes: unreached, faultSummary: null, failoverNote: null };
+      }
+
+      // Trace forward from Angular until hitting a DOWN node
+      const active = [];
+      const reached = new Set(['angular']);
+      let haltedAtCaller = null;
+      let failedNodeId = null;
+
+      for (const e of resolvedEdges) {
+        if (e.mode === 'res') continue; // Normal response skipped when faulted
+        if (faults.has(e.from)) {
+          failedNodeId = e.from;
+          haltedAtCaller = e.from;
+          break;
+        }
+        if (reached.has(e.from)) {
+          if (faults.has(e.to)) {
+            // Attempting to call a DOWN node -> HALT HERE!
+            failedNodeId = e.to;
+            haltedAtCaller = e.from;
+            active.push({ ...e, mode:'error', proto: `✕ CONN FAILED`, pay: `${getNodeMeta(e.to).name} is DOWN. Request halted.` });
+            break;
+          } else {
+            active.push(e);
+            reached.add(e.to);
+          }
+        }
+      }
+
+      if (!failedNodeId) {
+        // Faulted node was not on the active path (e.g., bypassed MariaDB on Cache HIT)
+        const unreached = new Set(cfg.nodes.filter(n => n.bypassed).map(n => n.id));
+        return { activeEdges: resolvedEdges, errorEdges: [], dormantEdges: dormant, unreachedNodes: unreached, faultSummary: null, failoverNote: null };
+      }
+
+      const failMeta = getNodeMeta(failedNodeId);
+      const errHttp = failMeta.faultHttp || 'HTTP 503 Service Unavailable';
+      const unreached = new Set(cfg.nodes.map(n => n.id).filter(id => !reached.has(id) && id !== failedNodeId));
+
+      const errorEdges = [{
+        from: haltedAtCaller || 'angular',
+        to: 'angular',
+        mode: 'error',
+        proto: `✕ ${errHttp.split('(')[0].trim()}`,
+        pay: `${failMeta.name} is DOWN.\nExecution halted — zero downstream calls made.\nReturned: ${errHttp}`
+      }];
+
+      return { activeEdges: active, errorEdges, dormantEdges: dormant, unreachedNodes: unreached, faultSummary: errHttp, failoverNote: null };
+    }
+
+    /* ------------------------------------------------------------------------
+       4. RENDERING ENGINE
+       ------------------------------------------------------------------------ */
+    let animPaths = []; // [{ el, edge, color, mode, isObs }]
+
+    function getNodePos(n) {
+      const k = `${state.stage}_${state.path}_${n.id}`;
+      return state.customPos[k] || { x: n.x, y: n.y };
+    }
+
+    function renderAll() {
+      document.getElementById('leftRail').classList.toggle('is-expanded', state.railExpanded);
+      document.querySelectorAll('.nav-item').forEach(b => {
+        const on = b.dataset.view === state.view;
+        b.style.background = on ? 'var(--accent-soft)' : 'transparent';
+        b.style.color = on ? 'var(--accent-text)' : 'var(--text-2)';
+      });
+      document.querySelectorAll('.view-pane').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`view-${state.view}`).classList.remove('hidden');
+
+      const titles = { playground:'Architecture Playground', concepts:'Concept Playground', explorer:'Technology Explorer', interviews:'Interview Preparations', references:'References' };
+      document.getElementById('topTitle').textContent = titles[state.view];
+      document.getElementById('topStageBadge').classList.toggle('hidden', state.view !== 'playground');
+      document.getElementById('toolsWrap').classList.toggle('hidden', state.view !== 'playground');
+
+      const pNames = { beginner:'Beginner', developer:'Developer', techlead:'Tech Lead', manager:'Manager' };
+      document.getElementById('personaLabel').textContent = pNames[state.persona];
+
+      if (state.view === 'playground') renderPlayground();
+    }
+
+    function renderPlayground() {
+      const cfg = getStageBase(state.stage, state.path);
+      const exec = resolveExecution(cfg);
+
+      document.getElementById('topStageBadge').textContent = cfg.stageTitle;
+      document.getElementById('stepperLabel').textContent = cfg.stageTitle;
+
+      // Update Happy / Alternate Toggle with strict ms badges (Happy < Alternate)
+      const btnH = document.getElementById('btnPathHappy');
+      const btnA = document.getElementById('btnPathAlt');
+      btnH.textContent = `✓ Happy Path · ${cfg.happyMs}ms`;
+      btnA.textContent = `⇄ Alternate Path · ${cfg.altMs}ms`;
+
+      document.querySelectorAll('.path-btn').forEach(b => {
+        const p = b.dataset.path, on = p === state.path;
+        b.style.background = on ? (p === 'alternate' ? 'var(--sig-push)' : 'var(--sig-sync)') : 'transparent';
+        b.style.color = on ? '#fff' : 'var(--text-2)';
+      });
+
+      // Stage 5 Cache HIT/MISS Toggle
+      const isS5Happy = state.stage === 5 && state.path === 'happy';
+      document.getElementById('cacheToggleWrap').classList.toggle('hidden', !isS5Happy);
+      if (isS5Happy) {
+        const hitOn = state.cacheMode === 'hit';
+        document.getElementById('btnCacheHit').style.background = hitOn ? 'var(--sig-sync)' : 'transparent';
+        document.getElementById('btnCacheHit').style.color = hitOn ? '#fff' : 'var(--text-2)';
+        document.getElementById('btnCacheMiss').style.background = !hitOn ? 'var(--sig-pub)' : 'transparent';
+        document.getElementById('btnCacheMiss').style.color = !hitOn ? '#fff' : 'var(--text-2)';
+      }
+
+      // Fault Active Pill
+      const faultPill = document.getElementById('faultActivePill');
+      if (exec.faultSummary) {
+        document.getElementById('faultPillText').textContent = `⚠ Fault Active · ${exec.faultSummary.split('(')[0].trim()}`;
+        faultPill.classList.remove('hidden');
+      } else {
+        faultPill.classList.add('hidden');
+      }
+
+      // Observability Lane
+      document.getElementById('obsToggleState').textContent = state.showObs ? 'ON' : 'OFF';
+      document.getElementById('obsToggleState').style.color = state.showObs ? 'var(--sig-sync)' : 'var(--text-3)';
+      document.getElementById('obsLaneBg').classList.toggle('hidden', !state.showObs);
+
+      // Stage 6 Virtual Scroll Preview
+      document.getElementById('vscrollWidget').classList.toggle('hidden', state.stage !== 6 || !!state.selectedNode);
+      if (state.stage === 6) renderVsWidget(Number(document.getElementById('vsSlider').value));
+
+      // Architecture Brief Card
+      const pill = document.getElementById('briefPathPill');
+      if (exec.faultSummary) {
+        pill.textContent = '✕ FAULT HALTED';
+        pill.style.background = 'var(--sig-err-soft)'; pill.style.color = 'var(--sig-err)';
+      } else if (exec.failoverNote) {
+        pill.textContent = '⚡ FAILOVER OK';
+        pill.style.background = 'var(--sig-pub-soft)'; pill.style.color = 'var(--sig-pub)';
+      } else {
+        pill.textContent = state.path === 'alternate' ? '⇄ ALTERNATE PATH' : '✓ HAPPY PATH';
+        pill.style.background = state.path === 'alternate' ? 'var(--sig-push-soft)' : 'var(--sig-sync-soft)';
+        pill.style.color = state.path === 'alternate' ? 'var(--sig-push)' : 'var(--sig-sync)';
+      }
+      document.getElementById('briefKpi').textContent = exec.faultSummary ? exec.faultSummary.split('(')[0].trim() : (exec.failoverNote || cfg.kpi);
+      document.getElementById('briefPattern').textContent = cfg.pattern;
+      document.getElementById('briefProbSol').textContent = cfg.probSol;
+      document.getElementById('briefDSList').innerHTML = cfg.dsList.map(li => `<li>• ${li}</li>`).join('');
+      document.getElementById('briefBody').classList.toggle('hidden', state.briefCollapsed);
+      document.getElementById('btnToggleBrief').textContent = state.briefCollapsed ? '▸' : '▾';
+
+      renderNodesAndEdges(cfg, exec);
+      applyTransform();
+
+      if (state.selectedNode) {
+        const all = [...cfg.nodes, ...(state.showObs ? cfg.obsNodes : [])];
+        if (all.some(n => n.id === state.selectedNode)) renderFocusCard(state.selectedNode);
+        else closeFocusCard();
+      }
+    }
+
+    function renderNodesAndEdges(cfg, exec) {
+      const nodesLayer = document.getElementById('nodesLayer');
+      nodesLayer.innerHTML = '';
+
+      const allNodes = [...cfg.nodes, ...(state.showObs ? cfg.obsNodes : [])];
+
+      allNodes.forEach(n => {
+        const m = getNodeMeta(n.id);
+        const pos = getNodePos(n);
+        const isDown = state.faultedNodes.has(n.id);
+        const isUnreached = !m.obs && exec.unreachedNodes.has(n.id);
+        const isSwapped = !!state.swappedNodes[`${state.stage}_${state.path}_${n.id}`];
+
+        const el = document.createElement('div');
+        let cls = 'arch-node';
+        if (m.obs) cls += ' is-obs';
+        if (state.obsHighlight) cls += ' is-obs-lit';
+        if (state.selectedNode === n.id) cls += ' is-selected';
+        if (isDown) cls += ' is-down pulse-err';
+        else if (isUnreached) cls += ' is-dimmed';
+
+        el.className = cls;
+        el.style.left = `${pos.x}px`;
+        el.style.top = `${pos.y}px`;
+
+        const statusDot = isDown ? 'var(--sig-err)' : isUnreached ? 'var(--text-3)' : (m.obs ? 'var(--accent-text)' : 'var(--sig-sync)');
+        const statusSub = isDown ? '● DOWN (Fault Injected)' : (n.bypassed && !exec.faultSummary ? 'IDLE / BYPASSED' : isUnreached ? 'UNREACHED' : m.kind);
+        const showAngularErr = n.id === 'angular' && exec.faultSummary;
+
+        el.innerHTML = `
+          <div class="flex items-center justify-between gap-1 mb-1">
+            <span class="font-mono-tech text-[9px] font-semibold px-1.5 py-0.5 rounded truncate" style="background: var(--accent-soft); color: var(--accent-text);">${m.writtenIn.split('(')[0].trim()}</span>
+            <div class="flex items-center gap-1 shrink-0">
+              ${isSwapped ? `<span class="font-mono-tech text-[8.5px] px-1 py-0.5 rounded" style="background:var(--sig-pub-soft);color:var(--sig-pub);">SWAPPED</span>` : ''}
+              ${!m.obs && n.id !== 'angular' ? `<button class="chip-fault-btn w-5 h-5 rounded-md flex items-center justify-center text-[10px] border transition" style="border-color:${isDown?'var(--sig-err)':'var(--border-subtle)'};background:${isDown?'var(--sig-err)':'var(--bg-canvas)'};color:${isDown?'#fff':'var(--sig-err)'};" title="Toggle Fault (Down/Healthy)">⚡</button>` : ''}
+              <span class="w-2 h-2 rounded-full" style="background:${statusDot};"></span>
+            </div>
+          </div>
+          <div class="font-display font-semibold text-[12.5px] truncate">${m.name}</div>
+          <div class="text-[10px] truncate" style="color: ${isDown ? 'var(--sig-err)' : 'var(--text-2)'};">${statusSub}</div>
+          ${showAngularErr ? `<div class="mt-1 font-mono-tech text-[9.5px] font-semibold px-1.5 py-0.5 rounded truncate" style="background:var(--sig-err-soft);color:var(--sig-err);">✕ ${exec.faultSummary.split('(')[0].trim()}</div>` : ''}
+          ${state.persona === 'manager' && !m.obs ? `<div class="mt-1 font-mono-tech text-[9px] px-1.5 py-0.5 rounded inline-block" style="background:var(--bg-canvas);color:var(--text-3);">Team: ${m.kind.split(' ')[0]}</div>` : ''}
+        `;
+
+        // Quick Fault Toggle Button directly on chip
+        const fBtn = el.querySelector('.chip-fault-btn');
+        if (fBtn) {
+          fBtn.onmousedown = (ev) => ev.stopPropagation();
+          fBtn.onclick = (ev) => { ev.stopPropagation(); toggleNodeFault(n.id); };
+        }
+
+        // Hovering any observability node illuminates ALL monitored tiers
+        if (m.obs) {
+          el.addEventListener('mouseenter', () => { state.obsHighlight = true; redrawEdgesOnly(cfg, exec); document.querySelectorAll('.arch-node').forEach(x => x.classList.add('is-obs-lit')); });
+          el.addEventListener('mouseleave', () => { state.obsHighlight = false; redrawEdgesOnly(cfg, exec); document.querySelectorAll('.arch-node').forEach(x => x.classList.remove('is-obs-lit')); });
+        }
+
+        // Chip Dragging (with click detection)
+        el.addEventListener('mousedown', (ev) => {
+          ev.stopPropagation();
+          const sx = ev.clientX, sy = ev.clientY, ox = pos.x, oy = pos.y;
+          let moved = false;
+          const onMove = (mEv) => {
+            const dx = (mEv.clientX - sx) / state.zoom, dy = (mEv.clientY - sy) / state.zoom;
+            if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
+            if (moved) {
+              const nx = Math.round(ox + dx), ny = Math.round(oy + dy);
+              state.customPos[`${state.stage}_${state.path}_${n.id}`] = { x: nx, y: ny };
+              el.style.left = `${nx}px`; el.style.top = `${ny}px`;
+              redrawEdgesOnly(cfg, exec);
+            }
+          };
+          const onUp = () => {
+            window.removeEventListener('mousemove', onMove); window.removeEventListener('mouseup', onUp);
+            if (!moved) openFocusCard(n.id);
+          };
+          window.addEventListener('mousemove', onMove); window.addEventListener('mouseup', onUp);
+        });
+
+        nodesLayer.appendChild(el);
+      });
+
+      redrawEdgesOnly(cfg, exec);
+    }
+
+    function redrawEdgesOnly(cfg, exec) {
+      const svgMain = document.getElementById('svgMainPaths');
+      const svgErr = document.getElementById('svgErrorPaths');
+      const svgDorm = document.getElementById('svgDormantPaths');
+      const svgObs = document.getElementById('svgObsPaths');
+      const edgesLayer = document.getElementById('edgesLayer');
+      svgMain.innerHTML = ''; svgErr.innerHTML = ''; svgDorm.innerHTML = ''; svgObs.innerHTML = ''; edgesLayer.innerHTML = '';
+      animPaths = [];
+
+      const posMap = {};
+      [...cfg.nodes, ...cfg.obsNodes].forEach(n => posMap[n.id] = getNodePos(n));
+
+      const w = 190, h = 72;
+
+      function makeCurve(p1, p2, isReturn) {
+        if (isReturn) {
+          const dropY = 525;
+          const sx = p1.x + w / 2, sy = p1.y + h;
+          const tx = p2.x + w / 2, ty = p2.y + h;
+          return { d: `M ${sx} ${sy} C ${sx} ${dropY}, ${tx} ${dropY}, ${tx} ${ty}`, mx: (sx + tx) / 2, my: dropY - 14 };
+        }
+        const sx = p1.x + w, sy = p1.y + h / 2;
+        const tx = p2.x, ty = p2.y + h / 2;
+        const cx = (sx + tx) / 2;
+        return { d: `M ${sx} ${sy} C ${cx} ${sy}, ${cx} ${ty}, ${tx} ${ty}`, mx: cx, my: (sy + ty) / 2 };
+      }
+
+      // 1. Dormant / Fallback / Background Sync Edges (No active packets!)
+      exec.dormantEdges.forEach(e => {
+        const p1 = posMap[e.from], p2 = posMap[e.to];
+        if (!p1 || !p2) return;
+        const { d, mx, my } = makeCurve(p1, p2, false);
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', d); path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', '#64748B'); path.setAttribute('stroke-opacity', '0.40');
+        path.setAttribute('stroke-width', '1.5'); path.setAttribute('stroke-dasharray', '5 5');
+        path.setAttribute('marker-end', 'url(#arrDormant)');
+        svgDorm.appendChild(path);
+
+        const badge = document.createElement('button');
+        badge.className = 'edge-badge is-dormant';
+        badge.style.left = `${mx}px`; badge.style.top = `${my}px`;
+        badge.textContent = e.proto;
+        badge.onmousedown = (ev) => ev.stopPropagation();
+        badge.onclick = (ev) => { ev.stopPropagation(); openWiretap({ ...e, mode:'dormant' }, ev.clientX, ev.clientY); };
+        edgesLayer.appendChild(badge);
+      });
+
+      // 2. Active Forward / Response / Publish / Push / Pull Edges
+      exec.activeEdges.forEach(e => {
+        const p1 = posMap[e.from], p2 = posMap[e.to];
+        if (!p1 || !p2) return;
+        const isRes = e.mode === 'res';
+        const { d, mx, my } = makeCurve(p1, p2, isRes);
+
+        const styles = {
+          sync:    { color:'#10B981', marker:'url(#arrSync)', width:'2',   dash:null,  cls:'' },
+          res:     { color:'#38BDF8', marker:'url(#arrRes)',  width:'2',   dash:'6 4', cls:'' },
+          publish: { color:'#F59E0B', marker:'url(#arrPub)',  width:'2.5', dash:null,  cls:'is-pub' },
+          push:    { color:'#A855F7', marker:'url(#arrPush)', width:'3',   dash:null,  cls:'is-push' },
+          pull:    { color:'#22D3EE', marker:'url(#arrPull)', width:'2.4', dash:'7 4', cls:'is-pull' },
+          ws:      { color:'#14B8A6', marker:'url(#arrWs)',   width:'2.6', dash:null,  cls:'is-ws' },
+          error:   { color:'#F43F5E', marker:'url(#arrErr)',  width:'2.5', dash:null,  cls:'is-err' }
+        };
+        const st = styles[e.mode] || styles.sync;
+
+        // For RabbitMQ Broker PUSH, add subtle outer aura stroke for double-stroke wave feel
+        if (e.mode === 'push') {
+          const aura = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          aura.setAttribute('d', d); aura.setAttribute('fill', 'none');
+          aura.setAttribute('stroke', '#A855F7'); aura.setAttribute('stroke-opacity', '0.22');
+          aura.setAttribute('stroke-width', '8');
+          svgMain.appendChild(aura);
+        }
+
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', d); path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', st.color); path.setAttribute('stroke-opacity', '0.78');
+        path.setAttribute('stroke-width', st.width);
+        if (st.dash) path.setAttribute('stroke-dasharray', st.dash);
+        if (e.mode === 'pull' || e.mode === 'ws') {
+          path.setAttribute('marker-start', st.marker);
+          path.setAttribute('marker-end', st.marker);
+        } else {
+          path.setAttribute('marker-end', st.marker);
+        }
+        svgMain.appendChild(path);
+        animPaths.push({ el: path, edge: e, color: st.color, mode: e.mode, isObs: false });
+
+        const badge = document.createElement('button');
+        badge.className = `edge-badge ${st.cls}`;
+        badge.style.left = `${mx}px`; badge.style.top = `${my}px`;
+        badge.textContent = e.proto;
+        badge.onmousedown = (ev) => ev.stopPropagation();
+        badge.onclick = (ev) => { ev.stopPropagation(); openWiretap(e, ev.clientX, ev.clientY); };
+        edgesLayer.appendChild(badge);
+      });
+
+      // 3. Dynamic Fault Error Return Edges (Backward to Angular)
+      exec.errorEdges.forEach(e => {
+        const p1 = posMap[e.from], p2 = posMap[e.to];
+        if (!p1 || !p2) return;
+        const { d, mx, my } = makeCurve(p1, p2, true);
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', d); path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', '#F43F5E'); path.setAttribute('stroke-width', '2.8');
+        path.setAttribute('marker-end', 'url(#arrErr)');
+        svgErr.appendChild(path);
+        animPaths.push({ el: path, edge: e, color: '#F43F5E', mode: 'error', isObs: false });
+
+        const badge = document.createElement('button');
+        badge.className = 'edge-badge is-err';
+        badge.style.left = `${mx}px`; badge.style.top = `${my}px`;
+        badge.textContent = e.proto;
+        badge.onmousedown = (ev) => ev.stopPropagation();
+        badge.onclick = (ev) => { ev.stopPropagation(); openWiretap(e, ev.clientX, ev.clientY); };
+        edgesLayer.appendChild(badge);
+      });
+
+      // 4. System-Wide Observability Wires (ALL Active Tiers → OTel → Jaeger/Prom/Splunk)
+      if (state.showObs) {
+        const otelPos = posMap['otel'];
+        const op = state.obsHighlight ? '0.85' : '0.26';
+        const sw = state.obsHighlight ? '1.8' : '1.1';
+        const col = state.obsHighlight ? '#818CF8' : '#64748B';
+
+        cfg.nodes.forEach(n => {
+          const p1 = posMap[n.id];
+          if (!p1 || !otelPos) return;
+          const sx = p1.x + w / 2, sy = p1.y + h;
+          const tx = otelPos.x + 89, ty = otelPos.y;
+          const cy = (sy + ty) / 2;
+          const d = `M ${sx} ${sy} C ${sx} ${cy}, ${tx} ${cy}, ${tx} ${ty}`;
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', d); path.setAttribute('fill', 'none');
+          path.setAttribute('stroke', col); path.setAttribute('stroke-opacity', op);
+          path.setAttribute('stroke-width', sw); path.setAttribute('stroke-dasharray', '3 5');
+          path.setAttribute('marker-end', 'url(#arrObs)');
+          svgObs.appendChild(path);
+          animPaths.push({ el: path, isObs: true, color: '#818CF8' });
+        });
+
+        ['jaeger', 'prom', 'splunk'].forEach(tid => {
+          const p2 = posMap[tid];
+          if (!otelPos || !p2) return;
+          const sx = otelPos.x + 178, sy = otelPos.y + 36;
+          const tx = p2.x, ty = p2.y + 36;
+          const cx = (sx + tx) / 2;
+          const d = `M ${sx} ${sy} C ${cx} ${sy}, ${cx} ${ty}, ${tx} ${ty}`;
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', d); path.setAttribute('fill', 'none');
+          path.setAttribute('stroke', col); path.setAttribute('stroke-opacity', state.obsHighlight ? '0.92' : '0.45');
+          path.setAttribute('stroke-width', state.obsHighlight ? '2' : '1.4');
+          path.setAttribute('marker-end', 'url(#arrObs)');
+          svgObs.appendChild(path);
+          animPaths.push({ el: path, isObs: true, color: '#818CF8' });
+        });
+      }
+    }
+
+    /* ------------------------------------------------------------------------
+       5. 60FPS SVG PACKET ENGINE (DISTINCT SHAPES: CIRCLE, SQUARE, RIPPLE, PULL, TRIANGLE)
+       ------------------------------------------------------------------------ */
+    function animateLoop(now) {
+      if (!state.lastFrame) state.lastFrame = now;
+      const dt = Math.min((now - state.lastFrame) / 1000, 0.1);
+      state.lastFrame = now;
+
+      if (state.view === 'playground' && state.playing && animPaths.length > 0) {
+        const mainPaths = animPaths.filter(p => !p.isObs);
+        const obsPaths = animPaths.filter(p => p.isObs);
+
+        if (mainPaths.length > 0) {
+          state.hopProgress += dt * 1.15 * state.speed;
+          if (state.hopProgress >= 1) {
+            state.hopProgress = 0;
+            state.hopIndex = (state.hopIndex + 1) % mainPaths.length;
+          }
+          if (state.hopIndex >= mainPaths.length) state.hopIndex = 0;
+
+          const cur = mainPaths[state.hopIndex];
+          const len = cur.el.getTotalLength();
+          const g = document.getElementById('svgPackets');
+          g.innerHTML = '';
+
+          const fName = getNodeMeta(cur.edge.from)?.name || cur.edge.from;
+          const tName = getNodeMeta(cur.edge.to)?.name || cur.edge.to;
+
+          if (cur.mode === 'publish') {
+            // Amber SQUARE envelope packet
+            const pt = cur.el.getPointAtLength(len * state.hopProgress);
+            const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            rect.setAttribute('x', pt.x - 5.5); rect.setAttribute('y', pt.y - 5.5);
+            rect.setAttribute('width', '11'); rect.setAttribute('height', '11'); rect.setAttribute('rx', '2');
+            rect.setAttribute('fill', '#F59E0B');
+            g.appendChild(rect);
+            document.getElementById('traceTicker').textContent = `Hop ${state.hopIndex+1}/${mainPaths.length} · ${fName} ■ PUBLISHES → ${tName}`;
+            document.getElementById('traceDot').style.background = '#F59E0B';
+          } else if (cur.mode === 'push') {
+            // Violet Broker PUSH with pulsing ripple ring
+            const pt = cur.el.getPointAtLength(len * state.hopProgress);
+            const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            ring.setAttribute('cx', pt.x); ring.setAttribute('cy', pt.y);
+            ring.setAttribute('r', String(6 + (state.hopProgress * 9) % 9));
+            ring.setAttribute('fill', 'none'); ring.setAttribute('stroke', '#A855F7');
+            ring.setAttribute('stroke-width', '2'); ring.setAttribute('opacity', String(1 - ((state.hopProgress * 2) % 1)));
+            g.appendChild(ring);
+            const core = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            core.setAttribute('cx', pt.x); core.setAttribute('cy', pt.y); core.setAttribute('r', '5.5');
+            core.setAttribute('fill', '#A855F7');
+            g.appendChild(core);
+            document.getElementById('traceTicker').textContent = `Hop ${state.hopIndex+1}/${mainPaths.length} · ${fName} ⚡ BROKER PUSHES → ${tName}`;
+            document.getElementById('traceDot').style.background = '#A855F7';
+          } else if (cur.mode === 'pull') {
+            // Cyan Two-Beat Consumer PULL: 0..0.5 consumer polls broker backward, 0.5..1 broker returns batch forward
+            const isPoll = state.hopProgress < 0.5;
+            const t = isPoll ? (1 - state.hopProgress * 2) : ((state.hopProgress - 0.5) * 2);
+            const pt = cur.el.getPointAtLength(len * t);
+            const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y);
+            c.setAttribute('r', isPoll ? '4.5' : '6');
+            c.setAttribute('fill', isPoll ? 'none' : '#22D3EE');
+            c.setAttribute('stroke', '#22D3EE');
+            c.setAttribute('stroke-width', '2');
+            g.appendChild(c);
+            document.getElementById('traceTicker').textContent = isPoll
+              ? `Hop ${state.hopIndex+1}/${mainPaths.length} · ${tName} ◀ POLLS offset ← ${fName}`
+              : `Hop ${state.hopIndex+1}/${mainPaths.length} · ${fName} → batch returned → ${tName}`;
+            document.getElementById('traceDot').style.background = '#22D3EE';
+          } else if (cur.mode === 'ws') {
+            // Teal Bi-Directional WebSocket Dual Pulse (simultaneous forward + backward frames)
+            const pt1 = cur.el.getPointAtLength(len * state.hopProgress);
+            const pt2 = cur.el.getPointAtLength(len * (1 - state.hopProgress));
+            [pt1, pt2].forEach(pt => {
+              const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+              c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); c.setAttribute('r', '5');
+              c.setAttribute('fill', '#14B8A6');
+              g.appendChild(c);
+            });
+            document.getElementById('traceTicker').textContent = `Hop ${state.hopIndex+1}/${mainPaths.length} · ${fName} ⇄ ${tName} (${cur.edge.proto})`;
+            document.getElementById('traceDot').style.background = '#14B8A6';
+          } else if (cur.mode === 'error') {
+            // Rose Pulsing Triangle Error Alert Packet
+            const pt = cur.el.getPointAtLength(len * state.hopProgress);
+            const tri = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+            tri.setAttribute('points', `${pt.x},${pt.y-7} ${pt.x+7},${pt.y+6} ${pt.x-7},${pt.y+6}`);
+            tri.setAttribute('fill', '#F43F5E');
+            g.appendChild(tri);
+            document.getElementById('traceTicker').textContent = `FAULT · ${cur.edge.proto} → returning to ${tName}`;
+            document.getElementById('traceDot').style.background = '#F43F5E';
+          } else {
+            // Standard Sync Circle (Emerald forward / Sky Blue response)
+            const pt = cur.el.getPointAtLength(len * state.hopProgress);
+            const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); c.setAttribute('r', '5.5');
+            c.setAttribute('fill', cur.color);
+            g.appendChild(c);
+            document.getElementById('traceTicker').textContent = `Hop ${state.hopIndex+1}/${mainPaths.length} · ${fName} → ${tName} (${cur.edge.proto})`;
+            document.getElementById('traceDot').style.background = cur.color;
+          }
+        }
+
+        // System-wide OTel Telemetry Pulses
+        const og = document.getElementById('svgObsPackets');
+        og.innerHTML = '';
+        if (state.showObs && obsPaths.length > 0) {
+          const tObs = ((now / (state.obsHighlight ? 1400 : 2600)) * state.speed) % 1;
+          obsPaths.forEach((op, idx) => {
+            const pT = (tObs + idx * 0.19) % 1;
+            const pt = op.el.getPointAtLength(op.el.getTotalLength() * pT);
+            const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y);
+            dot.setAttribute('r', state.obsHighlight ? '3.5' : '2.2');
+            dot.setAttribute('fill', '#818CF8');
+            dot.setAttribute('opacity', state.obsHighlight ? '0.95' : '0.55');
+            og.appendChild(dot);
+          });
+        }
+      }
+      requestAnimationFrame(animateLoop);
+    }
+
+    /* ------------------------------------------------------------------------
+       6. PAN, ZOOM & SAFE-ZONE AUTO-FIT
+       ------------------------------------------------------------------------ */
+    function applyTransform() {
+      document.getElementById('canvasWorld').style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.zoom})`;
+      document.getElementById('btnZoomReset').textContent = `${Math.round(state.zoom * 100)}%`;
+    }
+
+    function autoFitCanvas() {
+      const vp = document.getElementById('canvasViewport').getBoundingClientRect();
+      const cfg = getStageBase(state.stage, state.path);
+      const all = [...cfg.nodes, ...(state.showObs ? cfg.obsNodes : [])];
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      all.forEach(n => {
+        const p = getNodePos(n);
+        minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x + 190);
+        minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y + 78);
+      });
+      const padTop = 128, padBottom = 86, padLeft = 36, padRight = (state.briefCollapsed && !state.selectedNode) ? 60 : 365;
+      const availW = Math.max(vp.width - padLeft - padRight, 340);
+      const availH = Math.max(vp.height - padTop - padBottom, 260);
+      const scale = Math.min(availW / (maxX - minX), availH / (maxY - minY), 1.0);
+      state.zoom = Math.max(0.42, Math.min(scale, 1.0));
+      state.panX = padLeft + (availW - (maxX - minX) * state.zoom) / 2 - minX * state.zoom;
+      state.panY = padTop + (availH - (maxY - minY) * state.zoom) / 2 - minY * state.zoom;
+      applyTransform();
+    }
+
+    const vpEl = document.getElementById('canvasViewport');
+    vpEl.addEventListener('mousedown', (e) => {
+      if (e.target.closest('.arch-node') || e.target.closest('.edge-badge')) return;
+      closeFocusCard(); document.getElementById('wiretapCard').classList.add('hidden');
+      vpEl.classList.add('is-panning');
+      const sx = e.clientX - state.panX, sy = e.clientY - state.panY;
+      const onMove = (m) => { state.panX = m.clientX - sx; state.panY = m.clientY - sy; applyTransform(); };
+      const onUp = () => { vpEl.classList.remove('is-panning'); window.removeEventListener('mousemove', onMove); window.removeEventListener('mouseup', onUp); };
+      window.addEventListener('mousemove', onMove); window.addEventListener('mouseup', onUp);
+    });
+    vpEl.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      state.zoom = Math.max(0.40, Math.min(1.45, state.zoom + (e.deltaY < 0 ? 0.08 : -0.08)));
+      applyTransform();
+    }, { passive: false });
+
+    /* ------------------------------------------------------------------------
+       7. FOCUS CARD, BIDIRECTIONAL SWAP, FAULT TOGGLE & WIRETAP
+       ------------------------------------------------------------------------ */
+    function toggleNodeFault(id) {
+      if (state.faultedNodes.has(id)) {
+        state.faultedNodes.delete(id);
+        showToast(`${getNodeMeta(id).name} restored to HEALTHY`);
+      } else {
+        state.faultedNodes.add(id);
+        showToast(`Fault injected: ${getNodeMeta(id).name} is DOWN`);
+      }
+      state.hopIndex = 0; state.hopProgress = 0;
+      renderPlayground();
+    }
+
+    function openFocusCard(id) {
+      state.selectedNode = id;
+      state.briefCollapsed = true; // Anti-overlap invariant: auto-collapse Brief Card!
+      document.getElementById('fcSwapTray').classList.add('hidden');
+      document.getElementById('fcXrayTray').classList.add('hidden');
+      renderPlayground();
+      document.getElementById('focusCard').classList.remove('is-hidden');
+    }
+
+    function closeFocusCard() {
+      state.selectedNode = null;
+      document.getElementById('focusCard').classList.add('is-hidden');
+      if (state.view === 'playground') renderPlayground();
+    }
+
+    function renderFocusCard(id) {
+      const m = getNodeMeta(id);
+      if (!m) return;
+      const effId = getEffectiveCatalogId(id);
+      const isSwapped = effId !== id;
+      const isDown = state.faultedNodes.has(id);
+
+      document.getElementById('fcName').textContent = m.name;
+      document.getElementById('fcWrittenIn').textContent = `Written in: ${m.writtenIn}`;
+      document.getElementById('fcKind').textContent = m.kind;
+      document.getElementById('fcUnderHood').textContent = m.underHood;
+      document.getElementById('fcDS').textContent = m.ds;
+      document.getElementById('fcMon').textContent = m.mon;
+      document.getElementById('fcXrayTray').textContent = `Inside: ${m.xray}`;
+
+      // Fault button visual state
+      const fBtn = document.getElementById('fcBtnFault');
+      fBtn.textContent = isDown ? '✓ Restore' : '⚡ Fault (Down)';
+      fBtn.style.background = isDown ? 'var(--sig-err)' : 'transparent';
+      fBtn.style.color = isDown ? '#fff' : 'var(--sig-err)';
+      fBtn.style.borderColor = isDown ? 'var(--sig-err)' : 'var(--border-subtle)';
+      fBtn.disabled = !!m.obs || id === 'angular';
+      fBtn.style.opacity = fBtn.disabled ? '0.4' : '1';
+
+      // Bidirectional Swap Family List (Always includes original tech + Restore Original pill)
+      const fam = m.fam ? SWAP_FAMILIES[m.fam] : null;
+      const swapBtn = document.getElementById('fcBtnSwap');
+      swapBtn.disabled = !fam;
+      swapBtn.style.opacity = fam ? '1' : '0.4';
+
+      const restoreBtn = document.getElementById('fcBtnRestore');
+      restoreBtn.classList.toggle('hidden', !isSwapped);
+      restoreBtn.onclick = () => {
+        delete state.swappedNodes[`${state.stage}_${state.path}_${id}`];
+        renderPlayground();
+        showToast(`Restored original: ${CATALOG[id].name}`);
+      };
+
+      if (fam) {
+        const options = fam.filter(cid => cid !== effId);
+        document.getElementById('fcSwapList').innerHTML = options.map(cid => {
+          const om = CATALOG[cid];
+          const isOrig = cid === id;
+          return `
+            <button onclick="applySwap('${id}','${cid}')" class="w-full px-2.5 py-1.5 rounded-xl surface-card text-left hover:border-indigo-500 transition flex items-center justify-between text-[11px]">
+              <span class="font-semibold">${om.name} ${isOrig ? '<span class="text-[9px] opacity-65">(Original)</span>' : ''}</span>
+              <span class="text-[10px]" style="color:var(--text-3);">${om.delivery ? om.delivery.toUpperCase() : om.writtenIn.split('/')[0]}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      const pTitles = { beginner:'Beginner Lens', developer:'Developer Lens', techlead:'Tech Lead Lens', manager:'Manager Lens' };
+      const pBodies = {
+        beginner: `${m.name} is a ${m.kind.toLowerCase()}. Click "Fault (Down)" to watch how traffic halts if it fails.`,
+        developer: `Written in ${m.writtenIn}. Under the hood: ${m.underHood}.`,
+        techlead: `Data structure: ${m.ds}. ${m.delivery === 'pull' ? 'Uses Consumer PULL (offset polling).' : m.delivery === 'push' ? 'Uses Broker PUSH (AMQP basic.deliver).' : ''}`,
+        manager: `Owned by ${m.kind.split(' ')[0]} team. Monitored end-to-end via OpenTelemetry.`
+      };
+      document.getElementById('fcPersonaTitle').textContent = pTitles[state.persona];
+      document.getElementById('fcPersonaBody').textContent = pBodies[state.persona];
+    }
+
+    function applySwap(slotId, targetCatalogId) {
+      const k = `${state.stage}_${state.path}_${slotId}`;
+      if (targetCatalogId === slotId) delete state.swappedNodes[k];
+      else state.swappedNodes[k] = targetCatalogId;
+      state.hopIndex = 0; state.hopProgress = 0;
+      renderPlayground();
+      const nm = CATALOG[targetCatalogId].name;
+      const deliv = CATALOG[targetCatalogId].delivery;
+      showToast(deliv ? `Swapped to ${nm} (Edge switched to ${deliv.toUpperCase()})` : `Swapped to ${nm}`);
+    }
+
+    function openWiretap(edge, x, y) {
+      const card = document.getElementById('wiretapCard');
+      const tag = document.getElementById('wtTag');
+      const modeNames = {
+        sync:'Sync HTTP / gRPC Request', res:'HTTP Response Return', publish:'Producer Publish (Service → Broker)',
+        push:'RabbitMQ Broker PUSH (AMQP basic.deliver)', pull:'Kafka Consumer PULL (poll offset)',
+        ws:'Bi-Directional WebSocket / PubSub Stream', error:'Fault Error Return', dormant:'Dormant / Background Wire'
+      };
+      tag.textContent = edge.proto;
+      tag.style.background = edge.mode==='error'?'var(--sig-err-soft)':edge.mode==='push'?'var(--sig-push-soft)':edge.mode==='pull'?'var(--sig-pull-soft)':edge.mode==='ws'?'var(--sig-ws-soft)':edge.mode==='publish'?'var(--sig-pub-soft)':'var(--sig-sync-soft)';
+      tag.style.color = edge.mode==='error'?'var(--sig-err)':edge.mode==='push'?'var(--sig-push)':edge.mode==='pull'?'var(--sig-pull)':edge.mode==='ws'?'var(--sig-ws)':edge.mode==='publish'?'var(--sig-pub)':'var(--sig-sync)';
+      document.getElementById('wtMode').textContent = modeNames[edge.mode] || 'Network Hop';
+      document.getElementById('wtMeta').textContent = `${getNodeMeta(edge.from)?.name || edge.from} → ${getNodeMeta(edge.to)?.name || edge.to}`;
+      document.getElementById('wtBody').textContent = edge.pay;
+      card.style.left = `${Math.min(Math.max(x + 12, 72), window.innerWidth - 325)}px`;
+      card.style.top = `${Math.min(Math.max(y + 12, 64), window.innerHeight - 175)}px`;
+      card.classList.remove('hidden');
+    }
+
+    function openCheatSheet() {
+      const cfg = getStageBase(state.stage, state.path);
+      document.getElementById('cheatTitle').textContent = `${cfg.stageTitle} · ${state.path === 'alternate' ? 'Alternate' : 'Happy'} Path — ${cfg.pattern}`;
+      const rows = [...cfg.nodes, ...(state.showObs ? cfg.obsNodes : [])];
+      document.getElementById('cheatBody').innerHTML = rows.map(n => {
+        const m = getNodeMeta(n.id);
+        return `
+          <tr>
+            <td class="py-2 pr-3 font-display font-semibold">${m.name}</td>
+            <td class="py-2 pr-3" style="color:var(--text-2);">${m.kind}</td>
+            <td class="py-2 pr-3 font-mono-tech text-[11px]" style="color:var(--accent-text);">${m.writtenIn}</td>
+            <td class="py-2 pr-3" style="color:var(--text-2);">${m.underHood}</td>
+            <td class="py-2 pr-3 font-mono-tech text-[11px]">${m.ds}</td>
+            <td class="py-2 font-mono-tech text-[10.5px]" style="color:var(--text-3);">${m.mon}</td>
+          </tr>
+        `;
+      }).join('');
+      document.getElementById('cheatModal').classList.remove('hidden');
+    }
+
+    function renderVsWidget(startRow) {
+      document.getElementById('vsRowNum').textContent = `#${startRow.toLocaleString()}`;
+      const rows = [];
+      for (let i = 0; i < 5; i++) {
+        const id = startRow + i;
+        rows.push(`<div class="flex items-center justify-between px-1.5 py-0.5 rounded" style="background:var(--bg-surface);"><span>Order #${id.toLocaleString()}</span><span style="color:var(--sig-sync);">$${((id * 37) % 490 + 19).toFixed(2)}</span></div>`);
+      }
+      document.getElementById('vsRows').innerHTML = rows.join('');
+    }
+
+    function closePopovers() { ['personaMenu','toolsMenu','stageMenu'].forEach(id => document.getElementById(id).classList.add('hidden')); }
+
+    function renderStageMenu() {
+      const body = document.getElementById('stageMenuBody');
+      body.innerHTML = STAGE_GROUPS.map(g => `
+        <div>
+          <div class="kicker px-2 py-1">${g.label}</div>
+          <div class="space-y-0.5">
+            ${g.stages.map(s => {
+              const info = STAGE_SUMMARIES[s];
+              const on = s === state.stage;
+              return `
+                <button onclick="switchStage(${s},'happy')" class="w-full px-2.5 py-1.5 rounded-xl text-left flex items-center justify-between gap-2 transition hover:bg-slate-500/15" style="background:${on?'var(--accent-soft)':'transparent'};color:${on?'var(--accent-text)':'var(--text-1)'};">
+                  <span class="text-xs font-medium truncate"><span class="font-mono-tech text-[10px] opacity-65 mr-1.5">${String(s).padStart(2,'0')}</span>${info.short}</span>
+                  <span class="font-mono-tech text-[10px] px-1.5 py-0.5 rounded-full shrink-0" style="background:var(--sig-sync-soft);color:var(--sig-sync);">${info.happyMs}ms</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ------------------------------------------------------------------------
+       8. OTHER 4 VIEWS (CONCEPTS, EXPLORER, INTERVIEWS, REFERENCES)
+       ------------------------------------------------------------------------ */
+    function runBtreeSeek() {
+      ['bt0','bt1','bt2'].forEach((id, i) => {
+        const el = document.getElementById(id); el.style.borderColor = 'var(--border-subtle)';
+        setTimeout(() => { el.style.borderColor = 'var(--sig-sync)'; }, i * 220);
+      });
+    }
+    function renderLru() {
+      document.getElementById('lruSlots').innerHTML = state.lru.map((k, i) => `
+        <div class="px-3 py-1.5 rounded-xl border font-mono-tech text-xs font-semibold flex items-center gap-2" style="background:var(--bg-canvas);border-color:${i===0?'var(--sig-sync)':'var(--border-subtle)'};">
+          <span class="text-[9px]" style="color:var(--text-3);">${i===0?'MRU':i===state.lru.length-1?'LRU':''}</span>${k}
+        </div>
+      `).join('<span class="opacity-40">⇄</span>');
+    }
+    function lruAccess(key) {
+      const idx = state.lru.indexOf(key);
+      let msg = '';
+      if (idx !== -1) { state.lru.splice(idx, 1); state.lru.unshift(key); msg = `CACHE HIT: ${key} promoted to Head (O(1)) — DB bypassed!`; }
+      else { let ev = state.lru.length >= 4 ? ` · Evicted ${state.lru.pop()}` : ''; state.lru.unshift(key); msg = `CACHE MISS: Fetched from MariaDB & inserted ${key}${ev}`; }
+      renderLru(); document.getElementById('lruStatus').textContent = msg;
+    }
+    function hashStr(s, seed) { let h = seed; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 16; return Math.abs(h); }
+    function renderBloom() {
+      document.getElementById('bloomBits').innerHTML = state.bloom.map(b => `
+        <div class="p-1.5 rounded-lg border text-center" style="background:${b?'var(--sig-sync-soft)':'var(--bg-canvas)'};border-color:${b?'var(--sig-sync)':'var(--border-subtle)'};color:${b?'var(--sig-sync)':'var(--text-3)'};">${b}</div>
+      `).join('');
+    }
+    function bloomAdd() {
+      const v = document.getElementById('bloomInput').value.trim() || 'user_42';
+      const h1 = hashStr(v, 7), h2 = hashStr(v, 13);
+      state.bloom[h1] = 1; state.bloom[h2] = 1; renderBloom();
+      document.getElementById('bloomMsg').textContent = `Inserted "${v}" → set bits [${h1}, ${h2}] to 1`;
+    }
+    function bloomCheck() {
+      const v = document.getElementById('bloomInput').value.trim() || 'user_42';
+      const h1 = hashStr(v, 7), h2 = hashStr(v, 13);
+      const hit = state.bloom[h1] === 1 && state.bloom[h2] === 1;
+      document.getElementById('bloomMsg').textContent = hit
+        ? `"${v}" → bits [${h1}, ${h2}] are 1: POSSIBLY IN DB (verify with MariaDB)`
+        : `"${v}" → bit 0 found: DEFINITELY NOT IN DB (0ms DB skip!)`;
+    }
+
+    const EXP_MAP = {
+      'Spring Boot': [{n:'Angular',c:'Frontend'},{n:'Hibernate / JPA',c:'ORM'},{n:'Apache Kafka',c:'Event Log (PULL)'},{n:'RabbitMQ',c:'AMQP Broker (PUSH)'},{n:'MariaDB',c:'SQL DBMS'},{n:'OpenTelemetry',c:'All-Tier OTLP'}],
+      'Apache Kafka': [{n:'Order Service',c:'Producer (■ PUBLISH)'},{n:'Order Consumer',c:'Consumer (◀ PULL)'},{n:'Billing Service',c:'Consumer (◀ PULL)'},{n:'Prometheus + Grafana',c:'Lag Metrics'}],
+      'RabbitMQ': [{n:'Order Service',c:'Publisher (■ PUBLISH)'},{n:'Billing Worker',c:'Worker (⚡ PUSH)'},{n:'Notification Worker',c:'Worker (⚡ PUSH)'},{n:'Splunk / ELK',c:'Broker Logs'}]
+    };
+    function renderExplorer() {
+      const c = state.expCenter, list = EXP_MAP[c] || EXP_MAP['Spring Boot'];
+      document.getElementById('expTitle').textContent = c;
+      document.getElementById('expBtnMap').style.background = state.expView === 'map' ? 'var(--accent)' : 'transparent';
+      document.getElementById('expBtnMap').style.color = state.expView === 'map' ? '#fff' : 'var(--text-2)';
+      document.getElementById('expBtnCards').style.background = state.expView === 'cards' ? 'var(--accent)' : 'transparent';
+      document.getElementById('expBtnCards').style.color = state.expView === 'cards' ? '#fff' : 'var(--text-2)';
+      document.getElementById('expMapWrap').classList.toggle('hidden', state.expView !== 'map');
+      document.getElementById('expCardsWrap').classList.toggle('hidden', state.expView !== 'cards');
+
+      if (state.expView === 'map') {
+        const wrap = document.getElementById('expNodes'), svg = document.getElementById('expSvg');
+        wrap.innerHTML = ''; svg.innerHTML = '';
+        const cx = 400, cy = 165;
+        const center = document.createElement('div');
+        center.className = 'absolute px-4 py-2 rounded-2xl font-display font-bold text-xs text-white';
+        center.style.cssText = `left:${cx}px;top:${cy}px;transform:translate(-50%,-50%);background:var(--accent);`;
+        center.textContent = c; wrap.appendChild(center);
+        list.forEach((it, i) => {
+          const a = (i / list.length) * Math.PI * 2 - Math.PI / 2;
+          const nx = cx + Math.cos(a) * 225, ny = cy + Math.sin(a) * 115;
+          const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          l.setAttribute('x1', cx); l.setAttribute('y1', cy); l.setAttribute('x2', nx); l.setAttribute('y2', ny);
+          l.setAttribute('stroke', 'rgba(148,163,184,0.28)'); l.setAttribute('stroke-width', '1.5'); svg.appendChild(l);
+          const b = document.createElement('button');
+          b.className = 'absolute px-3 py-1.5 rounded-xl surface-card text-xs font-semibold hover:border-indigo-500 transition text-left';
+          b.style.cssText = `left:${nx}px;top:${ny}px;transform:translate(-50%,-50%);`;
+          b.innerHTML = `<div>${it.n}</div><div class="text-[9.5px] font-normal" style="color:var(--text-3);">${it.c}</div>`;
+          b.onclick = () => { if (EXP_MAP[it.n]) { state.expCenter = it.n; renderExplorer(); } else showToast(`Selected ${it.n}`); };
+          wrap.appendChild(b);
+        });
+      } else {
+        document.getElementById('expCardsWrap').innerHTML = list.map(it => `
+          <div class="surface-card rounded-2xl p-3.5 flex items-center justify-between">
+            <div><div class="kicker">${it.c}</div><div class="font-display font-semibold text-xs mt-0.5">${it.n}</div></div>
+            <button onclick="${EXP_MAP[it.n] ? `state.expCenter='${it.n}';renderExplorer()` : `showToast('${it.n}')`}" class="px-2 py-1 rounded-lg border text-[11px]" style="border-color:var(--border-subtle);">Focus →</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderInterviews() {
+      const all = ['Java','Spring Boot','Angular','Kafka','RabbitMQ','Redis','MariaDB','System Design','OpenTelemetry','Resilience4j'];
+      document.getElementById('ivSkillsWrap').innerHTML = all.map(s => {
+        const on = state.ivSkills.has(s);
+        return `<button onclick="toggleIv('${s}')" class="px-2.5 py-1 rounded-full text-xs border transition" style="background:${on?'var(--accent-soft)':'var(--bg-canvas)'};border-color:${on?'var(--accent)':'var(--border-subtle)'};">${on?'✓ ':'+ '}${s}</button>`;
+      }).join('');
+      document.getElementById('ivCount').textContent = state.ivSkills.size;
+      document.querySelectorAll('.iv-dur').forEach(b => {
+        const on = Number(b.dataset.dur) === state.ivDur;
+        b.style.background = on ? 'var(--accent)' : 'transparent'; b.style.color = on ? '#fff' : 'var(--text-2)';
+      });
+    }
+    function toggleIv(s) { state.ivSkills.has(s) ? state.ivSkills.delete(s) : state.ivSkills.add(s); renderInterviews(); }
+
+    function renderReferences() {
+      const tracks = [
+        { t:'Kafka (Consumer PULL) vs RabbitMQ (Broker PUSH) Deep Dive', s:'System Design · 22:15', tag:'Messaging' },
+        { t:'OpenTelemetry End-to-End: Angular RUM to MariaDB Exporters', s:'CNCF · 28:40', tag:'Observability' },
+        { t:'FinTech Resilience: Circuit Breakers, Outbox & Idempotency', s:'Architecture · 31:10', tag:'FinTech' }
+      ];
+      document.getElementById('refTracks').innerHTML = tracks.map(x => `
+        <div class="surface-card rounded-2xl p-3.5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-20 aspect-video rounded-xl flex items-center justify-center text-white text-xs font-bold shrink-0" style="background:linear-gradient(135deg,#1E293B,#334155);">▶</div>
+            <div><div class="font-display font-semibold text-sm">${x.t}</div><div class="text-xs" style="color:var(--text-2);">${x.s}</div></div>
+          </div>
+          <span class="font-mono-tech text-[10px] px-2 py-0.5 rounded-full" style="background:var(--accent-soft);color:var(--accent-text);">${x.tag}</span>
+        </div>
+      `).join('');
+    }
+
+    /* ------------------------------------------------------------------------
+       9. EVENT BINDINGS, COMMAND PALETTE & INIT
+       ------------------------------------------------------------------------ */
+    let toastT;
+    function showToast(msg) {
+      const el = document.getElementById('toast'); el.textContent = msg; el.classList.remove('hidden');
+      clearTimeout(toastT); toastT = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function switchStage(stage, path = 'happy') {
+      state.stage = stage;
+      state.path = path; // ALWAYS defaults to Happy Path!
+      state.faultedNodes.clear();
+      state.hopIndex = 0; state.hopProgress = 0;
+      closePopovers();
+      closeFocusCard(); document.getElementById('wiretapCard').classList.add('hidden');
+      state.briefCollapsed = false;
+      renderPlayground(); autoFitCanvas();
+    }
+    function switchView(v) {
+      state.view = v; closePopovers(); renderAll();
+      if (v === 'concepts') {
+        renderLru(); renderBloom();
+        document.querySelectorAll('.lab-tab').forEach(x => { const on = x.dataset.lab === state.activeLab; x.style.background = on ? 'var(--accent)' : 'transparent'; x.style.color = on ? '#fff' : 'var(--text-2)'; });
+      }
+      if (v === 'explorer') renderExplorer();
+      if (v === 'interviews') renderInterviews();
+      if (v === 'references') renderReferences();
+    }
+
+    document.getElementById('btnToggleRail').onclick = () => { state.railExpanded = !state.railExpanded; renderAll(); };
+    document.querySelectorAll('.nav-item').forEach(b => b.onclick = () => switchView(b.dataset.view));
+    document.getElementById('btnTheme').onclick = () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.getElementById('iconMoon').classList.toggle('hidden', state.theme === 'light');
+      document.getElementById('iconSun').classList.toggle('hidden', state.theme === 'dark');
+    };
+
+    document.getElementById('btnPersona').onclick = (e) => {
+      e.stopPropagation();
+      const m = document.getElementById('personaMenu');
+      const wasHidden = m.classList.contains('hidden');
+      closePopovers();
+      if (wasHidden) m.classList.remove('hidden');
+    };
+    document.querySelectorAll('.persona-opt').forEach(b => b.onclick = (e) => {
+      e.stopPropagation();
+      state.persona = b.dataset.persona;
+      closePopovers();
+      renderAll();
+      showToast(`Switched to ${b.querySelector('.font-semibold').textContent} Lens`);
+    });
+
+    document.getElementById('btnTools').onclick = (e) => {
+      e.stopPropagation();
+      const m = document.getElementById('toolsMenu');
+      const wasHidden = m.classList.contains('hidden');
+      closePopovers();
+      if (wasHidden) m.classList.remove('hidden');
+    };
+    document.getElementById('toolCheatSheet').onclick = () => { closePopovers(); openCheatSheet(); };
+    document.getElementById('toolClearFaults').onclick = () => {
+      closePopovers();
+      state.faultedNodes.clear();
+      state.hopIndex = 0; state.hopProgress = 0;
+      renderPlayground();
+      showToast('All faults cleared');
+    };
+    document.getElementById('toolToggleObs').onclick = () => {
+      state.showObs = !state.showObs;
+      renderPlayground();
+      autoFitCanvas();
+    };
+    document.getElementById('toolResetPos').onclick = () => {
+      closePopovers();
+      state.customPos = {};
+      state.swappedNodes = {};
+      state.faultedNodes.clear();
+      renderPlayground();
+      autoFitCanvas();
+      showToast('Layout & swaps reset');
+    };
+
+    document.getElementById('btnPrevStage').onclick = () => switchStage(state.stage > 1 ? state.stage - 1 : 12, 'happy');
+    document.getElementById('btnNextStage').onclick = () => switchStage(state.stage < 12 ? state.stage + 1 : 1, 'happy');
+    document.getElementById('btnStageDropdown').onclick = (e) => {
+      e.stopPropagation();
+      const m = document.getElementById('stageMenu');
+      const wasHidden = m.classList.contains('hidden');
+      closePopovers();
+      if (wasHidden) { renderStageMenu(); m.classList.remove('hidden'); }
+    };
+    document.querySelectorAll('.path-btn').forEach(b => b.onclick = () => { state.path = b.dataset.path; state.faultedNodes.clear(); state.hopIndex = 0; state.hopProgress = 0; renderPlayground(); autoFitCanvas(); });
+    document.getElementById('faultActivePill').onclick = () => { state.faultedNodes.clear(); state.hopIndex = 0; state.hopProgress = 0; renderPlayground(); showToast('All faults cleared'); };
+
+    document.getElementById('btnCacheHit').onclick = () => { state.cacheMode = 'hit'; state.hopIndex = 0; state.hopProgress = 0; renderPlayground(); };
+    document.getElementById('btnCacheMiss').onclick = () => { state.cacheMode = 'miss'; state.hopIndex = 0; state.hopProgress = 0; renderPlayground(); };
+    document.getElementById('vsSlider').oninput = (e) => renderVsWidget(Number(e.target.value));
+
+    document.getElementById('btnToggleBrief').onclick = () => { state.briefCollapsed = !state.briefCollapsed; renderPlayground(); autoFitCanvas(); };
+    document.getElementById('btnToggleLegend').onclick = () => {
+      state.legendCollapsed = !state.legendCollapsed;
+      document.getElementById('legendBody').classList.toggle('hidden', state.legendCollapsed);
+      document.getElementById('legendChev').textContent = state.legendCollapsed ? '▸' : '▾';
+    };
+
+    document.getElementById('btnCloseCheat').onclick = () => document.getElementById('cheatModal').classList.add('hidden');
+    document.getElementById('btnCopyCheat').onclick = () => {
+      const cfg = getStageBase(state.stage, state.path);
+      const md = `| Component | Kind | Written In | Under the Hood | Data Structure | Monitored By |\n|---|---|---|---|---|---|\n` +
+        cfg.nodes.map(n => { const m = getNodeMeta(n.id); return `| ${m.name} | ${m.kind} | ${m.writtenIn} | ${m.underHood} | ${m.ds} | ${m.mon} |`; }).join('\n');
+      const ta = document.createElement('textarea'); ta.value = md; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+      showToast('Copied Markdown Cheat-Sheet!');
+    };
+
+    document.getElementById('btnCloseFocus').onclick = closeFocusCard;
+    document.getElementById('fcBtnSwap').onclick = () => document.getElementById('fcSwapTray').classList.toggle('hidden');
+    document.getElementById('fcBtnXray').onclick = () => document.getElementById('fcXrayTray').classList.toggle('hidden');
+    document.getElementById('fcBtnFault').onclick = () => { if (state.selectedNode) toggleNodeFault(state.selectedNode); };
+    document.getElementById('btnCloseWt').onclick = () => document.getElementById('wiretapCard').classList.add('hidden');
+
+    document.getElementById('btnPlayPause').onclick = () => { state.playing = !state.playing; document.getElementById('btnPlayPause').textContent = state.playing ? '❚❚' : '▶'; };
+    document.getElementById('btnStepBack').onclick = () => { const m = animPaths.filter(p => !p.isObs); if (m.length) { state.hopIndex = (state.hopIndex - 1 + m.length) % m.length; state.hopProgress = 0.05; } };
+    document.getElementById('btnStepFwd').onclick = () => { const m = animPaths.filter(p => !p.isObs); if (m.length) { state.hopIndex = (state.hopIndex + 1) % m.length; state.hopProgress = 0.05; } };
+    document.getElementById('btnSpeed').onclick = () => { state.speed = state.speed === 1 ? 2 : state.speed === 2 ? 0.5 : 1; document.getElementById('btnSpeed').textContent = `${state.speed}x`; };
+    document.getElementById('btnZoomIn').onclick = () => { state.zoom = Math.min(1.45, state.zoom + 0.12); applyTransform(); };
+    document.getElementById('btnZoomOut').onclick = () => { state.zoom = Math.max(0.40, state.zoom - 0.12); applyTransform(); };
+    document.getElementById('btnZoomFit').onclick = autoFitCanvas;
+    document.getElementById('btnZoomReset').onclick = () => { state.zoom = 1; applyTransform(); };
+
+    document.querySelectorAll('.lab-tab').forEach(b => b.onclick = () => {
+      state.activeLab = b.dataset.lab;
+      document.querySelectorAll('.lab-tab').forEach(x => { const on = x.dataset.lab === state.activeLab; x.style.background = on ? 'var(--accent)' : 'transparent'; x.style.color = on ? '#fff' : 'var(--text-2)'; });
+      document.querySelectorAll('.lab-pane').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`lab-${state.activeLab}`).classList.remove('hidden');
+    });
+    document.getElementById('expBtnMap').onclick = () => { state.expView = 'map'; renderExplorer(); };
+    document.getElementById('expBtnCards').onclick = () => { state.expView = 'cards'; renderExplorer(); };
+    document.getElementById('expSearch').oninput = (e) => { const h = Object.keys(EXP_MAP).find(k => k.toLowerCase().includes(e.target.value.toLowerCase())); if (h) { state.expCenter = h; renderExplorer(); } };
+    document.querySelectorAll('.iv-dur').forEach(b => b.onclick = () => { state.ivDur = Number(b.dataset.dur); renderInterviews(); });
+
+    function openCmd() { const m = document.getElementById('cmdModal'), i = document.getElementById('cmdInput'); m.classList.remove('hidden'); i.value = ''; i.focus(); renderCmd(''); }
+    function renderCmd(q) {
+      const cmds = [
+        ...Object.entries(STAGE_SUMMARIES).map(([s, info]) => ({
+          l: `Stage ${s}/12: ${info.short} (${info.happyMs}ms)`,
+          fn: () => { switchView('playground'); switchStage(Number(s), 'happy'); }
+        })),
+        { l:'Open Design Cheat-Sheet', fn: openCheatSheet }
+      ].filter(x => x.l.toLowerCase().includes(q.toLowerCase()));
+      const list = document.getElementById('cmdList'); list.innerHTML = '';
+      cmds.forEach(c => { const b = document.createElement('button'); b.className = 'w-full px-3 py-2 rounded-xl text-left text-xs hover:bg-slate-500/15'; b.textContent = c.l; b.onclick = () => { document.getElementById('cmdModal').classList.add('hidden'); c.fn(); }; list.appendChild(b); });
+    }
+    document.getElementById('btnCmd').onclick = openCmd;
+    document.getElementById('cmdInput').oninput = (e) => renderCmd(e.target.value);
+
+    document.body.onclick = () => closePopovers();
+    window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); }
+      if (e.key === 'Escape') { closePopovers(); closeFocusCard(); document.getElementById('wiretapCard').classList.add('hidden'); document.getElementById('cheatModal').classList.add('hidden'); document.getElementById('cmdModal').classList.add('hidden'); }
+      if (e.code === 'Space' && document.activeElement.tagName !== 'INPUT' && state.view === 'playground') { e.preventDefault(); state.playing = !state.playing; document.getElementById('btnPlayPause').textContent = state.playing ? '❚❚' : '▶'; }
+    });
+
+    window.onload = () => {
+      renderAll();
+      autoFitCanvas();
+      requestAnimationFrame(animateLoop);
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Architecture Playground · Tech Mastery Hub</title>
+  <link rel="icon" href="/app/icon.svg">
+  <link rel="stylesheet" href="/app/lab/style.css">
+  <script type="module" src="/app/lab/workspace.js"></script>
+<meta name="theme-color" content="#0B0F17"><script src="/app/theme.js"></script>
+<link rel="stylesheet" href="/app/studio/reset.css">
+<link rel="stylesheet" href="/app/studio/tokens.css">
+<link rel="stylesheet" href="/app/studio/utilities.css">
+<link rel="stylesheet" href="/app/studio/canvas.css">
+<link rel="stylesheet" href="/app/studio/layout.css">
+<link rel="stylesheet" href="/app/studio/advanced.css">
+</head>
+<body>
+
+<div class="tools">
+  <button id="trayToggle" aria-controls="tray" aria-expanded="true">☰ Library</button>
+  <hub-choice id="scenario" aria-label="Scenario"></hub-choice>
+  <button id="undo" title="Undo (Ctrl Z)">↶ Undo</button><button id="redo">↷ Redo</button>
+  <button id="compare">Compare</button><button id="validate">Validate</button>
+  <details id="files"><summary>File</summary><section>
+    <button id="save">Save snapshot</button><button id="load">Load snapshot</button>
+    <button id="export">Export JSON</button><button id="import">Import JSON</button>
+    <input id="upload" type="file" accept=".json" hidden>
+    <button id="svg">Export SVG</button><button id="reset">Reset scenario</button>
+  </section></details>
+  <hub-choice id="detail" aria-label="Detail level"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option><option>Architect</option></hub-choice>
+  <button id="inspectToggle" aria-controls="inspector" aria-expanded="true">Inspector ☷</button>
+</div>
+<main>
+  <aside id="tray" aria-label="Component library">
+    <h2>Experiment</h2>
+    <p id="problem"></p>
+    <div id="practice"></div>
+    <div id="fields"></div>
+    <h2>Technology library</h2>
+    <input id="search" type="search" placeholder="Find a technology" aria-label="Find a technology">
+    <hub-choice id="category" aria-label="Filter category"></hub-choice>
+    <hub-choice id="skills" aria-label="Saved skill relationship" hidden></hub-choice>
+    <div id="results"></div>
+  </aside>
+  <section class="stage" aria-label="Simulation">
+    <div class="bar">
+      <hub-choice id="view" aria-label="Visualization"><option>Circuit</option><option>Sequence</option><option>Timeline</option><option>Data</option><option>Relationships</option></hub-choice>
+      <span id="scope"></span>
+      <button id="minus" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="plus" aria-label="Zoom in">+</button>
+      <button id="full" aria-label="Toggle full screen">⛶</button>
+    </div>
+    <div id="canvas" tabindex="0" aria-label="Circuit board. Drag empty space to pan. Select a component to inspect."></div>
+    <div class="readout"><small id="phase"></small><strong id="operation" aria-live="polite"></strong><code id="payload"></code></div>
+    <div class="playback">
+      <button id="restart" aria-label="Restart">↺</button><button id="prev" aria-label="Previous step">◀</button>
+      <button id="play" class="primary">Play</button><button id="next" aria-label="Next step">▶</button>
+      <input type="range" min="0" value="0" id="cursor" aria-label="Execution step">
+      <output id="count"></output>
+      <hub-choice id="speed" aria-label="Playback speed"><option>0.5×</option><option selected>1×</option><option>2×</option><option>4×</option></hub-choice>
+    </div>
+  </section>
+  <aside id="inspector" aria-label="Inspector">
+    <div class="bar"><button id="follow">Follow event</button><button id="history">Event list</button></div>
+    <div id="info"></div>
+    <div id="event"></div>
+  </aside>
+</main>
+<div id="notice" role="status"></div>
+<dialog aria-labelledby="title"><form method="dialog"><button aria-label="Close">×</button></form><h2 id="title"></h2><div id="content"></div></dialog>
+</body></html>

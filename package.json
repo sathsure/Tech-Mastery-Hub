@@ -1,0 +1,16 @@
+{
+  "name": "tech-mastery-hub",
+  "private": true,
+  "engines": { "node": "26.x" },
+  "scripts": {
+    "setup": "npm ci --prefix ai/runtime && npm run build",
+    "build": "npm --prefix ai/runtime run build",
+    "dev": "npm --prefix ai/runtime run api",
+    "check": "npm --prefix ai/runtime run check && node scripts/preservation.mjs && node scripts/brain-smoke.mjs && node scripts/skills-smoke.mjs && node --test scripts/playground.test.mjs scripts/studio.test.mjs",
+    "links": "node scripts/links.mjs",
+    "regression": "npm run links && npm --prefix ai/runtime run question-index-check && npm --prefix ai/runtime run search-check && npm --prefix ai/runtime run roadmaps-check && npm --prefix ai/runtime run chat-check && npm --prefix ai/runtime run atlas-check && npm --prefix ai/runtime run full-acceptance",
+    "browser": "node scripts/browser.mjs",
+    "browser:install": "playwright-core install chromium"
+  },
+  "devDependencies": { "playwright-core": "1.62.1" }
+}

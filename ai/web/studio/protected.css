@@ -1,0 +1,73 @@
+html:root[data-theme]{
+  --font-sans:Inter,system-ui,sans-serif;--bg:var(--bg-canvas);--bg-subtle:var(--bg-panel);
+  --bg-muted:var(--bg-surface);--bg-hover:var(--accent-soft);--text:var(--text-1);
+  --muted:var(--text-2);--accent-hover:var(--accent-text);--accent-subtle:var(--accent-soft);
+  --border:var(--border-strong);--border-muted:var(--border-subtle);--brand:var(--accent);--glow:transparent
+}
+.unified .shell{position:fixed;inset:52px 0 0 var(--studio-rail);height:auto}
+.unified .topbar,.atlas-open #chrome{display:none}
+.unified #thread{padding:22px 4% 40px;background-image:radial-gradient(var(--dot-grid) 1px,transparent 1px);background-size:24px 24px}
+#studioTabs{display:flex;flex-wrap:wrap;gap:6px;padding:10px 4%;border-bottom:1px solid var(--border-subtle);background:var(--bg-panel)}
+#studioTabs button,.unified .seminars header nav button{background:none;color:var(--text-2);border:0;font:500 12px Inter,sans-serif;padding:7px 12px;border-radius:8px}
+#studioTabs button:is(:hover,[aria-current=page]),.unified .seminars header nav button[aria-pressed=true]{color:var(--accent-text);background:var(--accent-soft)}
+#studioTabs [data-action=open-sidebar]{margin-left:auto}
+.unified #thread>.coach:has(#resume-panel),.unified #thread>.coach.seminars{max-width:1020px}
+.unified .coach-intro,.unified .seminars header{margin:0 0 16px}
+.unified .coach-intro h2,.unified .seminars h2{font:700 22px 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em}
+.unified .coach-intro p,.unified .seminars header p{margin-top:6px;font-size:13px}
+.unified #resume-panel{display:grid;grid-template-columns:1fr 1fr;gap:18px;border:none;background:none;box-shadow:none;padding:0}
+.unified #resume-panel>div,.unified .sv-watch>details{min-width:0;background:var(--bg-surface);border-radius:14px;border:1px solid var(--border-subtle);padding:18px}
+.unified #resume-panel .resume-entry{border:1px dashed var(--border-strong);background:var(--bg-canvas);justify-content:center}
+.unified #choose-resume,.unified #paste-toggle,.unified .coach .plain-link,.unified #resume-panel .subject[aria-pressed=true]{color:var(--accent-text)}
+.unified #skill-picker{background:none;border:none;padding:0;max-width:100%;height:auto}
+.unified #resume-panel .interview-modes{margin:0;gap:6px 12px}
+.unified #resume-panel :is(.subject,label,legend,.profile-fold summary){font-size:12px}
+.unified #resume-panel .fine-print{font-size:11.5px;line-height:1.45}
+.unified #resume-panel .subject{padding:6px 10px}
+.unified #resume-tags{max-height:145px}
+.unified #begin-interview{margin-top:14px}
+.unified .round-duration label span{padding-inline:2px;font-size:12px}
+.unified .sv-watch>details{padding:0;overflow:hidden;margin-bottom:10px}
+.unified .sv-watch summary{font:600 14px 'Plus Jakarta Sans',sans-serif;padding:12px 16px}
+.unified .sv-watch .ref-items a{background:var(--bg-panel)}
+.unified .sv-watch .ref-copy strong{font-size:13px}
+.unified .seminars header nav{padding:4px;border-radius:12px;background:var(--bg-panel);border:1px solid var(--border-subtle)}
+.unified .seminars header nav .icon{display:none}
+#chrome button{min-height:0;line-height:1.45}
+#chrome h1{margin:0}
+@media(max-width:940px){
+ .unified #resume-panel{grid-template-columns:minmax(0,1fr)}
+ #studioTabs button{padding:6px;font-size:11px}
+ #studioTabs [data-action=open-sidebar]{margin-left:0}
+ .unified #thread{padding:14px 10px 36px}
+ .unified .seminars header nav button{white-space:normal;padding:6px}
+ .unified .coach.seminars header{display:flex;flex-wrap:wrap;gap:8px}
+}
+@media(max-width:540px){
+ .unified .round-options{grid-template-columns:1fr}
+ .unified .shell{min-width:0}
+ .unified #resume-panel>div{padding:11px}
+ .unified #resume-panel .resume-entry{padding:9px}
+ .unified .thread>*{min-width:0}
+ .unified #resume-panel .round-duration label span{font-size:11px}
+ .unified #thread .sv-watch .ref-items a{grid-template-columns:minmax(0,1fr)}
+ .unified #thread .ref-art,.unified #thread .ref-open{display:none}
+}
+
+.unified .shell{grid-template-columns:minmax(0,1fr)}
+.unified:not(.sidebar-open) #sidebar,.unified #sidebar #hub-nav{display:none!important}
+.unified.sidebar-open #sidebar{position:fixed;inset:0 auto 0 0;z-index:48;width:min(312px,88vw)}
+.unified.sidebar-open #sidebar .only-mobile{display:grid}
+.unified #round-clock{flex-wrap:wrap}
+.unified .round-options{grid-template-columns:1fr minmax(195px,1.15fr);gap:12px}
+@media(max-width:1000px){.unified .round-options{grid-template-columns:1fr}}
+@media(max-width:620px){
+ .unified .shell{left:0}
+ .unified #leftRail:not(.is-expanded){height:52px;bottom:auto}
+ .unified #leftRail:not(.is-expanded) :is(nav,div:last-child:not(:first-child)){display:none}
+ .unified #chrome>header{left:60px}
+ .unified #chrome #leftRail.is-expanded{box-shadow:var(--shadow-glass)}
+ .unified #chrome #leftRail.is-expanded #btnToggleRail{display:block}
+}
+
+@media(max-width:920px){.unified #book-reader .nb-edges{margin-inline:-13px}}

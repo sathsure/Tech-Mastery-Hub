@@ -6,7 +6,7 @@ import {folders,notes,sourceFor} from "../ai/web/chapter-notes.js";
 import {timings} from "../ai/web/seminar-timings.js";
 const {chromium}=createRequire(import.meta.url)("playwright-core");
 const base=process.env.TUTOR_URL || "http://127.0.0.1:8787/";
-const browser=await chromium.launch({channel:"chrome",headless:true});
+const browser=await chromium.launch({headless:true});
 try {
   const page=await browser.newPage({viewport:{width:1366,height:820}});
   page.setDefaultTimeout(15000);
@@ -173,35 +173,18 @@ try {
     assert.ok(await video.evaluate((v,s)=>v.currentTime<s+4,seconds));
   }
   await page.goto(base+"?view=fundamentals");
-  await page.waitForFunction(()=>document.querySelector(".fn-request .fn-run")?.textContent.includes("Pause"));
-  await page.waitForFunction(()=>document.querySelector(".fn-request small")?.textContent==="2 / 11",undefined,{timeout:4000});
-  await page.click(".fn-request .fn-run");
-  await page.waitForSelector(".fn-category[data-category='Web & APIs']");
-  const categories=await page.locator(".fn-category").evaluateAll(nodes=>nodes.map(node=>node.dataset.category));
-  assert.deepEqual(categories,["Web & APIs","Spring Boot","Java","SQL & Databases","Developer tools","JavaScript & the DOM","Networks, APIs & security","Backend & system design","AI & language models"]);
-  assert.equal(await page.getByText("Collections and streams",{exact:true}).count(),0);
-  assert.equal(await page.getByText("Why Java works this way",{exact:true}).count(),0);
-  const web=page.locator('.fn-category[data-category="Web & APIs"]');
-  await web.locator(":scope > summary").click();
-  const java=page.locator('.fn-category[data-category="Java"]');
-  await java.locator(":scope > summary").click();
-  const javaTopics=await java.locator(":scope > .fn-note > summary").allInnerTexts();
-  assert.deepEqual(javaTopics.slice(0,5),[
-    "How does Java code become a running program?",
-    "How does a Java program start?",
-    "How do List, Set, Map and Queue store data?",
-    "When does a Java stream actually run?",
-    "How does HashMap find a key?"
-  ]);
-  const localhost=web.locator('.fn-note[data-id="localhost"]');
-  await localhost.locator("summary").click();
-  await localhost.locator('.md p').first().waitFor();
-  const localhostText=await localhost.innerText();
+  // The former fundamentals route is now the notebook catalog.
+  await page.waitForSelector(".catalog-category");
+  await page.goto(base+"?view=library&note=localhost");
+  await page.waitForSelector(".nb-paper .md");
+  const localhostText=await page.innerText(".nb-paper");
   assert.match(localhostText,/this device/);
   assert.match(localhostText,/phone/);
-  assert.doesNotMatch(localhostText,/RFC 6761|Try predicting this/);
-  await page.click('.fundamentals [data-page="seminars"]');
+  await page.click('#btnToggleRail');
+  await page.click('.rail-link[data-view=references]');
+  await page.waitForSelector(".sv-watch");
+  await page.click('[data-series="videos"]');
   await play();
   assert.deepEqual(errors,[]);
-  console.log("Verified",films.length,"videos, manual playback, captions, download control, chapter navigation, references, mobile and desktop.");
+  console.log("Verified",films.length,"videos, manual playback, download control, chapter navigation, references, mobile and desktop.");
 }finally{await browser.close();}

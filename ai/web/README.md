@@ -2,9 +2,9 @@
 
 ## Start a conversation
 
-[Ask the tutor](http://127.0.0.1:8787/) a one-word topic or a full question. With the keyboard, use ↑ and ↓ to choose a suggested question, Enter to ask it, or Escape to dismiss the list.
+[Ask the tutor](http://127.0.0.1:8787/?view=home) a one-word topic or a full question. With the keyboard, use ↑ and ↓ to choose a suggested question, Enter to ask it, or Escape to dismiss the list.
 
-[Tech Brain](http://127.0.0.1:8787/?view=brain) has two views, Notebooks and Map. [Web foundations](http://127.0.0.1:8787/?view=library&book=web-basics&page=1) combines HTML and CSS into 23 pages. Swipe left to advance or use the arrow keys. Local bookmarks remember your place per notebook.
+[Web foundations](http://127.0.0.1:8787/?view=library&book=web-basics&page=1) combines HTML and CSS into 23 pages. Swipe left to advance or use the arrow keys. Local bookmarks remember your place per notebook.
 
 - [Notebooks](http://127.0.0.1:8787/?view=library) contains 40 subjects. Each notebook includes worked examples, interview prompts and a visual cheat sheet. Search contents, filter by difficulty and turn pages using the page controls. The URL preserves the page. Levels and priorities are editorial study guidance.
 - [Interview prep](http://127.0.0.1:8787/?view=interview) reads a résumé or accepts manually selected skills.
@@ -21,7 +21,7 @@ Use named links such as [Connecting the dots](http://127.0.0.1:8787/?view=librar
 
 ## Video seminars
 
-[Course chapters](http://127.0.0.1:8787/?view=seminars) follows one order through 14 narrated chapters in five folders. Begin with the trip from click to receipt. Continue through API design, identity and access, server internals and reliable checkout. Videos start paused; press play when ready. The first chapter also has a local practice cart: change the quantity, inspect the API payload and try commit or rollback without placing a real order. [Recommended talks](http://127.0.0.1:8787/?view=seminars&tab=references) links to six external presentations.
+[Course chapters](http://127.0.0.1:8787/?view=seminars) follows one order through 14 narrated chapters in five folders. Begin with the trip from click to receipt. Continue through API design, identity and access, server internals and reliable checkout. Videos start paused; press play when ready. The first chapter also has a local practice cart: change the quantity, inspect the API payload and try commit or rollback without placing a real order. [Recommended talks](http://127.0.0.1:8787/?view=seminars&tab=references) links to 17 external presentations.
 
 English captions are embedded in each MP4 and remain visible in downloaded and fullscreen playback. Videos start paused. Use the speaker control to mute narration, the seek bar to move through a chapter, and the download control at the end of the timeline to save it. Select **Play next automatically** to continue through consecutive chapters.
 
@@ -49,28 +49,15 @@ In a mock interview, type or dictate an answer. Select **Read each question alou
 
 Ask **Docker vs Kubernetes** and choose **Simulate a pod loss** to see how the service gets back to three copies. Ask **Redis** and choose **Request again** to see a cache hit. Ask **SQL joins** to switch between two results for the same customers. These examples run locally with sample data.
 
-A flow uses arrows to show the order of events. Side-by-side items show alternatives or different responsibilities. Find a specific example under **Tech Brain → Notebooks** or expand a concept in a topic guide. Copying a tutor answer preserves the example as text.
+A flow uses arrows to show the order of events. Side-by-side items show alternatives or different responsibilities. Find a specific example under **Interview Preparations → Notebooks** or expand a concept in a topic guide. Copying a tutor answer preserves the example as text.
 
 The diagram data in `visual-examples.js` uses the headings in the guides and `knowledge/comparisons/checkout-stack.md`. Short glossary and interview answers use `practical-notes.js`. With the local tutor running, Chrome installed and `playwright-core` available, run `node scripts/visual-smoke.mjs` from the repository root.
 
 Guide examples live in `guide-stories.js`. With Chrome and `playwright-core`, run `node scripts/reader-smoke.mjs` against the local tutor to check playback, search, keyboard navigation and phone layouts. To regenerate the three MP4 files after editing the drawings, run `node scripts/guide-clips.mjs` from the repository root.
 
-## Tech Brain
+## Technology Explorer
 
-[Explore the visual map](http://127.0.0.1:8787/?view=brain) or [follow an order](http://127.0.0.1:8787/?view=brain&path=0) from the Buy button to a database row. Choose a branch or search for a name or abbreviation. Each tool opens a short explanation, its main parts and its links to other tools.
-
-- [JMS](http://127.0.0.1:8787/?view=brain&tool=jms) shows how an API, a library and a broker fit together. In **Send a receipt**, switch brokers to see which library the Java code needs.
-- [Docker and Kubernetes](http://127.0.0.1:8787/?view=brain&tool=docker) shows two ways to get an image onto a worker. Switch between **Via registry** and **Preloaded** to follow each path.
-- [Cloud providers](http://127.0.0.1:8787/?view=brain&group=cloud) groups services by job. Select a provider, then open a service to see how it connects to the rest of the stack.
-- **Add my skills** opens Interview prep. Review the matches under **My Tech Brain skills** and choose **Submit**. Select a color on the résumé screen or the map to see matching topics. Green marks saved skills, blue marks related skills, purple suggests next steps, orange shows alternatives, and gray means the map has no close match. These suggestions come from rules and connections and can miss relevant skills.
-- Read each arrow as a sentence. Purple marks definitions or parts, blue marks implementation or support, teal marks use or a connection, and amber marks history. Every relationship has a written label. When several names share an arrow, read the label once for each name.
-- **Show dates** puts the earliest and most recent recorded milestones beside each topic that has them. Open **Milestones** to see the sources in chronological order. Dates can describe launches, specifications and later releases.
-- **Timeline** filters dated events by branch and sorts them in either direction. Select a source to check what happened in that year. Dates can describe standards, research, releases and changes in support. Some topics have no dated event.
-- **Poster** downloads a self-contained [SVG reference](http://127.0.0.1:8787/app/tech-brain.svg) with one example link per topic. Zoom in to read it. Hover over a row in a desktop browser to see the other links.
-
-The map uses `brain-data.js` for topics and named links, `brain-types.js` for role labels and arrow colors, `brain-links.js` for comparisons and walkthroughs, and `brain-history.js` for dated events with sources. After editing them, run `node scripts/build-tech-brain.mjs` from the repository root. With the local tutor running and Chrome and `playwright-core` available, run `node scripts/brain-smoke.mjs` to check navigation, arrow directions and the download.
-
-Provider services are listed in `cloud-catalog.js`. The profile rules live in `skill-profile.js`. Run `node scripts/skills-smoke.mjs` with the same browser setup to check the profile, provider comparisons and container diagrams.
+[Explore relationships](http://127.0.0.1:8787/?view=explorer) using the same technology identifiers as the résumé reader. See the [workspace guide](../../docs/architecture/ARCHITECTURE.md) for the data sources and simulation model.
 
 ## Interview prep
 
@@ -80,7 +67,7 @@ Open [Interview Preparations](http://127.0.0.1:8787/?view=interview). Import a t
 
 The résumé form reads the file locally in your browser. The full document is not uploaded or saved; check the detected names and select only the interview skills you want to use. The tutor receives the selected names, company and round settings—not the raw document. Your answers follow normal chat handling, including browser history and any configured model. Keep personal information out of the chat.
 
-Search for a company such as **TCS** to preview its numbered study list. Matching skills come first. The rest of that company's questions can fill out the round. The list is curated and makes no claim about frequency. Follow the links to check the sources. Published examples are adapted from employer materials. Guide-based practice is written for the hub using the topics employers describe.
+Search for a company such as **TCS** to preview its numbered study list. Matching skills come first. Select Include other company topics to broaden a skills filter. The list is curated and makes no claim about frequency. Follow the links to check the sources. Published examples are adapted from employer materials. Guide-based practice is written for the hub using the topics employers describe.
 
 - **Mix both** combines reported questions when available with practice from the hub.
 - **Candidate reports** uses only paraphrased questions from public accounts. The company link opens the report. These accounts are self-reported. The hub supplies its own answer points.
@@ -121,36 +108,14 @@ The dashboard saves progress locally. Your written explanation stays in memory o
 
 ## Run it
 
-Use Node.js 26.x and npm. Start in the repository root.
-
-```bash
-cd ai/runtime
-npm ci
-npm run build
-npm run setup-voice  # optional, downloads and verifies the English model and browser runtime once
-npm run api          # then open http://127.0.0.1:8787
-```
+Follow the [root setup](../../README.md#run-locally). For optional offline transcription, run `npm --prefix ai/runtime run setup-voice` after the build.
 
 Set `ANTHROPIC_API_KEY` only if you want a paid external model named Claude to write the answers from your notes. This is optional: without an API key, the chat answers directly from the repository notes (no external model and no model cost). See `ai/runtime/src/answer-model.ts` for
 `TUTOR_ANSWER_MODE`, `TUTOR_CLAUDE_MODEL` and `TUTOR_CLAUDE_EFFORT`.
 
-## Put it online for free (Render)
+## Hosting configuration
 
-The repository includes a [`render.yaml`](../../render.yaml) Blueprint for Render's free plan.
-
-1. Sign in at [render.com](https://render.com) with GitHub.
-2. **New → Blueprint**, choose `sathsure/Tech-Mastery-Hub` and the branch to deploy, then **Apply**.
-3. When the build finishes, open the `https://tech-mastery-hub-tutor.onrender.com` link Render shows
-   (the exact name may differ if it's taken).
-
-Free-plan behaviour: the service sleeps after 15 minutes without visitors, and the next visit takes
-about a minute to wake it. It runs in notes-only mode, so it costs nothing. To use Claude, set
-`TUTOR_ANSWER_MODE=claude` and add `ANTHROPIC_API_KEY` as a secret in the Render dashboard; every
-answer is then billed to that key, and anyone with the link can use it (20 chats per minute each).
-
-Public deployments set `TUTOR_PUBLIC=1` (turns off the older `/tutor` endpoint) and
-`TUTOR_CLIENT_IP_HEADER=true-client-ip,cf-connecting-ip` with `TUTOR_TRUST_PROXY=1` (rate limits per visitor;
-the visitor address comes from headers the proxy sets itself, never from a value the visitor can forge). See `render.yaml`.
+[Render configuration](../../render.yaml) builds from the repository root and runs the runtime in public repository mode. The optional speech setup needs outbound access at build time. Review proxy trust and rate limits against the actual host before enabling a public service. No external deployment is required for local use.
 
 ## What's in it
 
@@ -202,4 +167,4 @@ Run `node scripts/voice-smoke.mjs` to check spoken interview answers with a simu
 | `scoring.js` | Interview scoring sheet for question sets |
 
 Libraries (`marked`, `DOMPurify`, `highlight.js`, `mermaid`) are served from `ai/runtime/node_modules`
-under `/vendor/`, so the app works offline and loads no third-party scripts.
+under `/vendor/`. External links and optional services still need network access.

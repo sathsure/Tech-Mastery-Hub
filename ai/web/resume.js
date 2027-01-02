@@ -73,7 +73,7 @@ export function interviewPage(skills) {
   return `<header class="coach-intro"><h2>Mock interview</h2>
     <p>Speak or type your answers. Get a private review when the round ends.</p></header>
     <section id="resume-panel">
-      <div class="resume-entry">
+      <div class="studio-profile"><div class="resume-entry">
         <input type="file" id="resume-file" accept=".pdf,.docx,.txt,.md" hidden>
         <button class="import-resume" id="choose-resume">${icon("file")} Choose résumé</button>
         <button class="plain-link" id="paste-toggle" aria-expanded="false" aria-controls="paste-area">Paste skills</button>
@@ -84,9 +84,9 @@ export function interviewPage(skills) {
         <button class="subject" id="read-skills">Find my skills</button>
       </div>
       <div role="status" id="resume-message"></div>
-      <details class="profile-fold"><summary>Review and save detected skills</summary><form class="profile-editor" aria-label="Tech Brain skills">
+      <details class="profile-fold"><summary>Review and save detected skills</summary><form class="profile-editor" aria-label="technology skills">
         <div class="profile-head">
-          <button type="button" class="profile-toggle" id="edit-profile" aria-expanded="false" aria-controls="profile-fields">${icon("network")} My Tech Brain skills <span id="profile-count">0</span> ${icon("chevron")}</button>
+          <button type="button" class="profile-toggle" id="edit-profile" aria-expanded="false" aria-controls="profile-fields">${icon("network")} My technology skills <span id="profile-count">0</span> ${icon("chevron")}</button>
         </div>
         <div id="profile-fields" hidden>
           <p class="fine-print">Remove incorrect matches. Submit or start an interview to save your skills here.</p>
@@ -101,17 +101,18 @@ export function interviewPage(skills) {
         <div class="profile-bottom">
           <span id="profile-message" role="status"></span>
           <button type="submit" id="save-profile">Submit</button>
-          <button type="button" data-page="brain" id="profile-link" hidden>Open Tech Brain ${icon("arrow")}</button>
+          <a href="/?view=explorer" id="profile-link" hidden>Open Technology Explorer ${icon("arrow")}</a>
         </div>
-        <nav id="profile-result" aria-label="Skills on your Tech Brain map" hidden></nav>
+        <nav id="profile-result" aria-label="Saved skill relationships" hidden></nav>
       </form></details>
       <div class="skills-heading"><label for="skill-picker">Interview skills <span id="focus-count"></span></label>
         <button class="plain-link" id="clear-skills">Clear</button></div>
       <div id="resume-tags" class="topic-strip"></div>
-      <select id="skill-picker" aria-label="Add another skill">
+      <hub-choice id="skill-picker" aria-label="Add another skill">
         <option value="">Add a skill…</option>
         ${skills.map(s=>s.name).sort((a,b)=>a.localeCompare(b)).map(name=>`<option>${esc(name)}</option>`).join("")}
-      </select>
+      </hub-choice>
+      </div><div class="studio-settings">
       <fieldset class="interview-modes"><legend>Question source</legend>
       ${[["mixed","Mix both"],["reported","Candidate reports"],["practice","Mock questions"]].map(([id,text],i)=>
         `<label><input type="radio" name="source" value="${id}" ${i===0?"checked":""}>${text}</label>`).join("")}</fieldset>
@@ -120,7 +121,7 @@ export function interviewPage(skills) {
       <p class="fine-print" id="coverage" aria-live="polite"></p>
       <button class="coach-btn primary" id="begin-interview" disabled>Start interview ${icon("arrow")}</button>
       <p class="fine-print">Your résumé stays on this device. The tutor receives only your selections and answers.</p>
-    </section>
+    </div></section>
 `;
 }
 
@@ -168,7 +169,7 @@ export function setupInterview(root,skills,bank=[]) {
     find("#reset-profile").hidden=!draft.size;
     result.hidden=!saved.length || dirty;
     find(".profile-bottom").hidden = !dirty && find("#profile-fields").hidden && !saved.length;
-    profileStatus.textContent=dirty?"Submit to update Tech Brain.":saved.length?"Skills saved on this device.":"Add skills or choose a résumé.";
+    profileStatus.textContent=dirty?"Submit to update saved skills.":saved.length?"Skills saved on this device.":"Add skills or choose a résumé.";
   }
   function updateProfile() {
     updateActions();
@@ -177,7 +178,7 @@ export function setupInterview(root,skills,bank=[]) {
     if(saved.size) {
       const counts=skillCounts();
       result.innerHTML=Object.entries(categories).map(([key,[label,color,hint]])=>
-        `<a href="?view=brain&amp;mode=skills&amp;level=${key}" title="${esc(hint)}"><span class="skill-dot" data-level="${key}" style="--dot:${color}" aria-hidden="true"></span>${label} <small>${counts[key]}</small></a>`).join("");
+        `<a href="?view=explorer&amp;mode=skills&amp;level=${key}" title="${esc(hint)}"><span class="skill-dot" data-level="${key}" style="--dot:${color}" aria-hidden="true"></span>${label} <small>${counts[key]}</small></a>`).join("");
     } else result.replaceChildren();
   }
   addInput.oninput=updateActions;
@@ -346,22 +347,28 @@ export function setupInterview(root,skills,bank=[]) {
   };
   find("#read-skills").onclick = ()=>apply(paste.value);
   find("#choose-resume").onclick = ()=>upload.click();
-  upload.onchange = async ()=>{
-    const file = upload.files[0];
+  const dropArea=find(".resume-entry");
+  dropArea.ondragover=event=>event.preventDefault();
+  dropArea.ondrop=event=>{
+    event.preventDefault();
+    if(!reading)readFile(event.dataTransfer.files[0]);
+  };
+  upload.onchange=()=>readFile(upload.files[0]);
+  async function readFile(file){
     if (!file) return;
     upload.value="";
     reading=true;
     selected.clear();
     status.textContent="Reading skills on this device…";
     refresh();
-    for (const el of panel.querySelectorAll("button,select")) el.disabled=true;
+    for (const el of panel.querySelectorAll("button,hub-choice")) el.disabled=true;
     try { apply(await readResume(file)); }
     catch {
       tags=defaults;
       status.textContent="Couldn’t read this file. Use an unlocked PDF, DOCX or text file under 8 MB, or paste skills.";
     } finally {
       reading=false;
-      for (const el of panel.querySelectorAll("button,select")) el.disabled=false;
+      for (const el of panel.querySelectorAll("button,hub-choice")) el.disabled=false;
       refresh();
     }
   };

@@ -1,0 +1,113 @@
+@font-face{font-family:'Inter';src:url('./fonts/inter.woff2') format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:'Plus Jakarta Sans';src:url('./fonts/plus-jakarta-sans.woff2') format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('./fonts/jetbrains-mono.woff2') format("woff2");font-weight:100 800;font-display:swap}
+/* ==========================================================================
+   1. CALM SLATE DESIGN TOKENS (DARK DEFAULT + CRISP LIGHT MODE)
+   ========================================================================== */
+html:root[data-theme] {
+  --bg-canvas: #0B0F17;
+  --bg-panel: #111827;
+  --bg-surface: #161F30;
+  --bg-elevated: rgba(30, 41, 59, 0.94);
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.28);
+  --dot-grid: rgba(148, 163, 184, 0.11);
+
+  --accent: #6366F1;
+  --accent-soft: rgba(99, 102, 241, 0.16);
+  --accent-text: #818CF8;
+
+  --sig-sync: #10B981;
+  --sig-sync-soft: rgba(16, 185, 129, 0.15);
+  --sig-res: #38BDF8;
+  --sig-res-soft: rgba(56, 189, 248, 0.15);
+  --sig-pub: #F59E0B;
+  --sig-pub-soft: rgba(245, 158, 11, 0.16);
+  --sig-push: #A855F7;
+  --sig-push-soft: rgba(168, 85, 247, 0.18);
+  --sig-pull: #22D3EE;
+  --sig-pull-soft: rgba(34, 211, 238, 0.16);
+  --sig-ws: #14B8A6;
+  --sig-ws-soft: rgba(20, 184, 166, 0.16);
+  --sig-err: #F43F5E;
+  --sig-err-soft: rgba(244, 63, 94, 0.16);
+  --sig-obs: #64748B;
+
+  --text-1: #F3F4F6;
+  --text-2: #9CA3AF;
+  --text-3: #64748B;
+
+  --shadow-glass: 0 20px 44px -14px rgba(2, 6, 23, 0.76), 0 0 0 1px rgba(148, 163, 184, 0.14);
+  --shadow-node: 0 8px 20px -8px rgba(2, 6, 23, 0.65);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html:root[data-theme="light"] {
+  --bg-canvas: #F8FAFC;
+  --bg-panel: #FFFFFF;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: rgba(255, 255, 255, 0.96);
+  --border-subtle: rgba(15, 23, 42, 0.10);
+  --border-strong: rgba(15, 23, 42, 0.24);
+  --dot-grid: rgba(15, 23, 42, 0.08);
+
+  --accent: #4F46E5;
+  --accent-soft: rgba(79, 70, 229, 0.10);
+  --accent-text: #4F46E5;
+
+  --sig-sync: #059669;
+  --sig-sync-soft: rgba(5, 150, 105, 0.12);
+  --sig-res: #0284C7;
+  --sig-res-soft: rgba(2, 132, 199, 0.12);
+  --sig-pub: #D97706;
+  --sig-pub-soft: rgba(217, 119, 6, 0.12);
+  --sig-push: #9333EA;
+  --sig-push-soft: rgba(147, 51, 234, 0.12);
+  --sig-pull: #0891B2;
+  --sig-pull-soft: rgba(8, 145, 178, 0.12);
+  --sig-ws: #0D9488;
+  --sig-ws-soft: rgba(13, 148, 136, 0.12);
+  --sig-err: #E11D48;
+  --sig-err-soft: rgba(225, 29, 72, 0.12);
+  --sig-obs: #64748B;
+
+  --text-1: #0F172A;
+  --text-2: #475569;
+  --text-3: #64748B;
+
+  --shadow-glass: 0 18px 40px -12px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.08);
+  --shadow-node: 0 6px 16px -6px rgba(15, 23, 42, 0.09);
+}
+
+/* ==========================================================================
+   2. BASE, TYPOGRAPHY & SLIM SCROLLBARS
+   ========================================================================== */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden;
+  background: var(--bg-canvas); color: var(--text-1);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px; line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+.font-display { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.02em; }
+.font-mono-tech { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+.kicker { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-3); }
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 999px; }
+
+.surface-panel { background: var(--bg-panel); border-color: var(--border-subtle); }
+.surface-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); }
+.surface-glass {
+  background: var(--bg-elevated);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-glass);
+}
+.canvas-grid {
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(var(--dot-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}

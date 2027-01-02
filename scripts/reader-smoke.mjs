@@ -16,7 +16,7 @@ for(const mode of ["async","async defer","defer","module","normal"]){
   if(mode.includes("async")&&a>b+1)assert.match(ticks.at(-1).error,/Library/);
  }
 }
-const browser=await chromium.launch({channel:"chrome"});
+const browser=await chromium.launch({});
 try{
  const page=await browser.newPage({serviceWorkers:"block",reducedMotion:"reduce",viewport:{width:360,height:800}});
  const errors=[];
@@ -153,11 +153,10 @@ try{
   assert.match(await page.innerText(".turn-label"),d==="1"?/1 → 2 \/ 23/:/1 ← 2 \/ 23/);
   await page.waitForSelector(".curl-stage",{state:"detached"});
  }
- await page.goto(base+"?view=brain");
- await page.waitForSelector(".tb-brain");
- assert.equal(await page.locator(".tb-tools [data-mode]").count(),2);
- await page.click('[data-mode="history"]');
- await page.waitForSelector(".tb-history");
+ await page.goto(base+"?view=explorer&tool=java");
+ await page.waitForSelector("#expNodes [data-pick=java][aria-pressed=true]");
+ await page.click("#expBtnCards");
+ await page.waitForSelector("#expCardsWrap button");
  assert.deepEqual(errors,[]);
- console.log("Script timing, reduced motion, keyboard, 3D turns and map passed.");
+ console.log("Script timing, reduced motion, keyboard, 3D turns and explorer passed.");
 }finally{await browser.close()}

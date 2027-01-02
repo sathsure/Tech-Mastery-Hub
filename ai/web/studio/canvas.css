@@ -1,0 +1,87 @@
+/* ==========================================================================
+   3. LEFT RAIL, NODES, EDGES & ANIMATIONS
+   ========================================================================== */
+.left-rail { width: 60px; transition: width 220ms var(--ease); }
+.left-rail.is-expanded { width: 224px; }
+.rail-label { opacity: 0; width: 0; overflow: hidden; white-space: nowrap; transition: opacity 150ms var(--ease); }
+.left-rail.is-expanded .rail-label { opacity: 1; width: auto; }
+.rail-btn { position: relative; }
+.rail-tooltip {
+  position: absolute; left: 54px; top: 50%; transform: translateY(-50%) translateX(-4px);
+  opacity: 0; pointer-events: none; white-space: nowrap;
+  padding: 4px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 500;
+  background: var(--bg-elevated); color: var(--text-1); box-shadow: var(--shadow-glass);
+  transition: opacity 140ms var(--ease), transform 140ms var(--ease); z-index: 60;
+}
+.left-rail:not(.is-expanded) .rail-btn:hover .rail-tooltip { opacity: 1; transform: translateY(-50%) translateX(0); }
+
+#canvasViewport { cursor: grab; touch-action: none; }
+#canvasViewport.is-panning { cursor: grabbing; }
+#canvasWorld { transform-origin: 0 0; will-change: transform; }
+
+/* Technology Chip */
+.arch-node {
+  position: absolute;
+  width: 190px;
+  border-radius: 13px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-node);
+  padding: 9px 11px;
+  cursor: grab;
+  user-select: none;
+  transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease), opacity 220ms var(--ease);
+}
+.arch-node:active { cursor: grabbing; }
+.arch-node:hover { border-color: var(--border-strong); }
+.arch-node.is-selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow-node); }
+.arch-node.is-obs { width: 178px; border-style: dashed; border-color: rgba(100, 116, 139, 0.45); }
+.arch-node.is-obs-lit {
+  border-color: var(--accent-text) !important;
+  box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-node) !important;
+}
+.arch-node.is-down {
+  border-color: var(--sig-err) !important;
+  box-shadow: 0 0 0 3px var(--sig-err-soft), 0 10px 24px -8px rgba(244, 63, 94, 0.48) !important;
+}
+.arch-node.is-dimmed { opacity: 0.36; filter: saturate(0.45); }
+
+/* Quick Fault Button on Chip Hover */
+.chip-fault-btn {
+  opacity: 0;
+  transition: opacity 150ms var(--ease), transform 150ms var(--ease);
+}
+.arch-node:hover .chip-fault-btn,
+.arch-node.is-selected .chip-fault-btn,
+.arch-node.is-down .chip-fault-btn { opacity: 1; }
+
+@keyframes pulseErr {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.45); }
+  50% { box-shadow: 0 0 0 7px rgba(244, 63, 94, 0.05); }
+}
+.pulse-err { animation: pulseErr 1.5s infinite; }
+
+/* Edge Protocol Badges */
+.edge-badge {
+  position: absolute; transform: translate(-50%, -50%);
+  padding: 2.5px 8px; border-radius: 999px;
+  font-size: 9.5px; font-family: 'JetBrains Mono', monospace; font-weight: 600;
+  background: var(--bg-panel); border: 1px solid var(--border-subtle);
+  color: var(--text-2); cursor: pointer; white-space: nowrap;
+  transition: transform 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
+  pointer-events: auto;
+}
+.edge-badge:hover { border-color: var(--accent); color: var(--text-1); transform: translate(-50%, -50%) scale(1.06); }
+.edge-badge.is-pub { border-color: rgba(245, 158, 11, 0.6); color: var(--sig-pub); background: var(--bg-canvas); }
+.edge-badge.is-push { border-color: rgba(168, 85, 247, 0.65); color: var(--sig-push); background: var(--bg-canvas); }
+.edge-badge.is-pull { border-color: rgba(34, 211, 238, 0.65); color: var(--sig-pull); background: var(--bg-canvas); }
+.edge-badge.is-ws { border-color: rgba(20, 184, 166, 0.70); color: var(--sig-ws); background: var(--bg-canvas); }
+.edge-badge.is-err { border-color: rgba(244, 63, 94, 0.75); color: var(--sig-err); background: var(--bg-canvas); }
+.edge-badge.is-dormant { opacity: 0.55; border-style: dashed; }
+
+.focus-card { transition: transform 220ms var(--ease), opacity 180ms var(--ease); }
+.focus-card.is-hidden { opacity: 0; transform: translateX(18px); pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

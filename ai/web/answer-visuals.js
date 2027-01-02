@@ -242,7 +242,7 @@ export function exampleFigure(name) {
   if (link) {
     const anchor=document.createElement("a");
     anchor.className="lv-map-link";
-    anchor.href="/?view=brain&tool="+link[0];
+    anchor.href="/?view=explorer&tool="+link[0];
     anchor.textContent=link[1];
     figure.append(anchor);
   }

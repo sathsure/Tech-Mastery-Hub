@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0F17">
+<title>Tech Mastery Hub</title>
+<script src="/app/theme.js"></script>
+<link rel="stylesheet" href="/app/studio/reset.css">
+<link rel="stylesheet" href="/app/studio/tokens.css">
+<link rel="stylesheet" href="/app/studio/utilities.css">
+<link rel="stylesheet" href="/app/studio/canvas.css">
+<link rel="stylesheet" href="/app/studio/layout.css">
+<script type="module" src="/app/studio/main.js"></script>
+</head>
+<body>
+<div id="workspace" class="studio">
+<main id="view-playground" class="view-pane flex-1 relative overflow-hidden canvas-grid">
+
+  <!-- FLOATING TOP-LEFT: SLEEK 12-STAGE CHAINED WHAT-IF STEPPER + HAPPY/ALTERNATE + STAGE TOGGLES -->
+  <div id="stepper" class="fixed top-[62px] left-[72px] z-20 flex flex-col gap-1.5 max-w-[calc(100vw-420px)]">
+    <div class="flex items-center gap-2 flex-wrap">
+      <!-- Compact Chained What-If Stepper: [‹] [Stage X/12: Title ▾] [›] -->
+      <div class="relative">
+        <div class="surface-glass rounded-2xl p-1 flex items-center gap-1">
+          <button id="btnPrevStage" title="Previous What-If Stage" class="w-7 h-7 rounded-xl flex items-center justify-center text-xs font-bold hover:bg-slate-500/15 transition">‹</button>
+          <button id="btnStageDropdown" class="px-2.5 py-1 rounded-xl text-[11.5px] font-semibold flex items-center gap-2 hover:bg-slate-500/15 transition">
+            <span id="stepperLabel" class="font-display">Stage 1/12 · Basic App (100 Users)</span>
+            <span class="opacity-60 text-[10px]">▾</span>
+          </button>
+          <button id="btnNextStage" title="Next What-If Stage" class="w-7 h-7 rounded-xl flex items-center justify-center text-xs font-bold hover:bg-slate-500/15 transition">›</button>
+        </div>
+
+        <!-- Grouped 12-Stage What-If Dropdown Menu -->
+        <div id="stageMenu" class="hidden absolute left-0 top-11 w-[360px] max-w-[90vw] max-h-[70vh] overflow-y-auto surface-glass rounded-2xl p-2 z-50 space-y-2">
+          <div id="stageMenuBody" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- ONLY 2 PATHS: Happy Path (Always Fastest) | Alternate Path -->
+      <div class="surface-glass rounded-2xl p-1 flex items-center gap-1">
+        <button id="btnPathHappy" data-path="happy" class="path-btn px-2.5 py-1 rounded-xl text-[11px] font-semibold transition">✓ Happy Path · 28ms</button>
+        <button id="btnPathAlt" data-path="alternate" class="path-btn px-2.5 py-1 rounded-xl text-[11px] font-semibold transition">⇄ Alternate Path · 64ms</button>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 flex-wrap">
+      <!-- Stage 5 Only: Cache HIT vs Cache MISS Toggle -->
+      <div id="cacheToggleWrap" class="hidden surface-glass rounded-2xl p-1 flex items-center gap-1">
+        <button id="btnCacheHit" class="px-2.5 py-1 rounded-xl text-[11px] font-semibold transition">Cache: HIT (4ms)</button>
+        <button id="btnCacheMiss" class="px-2.5 py-1 rounded-xl text-[11px] font-semibold transition">Cache: MISS → DB (28ms)</button>
+      </div>
+
+      <button id="changeRow" class="hidden surface-glass rounded-xl px-3 py-1.5 text-xs">Update a row · run CDC</button>
+      <button id="faultActivePill" class="hidden surface-glass px-3 py-1.5 rounded-2xl text-[11px] font-semibold flex items-center gap-1.5 transition hover:opacity-90" style="border: 1px solid var(--sig-err); color: var(--sig-err);">
+        <span id="faultPillText">⚠ Fault Active · HTTP 503</span>
+        <span class="underline opacity-85 ml-1">(Clear Faults)</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- FLOATING TOP-RIGHT: NON-TRUNCATED ARCHITECTURE BRIEF (AUTO-COLLAPSES WHEN FOCUS CARD OPENS) -->
+  <aside id="briefCard" class="fixed top-[62px] right-4 z-20 w-[340px] max-w-[92vw] surface-glass rounded-2xl p-3.5 space-y-2.5">
+    <div class="flex items-start justify-between gap-2">
+      <div class="min-w-0">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span id="briefPathPill" class="font-mono-tech text-[9.5px] font-semibold px-2 py-0.5 rounded-full">✓ HAPPY PATH</span>
+          <span id="briefKpi" class="font-mono-tech text-[10.5px]" style="color: var(--text-2);">42ms · 100/s · 200 OK</span>
+        </div>
+        <h2 id="briefPattern" class="font-display font-bold text-[13.5px] mt-1 leading-snug">3-Tier Modular Monolith</h2>
+      </div>
+      <button id="btnToggleBrief" title="Collapse / Expand Brief" class="p-1 rounded-lg hover:bg-slate-500/15 text-xs opacity-75 hover:opacity-100 shrink-0">▾</button>
+    </div>
+
+    <div id="briefBody" class="space-y-2.5 text-[11.5px] leading-relaxed">
+      <div class="p-2.5 rounded-xl" style="background: var(--bg-canvas); border: 1px solid var(--border-subtle);">
+        <div class="kicker mb-0.5">Problem → Solution</div>
+        <div id="briefProbSol" style="color: var(--text-1);"></div>
+      </div>
+
+      <div>
+        <div class="kicker mb-1">Key Data Structures (Where Used)</div>
+        <ul id="briefDSList" class="space-y-1 text-[11px]" style="color: var(--text-2);"></ul>
+      </div>
+
+      <div class="pt-1.5 border-t space-y-1 text-[10.5px]" style="border-color: var(--border-subtle);">
+        <div class="kicker">System-Wide Monitoring (All Tiers)</div>
+        <div id="signalRoutes"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- STAGE 6 ONLY: COLLAPSIBLE 1M-ROW VIRTUAL SCROLL PREVIEW (BOTTOM-RIGHT ABOVE ZOOM) -->
+  <div id="vscrollWidget" class="hidden fixed right-4 bottom-[66px] z-20 w-[290px] surface-glass rounded-2xl p-3 space-y-2">
+    <div class="flex items-center justify-between">
+      <span class="kicker" style="color: var(--sig-sync);">1M-Row Virtual Scroll</span>
+      <span class="font-mono-tech text-[9.5px] px-1.5 py-0.5 rounded-full" style="background: var(--sig-sync-soft); color: var(--sig-sync);">15 / 1,000,000 DOM</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <input id="vsSlider" aria-label="First visible row" type="range" min="1" max="999986" value="1" class="flex-1 accent-emerald-500 cursor-pointer" />
+      <span id="vsRowNum" class="font-mono-tech text-[10.5px] font-semibold w-16 text-right">#1</span>
+    </div>
+    <div id="vsRows" class="rounded-xl p-1.5 space-y-1 font-mono-tech text-[10px]" style="background: var(--bg-canvas); border: 1px solid var(--border-subtle);"></div>
+  </div>
+
+  <!-- INFINITE PANNABLE / ZOOMABLE / CHIP-DRAGGABLE CANVAS -->
+  <div id="canvasViewport" class="w-full h-full relative overflow-hidden">
+    <div id="canvasWorld" class="absolute top-0 left-0" style="width: 1960px; height: 860px;">
+
+      <!-- Subtle Tier Guides -->
+      <div class="pointer-events-none opacity-40">
+        <div class="absolute top-[16px] left-[40px] kicker">Tier 1 · Client &amp; Browser</div>
+        <div class="absolute top-[16px] left-[500px] kicker">Tier 2 · Edge, LB &amp; Gateway</div>
+        <div class="absolute top-[16px] left-[950px] kicker">Tier 3 · Services &amp; Brokers</div>
+        <div class="absolute top-[16px] left-[1420px] kicker">Tier 4 · Workers, Cache &amp; DB</div>
+      </div>
+
+      <!-- Dedicated Bottom Observability Lane -->
+      <div id="obsLaneBg" class="absolute left-[40px] top-[585px] w-[1820px] h-[160px] rounded-2xl border border-dashed pointer-events-none flex items-start justify-between px-4 pt-2.5" style="border-color: rgba(100, 116, 139, 0.36); background: rgba(99, 102, 241, 0.025);">
+        <span class="kicker" style="color: var(--accent-text);">📡 System-Wide Observability Lane (Hover any telemetry node to illuminate ALL monitored tiers)</span>
+        <span id="laneSummary" class="font-mono-tech text-[10px]" style="color: var(--text-2);"></span>
+      </div>
+
+      <!-- SVG Connectors & 60FPS Animated Packets -->
+      <svg id="flowSvg" class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1960 860">
+        <defs>
+          <marker id="arrSync" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/></marker>
+          <marker id="arrRes" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/></marker>
+          <marker id="arrPub" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/></marker>
+          <marker id="arrPush" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#A855F7"/></marker>
+          <marker id="arrPull" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/></marker>
+          <marker id="arrWs" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#14B8A6"/></marker>
+          <marker id="arrErr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#F43F5E"/></marker>
+          <marker id="arrObs" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#818CF8"/></marker>
+          <marker id="arrDormant" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/></marker>
+        </defs>
+        <g id="svgObsPaths"></g>
+        <g id="svgDormantPaths"></g>
+        <g id="svgMainPaths"></g>
+        <g id="svgErrorPaths"></g>
+        <g id="svgObsPackets"></g>
+        <g id="svgPackets"></g>
+      </svg>
+
+      <!-- HTML Technology Chips -->
+      <div id="nodesLayer" class="absolute inset-0"></div>
+
+      <!-- Clickable Protocol Edge Badges -->
+      <div id="edgesLayer" class="absolute inset-0 pointer-events-none"></div>
+    </div>
+  </div>
+
+  <!-- FLOATING EDGE WIRETAP POPOVER -->
+  <div id="wiretapCard" class="hidden fixed z-40 surface-glass rounded-2xl p-3 w-[310px]">
+    <div class="flex items-center justify-between mb-1">
+      <span id="wtTag" class="font-mono-tech text-[9.5px] font-semibold px-2 py-0.5 rounded-full">HTTPS</span>
+      <button id="btnCloseWt" class="text-xs opacity-60 hover:opacity-100">✕</button>
+    </div>
+    <div id="wtMode" class="text-[10.5px] font-semibold mb-0.5" style="color: var(--accent-text);"></div>
+    <div id="wtMeta" class="text-[11px] font-medium mb-1.5" style="color: var(--text-2);"></div>
+    <pre id="wtBody" class="font-mono-tech text-[10.5px] p-2 rounded-xl overflow-x-auto leading-relaxed whitespace-pre-wrap" style="background: var(--bg-canvas); border: 1px solid var(--border-subtle);"></pre>
+  </div>
+
+  <!-- ON-DEMAND FLOATING CHIP FOCUS CARD (AUTO-COLLAPSES BRIEF CARD SO ZERO OVERLAP) -->
+  <aside id="focusCard" class="focus-card is-hidden fixed right-4 top-[116px] w-[340px] max-w-[92vw] surface-glass rounded-2xl p-3.5 z-30 space-y-2.5 max-h-[calc(100vh-190px)] overflow-y-auto">
+    <div class="flex items-start justify-between gap-2">
+      <div class="min-w-0">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <h3 id="fcName" class="font-display font-bold text-sm">Spring Boot</h3>
+          <span id="fcWrittenIn" class="font-mono-tech text-[9.5px] px-1.5 py-0.5 rounded" style="background: var(--accent-soft); color: var(--accent-text);">Written in: Java</span>
+        </div>
+        <div id="fcKind" class="text-[11px] mt-0.5" style="color: var(--text-2);">Application Framework</div>
+      </div>
+      <button id="btnCloseFocus" class="p-1 rounded-lg hover:bg-slate-500/15 text-xs opacity-70 hover:opacity-100">✕</button>
+    </div>
+
+    <!-- Accurate Technical Taxonomy -->
+    <div class="p-2.5 rounded-xl space-y-1.5 text-[11px]" style="background: var(--bg-canvas); border: 1px solid var(--border-subtle);">
+      <div><span class="kicker block text-[9px]">Under the Hood</span><span id="fcUnderHood" style="color: var(--text-1);"></span></div>
+      <div><span class="kicker block text-[9px]">Data Structure</span><span id="fcDS" class="font-mono-tech text-[10.5px]" style="color: var(--accent-text);"></span></div>
+      <div><span class="kicker block text-[9px]">Monitored By</span><span id="fcMon" class="font-mono-tech text-[10.5px]" style="color: var(--text-2);"></span></div>
+    </div>
+
+    <section id="signalInfo" hidden></section>
+    <div id="compatibility" role="status" hidden></div>
+    <!-- 3 Instant Action Buttons -->
+    <div class="grid grid-cols-3 gap-1.5">
+      <button id="fcBtnSwap" class="py-1.5 px-2 rounded-xl border text-[11px] font-medium hover:bg-slate-500/10 transition" style="border-color: var(--border-subtle);">⇄ Swap</button>
+      <button id="fcBtnFault" class="py-1.5 px-2 rounded-xl border text-[11px] font-semibold transition" style="border-color: var(--border-subtle);">⚡ Fault</button>
+      <button id="fcBtnXray" class="py-1.5 px-2 rounded-xl border text-[11px] font-medium hover:bg-slate-500/10 transition" style="border-color: var(--border-subtle);">🔬 Inside</button>
+    </div>
+
+    <!-- Bidirectional Swap Tray (Always includes original tech + Restore button) -->
+    <div id="fcSwapTray" class="hidden space-y-1.5">
+      <div class="flex items-center justify-between">
+        <span class="kicker">Swap Within Family</span>
+        <button id="fcBtnRestore" class="hidden font-mono-tech text-[10px] px-2 py-0.5 rounded-full font-semibold" style="background: var(--accent-soft); color: var(--accent-text);">↺ Restore Original</button>
+      </div>
+      <div id="fcSwapList" class="space-y-1"></div>
+    </div>
+
+    <!-- Inline X-Ray Pipeline -->
+    <div id="fcXrayTray" class="hidden p-2 rounded-xl font-mono-tech text-[10.5px]" style="background: var(--bg-canvas); border: 1px dashed var(--accent); color: var(--text-2);"></div>
+
+    <!-- 1 Persona-Tailored Insight Block -->
+    <div class="p-2.5 rounded-xl text-[11px]" style="background: var(--accent-soft); border: 1px solid rgba(99, 102, 241, 0.25);">
+      <div id="fcPersonaTitle" class="kicker mb-0.5" style="color: var(--accent-text);">Developer Lens</div>
+      <div id="fcPersonaBody" style="color: var(--text-1);"></div>
+    </div>
+  </aside>
+
+  <!-- BOTTOM-LEFT COMPACT VISUAL FLOW LEGEND (COLLAPSIBLE) -->
+  <div id="legend" class="fixed bottom-4 left-[72px] z-20 surface-glass rounded-2xl px-3 py-2 text-[10px] max-w-[260px]">
+    <button id="btnToggleLegend" class="w-full flex items-center justify-between gap-2 font-semibold">
+      <span class="kicker">Flow Legend</span>
+      <span id="legendChev" class="opacity-70">▾</span>
+    </button>
+    <div id="legendBody" class="mt-1.5 grid grid-cols-2 gap-x-3 gap-y-1 font-mono-tech">
+      <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:var(--sig-sync);"></span><span>Sync Req</span></div>
+      <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:var(--sig-res);"></span><span>Response</span></div>
+      <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm" style="background:var(--sig-pub);"></span><span>■ Publish</span></div>
+      <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full ring-2 ring-purple-500/50" style="background:var(--sig-push);"></span><span>⚡ Broker PUSH</span></div>
+      <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:var(--sig-pull);"></span><span>◀ Consumer PULL</span></div>
+      <div class="flex items-center gap-1.5"><span class="text-[10px] font-bold" style="color:var(--sig-ws);">⇄</span><span>WebSocket</span></div>
+      <div class="flex items-center gap-1.5"><span class="text-[10px] font-bold" style="color:var(--sig-err);">▲</span><span>Fault Error</span></div>
+        <div>┄ Bypassed</div>
+    </div>
+  </div>
+
+  <!-- BOTTOM-CENTER FLOATING PLAYBACK CAPSULE -->
+  <div id="playback" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-20 surface-glass rounded-2xl px-3 py-1.5 flex items-center gap-2 max-w-[46vw]">
+    <button id="btnPlayPause" title="Play / Pause (Space)" class="w-7 h-7 rounded-xl text-xs font-bold text-white flex items-center justify-center transition hover:opacity-95 shrink-0" style="background: var(--accent);">❚❚</button>
+    <button id="btnStepBack" title="Previous Hop" class="p-1 rounded-lg hover:bg-slate-500/15 transition text-xs">⏮</button>
+    <button id="btnStepFwd" title="Next Hop" class="p-1 rounded-lg hover:bg-slate-500/15 transition text-xs">⏭</button>
+    <button id="btnSpeed" class="px-2 py-0.5 rounded-lg border font-mono-tech text-[10.5px] hover:bg-slate-500/15 transition shrink-0" style="border-color: var(--border-subtle); color: var(--text-2);">1x</button>
+    <div class="h-4 w-px opacity-20 shrink-0" style="background: var(--text-2);"></div>
+    <div class="flex items-center gap-1.5 min-w-0">
+      <span id="traceDot" class="w-2 h-2 rounded-full shrink-0" style="background: var(--sig-sync);"></span>
+      <span id="traceTicker" class="font-mono-tech text-[11px]">Hop 1 · Angular → Angular HttpClient</span>
+    </div>
+  </div>
+
+  <!-- BOTTOM-RIGHT ZOOM HUD (- | Fit | + | 100%) -->
+  <div id="zoom" class="fixed bottom-4 right-4 z-20 surface-glass rounded-2xl p-1 flex items-center gap-0.5 font-mono-tech text-[11px]">
+    <button id="btnZoomOut" class="px-2 py-1 rounded-xl hover:bg-slate-500/15 transition" title="Zoom Out">−</button>
+    <button id="btnZoomFit" class="px-2 py-1 rounded-xl hover:bg-slate-500/15 transition" title="Auto-Fit">Fit</button>
+    <button id="btnZoomIn" class="px-2 py-1 rounded-xl hover:bg-slate-500/15 transition" title="Zoom In">+</button>
+    <button id="btnZoomReset" class="px-2 py-1 rounded-xl hover:bg-slate-500/15 transition opacity-80 hover:opacity-100" title="Reset Zoom">100%</button>
+  </div>
+</main>
+
+<!-- ======================================================================
+     VIEW 2: CONCEPT PLAYGROUND (B+ TREE, BLOOM FILTER, CACHE HIT/MISS)
+     ====================================================================== -->
+<main id="view-concepts" class="view-pane hidden flex-1 overflow-y-auto p-6 canvas-grid">
+  <div class="max-w-4xl mx-auto space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="kicker" style="color: var(--accent-text);">Interactive Data Structure Micro-Labs</div>
+        <h2 class="font-display font-bold text-xl">Concept Playground</h2>
+      </div>
+      <div class="flex p-1 rounded-2xl border gap-1" style="background: var(--bg-panel); border-color: var(--border-subtle);">
+        <button data-lab="btree" class="lab-tab px-3 py-1 rounded-xl text-xs font-medium transition">B+ Tree Index</button>
+        <button data-lab="lru" class="lab-tab px-3 py-1 rounded-xl text-xs font-medium transition">Cache Hit / Miss (LRU)</button>
+        <button data-lab="bloom" class="lab-tab px-3 py-1 rounded-xl text-xs font-medium transition">Bloom Filter</button>
+      </div>
+    </div>
+
+    <div id="lab-btree" class="lab-pane surface-card rounded-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <div><span class="kicker">MariaDB InnoDB · O(log N) vs Full Scan O(N)</span><div class="font-display font-bold text-sm">B+ Tree Clustered Index Seek</div></div>
+        <input aria-label="Order number" class="bg-transparent font-mono-tech border rounded-lg p-1" type="number" min="1" max="1000000" value="482" id="orderNumber"><button id="seek" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-white" style="background:var(--accent);">▶ Seek order</button>
+      </div>
+      <div class="space-y-2.5 py-2 text-center font-mono-tech text-xs">
+        <div id="bt0" class="inline-block px-4 py-2 rounded-xl border transition" style="background:var(--bg-canvas);border-color:var(--border-subtle);">Root Node [1 .. 1,000,000]</div>
+        <div class="flex justify-center gap-4">
+          <div id="bt1" class="px-3 py-1.5 rounded-xl border transition" style="background:var(--bg-canvas);border-color:var(--border-subtle);">Internal [1 .. 500,000]</div>
+          <div class="px-3 py-1.5 rounded-xl border opacity-35" style="background:var(--bg-canvas);border-color:var(--border-subtle);">Internal [500,001 .. 1M]</div>
+        </div>
+        <div id="bt2" class="inline-block px-3 py-1.5 rounded-xl border transition" style="background:var(--bg-canvas);border-color:var(--border-subtle);">Select a key to trace the search</div>
+      </div>
+    </div>
+
+    <div id="lab-lru" class="lab-pane hidden surface-card rounded-2xl p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div><span class="kicker">Hash Table + Doubly-Linked List (Capacity: 4)</span><div class="font-display font-bold text-sm">Redis Cache-Aside Hit / Miss &amp; LRU Eviction</div></div>
+        <div class="flex gap-1.5 flex-wrap">
+          <button data-key="order:101" class="px-2.5 py-1 rounded-lg border text-xs font-mono-tech hover:bg-slate-500/15" style="border-color:var(--border-subtle);">GET 101</button>
+          <button data-key="order:202" class="px-2.5 py-1 rounded-lg border text-xs font-mono-tech hover:bg-slate-500/15" style="border-color:var(--border-subtle);">GET 202</button>
+          <button data-key="order:303" class="px-2.5 py-1 rounded-lg border text-xs font-mono-tech hover:bg-slate-500/15" style="border-color:var(--border-subtle);">GET 303</button>
+          <button data-key="order:505" class="px-2.5 py-1 rounded-lg text-xs font-mono-tech text-white" style="background:var(--accent);">GET 505</button>
+        </div>
+      </div>
+      <div id="lruSlots" class="flex items-center gap-2.5 flex-wrap"></div>
+      <div id="lruStatus" class="font-mono-tech text-xs" style="color:var(--text-2);">Click any key to watch O(1) HashMap lookup + Doubly-Linked List Head promotion.</div>
+    </div>
+
+    <div id="lab-bloom" class="lab-pane hidden surface-card rounded-2xl p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div><span class="kicker">Probabilistic Bit Array (16 bits · 2 Hashes)</span><div class="font-display font-bold text-sm">Bloom Filter (Skip Unnecessary DB Lookups)</div></div>
+        <div class="flex gap-1.5">
+          <input id="bloomInput" aria-label="Bloom key" type="text" placeholder="user_42" value="user_42" class="w-28 px-2.5 py-1 rounded-lg border bg-transparent font-mono-tech text-xs outline-none" style="border-color:var(--border-subtle);" />
+          <button id="insert" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-white" style="background:var(--accent);">Insert</button>
+          <button id="lookup" class="px-2.5 py-1 rounded-lg border text-xs font-semibold" style="border-color:var(--border-subtle);">Check</button>
+        </div>
+      </div>
+      <div id="bloomBits" class="grid grid-cols-8 sm:grid-cols-16 gap-1.5 font-mono-tech text-xs"></div>
+      <div id="bloomMsg" class="font-mono-tech text-xs" style="color:var(--text-2);">0 bit = Definitely NOT in DB (skip disk read). All 1s = Possibly in DB (verify).</div>
+    </div>
+  </div>
+</main>
+
+<!-- ======================================================================
+     VIEW 3: TECHNOLOGY EXPLORER
+     ====================================================================== -->
+<main id="view-explorer" class="view-pane hidden flex-1 overflow-y-auto p-6 canvas-grid">
+  <div class="max-w-4xl mx-auto space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div><div class="kicker" style="color: var(--accent-text);">Ecosystem Knowledge Graph</div><h2 id="expTitle" class="font-display font-bold text-xl">Spring Boot</h2></div>
+      <div class="flex items-center gap-2">
+        <div class="flex p-0.5 rounded-xl border" style="background: var(--bg-panel); border-color: var(--border-subtle);">
+          <button id="expBtnMap" class="px-3 py-1 rounded-lg text-xs font-medium transition">Visual Map</button>
+          <button id="expBtnCards" class="px-3 py-1 rounded-lg text-xs font-medium transition">Relationships</button>
+        </div>
+        <input id="expSearch" aria-label="Find a technology" type="text" placeholder="Search (Spring Boot, Kafka, RabbitMQ)..." class="w-56 px-3 py-1.5 rounded-xl text-xs border bg-transparent outline-none focus:border-indigo-500" style="border-color: var(--border-subtle);" />
+      </div>
+    </div>
+    <div id="expMapWrap" class="surface-card rounded-2xl p-5 relative overflow-hidden" style="height: 360px;">
+      <svg id="expSvg" class="absolute inset-0 w-full h-full pointer-events-none"></svg>
+      <div id="expNodes" class="relative w-full h-full"></div>
+    </div>
+    <div id="expCardsWrap" class="hidden grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
+  </div>
+</main>
+  <!-- DESIGN CHEAT-SHEET MODAL -->
+  <div id="cheatModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(2, 6, 23, 0.72); backdrop-filter: blur(5px);">
+<div class="surface-glass w-full max-w-5xl max-h-[85vh] rounded-2xl flex flex-col overflow-hidden">
+  <div class="px-5 py-3.5 border-b flex items-center justify-between gap-3" style="border-color: var(--border-subtle);">
+    <div>
+      <div class="kicker" style="color: var(--accent-text);">Full Architecture Design Cheat-Sheet</div>
+      <h3 id="cheatTitle" class="font-display font-bold text-base">Stage 1 · Happy Path</h3>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="btnCopyCheat" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-white" style="background: var(--accent);">Copy Markdown</button>
+      <button id="btnCloseCheat" class="px-2.5 py-1.5 rounded-xl border text-xs hover:bg-slate-500/15" style="border-color: var(--border-subtle);">✕</button>
+    </div>
+  </div>
+  <div class="p-4 overflow-auto">
+    <table class="w-full text-left text-xs">
+      <thead>
+        <tr class="border-b" style="border-color: var(--border-subtle); color: var(--text-3);">
+          <th class="py-2 pr-3">Component</th>
+          <th class="py-2 pr-3">Kind</th>
+          <th class="py-2 pr-3">Written In</th>
+          <th class="py-2 pr-3">Under the Hood</th>
+          <th class="py-2 pr-3">Data Structure</th>
+          <th class="py-2">Monitored By</th>
+        </tr>
+      </thead>
+      <tbody id="cheatBody" class="divide-y" style="border-color: var(--border-subtle);"></tbody>
+    </table>
+  </div>
+</div>
+  </div>
+  <div id="toast" class="hidden fixed bottom-16 right-4 z-50 surface-glass px-3.5 py-2 rounded-xl text-xs font-medium" style="border-left: 3px solid var(--accent);"></div>
+</div>
+</body>
+</html>

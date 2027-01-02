@@ -1,3 +1,5 @@
+import "./studio/choice.js";
+import {mountShell} from "./studio/shell.js";
 import {spokenQuestions} from "./resume.js";
 import { fetchCatalog, fetchEntry, searchNotes, streamChat, suggestQuestions } from "./api.js";
 import { openWorkshop, workshopShortcut } from "./workshop.js";
@@ -7,7 +9,6 @@ import { offerAnimation } from "./fundamentals.js";
 import { decisionPanel } from "./decisions.js";
 import { illustrateAnswer, answerWithExamples } from "./answer-visuals.js";
 import { setupVoice } from "./voice.js";
-import { mountBrain } from "./brain.js";
 import { presentChoices, presentInterview, presentPath } from "./chat-presenter.js";
 import { topicDot } from "./skill-profile.js";
 import { escapeHtml, icon, markdownToText, renderMarkdown, withCardsAsText } from "./render.js";
@@ -136,7 +137,7 @@ function saveNav() {
 
 function screenUrl(id, page) {
   if (id) return "?c=" + encodeURIComponent(id);
-  if (!page || page === "home") return location.pathname;
+  if (!page || page === "home") return "?view=home";
   return "?view=" + encodeURIComponent(page);
 }
 
@@ -159,7 +160,7 @@ function pushScreen(id, page = null) {
 
 /** Update the current screen's chat without adding a history entry. */
 function replaceScreen(id) {
-  const url = ["brain","library","interview","fundamentals","seminars"].includes(state.page) && new URLSearchParams(location.search).get("view") === state.page
+  const url = ["library","interview","fundamentals","seminars"].includes(state.page) && new URLSearchParams(location.search).get("view") === state.page
     ? location.search : screenUrl(id, state.page);
   history.replaceState({ ...history.state, tmh:nav.at, c:id, page:state.page }, "", url);
 }
@@ -428,7 +429,7 @@ function renderSidebar() {
 addEventListener("tmh-skills", () => {
   if (!state.catalog) return;
   renderSidebar();
-  if (["brain","library"].includes(state.page) && !state.conversation.messages.length) {
+  if (["library"].includes(state.page) && !state.conversation.messages.length) {
     renderThread({scrollTop:thread.scrollTop});
   }
 });
@@ -590,7 +591,7 @@ function leaveAtlas() {
 addEventListener("message", event => {
   if (event.origin !== location.origin || !atlasFrame || event.source !== atlasFrame.contentWindow || event.data?.source !== "atlas") return;
   const { type } = event.data;
-  if (type === "brain") { location.assign("/?view=brain"); return; }
+  if (type === "brain") { location.assign("/?view=explorer"); return; }
   if (type === "close") leaveAtlas();
   else if (type === "route" && !atlasView.hidden && typeof history.state?.atlas === "string") {
     const section = String(event.data.hash || "overview").slice(0, 200);
@@ -618,7 +619,7 @@ document.addEventListener("click", event => {
 });
 
 // ---------- Learning pages ----------
-function syncPage() {
+function syncPage(mockSession=false) {
   window.speechSynthesis?.cancel();
   closeExtraActions();
   if (!state.page && composer.parentElement !== $("#chat")) $("#chat").append(composer);
@@ -627,7 +628,15 @@ function syncPage() {
   $("#chat-title").textContent = label;
   document.title = label + " · Tech Mastery Hub";
   document.body.dataset.view = state.page || "chat";
-  const active = state.page !== "map" && state.catalog && guideTopic(state.page, state.catalog) ? "brain" : ["library","paths","tools","fundamentals","map"].includes(state.page) ? "brain" : state.page;
+  const studioView=state.page==="seminars"?"references":
+    ["interview","library"].includes(state.page) || (!state.page && (mockSession || state.conversation.messages.some(m=>m.mock||m.done?.view?.startsWith("mock")))) ? "interviews":null;
+  document.body.classList.toggle("unified",!!studioView);
+  mountShell(studioView,{onCommand:openPalette});
+  const tabs=$("#studioTabs");
+  tabs.hidden=studioView!=="interviews";
+  tabs.querySelector("[data-action=export]").hidden=!!state.page;
+  for(const tab of tabs.querySelectorAll("[data-page]"))tab.setAttribute("aria-current",tab.dataset.page===state.page?"page":"false");
+  const active = state.page;
   for (const link of document.querySelectorAll("#topic-list [data-page]")) {
     if (link.dataset.page === state.page) link.setAttribute("aria-current","page");
     else link.removeAttribute("aria-current");
@@ -877,7 +886,6 @@ function renderThread({ scrollTop } = {}) {
     $("#chat").append(composer);
     thread.onkeydown=null;
     thread.innerHTML = renderCoach(state.page, state.catalog);
-    if (state.page === "brain") mountBrain(thread.querySelector(".tech-brain"), () => pushScreen(null,"brain"));
     $("#composer-home")?.append(composer);
     restoreCoach(thread, state.catalog, scrollTop ?? nav.scroll[nav.at]);
     thread.scrollTop = scrollTop ?? 0;
@@ -1149,7 +1157,7 @@ async function send(rawText, { replaceFrom, plan, overview, mock, fromComposer =
     conversation.title = title.length > 60 ? `${title.slice(0, 57)}…` : title;
     thread.innerHTML = "";
   }
-  syncPage();
+  syncPage(!!mock || /^Mock interview/i.test(text));
   const user = { role: "user", content: text, ...(plan ? { plan } : {}), ...(overview ? { overview } : {}), ...(mock ? { mock } : {}) };
   const assistant = { role: "assistant", content: "", meta: null, done: null, checks: {} };
   conversation.messages.push(user, assistant);
